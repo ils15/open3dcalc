@@ -70,6 +70,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
+  const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
 
   const handleSelectCustomer = (id: string) => {
     setSelectedCustomerId(id);
@@ -162,27 +163,27 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade-in">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="studio-quote-modal-title"
-        className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-2xl shadow-2xl p-6 flex flex-col gap-4 text-text-primary max-h-[92vh] overflow-y-auto"
+        className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col text-text-primary max-h-[92vh] overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-positive-subtle border border-positive/30 flex items-center justify-center text-positive">
+        <div className="flex items-center justify-between gap-2 border-b border-border-subtle px-4 sm:px-6 pt-4 sm:pt-5 pb-3 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-positive-subtle border border-positive/30 flex items-center justify-center text-positive">
               <FileText className="w-4 h-4" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3
                 id="studio-quote-modal-title"
-                className="font-bold text-sm text-text-primary"
+                className="font-bold text-sm text-text-primary truncate"
               >
                 Gerador de Proposta Comercial & Relatório
               </h3>
-              <p className="text-[11px] text-text-secondary">
+              <p className="text-[11px] text-text-secondary truncate">
                 Emissão de orçamentos e relatórios técnicos de impressão 3D
               </p>
             </div>
@@ -190,177 +191,232 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
             aria-label="Fechar proposta"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {copyError && (
-          <p role="alert" className="text-xs text-critical">
-            Não foi possível copiar a proposta. Verifique as permissões do
-            navegador.
-          </p>
-        )}
-
-        {/* Customer Select Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-surface-sunken border border-border-subtle rounded-xl p-3">
-          <div>
-            <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
-              VINCULAR CLIENTE CADASTRADO
-            </label>
-            <select
-              value={selectedCustomerId}
-              onChange={(e) => handleSelectCustomer(e.target.value)}
-              className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-primary outline-none cursor-pointer"
-            >
-              <option value="">Novo Cliente / Não cadastrado</option>
-              {customers.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name} {c.company ? `(${c.company})` : ""}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
-              NOME DO CLIENTE NA PROPOSTA
-            </label>
-            <input
-              type="text"
-              value={clientName}
-              onChange={(e) => setClientName(e.target.value)}
-              placeholder="Ex: João da Silva"
-              className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-1.5 text-xs text-text-primary outline-none focus:border-positive font-medium"
-            />
-          </div>
-        </div>
-
-        {/* Commercial Terms Configuration */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
-              PRAZO DE FABRICAÇÃO
-            </label>
-            <input
-              type="text"
-              value={deliveryDays}
-              onChange={(e) => setDeliveryDays(e.target.value)}
-              className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
-              CONDIÇÃO PAGAMENTO
-            </label>
-            <input
-              type="text"
-              value={paymentTerms}
-              onChange={(e) => setPaymentTerms(e.target.value)}
-              className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
-              VALIDADE PROPOSTA
-            </label>
-            <input
-              type="text"
-              value={proposalValidity}
-              onChange={(e) => setProposalValidity(e.target.value)}
-              className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
-            />
-          </div>
-        </div>
-
-        {/* Live Proposal Preview */}
-        <div className="border border-border-subtle bg-surface-sunken rounded-xl p-4 flex flex-col gap-3 font-sans">
-          <div className="flex items-center justify-between border-b border-border-subtle pb-2">
-            <span className="text-[10px] font-mono uppercase text-positive font-bold tracking-wider">
-              PRÉVIA DO ORÇAMENTO COMERCIAL
-            </span>
-            <span className="text-[11px] font-mono text-text-secondary">
-              Emitido em {new Date().toLocaleDateString("pt-BR")}
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span className="text-sm font-bold text-text-primary block">
-                {projectName}
-              </span>
-              <span className="text-xs text-text-secondary">
-                Cliente:{" "}
-                <strong className="text-text-secondary">{clientName}</strong>
-              </span>
-            </div>
-            <div className="text-left sm:text-right">
-              <span className="text-[10px] text-text-secondary uppercase font-mono block">
-                VALOR SUGERIDO
-              </span>
-              <span className="text-xl font-extrabold text-positive">
-                {formattedSellPrice}
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs bg-surface-raised p-2.5 rounded-lg border border-border-subtle">
-            <div>
-              <span className="text-[10px] text-text-secondary uppercase font-mono block">
-                Material
-              </span>
-              <span className="font-semibold text-text-primary truncate block">
-                {material}
-              </span>
-            </div>
-            <div>
-              <span className="text-[10px] text-text-secondary uppercase font-mono block">
-                Peso
-              </span>
-              <span className="font-semibold text-text-primary">
-                {weightGrams}g
-              </span>
-            </div>
-            <div>
-              <span className="text-[10px] text-text-secondary uppercase font-mono block">
-                Tempo
-              </span>
-              <span className="font-semibold text-text-primary">
-                {hours}h {minutes}m
-              </span>
-            </div>
-            <div>
-              <span className="text-[10px] text-text-secondary uppercase font-mono block">
-                Custo
-              </span>
-              <span className="font-semibold text-text-secondary">
-                {formattedCost}
-              </span>
-            </div>
-            <div>
-              <span className="text-[10px] text-positive uppercase font-mono block font-bold">
-                Lucro (+{marginPercent}%)
-              </span>
-              <span className="font-bold text-positive">{formattedProfit}</span>
-            </div>
-          </div>
-
-          {/* Formatted Text Box */}
-          <div className="bg-surface-sunken border border-border-subtle rounded-lg p-2.5 text-[11px] font-mono text-text-secondary whitespace-pre-line leading-relaxed max-h-36 overflow-y-auto">
-            {quoteText}
-          </div>
-        </div>
-
-        {/* Action Buttons: 4 export methods */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-subtle text-xs">
-          <div className="flex items-center gap-2">
+        {/* Mobile Edit / Preview Switcher */}
+        <div
+          role="tablist"
+          aria-label="Seções da proposta"
+          className="lg:hidden shrink-0 px-4 sm:px-6 pt-3"
+        >
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-sunken border border-border-subtle p-1">
             <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === "edit"}
+              onClick={() => setMobileTab("edit")}
+              className={`min-h-10 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                mobileTab === "edit"
+                  ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
+                  : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              Editar
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === "preview"}
+              onClick={() => setMobileTab("preview")}
+              className={`min-h-10 rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                mobileTab === "preview"
+                  ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
+                  : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              Prévia
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+          {copyError && (
+            <p role="alert" className="text-xs text-critical">
+              Não foi possível copiar a proposta. Verifique as permissões do
+              navegador.
+            </p>
+          )}
+
+          {/* Form Fields */}
+          <div
+            className={
+              mobileTab === "edit"
+                ? "flex flex-col gap-3"
+                : "hidden lg:flex lg:flex-col lg:gap-3"
+            }
+          >
+            {/* Customer Select Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-surface-sunken border border-border-subtle rounded-xl p-3">
+              <div>
+                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                  VINCULAR CLIENTE CADASTRADO
+                </label>
+                <select
+                  value={selectedCustomerId}
+                  onChange={(e) => handleSelectCustomer(e.target.value)}
+                  className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-primary outline-none cursor-pointer"
+                >
+                  <option value="">Novo Cliente / Não cadastrado</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name} {c.company ? `(${c.company})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                  NOME DO CLIENTE NA PROPOSTA
+                </label>
+                <input
+                  type="text"
+                  value={clientName}
+                  onChange={(e) => setClientName(e.target.value)}
+                  placeholder="Ex: João da Silva"
+                  className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-3 py-1.5 text-xs text-text-primary outline-none focus:border-positive font-medium"
+                />
+              </div>
+            </div>
+
+            {/* Commercial Terms Configuration */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                  PRAZO DE FABRICAÇÃO
+                </label>
+                <input
+                  type="text"
+                  value={deliveryDays}
+                  onChange={(e) => setDeliveryDays(e.target.value)}
+                  className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                  CONDIÇÃO PAGAMENTO
+                </label>
+                <input
+                  type="text"
+                  value={paymentTerms}
+                  onChange={(e) => setPaymentTerms(e.target.value)}
+                  className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                  VALIDADE PROPOSTA
+                </label>
+                <input
+                  type="text"
+                  value={proposalValidity}
+                  onChange={(e) => setProposalValidity(e.target.value)}
+                  className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-primary outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Live Proposal Preview */}
+          <div
+            className={`${
+              mobileTab === "preview" ? "flex" : "hidden lg:flex"
+            } border border-border-subtle bg-surface-sunken rounded-xl p-4 flex-col gap-3 font-sans`}
+          >
+            <div className="flex items-center justify-between border-b border-border-subtle pb-2">
+              <span className="text-[10px] font-mono uppercase text-positive font-bold tracking-wider">
+                PRÉVIA DO ORÇAMENTO COMERCIAL
+              </span>
+              <span className="text-[11px] font-mono text-text-secondary">
+                Emitido em {new Date().toLocaleDateString("pt-BR")}
+              </span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="text-sm font-bold text-text-primary block">
+                  {projectName}
+                </span>
+                <span className="text-xs text-text-secondary">
+                  Cliente:{" "}
+                  <strong className="text-text-secondary">{clientName}</strong>
+                </span>
+              </div>
+              <div className="text-left sm:text-right">
+                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                  VALOR SUGERIDO
+                </span>
+                <span className="text-xl font-extrabold text-positive">
+                  {formattedSellPrice}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs bg-surface-raised p-2.5 rounded-lg border border-border-subtle">
+              <div>
+                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                  Material
+                </span>
+                <span className="font-semibold text-text-primary truncate block">
+                  {material}
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                  Peso
+                </span>
+                <span className="font-semibold text-text-primary">
+                  {weightGrams}g
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                  Tempo
+                </span>
+                <span className="font-semibold text-text-primary">
+                  {hours}h {minutes}m
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                  Custo
+                </span>
+                <span className="font-semibold text-text-secondary">
+                  {formattedCost}
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] text-positive uppercase font-mono block font-bold">
+                  Lucro (+{marginPercent}%)
+                </span>
+                <span className="font-bold text-positive">
+                  {formattedProfit}
+                </span>
+              </div>
+            </div>
+
+            {/* Formatted Text Box */}
+            <div className="bg-surface-sunken border border-border-subtle rounded-lg p-2.5 text-[11px] font-mono text-text-secondary whitespace-pre-line leading-relaxed max-h-36 overflow-y-auto">
+              {quoteText}
+            </div>
+          </div>
+        </div>
+
+        {/* Sticky/Pinned Footer Action Buttons: 4 export methods */}
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-border-subtle bg-surface-raised text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-positive" />
@@ -371,8 +427,9 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={handleDownloadCsv}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
               title="Exportar planilha CSV para Excel / Sheets"
             >
               <Table className="w-3.5 h-3.5 text-accent" />
@@ -380,10 +437,11 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
+              type="button"
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-info font-bold transition-all shadow-sm"
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-accent/40 text-info font-bold transition-all shadow-sm"
               title="Imprimir ou salvar como PDF no navegador"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -391,6 +449,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={handleWhatsApp}
               className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--positive-fill)] bg-[var(--positive-fill)] px-4 py-2 font-bold text-[var(--positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
             >

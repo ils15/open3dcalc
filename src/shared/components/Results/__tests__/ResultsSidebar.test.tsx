@@ -1,10 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {
-  LAYOUT_STORAGE_KEY,
-  useLayoutStore,
-} from "@/shared/stores/layoutStore";
+import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { ResultsSidebar } from "../ResultsSidebar";
 
 vi.mock("../ResultsPanel", () => ({
@@ -29,23 +26,57 @@ vi.mock("../ResultsPanel", () => ({
 describe("ResultsSidebar", () => {
   beforeEach(() => {
     localStorage.clear();
-    useLayoutStore.setState({ layoutMode: "classic", sidebarMode: "compact" });
+    useLayoutStore.setState({
+      layoutMode: "classic",
+      sidebarMode: "compact",
+      compactView: "chart",
+    });
   });
 
-  it("selects and persists each of the four sidebar modes independently", async () => {
-    const user = userEvent.setup();
+  it("omits the mode and compact view switcher bars now housed in Settings", () => {
     render(<ResultsSidebar />);
 
-    await user.click(screen.getByTestId("sidebar-mode-tabs"));
-
-    expect(useLayoutStore.getState().sidebarMode).toBe("tabs");
-    expect(useLayoutStore.getState().layoutMode).toBe("classic");
+    for (const mode of ["compact", "tabs", "dock", "expanded"]) {
+      expect(
+        screen.queryByTestId(`sidebar-mode-${mode}`),
+      ).not.toBeInTheDocument();
+    }
     expect(
-      JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) ?? "{}"),
-    ).toEqual({
-      layoutMode: "classic",
-      sidebarMode: "tabs",
+      screen.queryByTestId("sidebar-compact-chart"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("sidebar-compact-bars"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("reads sidebarMode and compactView from layoutStore and forwards them to the panel", () => {
+    render(<ResultsSidebar />);
+
+    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
+      "data-sidebar-mode",
+      "compact",
+    );
+    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
+      "data-compact-view",
+      "chart",
+    );
+
+    act(() => {
+      useLayoutStore.setState({ sidebarMode: "dock", compactView: "bars" });
     });
+
+    expect(screen.getByTestId("results-sidebar-shell")).toHaveAttribute(
+      "data-sidebar-mode",
+      "dock",
+    );
+    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
+      "data-sidebar-mode",
+      "dock",
+    );
+    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
+      "data-compact-view",
+      "bars",
+    );
   });
 
   it("keeps the scroll region usable without rendering any overflow badge", () => {
@@ -64,9 +95,8 @@ describe("ResultsSidebar", () => {
   // so the tabs announced a relationship to nothing (WCAG 4.1.2).
   it("wires the tabs mode as a complete tablist/tabpanel relationship", async () => {
     const user = userEvent.setup();
+    useLayoutStore.setState({ sidebarMode: "tabs" });
     render(<ResultsSidebar />);
-
-    await user.click(screen.getByTestId("sidebar-mode-tabs"));
 
     const panel = screen.getByTestId("results-sidebar-scroll-region");
     const chartTab = screen.getByTestId("sidebar-tab-chart");
@@ -90,45 +120,12 @@ describe("ResultsSidebar", () => {
     );
   });
 
-  it("switches the compact chart/bars view and forwards it to the panel", async () => {
-    const user = userEvent.setup();
-    render(<ResultsSidebar />);
-
-    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
-      "data-compact-view",
-      "chart",
-    );
-
-    await user.click(screen.getByTestId("sidebar-compact-bars"));
-
-    expect(screen.getByTestId("sidebar-compact-bars")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(screen.getByTestId("sidebar-compact-chart")).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    expect(screen.getByTestId("shared-results-panel")).toHaveAttribute(
-      "data-compact-view",
-      "bars",
-    );
-    // The view switch is local presentation and must not touch the global
-    // layout preference.
-    expect(useLayoutStore.getState().sidebarMode).toBe("compact");
-  });
-
   it("does not claim a tabpanel relationship outside the tabs mode", () => {
     render(<ResultsSidebar />);
 
-    // Compact mode uses a pressed-button group, not a tablist.
     const panel = screen.getByTestId("results-sidebar-scroll-region");
     expect(panel).not.toHaveAttribute("role");
     expect(panel).not.toHaveAttribute("aria-labelledby");
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-    expect(screen.getByTestId("sidebar-compact-chart")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
   });
 });

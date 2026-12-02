@@ -32,7 +32,6 @@ import { generateQuotePdf } from "./exportQuotePdf";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 
 export interface StudioCalculatorViewProps {
-  onOpenCopilot: () => void;
   onOpenQuoteModal: () => void;
   activeTechnology: "fdm" | "resin";
   onTechnologyChange: (technology: "fdm" | "resin") => void;
@@ -127,7 +126,6 @@ interface StudioCalculatorFormProps extends StudioCalculatorViewProps {
 }
 
 const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
-  onOpenCopilot,
   onOpenQuoteModal,
   activeTechnology,
   onTechnologyChange,
@@ -1974,15 +1972,6 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               )}
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenCopilot}
-            className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] text-text-secondary hover:text-accent hover:bg-accent-subtle transition-colors"
-          >
-            <Sparkles className="w-3 h-3 text-accent" />
-            <span>Consultar IA Copilot para Otimização de Custos</span>
-          </button>
         </div>
       </div>
     </div>

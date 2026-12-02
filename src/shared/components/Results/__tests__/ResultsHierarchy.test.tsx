@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import i18n from "@/shared/i18n/i18n";
@@ -131,8 +131,9 @@ describe("ResultsPanel hierarchy", () => {
       screen.getByText(i18n.t("calc.sellPriceCustom")),
     ).toBeInTheDocument();
 
-    const userMode = screen.getByTestId("sidebar-mode-tabs");
-    await user.click(userMode);
+    act(() => {
+      useLayoutStore.setState({ sidebarMode: "tabs" });
+    });
     const barsTab = screen.getByTestId("sidebar-tab-bars");
     await user.click(barsTab);
     expect(barsTab).toHaveAttribute("aria-selected", "true");

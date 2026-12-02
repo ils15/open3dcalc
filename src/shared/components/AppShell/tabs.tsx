@@ -46,6 +46,7 @@ export type Tab =
   | "products"
   | "privacy"
   | "marketplace"
+  | "settings"
   | "wiki";
 
 export interface TabEntry {

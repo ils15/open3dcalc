@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ChevronUp, X } from "lucide-react";
 import { ToastContainer } from "@/shared/components/ui/Toast";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
@@ -55,6 +56,7 @@ export function Calculator() {
 
   const [activeSection, setActiveSection] = useState("material");
   const [hasThreeRegionSpace, setHasThreeRegionSpace] = useState(false);
+  const [mobileResultsOpen, setMobileResultsOpen] = useState(false);
   const layoutMeasureRef = useRef<HTMLDivElement>(null);
   const [toastItems, setToastItems] = useState<
     { id: number; message: string; type: "error" | "success" | "info" }[]
@@ -75,7 +77,31 @@ export function Calculator() {
   }, []);
 
   const isFDM = store.activeTab === "fdm";
-  const { symbol: currencySymbol } = useCurrency();
+  const { symbol: currencySymbol, format: formatCurrency } = useCurrency();
+  const formatMoney = useCallback(
+    (value: number) =>
+      typeof formatCurrency === "function"
+        ? formatCurrency(value)
+        : `${currencySymbol} ${value.toFixed(2)}`,
+    [formatCurrency, currencySymbol],
+  );
+  const calcResults = store.results;
+  const hasValidResults = Boolean(
+    calcResults &&
+    Number.isFinite(calcResults.sellPrice) &&
+    Number.isFinite(calcResults.profit),
+  );
+
+  useEffect(() => {
+    if (hasThreeRegionSpace || !mobileResultsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileResultsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [hasThreeRegionSpace, mobileResultsOpen]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -162,34 +188,73 @@ export function Calculator() {
           data-layout-mode={
             hasThreeRegionSpace ? "three-region" : "inline-results"
           }
-          className={`grid pb-[72px] lg:pb-0 ${
+          className={`grid pb-32 md:pb-[72px] lg:pb-0 ${
             hasThreeRegionSpace
               ? "calculator-layout--three-region"
-              : "grid-cols-[auto_minmax(0,1fr)] gap-4 xl:gap-6"
+              : "grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-4 xl:gap-6"
           }`}
         >
           <div
             data-testid="calculator-section-nav"
-            className="col-start-1 row-start-1 min-w-0"
+            className={`min-w-0 ${
+              hasThreeRegionSpace
+                ? "col-start-1 row-start-1"
+                : "row-start-1 md:col-start-1 md:row-start-1"
+            }`}
           >
             <SectionNav
               activeSection={activeSection}
               onSectionClick={setActiveSection}
+              onOpenMobileResults={() => setMobileResultsOpen(true)}
             />
           </div>
           <div
             id="section-results"
             data-tutorial="results"
             data-testid="results-sidebar"
+            role={
+              !hasThreeRegionSpace && mobileResultsOpen ? "dialog" : undefined
+            }
+            aria-modal={
+              !hasThreeRegionSpace && mobileResultsOpen ? true : undefined
+            }
+            aria-label={
+              !hasThreeRegionSpace && mobileResultsOpen
+                ? t("calc.results")
+                : undefined
+            }
+            style={
+              !hasThreeRegionSpace && mobileResultsOpen
+                ? { zIndex: 51 }
+                : undefined
+            }
             className={`min-w-0 ${
               hasThreeRegionSpace
                 ? "calculator-results-sidebar col-start-3 row-start-1 flex flex-col gap-4 self-start scroll-mt-24"
-                : "col-start-2 row-start-1 scroll-mt-24"
+                : mobileResultsOpen
+                  ? "fixed inset-x-0 bottom-0 max-h-[85dvh] flex flex-col rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] shadow-2xl p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:static md:inset-auto md:max-h-none md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:p-0 md:block md:col-start-2 md:row-start-1 scroll-mt-24"
+                  : "hidden md:block md:col-start-2 md:row-start-1 scroll-mt-24"
             }`}
           >
+            {!hasThreeRegionSpace && mobileResultsOpen && (
+              <div className="flex md:hidden items-center justify-between gap-2 pb-3 mb-2 border-b border-[var(--color-border)] shrink-0">
+                <span className="text-sm font-bold text-[var(--text-primary)]">
+                  {t("calc.results")}
+                </span>
+                <button
+                  type="button"
+                  data-testid="mobile-results-close"
+                  onClick={() => setMobileResultsOpen(false)}
+                  aria-label={t("common.close")}
+                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
             <div
               data-tutorial="results-sidebar"
-              className="flex min-h-0 flex-col gap-4"
+              className="flex min-h-0 flex-1 flex-col gap-4"
             >
               <ResultsSidebar
                 onExportBlocked={notifyBlockedExport}
@@ -199,8 +264,10 @@ export function Calculator() {
           </div>
           <div
             data-testid="calculator-inputs"
-            className={`calculator-controls col-start-2 min-w-0 @container space-y-4 ${
-              hasThreeRegionSpace ? "row-start-1" : "row-start-2"
+            className={`calculator-controls min-w-0 @container space-y-4 ${
+              hasThreeRegionSpace
+                ? "col-start-2 row-start-1"
+                : "row-start-2 md:col-start-2 md:row-start-2"
             }`}
           >
             <QuickStartBanner />
@@ -229,6 +296,49 @@ export function Calculator() {
             />
           </div>
         </div>
+        {!hasThreeRegionSpace && mobileResultsOpen && (
+          <div
+            data-testid="mobile-results-backdrop"
+            aria-hidden="true"
+            onClick={() => setMobileResultsOpen(false)}
+            className="fixed inset-0 md:hidden bg-[var(--color-overlay-scrim)] backdrop-blur-xs"
+            style={{ zIndex: 50 }}
+          />
+        )}
+        {!hasThreeRegionSpace && (
+          <div
+            className="fixed inset-x-3 md:hidden pointer-events-none"
+            style={{
+              bottom: "calc(68px + env(safe-area-inset-bottom, 0px))",
+              zIndex: "var(--z-viewer)",
+            }}
+          >
+            <button
+              type="button"
+              data-testid="mobile-results-pill"
+              aria-expanded={mobileResultsOpen}
+              aria-controls="section-results"
+              onClick={() => setMobileResultsOpen((prev) => !prev)}
+              className="pointer-events-auto w-full min-h-11 px-3.5 py-2 rounded-2xl border border-[var(--positive)]/40 bg-[var(--color-bg-elevated)]/95 backdrop-blur-md shadow-[var(--shadow-lg)] flex items-center justify-between gap-2 text-left transition-colors hover:border-[var(--positive)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            >
+              <div className="min-w-0 flex items-baseline gap-2 flex-wrap">
+                <span className="text-base font-extrabold font-mono text-[var(--text-primary)]">
+                  {hasValidResults ? formatMoney(calcResults!.sellPrice) : "--"}
+                </span>
+                {hasValidResults && (
+                  <span className="text-xs font-mono font-semibold text-[var(--positive)] whitespace-nowrap">
+                    {formatMoney(calcResults!.profit)} · +
+                    {Math.round(calcResults!.targetMarginPercent ?? 0)}%
+                  </span>
+                )}
+              </div>
+              <span className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent)] whitespace-nowrap">
+                {t("results.viewDetails", "Ver detalhes")}
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

@@ -53,7 +53,7 @@ describe("numbered sections in the DOM", () => {
     );
 
     const rail = Array.from(container.querySelectorAll("nav")).find((n) =>
-      n.className.includes("w-[134px]"),
+      n.className.includes("w-[156px]"),
     )!;
     const items = Array.from(rail.querySelectorAll("button"));
 
@@ -104,7 +104,7 @@ describe("numbered sections in the DOM", () => {
       <SectionNav activeSection="material" onSectionClick={() => {}} />,
     );
     const rail = Array.from(container.querySelectorAll("nav")).find((n) =>
-      n.className.includes("w-[134px]"),
+      n.className.includes("w-[156px]"),
     )!;
     const print = Array.from(rail.querySelectorAll("button")).find((b) =>
       b.textContent.includes("calc.sectionShort.print"),
@@ -177,5 +177,36 @@ describe("numbered sections in the DOM", () => {
     for (const button of Array.from(rail.querySelectorAll("button"))) {
       expect(button.className).toContain("min-h-[44px]");
     }
+  });
+
+  it("renders a horizontal mobile pill bar with min-h-10 targets and opens mobile results", async () => {
+    const onSectionClick = vi.fn();
+    const onOpenMobileResults = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <SectionNav
+        activeSection="material"
+        onSectionClick={onSectionClick}
+        onOpenMobileResults={onOpenMobileResults}
+      />,
+    );
+
+    const mobileNav = screen.getByTestId("section-nav-mobile");
+    expect(mobileNav.className).toContain("flex md:hidden");
+    expect(mobileNav.className).toContain("overflow-x-auto");
+
+    const pills = within(mobileNav).getAllByRole("button");
+    expect(pills).toHaveLength(4);
+    for (const pill of pills) {
+      expect(pill.className).toContain("min-h-10");
+    }
+
+    await user.click(
+      within(mobileNav).getByRole("button", {
+        name: "calc.sectionShort.results",
+      }),
+    );
+    expect(onSectionClick).toHaveBeenCalledWith("results");
+    expect(onOpenMobileResults).toHaveBeenCalledOnce();
   });
 });

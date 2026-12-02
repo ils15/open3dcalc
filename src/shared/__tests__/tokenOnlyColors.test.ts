@@ -196,7 +196,6 @@ const FLOOR: Readonly<Record<string, number>> = {
   "src/shared/components/AIAssistant/AIAssistantPanels.tsx": 49,
   "src/shared/components/AIAssistant/AIAssistantModal.tsx": 48,
   "src/platform/web/components/studio/StudioMiniDashOverlay.tsx": 1,
-  "src/platform/web/components/studio/StudioCopilotModal.tsx": 1,
   "src/shared/components/SpoolShelf/SpoolCard.tsx": 20,
   "src/platform/web/components/studio/StudioShortcutsModal.tsx": 1,
   "src/shared/components/Catalog/WorkshopBusinessProfileView.tsx": 6,
@@ -297,8 +296,8 @@ describe("VIS-005 token-only colours: no NEW hardcoded palette literals", () => 
   it("reports the audited inventory so the header can be checked by eye", () => {
     const files = Object.keys(FLOOR).length;
     const occurrences = Object.values(FLOOR).reduce((a, b) => a + b, 0);
-    expect(files).toBe(46);
-    expect(occurrences).toBe(441);
+    expect(files).toBe(45);
+    expect(occurrences).toBe(440);
   });
 
   it("has no file carrying debt that the floor does not name", () => {

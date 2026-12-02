@@ -17,8 +17,8 @@
 ## Estado dos canais publicados — atualizado em 02/12/2026
 
 - **Estável (`/`)**: `v2.0.2` (publicado na raiz do GitHub Pages + builds Desktop Windows e Linux).
-- **Beta web (`/beta/`)**: `v2.1.0-beta.2` (Privacidade 2.0 LGPD + Simulador Multi-Cor AMS/CFS/ACE/MMU + Ferramentas de Bancada Maker em validação no `/beta/`).
-- **Candidata atual no `main`**: `2.1.0-beta.2` (em validação no canal `/beta/` antes da promoção para `v2.1.0` Estável).
+- **Beta web (`/beta/`)**: `v2.1.0-beta.3` (declutter do Studio Shell, Configurações dedicadas, otimizações de UX mobile, Privacidade 2.0 LGPD, Simulador Multi-Cor AMS/CFS/ACE/MMU e Ferramentas de Bancada Maker em validação no `/beta/`).
+- **Candidata atual no `main`**: `2.1.0-beta.3` (em validação no canal `/beta/` antes da promoção para `v2.1.0` Estável).
 
 ### 🚀 Evolução UX, Ergonomia & Gestão de Oficina (Fases 1, 2, 3 e 4 — `v2.0.1`)
 

@@ -344,7 +344,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               ? "Tente buscar por outro termo ou limpe a pesquisa."
               : "Cadastre seus primeiros contatos para emitir orçamentos nominais em PDF e gerenciar propostas no WhatsApp."}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={openCreateModal}
@@ -701,7 +701,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="studio-customer-dialog-title"
-            className="bg-surface-raised border border-border-subtle rounded-2xl w-full max-w-lg shadow-2xl p-6 relative flex flex-col gap-4"
+            className="bg-surface-raised border border-border-subtle rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl p-6 relative flex flex-col gap-4"
           >
             <PiiWriteRefusalNotice storeKey={PII_STORE_KEY.customers} />
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">

@@ -1,8 +1,8 @@
 /**
  * Minimum effective content width for three useful tracks:
- * 8rem rail + 32rem form + 18rem results + 3rem of gaps, with 2rem spare.
+ * 9.75rem rail + 30rem form + 17.5rem results + 2.5rem of gaps (59.75rem <= 60rem).
  */
-export const CALCULATOR_THREE_REGION_MIN_REM = 63;
+export const CALCULATOR_THREE_REGION_MIN_REM = 60;
 
 export function hasCalculatorRailSpace(
   availableWidthPx: number,

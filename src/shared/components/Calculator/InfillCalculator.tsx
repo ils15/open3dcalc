@@ -97,7 +97,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             <button
               type="button"
               onClick={() => onApplyInfill(parsedInfill)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-[38px]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-10"
             >
               {t("infillCalculator.applyInfill", { percent: parsedInfill })}
             </button>
@@ -262,7 +262,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
                   key={pct}
                   type="button"
                   onClick={() => setInfillPercent(String(pct))}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
+                  className={`min-h-10 min-w-[44px] px-2.5 py-1.5 text-xs rounded-lg font-medium transition-colors ${
                     parseFloat(infillPercent) === pct
                       ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold shadow-xs"
                       : "bg-surface-sunken hover:bg-surface-canvas border border-border-subtle text-text-secondary"

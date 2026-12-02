@@ -28,7 +28,6 @@ vi.mock("./StudioSpoolView", () => ({ StudioSpoolView: () => null }));
 vi.mock("./StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./StudioCopilotModal", () => ({ StudioCopilotModal: () => null }));
 vi.mock("./StudioShortcutsModal", () => ({ StudioShortcutsModal: () => null }));
 vi.mock("./StudioQuoteModal", () => ({ StudioQuoteModal: () => null }));
 vi.mock("./StudioHistoryView", () => ({ StudioHistoryView: () => null }));
@@ -107,7 +106,7 @@ describe("StudioLayout demo export feedback", () => {
     expect(root).toHaveClass("bg-surface-canvas", "text-text-primary");
     expect(root).toHaveClass("h-dvh", "overflow-hidden");
     const main = screen.getByRole("main");
-    expect(main).toHaveClass("p-4", "sm:p-6", "lg:p-8");
+    expect(main).toHaveClass("p-4", "sm:p-5", "lg:p-6");
     expect(main).toHaveClass("min-h-0", "overflow-y-auto");
     expect(main).not.toHaveClass("pb-24");
   });
@@ -116,7 +115,7 @@ describe("StudioLayout demo export feedback", () => {
     render(<StudioLayout />);
 
     const main = screen.getByRole("main");
-    expect(main).toHaveClass("p-4", "sm:p-6", "lg:p-8");
+    expect(main).toHaveClass("p-4", "sm:p-5", "lg:p-6");
     expect(main).toHaveClass("min-h-0", "overflow-y-auto");
 
     act(() => {

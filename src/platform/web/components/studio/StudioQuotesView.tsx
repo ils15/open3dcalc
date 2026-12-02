@@ -22,6 +22,7 @@ import { Tab } from "@/shared/components/AppShell/tabs";
 import { useQuoteStore } from "@/shared/stores/quoteStore";
 import { useCustomerStore } from "@/shared/stores/customerStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { Quote, QuoteFormData } from "@/shared/types";
 import { PiiWriteRefusalNotice } from "@/shared/components/Privacy/PiiWriteRefusalNotice";
 import {
@@ -103,6 +104,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
     "all",
   );
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
+  const isDesktopTableViewport = useMediaQuery("(min-width: 768px)");
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | null>(null);
   const [whatsAppData, setWhatsAppData] =
     useState<StudioWhatsAppModalInitialData | null>(null);
@@ -465,7 +467,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
         searchPlaceholder="Buscar por número, título ou cliente..."
         filters={
           <>
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(["all", "draft", "sent", "approved", "rejected"] as const).map(
                 (st) => {
                   const count =
@@ -497,7 +499,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               )}
             </div>
 
-            <div className="flex items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 shrink-0 text-xs">
+            <div className="hidden md:flex items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 shrink-0 text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
@@ -584,7 +586,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               ? "Nenhum orçamento corresponde aos filtros aplicados."
               : "Gere orçamentos formais com cálculo de peças, prazos e download de PDF comercial."}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
               onClick={openCreateModal}
@@ -738,8 +740,8 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             ) : null
           }
         >
-          {viewMode === "list" ? (
-            <div className="bg-surface-raised border border-border-subtle rounded-2xl overflow-hidden shadow-xl">
+          {viewMode === "list" && isDesktopTableViewport ? (
+            <div className="hidden md:block bg-surface-raised border border-border-subtle rounded-2xl overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>

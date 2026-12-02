@@ -23,6 +23,9 @@ const calculatorActions = vi.hoisted(() => ({
 const interactionHarness = vi.hoisted(() => ({
   enabled: false,
   undo: undefined as (() => void) | undefined,
+  results: undefined as
+    | { sellPrice: number; profit: number; targetMarginPercent: number }
+    | undefined,
 }));
 
 vi.mock("react-i18next", () => ({
@@ -41,6 +44,7 @@ vi.mock("@/shared/stores/calculatorStore", () => ({
   ) => {
     const state = {
       activeTab: "fdm",
+      results: interactionHarness.results ?? null,
       undo: () => interactionHarness.undo?.(),
       setSelectedPrinter: calculatorActions.setSelectedPrinter,
     };
@@ -314,6 +318,7 @@ afterEach(() => {
   calculatorActions.setSelectedPrinter.mockReset();
   interactionHarness.enabled = false;
   interactionHarness.undo = undefined;
+  interactionHarness.results = undefined;
   useLayoutStore.setState({ sidebarMode: "compact" });
 });
 
@@ -433,14 +438,6 @@ describe("Calculator layout order and responsive results state", () => {
 
     await user.tab();
     expect(screen.getByTestId("nav-control")).toHaveFocus();
-    for (const mode of ["compact", "tabs", "dock", "expanded"]) {
-      await user.tab();
-      expect(screen.getByTestId(`sidebar-mode-${mode}`)).toHaveFocus();
-    }
-    await user.tab();
-    expect(screen.getByTestId("sidebar-compact-chart")).toHaveFocus();
-    await user.tab();
-    expect(screen.getByTestId("sidebar-compact-bars")).toHaveFocus();
     await user.tab();
     expect(screen.getByTestId("sidebar-control")).toHaveFocus();
     await user.tab();
@@ -489,7 +486,9 @@ describe("Calculator layout order and responsive results state", () => {
     );
     expect(screen.getByRole("textbox", { name: "Price draft" })).toHaveFocus();
 
-    await user.click(screen.getByTestId("sidebar-mode-tabs"));
+    act(() => {
+      useLayoutStore.setState({ sidebarMode: "tabs" });
+    });
     const barsTab = screen.getByRole("tab", { name: "results.sidebar.bars" });
     await user.click(barsTab);
     expect(barsTab).toHaveAttribute("aria-selected", "true");
@@ -580,7 +579,7 @@ describe("Calculator layout order and responsive results state", () => {
   });
 
   it.each([
-    { width: 1007, mode: "inline-results" },
+    { width: 959, mode: "inline-results" },
     { width: 900, mode: "inline-results" },
     { width: 768, mode: "inline-results" },
     { width: 390, mode: "inline-results" },
@@ -591,8 +590,11 @@ describe("Calculator layout order and responsive results state", () => {
 
     const layout = screen.getByTestId("calculator-layout");
     expect(layout).toHaveAttribute("data-layout-mode", mode);
+    expect(layout.className).toContain(
+      "grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)]",
+    );
     expect(screen.getByTestId("results-sidebar").className).toContain(
-      "col-start-2 row-start-1",
+      "md:col-start-2 md:row-start-1",
     );
     expect(screen.getByTestId("results-sidebar").className).toContain(
       "scroll-mt-24",
@@ -607,7 +609,44 @@ describe("Calculator layout order and responsive results state", () => {
     expect(screen.queryByTestId("inline-results")).not.toBeInTheDocument();
   });
 
-  it.each([1008, 1040, 1280, 1440])(
+  it("renders a sticky mobile result pill and opens/closes the slide-up sheet", async () => {
+    availableWidth = 390;
+    interactionHarness.results = {
+      sellPrice: 120,
+      profit: 45,
+      targetMarginPercent: 60,
+    };
+    mockResizeObserver();
+    const user = userEvent.setup();
+    render(<Calculator />);
+
+    const pill = screen.getByTestId("mobile-results-pill");
+    expect(pill.className).toContain("min-h-11");
+    expect(pill).toHaveAttribute("aria-expanded", "false");
+    expect(pill).toHaveTextContent("R$ 120.00");
+    expect(pill).toHaveTextContent("R$ 45.00");
+    expect(pill).toHaveTextContent("+60%");
+    expect(pill).toHaveTextContent("results.viewDetails");
+
+    await user.click(pill);
+    expect(pill).toHaveAttribute("aria-expanded", "true");
+    const sheet = screen.getByTestId("results-sidebar");
+    expect(sheet).toHaveAttribute("role", "dialog");
+    expect(sheet.className).toContain("rounded-t-2xl");
+    expect(screen.getByTestId("mobile-results-backdrop")).toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(pill).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByTestId("mobile-results-backdrop"),
+    ).not.toBeInTheDocument();
+
+    await user.click(pill);
+    await user.click(screen.getByTestId("mobile-results-close"));
+    expect(pill).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it.each([960, 992, 1008, 1040, 1280, 1440])(
     "keeps the rail at %i measured CSS px",
     (width) => {
       availableWidth = width;

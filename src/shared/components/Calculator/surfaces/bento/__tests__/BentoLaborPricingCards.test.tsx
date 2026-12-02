@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import i18n from "@/shared/i18n/i18n";
@@ -401,5 +401,19 @@ describe("editable labor and pricing cards", () => {
     ).toHaveAccessibleDescription(
       "Percentage of the sale plus the marketplace's fixed fee per unit.",
     );
+  });
+
+  it("resolves marketplace logo via BASE_URL for relative deployments", () => {
+    vi.stubEnv("BASE_URL", "./");
+    try {
+      const { pricingCard } = renderCards();
+      const combobox = within(pricingCard).getByRole("combobox", {
+        name: "Marketplace",
+      });
+      const img = combobox.querySelector("img");
+      expect(img).toHaveAttribute("src", "./images/marketplaces/direct.svg");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

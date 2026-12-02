@@ -13,7 +13,6 @@ vi.mock("./StudioSpoolView", () => ({ StudioSpoolView: () => null }));
 vi.mock("./StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./StudioCopilotModal", () => ({ StudioCopilotModal: () => null }));
 vi.mock("./StudioShortcutsModal", () => ({
   StudioShortcutsModal: () => null,
 }));
@@ -151,7 +150,7 @@ describe("StudioSidebar Beta touch + scroll (Wave4)", () => {
     const { container } = renderSidebar();
     const aside = container.querySelector("aside") as HTMLElement;
     expect(aside.className).not.toMatch(/justify-between|pb-20/);
-    expect(aside.className).toMatch(/h-\[calc\(100vh-92px\)\]/);
+    expect(aside.className).toMatch(/h-\[calc\(100vh-64px\)\]/);
     const scroller = aside.querySelector(
       ".flex-1.min-h-0.overflow-y-auto",
     ) as HTMLElement;

@@ -44,7 +44,7 @@ describe("StudioSidebar Stable layout", () => {
     const { container } = renderSidebar();
     const aside = container.querySelector("aside") as HTMLElement;
     expect(aside.className).toBe(
-      "bg-surface-raised border-r border-border-subtle flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden w-56",
+      "bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden w-56",
     );
     expect(aside.className).toMatch(/(^|\s)h-full(\s|$)/);
     expect(aside.className).toMatch(/(^|\s)overflow-hidden(\s|$)/);

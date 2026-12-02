@@ -393,7 +393,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               ? "Tente ajustar os filtros ou pesquisar por outro termo."
               : "Seus cálculos salvos e orçamentos finalizados aparecerão automaticamente nesta central de histórico."}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => onTabChange("calculator")}

@@ -73,7 +73,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
         data-testid="quick-result-copy-btn"
         title={t("workshop.quickCopySummary")}
         onClick={handleCopySummary}
-        className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[10px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+        className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
           copied
             ? "bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
             : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -85,7 +85,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
           <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         )}
         <span className="max-w-full truncate">
-          {copied ? t("workshop.quickCopied") : t("workshop.quickCopySummary")}
+          {copied ? t("workshop.quickCopied") : t("workshop.quickCopyShort")}
         </span>
       </button>
 
@@ -99,7 +99,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
             : t("workshop.quickPinScenario")
         }
         onClick={handlePinScenario}
-        className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[10px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+        className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
           pinnedScenario || justPinned
             ? "bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
             : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -115,8 +115,8 @@ export function QuickResultActionsBar(): React.ReactElement | null {
         )}
         <span className="max-w-full truncate">
           {pinnedScenario
-            ? t("workshop.quickPinned")
-            : t("workshop.quickPinScenario")}
+            ? t("workshop.quickPinnedShort")
+            : t("workshop.quickPinShort")}
         </span>
       </button>
 
@@ -125,7 +125,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
         data-testid="quick-result-save-btn"
         title={t("workshop.quickSaveHistory")}
         onClick={handleQuickSave}
-        className={`flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[10px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+        className={`flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
           saved
             ? "bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
             : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -137,7 +137,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
           <BookmarkPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         )}
         <span className="max-w-full truncate">
-          {saved ? t("workshop.quickSaved") : t("workshop.quickSaveHistory")}
+          {saved ? t("workshop.quickSaved") : t("workshop.quickSaveShort")}
         </span>
       </button>
     </div>

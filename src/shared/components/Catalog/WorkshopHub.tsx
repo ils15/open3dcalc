@@ -113,145 +113,134 @@ export function WorkshopHub({
     <section
       className={`${containerClass} flex flex-col gap-4 pb-16 text-[var(--color-text-primary)]`}
     >
-      {/* Active Workshop Setup & Quick-Jump Deck */}
+      {/* Active Workshop Setup Summary Strip */}
       <div
         data-testid="workshop-active-setup-deck"
-        className="surface flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-3.5 sm:p-4"
+        className="surface flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 lg:flex-row lg:items-center lg:justify-between"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1.5 pr-1">
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]" />
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
               {t("workshop.activeSetupTitle")}
             </span>
-            <span className="rounded-md border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2 py-0.5 text-[11px] font-semibold uppercase text-[var(--color-accent)]">
+            <span className="rounded-md border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--color-accent)]">
               {activeTechnology === "fdm" ? "FDM" : "Resina"}
             </span>
           </div>
-          <button
-            type="button"
-            data-testid="workshop-open-calculator-btn"
-            onClick={() => onTabChange("calculator")}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-          >
-            <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t("workshop.openInCalculator")}</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </button>
-        </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <button
             type="button"
             data-testid="workshop-slot-printer"
             onClick={() => selectSection("printers")}
-            className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            title={t("workshop.activePrinterSlot")}
+            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "printers"
-                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]"
-                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:bg-[var(--color-bg-hover)]"
+                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
+                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
             }`}
           >
             <Printer
-              className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+              className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
               aria-hidden="true"
             />
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {t("workshop.activePrinterSlot")}
-              </div>
-              <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
-                {selectedPrinter?.name ?? "—"}
-              </div>
-            </div>
+            <span className="sr-only">{t("workshop.activePrinterSlot")}: </span>
+            <span className="truncate max-w-[18ch] font-medium">
+              {selectedPrinter?.name ?? "—"}
+            </span>
           </button>
 
           <button
             type="button"
             data-testid="workshop-slot-material"
             onClick={() => selectSection("materials")}
-            className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            title={t("workshop.activeMaterialSlot")}
+            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "materials"
-                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]"
-                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:bg-[var(--color-bg-hover)]"
+                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
+                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
             }`}
           >
             <Boxes
-              className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+              className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
               aria-hidden="true"
             />
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {t("workshop.activeMaterialSlot")}
-              </div>
-              <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
-                {activeMaterialSummary}
-              </div>
-            </div>
+            <span className="sr-only">
+              {t("workshop.activeMaterialSlot")}:{" "}
+            </span>
+            <span className="truncate max-w-[20ch] font-medium">
+              {activeMaterialSummary}
+            </span>
           </button>
 
           <button
             type="button"
             data-testid="workshop-slot-stock"
             onClick={() => selectSection("stock")}
-            className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            title={t("workshop.activeStockSlot")}
+            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "stock"
-                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]"
-                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:bg-[var(--color-bg-hover)]"
+                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
+                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
             }`}
           >
             {lowSpoolCount > 0 ? (
               <AlertTriangle
-                className="h-4 w-4 shrink-0 text-[var(--color-warning)]"
+                className="h-3.5 w-3.5 shrink-0 text-[var(--color-warning)]"
                 aria-hidden="true"
               />
             ) : (
               <Spool
-                className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+                className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
                 aria-hidden="true"
               />
             )}
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {t("workshop.activeStockSlot")}
-              </div>
-              <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
-                {lowSpoolCount > 0
-                  ? t("workshop.stockLowAlert", { count: lowSpoolCount })
-                  : t("workshop.stockNormal", { count: spools.length })}
-              </div>
-            </div>
+            <span className="sr-only">{t("workshop.activeStockSlot")}: </span>
+            <span className="truncate max-w-[18ch] font-medium">
+              {lowSpoolCount > 0
+                ? t("workshop.stockLowAlert", { count: lowSpoolCount })
+                : t("workshop.stockNormal", { count: spools.length })}
+            </span>
           </button>
 
           <button
             type="button"
             data-testid="workshop-slot-channel"
             onClick={() => selectSection("marketplaces")}
-            className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            title={t("workshop.activeChannelSlot")}
+            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "marketplaces"
-                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]"
-                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] hover:bg-[var(--color-bg-hover)]"
+                ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
+                : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
             }`}
           >
             <Store
-              className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+              className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]"
               aria-hidden="true"
             />
-            <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                {t("workshop.activeChannelSlot")}
-              </div>
-              <div className="truncate text-xs font-semibold text-[var(--color-text-primary)]">
-                {selectedMarketplace
-                  ? `${selectedMarketplace.name} (${selectedMarketplace.feePercent}%)`
-                  : "—"}
-              </div>
-            </div>
+            <span className="sr-only">{t("workshop.activeChannelSlot")}: </span>
+            <span className="truncate max-w-[20ch] font-medium">
+              {selectedMarketplace
+                ? `${selectedMarketplace.name} (${selectedMarketplace.feePercent}%)`
+                : "—"}
+            </span>
           </button>
         </div>
+
+        <button
+          type="button"
+          data-testid="workshop-open-calculator-btn"
+          onClick={() => onTabChange("calculator")}
+          className="inline-flex min-h-10 sm:min-h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:self-auto"
+        >
+          <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{t("workshop.openInCalculator")}</span>
+          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        </button>
       </div>
 
       <div
-        className="surface grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--color-border)] p-1.5 sm:grid-cols-3 lg:grid-cols-6"
+        className="surface grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--color-border)] p-1.5 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center"
         role="tablist"
         aria-label={t("workshop.title")}
       >
@@ -266,14 +255,14 @@ export function WorkshopHub({
               aria-controls="workshop-panel"
               aria-selected={selected}
               onClick={() => selectSection(id)}
-              className={`flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-sm ${
+              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
                 selected
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                   : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{t(label)}</span>
+              <span>{t(label)}</span>
             </button>
           );
         })}
@@ -310,7 +299,7 @@ export function WorkshopHub({
                   type="button"
                   aria-pressed={stockView === view}
                   onClick={() => setStockView(view)}
-                  className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                  className={`min-h-10 sm:min-h-9 rounded-lg px-3.5 sm:px-3 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                     stockView === view
                       ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"

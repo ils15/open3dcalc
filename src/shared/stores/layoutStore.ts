@@ -30,11 +30,13 @@ export const LAYOUT_STORAGE_KEY = "open3dcalc_layout_v1";
 
 export type LayoutMode = "classic" | "guided" | "bento";
 export type SidebarMode = "compact" | "tabs" | "dock" | "expanded";
+export type CompactView = "chart" | "bars";
 export type StockView = "shelf" | "manager";
 export type WorkspaceWidth = "focused" | "standard" | "wide";
 
 const DEFAULT_LAYOUT_MODE: LayoutMode = "classic";
 export const DEFAULT_SIDEBAR_MODE: SidebarMode = "compact";
+export const DEFAULT_COMPACT_VIEW: CompactView = "chart";
 export const DEFAULT_WORKSPACE_WIDTH: WorkspaceWidth = "standard";
 const VALID_LAYOUT_MODES: readonly LayoutMode[] = [
   "classic",
@@ -47,6 +49,7 @@ const VALID_SIDEBAR_MODES: readonly SidebarMode[] = [
   "dock",
   "expanded",
 ];
+const VALID_COMPACT_VIEWS: readonly CompactView[] = ["chart", "bars"];
 const VALID_STOCK_VIEWS: readonly StockView[] = ["shelf", "manager"];
 const VALID_WORKSPACE_WIDTHS: readonly WorkspaceWidth[] = [
   "focused",
@@ -57,6 +60,8 @@ const VALID_WORKSPACE_WIDTHS: readonly WorkspaceWidth[] = [
 interface LayoutPreferences {
   layoutMode: LayoutMode;
   sidebarMode: SidebarMode;
+  /** Default visualization inside the compact results card. */
+  compactView: CompactView;
   /** My Workshop stock presentation; absent = the shelf default. */
   stockView?: StockView;
   /** Studio container width profile for laptop vs standard vs ultrawide displays. */
@@ -69,6 +74,10 @@ function isLayoutMode(value: unknown): value is LayoutMode {
 
 function isSidebarMode(value: unknown): value is SidebarMode {
   return (VALID_SIDEBAR_MODES as readonly string[]).includes(value as string);
+}
+
+function isCompactView(value: unknown): value is CompactView {
+  return (VALID_COMPACT_VIEWS as readonly string[]).includes(value as string);
 }
 
 function isStockView(value: unknown): value is StockView {
@@ -89,6 +98,7 @@ function defaultPreferences(): LayoutPreferences {
   return {
     layoutMode: DEFAULT_LAYOUT_MODE,
     sidebarMode: DEFAULT_SIDEBAR_MODE,
+    compactView: DEFAULT_COMPACT_VIEW,
     workspaceWidth: DEFAULT_WORKSPACE_WIDTH,
   };
 }
@@ -104,6 +114,7 @@ function loadLayoutPreferences(): LayoutPreferences {
       return {
         layoutMode: parsed,
         sidebarMode: DEFAULT_SIDEBAR_MODE,
+        compactView: DEFAULT_COMPACT_VIEW,
         workspaceWidth: DEFAULT_WORKSPACE_WIDTH,
       };
     }
@@ -115,6 +126,9 @@ function loadLayoutPreferences(): LayoutPreferences {
       return {
         layoutMode: parsed.layoutMode,
         sidebarMode: parsed.sidebarMode,
+        compactView: isCompactView(parsed.compactView)
+          ? parsed.compactView
+          : DEFAULT_COMPACT_VIEW,
         ...(isStockView(parsed.stockView)
           ? { stockView: parsed.stockView }
           : {}),
@@ -150,11 +164,12 @@ function persistPreferences(
   forceComposite: boolean,
 ): void {
   if (forceComposite || hasCompositePayload()) {
-    const { workspaceWidth, ...rest } = preferences;
-    const wirePayload =
-      workspaceWidth !== DEFAULT_WORKSPACE_WIDTH
-        ? { ...rest, workspaceWidth }
-        : rest;
+    const { workspaceWidth, compactView, ...rest } = preferences;
+    const wirePayload = {
+      ...rest,
+      ...(compactView !== DEFAULT_COMPACT_VIEW ? { compactView } : {}),
+      ...(workspaceWidth !== DEFAULT_WORKSPACE_WIDTH ? { workspaceWidth } : {}),
+    };
     guardedStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(wirePayload));
     return;
   }
@@ -168,6 +183,7 @@ function persistPreferences(
 interface LayoutState extends LayoutPreferences {
   setLayoutMode: (mode: LayoutMode) => void;
   setSidebarMode: (mode: SidebarMode) => void;
+  setCompactView: (view: CompactView) => void;
   setStockView: (view: StockView) => void;
   setWorkspaceWidth: (width: WorkspaceWidth) => void;
   cycleWorkspaceWidth: () => void;
@@ -183,6 +199,7 @@ export const useLayoutStore = create<LayoutState>((set) => ({
       const preferences: LayoutPreferences = {
         layoutMode: mode,
         sidebarMode: state.sidebarMode,
+        compactView: state.compactView,
         ...(state.stockView ? { stockView: state.stockView } : {}),
         workspaceWidth: state.workspaceWidth,
       };
@@ -196,6 +213,7 @@ export const useLayoutStore = create<LayoutState>((set) => ({
       const preferences: LayoutPreferences = {
         layoutMode: state.layoutMode,
         sidebarMode: mode,
+        compactView: state.compactView,
         ...(state.stockView ? { stockView: state.stockView } : {}),
         workspaceWidth: state.workspaceWidth,
       };
@@ -206,11 +224,26 @@ export const useLayoutStore = create<LayoutState>((set) => ({
     });
   },
 
+  setCompactView: (view) => {
+    set((state) => {
+      const preferences: LayoutPreferences = {
+        layoutMode: state.layoutMode,
+        sidebarMode: state.sidebarMode,
+        compactView: view,
+        ...(state.stockView ? { stockView: state.stockView } : {}),
+        workspaceWidth: state.workspaceWidth,
+      };
+      persistPreferences(preferences, true);
+      return preferences;
+    });
+  },
+
   setStockView: (view) => {
     set((state) => {
       const preferences: LayoutPreferences = {
         layoutMode: state.layoutMode,
         sidebarMode: state.sidebarMode,
+        compactView: state.compactView,
         stockView: view,
         workspaceWidth: state.workspaceWidth,
       };
@@ -224,6 +257,7 @@ export const useLayoutStore = create<LayoutState>((set) => ({
       const preferences: LayoutPreferences = {
         layoutMode: state.layoutMode,
         sidebarMode: state.sidebarMode,
+        compactView: state.compactView,
         ...(state.stockView ? { stockView: state.stockView } : {}),
         workspaceWidth: width,
       };
@@ -241,6 +275,7 @@ export const useLayoutStore = create<LayoutState>((set) => ({
       const preferences: LayoutPreferences = {
         layoutMode: state.layoutMode,
         sidebarMode: state.sidebarMode,
+        compactView: state.compactView,
         ...(state.stockView ? { stockView: state.stockView } : {}),
         workspaceWidth: nextWidth,
       };

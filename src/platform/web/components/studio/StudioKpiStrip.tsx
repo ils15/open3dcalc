@@ -44,8 +44,8 @@ export const StudioKpiStrip: React.FC<{
             key={item.id}
             className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between gap-2 transition-colors hover:border-border"
           >
-            <div className="flex items-center justify-between gap-2 text-text-secondary">
-              <span className="text-[10px] font-mono uppercase font-semibold tracking-wider truncate">
+            <div className="flex items-start justify-between gap-2 text-text-secondary">
+              <span className="text-[10px] font-mono uppercase font-semibold tracking-wider leading-tight line-clamp-2">
                 {item.label}
               </span>
               <span className="shrink-0">{item.icon}</span>

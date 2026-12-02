@@ -17,11 +17,13 @@ const resultsSidebarSource = readRelative("../../Results/ResultsSidebar.tsx");
 
 describe("Calculator — effective-width results layout", () => {
   it("uses content minima rather than a viewport breakpoint", () => {
-    expect(CALCULATOR_THREE_REGION_MIN_REM).toBe(63);
+    expect(CALCULATOR_THREE_REGION_MIN_REM).toBe(60);
     expect(calculatorSource).toContain("new ResizeObserver");
     expect(calculatorSource).toContain("entry.contentRect.width");
-    expect(calculatorCssSource).toContain("minmax(32rem, 3.8fr)");
-    expect(calculatorCssSource).toMatch(/minmax\(\s*18rem\s*,\s*1\.9fr\s*\)/);
+    expect(calculatorCssSource).toContain("minmax(30rem, 3.8fr)");
+    expect(calculatorCssSource).toMatch(
+      /minmax\(\s*17\.5rem\s*,\s*1\.9fr\s*\)/,
+    );
     expect(calculatorSource).not.toMatch(/2xl:grid-cols|w-\[336px\]/);
   });
 
@@ -36,17 +38,17 @@ describe("Calculator — effective-width results layout", () => {
     expect(calculatorCssSource).toContain("width: 100%");
     expect(calculatorCssSource).toContain("margin-inline-start: 0");
     expect(calculatorCssSource).not.toContain("-4.375rem");
-    expect(calculatorCssSource).toContain("minmax(32rem, 3.8fr)");
+    expect(calculatorCssSource).toContain("minmax(30rem, 3.8fr)");
     expect(calculatorCssSource).toContain(
-      "8.125rem minmax(32rem, 1fr) minmax(18rem, 20.5625rem)",
+      "10.25rem minmax(32rem, 1fr) minmax(18rem, 20.5625rem)",
     );
   });
 
   it.each([
-    { width: 1007, rootFontSize: 16, expected: false },
-    { width: 1008, rootFontSize: 16, expected: true },
-    { width: 1133, rootFontSize: 18, expected: false },
-    { width: 1134, rootFontSize: 18, expected: true },
+    { width: 959, rootFontSize: 16, expected: false },
+    { width: 960, rootFontSize: 16, expected: true },
+    { width: 1079, rootFontSize: 18, expected: false },
+    { width: 1080, rootFontSize: 18, expected: true },
     { width: Number.NaN, rootFontSize: 16, expected: false },
   ])(
     "requires the region minimum for $width CSS px at $rootFontSize px/rem",

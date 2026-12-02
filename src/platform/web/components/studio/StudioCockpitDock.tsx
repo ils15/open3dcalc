@@ -8,13 +8,12 @@ import {
   Package,
   Printer,
   FileText,
-  Sparkles,
-  ShieldCheck,
   Search,
   Sun,
   Moon,
   Globe,
   Monitor,
+  Settings,
 } from "lucide-react";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { BrandIcon } from "@/shared/components/BrandIcon";
@@ -38,7 +37,6 @@ interface StudioCockpitDockProps {
   onToggleFocusMode: () => void;
   onOpenShortcuts: () => void;
   onTabChange: (tab: Tab) => void;
-  onOpenCopilot: () => void;
   onOpenNewQuote: () => void;
   onOpenCommandPalette?: () => void;
 }
@@ -54,7 +52,6 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
   onToggleFocusMode,
   onOpenShortcuts,
   onTabChange,
-  onOpenCopilot,
   onOpenNewQuote,
   onOpenCommandPalette,
 }) => {
@@ -154,15 +151,21 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => runAction(onOpenCopilot)}
+                onClick={() => runAction(() => onTabChange("settings"))}
                 className={`${QUICK_ACTION_CLASS} sm:col-span-2`}
               >
-                <Sparkles className="w-4 h-4 shrink-0 text-[var(--color-warning)]" />
-                <span>Assistente IA de Impressão</span>
+                <Settings className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
+                <span>
+                  {t("nav.settings") !== "nav.settings"
+                    ? t("nav.settings")
+                    : isEn
+                      ? "Settings"
+                      : "Configurações"}
+                </span>
               </button>
             </div>
-            {/* Workspace Display Width Selector */}
-            <div className="mt-1.5 pt-1.5 border-t border-[var(--color-border)] px-1">
+            {/* Workspace Display Width Selector (desktop-only) */}
+            <div className="hidden md:block mt-1.5 pt-1.5 border-t border-[var(--color-border)] px-1">
               <div className="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 <span className="flex items-center gap-1">
                   <Monitor className="w-3 h-3" />
@@ -314,13 +317,6 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
 
             {/* Right: product info + utilities */}
             <div className="min-w-0 flex items-center justify-end gap-1">
-              <span
-                className="hidden xl:inline-flex items-center gap-1.5 px-2 text-[11px] text-[var(--color-text-muted)]"
-                title="Local-First: seus dados e arquivos nunca saem deste computador"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-positive)]" />
-                Local-First
-              </span>
               <button
                 type="button"
                 onClick={() => onTabChange("changelog")}

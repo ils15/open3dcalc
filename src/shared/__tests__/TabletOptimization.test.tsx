@@ -180,7 +180,7 @@ describe("Phase 2 — Tablet Optimization", () => {
       const { container } = render(<App />);
 
       const { modules } = rail(container);
-      expect(modules.querySelectorAll("button")).toHaveLength(TABS.length - 2);
+      expect(modules.querySelectorAll("button")).toHaveLength(TABS.length - 1);
     });
 
     it("routes the Minha Oficina sidebar destination to the printer section", async () => {

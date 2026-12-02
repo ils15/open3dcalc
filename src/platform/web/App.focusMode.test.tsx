@@ -73,9 +73,6 @@ vi.mock("./components/studio/StudioProductsView", () => ({
 vi.mock("./components/studio/StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./components/studio/StudioCopilotModal", () => ({
-  StudioCopilotModal: () => null,
-}));
 vi.mock("./components/studio/StudioShortcutsModal", () => ({
   StudioShortcutsModal: () => null,
 }));
@@ -199,7 +196,6 @@ describe("web App — Focus Mode chrome", () => {
     // covers it from the component side, this one from the chrome side.
     expect(screen.getByTestId("demo-toast")).toBeInTheDocument();
     expect(screen.queryByTestId("demo-indicator")).toBeNull();
-    expect(screen.queryByTestId("privacy-onboarding")).toBeNull();
   });
 
   it("centres the workspace while the mode is on and drops the centring after", () => {

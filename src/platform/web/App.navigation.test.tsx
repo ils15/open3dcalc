@@ -51,9 +51,6 @@ vi.mock("./components/studio/StudioProductsView", () => ({
 vi.mock("./components/studio/StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./components/studio/StudioCopilotModal", () => ({
-  StudioCopilotModal: () => null,
-}));
 vi.mock("./components/studio/StudioShortcutsModal", () => ({
   StudioShortcutsModal: () => null,
 }));
@@ -133,7 +130,7 @@ describe("web App navigation owner", () => {
     expect(currentView()).toBe("view-history");
   });
 
-  it("keeps navigation in the sidebar and calculator mode with its content", () => {
+  it("keeps navigation in the sidebar and opens settings from sidebar or header", async () => {
     const { container } = render(<App />);
     const { sidebar, header } = rails(container);
 
@@ -146,6 +143,13 @@ describe("web App navigation owner", () => {
     expect(
       within(header).queryByRole("button", { name: "Clássico" }),
     ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      within(sidebar).getByRole("button", { name: "Configurações" }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Configurações" }),
+    ).toBeInTheDocument();
     expect(
       within(screen.getByRole("main")).getByRole("button", {
         name: "Clássico",

@@ -24,7 +24,8 @@ import { useDemoWindowTitle, useIsDemoMode } from "@/shared/hooks/useDemoMode";
  * applies at these sizes.
  */
 export function DemoModeIndicator(): ReactElement | null {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isEn = Boolean(i18n?.language?.startsWith("en"));
   const isActive = useIsDemoMode();
   useDemoWindowTitle();
   const exitButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,30 +45,38 @@ export function DemoModeIndicator(): ReactElement | null {
       aria-label={t("demo.indicator.title")}
       className="w-full border-b bg-[var(--color-violet-muted)] border-[var(--color-violet)]/30"
     >
-      <div className="max-w-[1600px] 2xl:max-w-[1920px] mx-auto w-full px-4 sm:px-6 lg:px-12 py-2.5 flex items-center gap-3">
-        <Sparkles
-          className="w-5 h-5 shrink-0 text-[var(--color-violet)]"
-          aria-hidden="true"
-        />
+      <div className="max-w-[1600px] 2xl:max-w-[1920px] mx-auto w-full px-4 sm:px-6 lg:px-12 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        <div className="min-w-0 flex-1 flex items-center gap-2.5 sm:gap-3">
+          <Sparkles
+            className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[var(--color-violet)]"
+            aria-hidden="true"
+          />
 
-        <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-3">
-          <strong className="text-sm font-bold text-[var(--color-violet)] whitespace-nowrap">
-            {t("demo.indicator.title")}
-          </strong>
-          <p className="text-xs sm:text-[13px] text-[var(--color-violet)] truncate">
-            {t("demo.indicator.description")}
-          </p>
+          <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-3">
+            <strong className="text-xs sm:text-sm font-bold text-[var(--color-violet)]">
+              <span className="sm:hidden">
+                {isEn ? "Demo Mode" : "Modo Demo"}
+              </span>
+              <span className="hidden sm:inline whitespace-nowrap">
+                {t("demo.indicator.title")}
+              </span>
+            </strong>
+            <p className="hidden sm:block text-[13px] text-[var(--color-violet)] truncate">
+              {t("demo.indicator.description")}
+            </p>
+          </div>
         </div>
 
         <button
           ref={exitButtonRef}
           type="button"
           onClick={() => useDemoModeStore.getState().exit()}
-          className="inline-flex items-center gap-1.5 shrink-0 px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-lg bg-[var(--color-violet)] text-[var(--color-text-inverse)] hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="inline-flex items-center gap-1.5 shrink-0 px-3 py-1.5 min-h-10 sm:min-h-[36px] text-xs font-bold rounded-lg bg-[var(--color-violet)] text-[var(--color-text-inverse)] hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           aria-label={t("demo.indicator.exitAriaLabel")}
         >
           <X className="w-3.5 h-3.5" aria-hidden="true" />
-          {t("demo.indicator.exit")}
+          <span className="sm:hidden">{isEn ? "Exit" : "Sair"}</span>
+          <span className="hidden sm:inline">{t("demo.indicator.exit")}</span>
         </button>
       </div>
     </section>

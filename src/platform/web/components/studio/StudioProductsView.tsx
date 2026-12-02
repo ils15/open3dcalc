@@ -29,6 +29,7 @@ import { useCatalogStore } from "@/shared/stores/catalogStore";
 import { compareMarketplaceProfits } from "@/shared/lib/compareMarketplaces";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useIsDemoMode } from "@/shared/hooks/useDemoMode";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useDemoModeStore } from "@/shared/stores/demoModeStore";
 import { downloadBlob } from "@/shared/lib/download";
 import type { Product, ProductFormData } from "@/shared/types";
@@ -66,6 +67,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
     "all" | "available" | "sold"
   >("all");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
+  const isDesktopTableViewport = useMediaQuery("(min-width: 768px)");
   const [selectedProductId, setSelectedProductId] = useState<string | null>(
     null,
   );
@@ -161,12 +163,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
     })
       .filter((row) => row.isValid)
       .slice(0, 4);
-  }, [
-    selectedProduct,
-    parsedInlineMarkup,
-    fdmTaxPercent,
-    catalogMarketplaces,
-  ]);
+  }, [selectedProduct, parsedInlineMarkup, fdmTaxPercent, catalogMarketplaces]);
 
   // KPIs
   const totalProducts = products.length;
@@ -329,7 +326,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
         searchPlaceholder="Buscar por nome da peça ou filamento..."
         filters={
           <>
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
                   ["all", "Todos", products.length],
@@ -359,7 +356,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               })}
             </div>
 
-            <div className="flex items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 shrink-0 text-xs">
+            <div className="hidden md:flex items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 shrink-0 text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
@@ -427,7 +424,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               ? "Nenhum item corresponde aos filtros selecionados."
               : "Cadastre peças prontas para venda ou pronta entrega com cálculo de custo, preço sugerido e controle de estoque."}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={openCreateModal}
@@ -699,8 +696,8 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             ) : null
           }
         >
-          {viewMode === "list" ? (
-            <div className="bg-surface-raised border border-border-subtle rounded-2xl overflow-hidden shadow-xl">
+          {viewMode === "list" && isDesktopTableViewport ? (
+            <div className="hidden md:block bg-surface-raised border border-border-subtle rounded-2xl overflow-hidden shadow-xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
@@ -976,7 +973,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               marginPct >= 0 ? "text-positive" : "text-critical"
                             }
                           >
-                            +{marginPct}%
+                            {marginPct >= 0
+                              ? `+${marginPct}%`
+                              : `${marginPct}%`}
                           </span>
                         </div>
                       </div>

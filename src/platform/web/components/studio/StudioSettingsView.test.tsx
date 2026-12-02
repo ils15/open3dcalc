@@ -1,0 +1,182 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/shared/i18n/i18n";
+import { PreferenceProvider } from "@/shared/contexts/PreferenceProvider";
+import { useCalculatorStore } from "@/shared/stores/calculatorStore";
+import { useDemoModeStore } from "@/shared/stores/demoModeStore";
+import {
+  DEFAULT_COMPACT_VIEW,
+  DEFAULT_SIDEBAR_MODE,
+  DEFAULT_WORKSPACE_WIDTH,
+  useLayoutStore,
+} from "@/shared/stores/layoutStore";
+import { StudioHeader } from "./StudioHeader";
+import { StudioSettingsView } from "./StudioSettingsView";
+import { StudioSidebar } from "./StudioSidebar";
+
+describe("StudioSettingsView", () => {
+  beforeEach(async () => {
+    localStorage.clear();
+    await i18n.changeLanguage("pt-BR");
+    useLayoutStore.setState({
+      layoutMode: "classic",
+      sidebarMode: DEFAULT_SIDEBAR_MODE,
+      compactView: DEFAULT_COMPACT_VIEW,
+      workspaceWidth: DEFAULT_WORKSPACE_WIDTH,
+    });
+    useCalculatorStore.setState({
+      currency: "BRL",
+      lastAppliedPresetId: null,
+    });
+    useDemoModeStore.setState({ isActive: false, snapshot: null });
+  });
+
+  afterEach(() => {
+    useDemoModeStore.setState({ isActive: false, snapshot: null });
+  });
+
+  it("switches calculator layout, results layout, default compact view, and applies quick presets", () => {
+    const onTabChange = vi.fn();
+    render(
+      <PreferenceProvider>
+        <StudioSettingsView onTabChange={onTabChange} />
+      </PreferenceProvider>,
+    );
+
+    const calcGroup = screen.getByRole("group", {
+      name: /Layout da Calculadora/i,
+    });
+    fireEvent.click(within(calcGroup).getByRole("button", { name: "Bento" }));
+    expect(useLayoutStore.getState().layoutMode).toBe("bento");
+
+    const resultsGroup = screen.getByRole("group", {
+      name: i18n.t("results.sidebar.modeLabel"),
+    });
+    fireEvent.click(within(resultsGroup).getByRole("button", { name: "Abas" }));
+    expect(useLayoutStore.getState().sidebarMode).toBe("tabs");
+
+    const viewGroup = screen.getByRole("group", {
+      name: i18n.t("results.sidebar.viewLabel"),
+    });
+    fireEvent.click(within(viewGroup).getByRole("button", { name: "Barras" }));
+    expect(useLayoutStore.getState().compactView).toBe("bars");
+
+    const presetsGroup = screen.getByRole("group", {
+      name: /Perfis rápidos/i,
+    });
+    fireEvent.click(
+      within(presetsGroup).getByRole("button", { name: /PETG Funcional/i }),
+    );
+    expect(useCalculatorStore.getState().lastAppliedPresetId).toBe(
+      "petg_functional",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: /Abrir Calculadora/i }));
+    expect(onTabChange).toHaveBeenCalledWith("calculator");
+  });
+
+  it("updates theme, language, base currency, and workspace width", async () => {
+    render(
+      <PreferenceProvider>
+        <StudioSettingsView onTabChange={vi.fn()} />
+      </PreferenceProvider>,
+    );
+
+    const widthGroup = screen.getByRole("group", {
+      name: /Largura da área de trabalho/i,
+    });
+    expect(widthGroup.parentElement).toHaveClass("hidden", "md:block");
+    fireEvent.click(within(widthGroup).getByRole("button", { name: "Amplo" }));
+    expect(useLayoutStore.getState().workspaceWidth).toBe("wide");
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Moeda base" }), {
+      target: { value: "EUR" },
+    });
+    expect(useCalculatorStore.getState().currency).toBe("EUR");
+
+    const langGroup = screen.getByRole("group", {
+      name: /Idioma|Mudar idioma/i,
+    });
+    fireEvent.click(within(langGroup).getByRole("button", { name: "EN-US" }));
+    expect(i18n.language).toBe("en-US");
+  });
+
+  it("renders local-first disclosure, backup action, demo toggle, and privacy link", () => {
+    const onTabChange = vi.fn();
+    render(
+      <PreferenceProvider>
+        <StudioSettingsView onTabChange={onTabChange} />
+      </PreferenceProvider>,
+    );
+
+    expect(screen.getByText("Local-First")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: i18n.t("sync.title") }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: i18n.t("demo.button.ariaLabel") }),
+    ).toBeInTheDocument();
+
+    const privacyBtn = screen.getByRole("button", {
+      name: /Abrir Política de Privacidade/i,
+    });
+    expect(privacyBtn).toHaveClass("min-h-11");
+    fireEvent.click(privacyBtn);
+    expect(onTabChange).toHaveBeenCalledWith("privacy");
+  });
+
+  it("uses semantic tokens only (no raw hex or palette utility classes)", () => {
+    const { container } = render(
+      <PreferenceProvider>
+        <StudioSettingsView />
+      </PreferenceProvider>,
+    );
+    expect(container.innerHTML).toMatch(/var\(--color-/);
+    expect(container.innerHTML).not.toMatch(
+      /\b(?:bg|text|border)-(?:slate|gray|zinc|neutral|blue|indigo|purple|green|red|yellow|amber)-\d{2,3}\b|\[#[0-9a-f]{3,8}\]/i,
+    );
+  });
+});
+
+describe("Mobile navigation drawer & StudioHeader menu trigger", () => {
+  it("opens the mobile drawer from StudioHeader and closes on selection or Escape", () => {
+    const onOpenMobileMenu = vi.fn();
+    const onCloseMobile = vi.fn();
+    const onTabChange = vi.fn();
+
+    render(
+      <>
+        <StudioHeader
+          activeTab="calculator"
+          onTabChange={onTabChange}
+          activeTechnology="fdm"
+          onOpenQuoteModal={vi.fn()}
+          onOpenMobileMenu={onOpenMobileMenu}
+        />
+        <StudioSidebar
+          activeTab="calculator"
+          onTabChange={onTabChange}
+          collapsed={false}
+          onToggleCollapse={vi.fn()}
+          mobileOpen
+          onCloseMobile={onCloseMobile}
+        />
+      </>,
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Abrir menu de navegação/i }),
+    );
+    expect(onOpenMobileMenu).toHaveBeenCalledOnce();
+
+    const drawer = screen.getByRole("dialog");
+    fireEvent.click(
+      within(drawer).getByRole("button", { name: i18n.t("nav.settings") }),
+    );
+    expect(onTabChange).toHaveBeenCalledWith("settings");
+    expect(onCloseMobile).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onCloseMobile).toHaveBeenCalledTimes(2);
+  });
+});

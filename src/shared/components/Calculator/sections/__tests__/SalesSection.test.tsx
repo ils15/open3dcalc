@@ -121,6 +121,7 @@ const mockMarketplaces = [
   {
     id: "direct",
     name: "Venda Direta",
+    logo: "/images/marketplaces/direct.svg",
     feePercent: 0,
     feeFixed: 0,
     hasFreeShipping: false,
@@ -401,5 +402,17 @@ describe("SalesSection", () => {
     render(<SalesSection />);
     // The active preset (200%) should be rendered
     expect(screen.getByText("200%")).toBeInTheDocument();
+  });
+
+  it("resolves marketplace logo via BASE_URL for relative deployments", () => {
+    vi.stubEnv("BASE_URL", "./");
+    try {
+      render(<SalesSection />);
+      const combobox = screen.getByRole("combobox");
+      const img = combobox.querySelector("img");
+      expect(img).toHaveAttribute("src", "./images/marketplaces/direct.svg");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

@@ -112,9 +112,7 @@ describe("WikiPage", () => {
 
   it("renders a skeleton until the wiki namespace resolves", () => {
     // Never settles until we say so: the skeleton is the pre-ready state.
-    loadWikiBundleMock.mockImplementation(
-      () => new Promise(() => undefined),
-    );
+    loadWikiBundleMock.mockImplementation(() => new Promise(() => undefined));
 
     render(<WikiPage />);
 
@@ -122,7 +120,9 @@ describe("WikiPage", () => {
     expect(
       screen.queryByRole("button", { name: "Inventário" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText("Filamentos cadastrados.")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Filamentos cadastrados."),
+    ).not.toBeInTheDocument();
   });
 
   it("renders the first article by frontmatter order once ready", async () => {
@@ -135,6 +135,16 @@ describe("WikiPage", () => {
 
     const inventarioButton = screen.getByRole("button", { name: "Inventário" });
     expect(inventarioButton).toHaveAttribute("aria-current", "true");
+    expect(inventarioButton).toHaveClass(
+      "min-h-10",
+      "shrink-0",
+      "whitespace-nowrap",
+    );
+    expect(inventarioButton.parentElement).toHaveClass(
+      "flex-nowrap",
+      "overflow-x-auto",
+      "md:flex-wrap",
+    );
     expect(
       screen.getByRole("button", { name: "Calculadora" }),
     ).not.toHaveAttribute("aria-current");
@@ -158,9 +168,10 @@ describe("WikiPage", () => {
     expect(
       screen.queryByText("Filamentos cadastrados."),
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Calculadora" }),
-    ).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Calculadora" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     expect(
       screen.getByRole("button", { name: "Inventário" }),
     ).not.toHaveAttribute("aria-current");
@@ -174,17 +185,15 @@ describe("WikiPage", () => {
 
     // inventario has a single heading; its anchor is the rehype-slug id.
     const inventoryLink = screen.getByRole("link", { name: "Inventário" });
-    expect(inventoryLink).toHaveAttribute(
-      "href",
-      "#user-content-inventario",
-    );
+    expect(inventoryLink).toHaveAttribute("href", "#user-content-inventario");
 
     fireEvent.click(screen.getByRole("button", { name: "Calculadora" }));
 
     // calculadora has two headings, both in the TOC with their own anchors.
-    expect(
-      screen.getByRole("link", { name: "Calculadora" }),
-    ).toHaveAttribute("href", "#user-content-calculadora");
+    expect(screen.getByRole("link", { name: "Calculadora" })).toHaveAttribute(
+      "href",
+      "#user-content-calculadora",
+    );
     expect(
       screen.getByRole("link", { name: "Níveis básico e avançado" }),
     ).toHaveAttribute("href", "#user-content-niveis");
@@ -217,7 +226,9 @@ describe("WikiPage", () => {
     await waitFor(() =>
       expect(screen.getByText("Filaments.")).toBeInTheDocument(),
     );
-    expect(screen.getByRole("button", { name: "Inventory" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Inventory" }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Inventário" }),
     ).not.toBeInTheDocument();
@@ -264,9 +275,10 @@ describe("WikiPage", () => {
     // article, so this is the browser's own in-page scroll, not a switch.
     fireEvent.click(screen.getByRole("link", { name: "topo" }));
 
-    expect(
-      screen.getByRole("button", { name: "Inventário" }),
-    ).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Inventário" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     expect(screen.getByText("Filamentos cadastrados.")).toBeInTheDocument();
     expect(screen.queryByText("Dois níveis.")).not.toBeInTheDocument();
   });
@@ -281,9 +293,10 @@ describe("WikiPage", () => {
     // swallow it rather than break the page or hop articles.
     fireEvent.click(screen.getByRole("link", { name: "link quebrado" }));
 
-    expect(
-      screen.getByRole("button", { name: "Inventário" }),
-    ).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Inventário" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     expect(screen.getByText("Filamentos cadastrados.")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Calculadora" }),
@@ -302,9 +315,10 @@ describe("WikiPage", () => {
     fireEvent.click(screen.getByRole("link", { name: "custos da máquina" }));
 
     await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: "Máquina" }),
-      ).toHaveAttribute("aria-current", "true"),
+      expect(screen.getByRole("button", { name: "Máquina" })).toHaveAttribute(
+        "aria-current",
+        "true",
+      ),
     );
     expect(screen.getByText("Detalhes dos custos.")).toBeInTheDocument();
     expect(
@@ -323,9 +337,10 @@ describe("WikiPage", () => {
     fireEvent.click(screen.getByRole("link", { name: "topo da máquina" }));
 
     await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: "Máquina" }),
-      ).toHaveAttribute("aria-current", "true"),
+      expect(screen.getByRole("button", { name: "Máquina" })).toHaveAttribute(
+        "aria-current",
+        "true",
+      ),
     );
     expect(screen.getByText("A máquina em si.")).toBeInTheDocument();
 
@@ -352,9 +367,10 @@ describe("WikiPage", () => {
     fireEvent.click(screen.getByRole("link", { name: "versão crua" }));
 
     await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: "Máquina" }),
-      ).toHaveAttribute("aria-current", "true"),
+      expect(screen.getByRole("button", { name: "Máquina" })).toHaveAttribute(
+        "aria-current",
+        "true",
+      ),
     );
     expect(screen.getByText("A máquina em si.")).toBeInTheDocument();
   });
@@ -368,14 +384,15 @@ describe("WikiPage", () => {
     // "%E0%A4%A" is a truncated UTF-8 sequence: decodeURIComponent throws, the
     // try/catch in resolveCrossArticle swallows it, and the link is inert —
     // no crash, no article hop.
-    fireEvent.click(screen.getByRole("link", { name: "link quebrado acentuado" }));
+    fireEvent.click(
+      screen.getByRole("link", { name: "link quebrado acentuado" }),
+    );
 
-    expect(
-      screen.getByRole("button", { name: "Inventário" }),
-    ).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("button", { name: "Inventário" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     expect(screen.getByText("Filamentos cadastrados.")).toBeInTheDocument();
-    expect(
-      screen.queryByText("A máquina em si."),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("A máquina em si.")).not.toBeInTheDocument();
   });
 });

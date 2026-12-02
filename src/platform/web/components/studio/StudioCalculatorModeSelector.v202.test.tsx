@@ -14,9 +14,7 @@ describe("StudioCalculatorModeSelector v2.0.2 — A/B to Quote", () => {
   });
 
   it("creates a 2-option comparative quote draft in 1 click from the A/B comparator bar", () => {
-    render(
-      <StudioCalculatorModeSelector mode="classic" onModeChange={() => {}} />,
-    );
+    render(<StudioCalculatorModeSelector mode="classic" />);
 
     // Pin baseline Scenario A
     const pinBtn = screen.getByRole("button", {

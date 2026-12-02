@@ -7,6 +7,7 @@ import { InfillCalculator } from "@/shared/components/Calculator/InfillCalculato
 import { CustomerTab } from "@/shared/components/Catalog/CustomerTab";
 import { StudioQuotesView } from "@/platform/web/components/studio/StudioQuotesView";
 import { StudioProductsView } from "@/platform/web/components/studio/StudioProductsView";
+import { StudioSettingsView } from "@/platform/web/components/studio/StudioSettingsView";
 import { PrivacyScreen } from "@/shared/components/Privacy/PrivacyScreen";
 import { CalculatorSurface } from "@/shared/components/Calculator/surfaces/CalculatorSurface";
 import { isWorkshopRoute, type Tab } from "./tabs";
@@ -53,6 +54,9 @@ export function MainContent({
       {activeTab === "quotes" && <StudioQuotesView />}
       {activeTab === "customers" && <CustomerTab />}
       {activeTab === "products" && <StudioProductsView />}
+      {activeTab === "settings" && (
+        <StudioSettingsView onTabChange={onTabChange} />
+      )}
       {activeTab === "privacy" && <PrivacyScreen />}
     </>
   );

@@ -176,10 +176,10 @@
     },
     "ws": {
       "label": "Espaços de trabalho do dashboard",
-      "finance": "Visão Geral & Finanças",
-      "pricing": "Rentabilidade & Preços",
-      "operations": "Operação & Estoque",
-      "engineering": "Engenharia & Fatiador"
+      "finance": "Finanças",
+      "pricing": "Lucro & Preços",
+      "operations": "Operação",
+      "engineering": "Engenharia"
     }
   },
   "sections": {
@@ -1031,6 +1031,7 @@
       "bars": "Barras",
       "actions": "Ações"
     },
+    "viewDetails": "Ver detalhes",
     "breakEven": {
       "title": "Break-Even da Máquina",
       "pieces": "{{count}} peças",
@@ -3074,9 +3075,9 @@
     "printers": "Impressoras",
     "materials": "Materiais",
     "stock": "Estoque",
-    "salesChannels": "Lojas e canais de venda",
-    "businessProfile": "Dados da Empresa & WhatsApp",
-    "toolbox": "Ferramentas de Bancada",
+    "salesChannels": "Taxas e Canais",
+    "businessProfile": "Empresa & WhatsApp",
+    "toolbox": "Bancada Maker",
     "stockViewLabel": "Visualização do estoque",
     "stockViewManager": "Gestão",
     "stockViewShelf": "Estante",
@@ -3103,10 +3104,14 @@
     "estimatedFeeLive": "Taxa no cálculo atual: {{fee}} ({{pct}}%)",
     "quickActionsLabel": "Ações rápidas do resultado",
     "quickCopySummary": "Copiar Resumo",
+    "quickCopyShort": "Copiar",
     "quickCopied": "Copiado!",
     "quickPinScenario": "Fixar Base A/B",
+    "quickPinShort": "Base A/B",
     "quickPinned": "Base A Fixada",
+    "quickPinnedShort": "Base A",
     "quickSaveHistory": "Salvar Rápido",
+    "quickSaveShort": "Salvar",
     "quickSaved": "Salvo!",
     "sortPrintersLabel": "Ordenar impressoras",
     "sortPowerAsc": "Menor Potência (W)",
