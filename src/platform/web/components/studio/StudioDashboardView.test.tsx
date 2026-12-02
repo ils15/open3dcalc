@@ -77,9 +77,7 @@ describe("StudioDashboardView", () => {
       ],
     });
 
-    render(
-      <StudioDashboardView onTabChange={vi.fn()} onOpenCopilot={vi.fn()} />,
-    );
+    render(<StudioDashboardView onTabChange={vi.fn()} />);
 
     expect(screen.getByText("2 cálculos")).toBeInTheDocument();
     expect(
@@ -103,9 +101,7 @@ describe("StudioDashboardView", () => {
   it("shows a real-data empty state instead of invented activity", () => {
     useHistoryStore.setState({ entries: [] });
 
-    render(
-      <StudioDashboardView onTabChange={vi.fn()} onOpenCopilot={vi.fn()} />,
-    );
+    render(<StudioDashboardView onTabChange={vi.fn()} />);
 
     expect(
       screen.getByText(i18n.t("dashboardView.waitingTitle")),
@@ -119,5 +115,14 @@ describe("StudioDashboardView", () => {
     expect(
       screen.queryByText(/BACKLOG|projeção anual|meta mensal/i),
     ).toBeNull();
+  });
+
+  it("renders period filter pills with mobile-friendly >= 36px touch targets", () => {
+    render(<StudioDashboardView onTabChange={vi.fn()} />);
+
+    for (const label of ["7 Dias", "30 Dias", "Este Mês", "Tudo"]) {
+      const btn = screen.getByRole("button", { name: label });
+      expect(btn).toHaveClass("min-h-9", "sm:min-h-10");
+    }
   });
 });

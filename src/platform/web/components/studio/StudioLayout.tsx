@@ -20,8 +20,8 @@ import { StudioSidebar } from "./StudioSidebar";
 import { StudioCockpitDock } from "./StudioCockpitDock";
 import { StudioDashboardView } from "./StudioDashboardView";
 import { StudioMiniDashOverlay } from "./StudioMiniDashOverlay";
-import { StudioCopilotModal } from "./StudioCopilotModal";
 import { StudioShortcutsModal } from "./StudioShortcutsModal";
+import { StudioSettingsView } from "./StudioSettingsView";
 import {
   StudioQuoteModal,
   type StudioQuoteModalSeed,
@@ -47,7 +47,6 @@ import { DemoModeIndicator } from "@/shared/components/DemoMode/DemoModeIndicato
 import { DemoExportBlockedToast } from "@/shared/components/DemoMode/DemoExportBlockedToast";
 import { useAppInit } from "@/shared/hooks/useAppInit";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
-import { PrivacyOnboarding } from "@/shared/components/Privacy/PrivacyOnboarding";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 
 export const StudioLayout: React.FC = () => {
@@ -162,9 +161,9 @@ export const StudioLayout: React.FC = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Modals state
+  // Modals & mobile drawer state
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isMiniDashOpen, setIsMiniDashOpen] = useState(false);
-  const [isCopilotOpen, setIsCopilotOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteSeed, setQuoteSeed] = useState<StudioQuoteModalSeed | null>(null);
@@ -215,9 +214,9 @@ export const StudioLayout: React.FC = () => {
         e.preventDefault();
         setIsShortcutsOpen(true);
       } else if (e.key === "Escape") {
+        setMobileNavOpen(false);
         setIsCommandPaletteOpen(false);
         setIsMiniDashOpen(false);
-        setIsCopilotOpen(false);
         setIsShortcutsOpen(false);
         setIsQuoteModalOpen(false);
         setIsWhatsAppModalOpen(false);
@@ -261,6 +260,7 @@ export const StudioLayout: React.FC = () => {
             activeTechnology={activeTechnology}
             onOpenQuoteModal={() => openQuoteModalWithSeed()}
             onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+            onOpenMobileMenu={() => setMobileNavOpen(true)}
             onOpenWhatsAppModal={() => {
               setWhatsAppData({
                 projectName: currentProjectName || "Projeto 3D",
@@ -270,7 +270,6 @@ export const StudioLayout: React.FC = () => {
             currentProjectName={currentProjectName}
           />
           <DemoModeIndicator />
-          <PrivacyOnboarding />
         </>
       )}
 
@@ -288,6 +287,8 @@ export const StudioLayout: React.FC = () => {
             collapsed={sidebarCollapsed}
             onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
             modules={sidebarModuleOverrides}
+            mobileOpen={mobileNavOpen}
+            onCloseMobile={() => setMobileNavOpen(false)}
           />
         )}
 
@@ -325,10 +326,7 @@ export const StudioLayout: React.FC = () => {
               }}
             >
               {activeTab === "dashboard" && (
-                <StudioDashboardView
-                  onTabChange={setActiveTab}
-                  onOpenCopilot={() => setIsCopilotOpen(true)}
-                />
+                <StudioDashboardView onTabChange={setActiveTab} />
               )}
 
               {activeTab === "calculator" && (
@@ -336,6 +334,7 @@ export const StudioLayout: React.FC = () => {
                   <StudioCalculatorModeSelector
                     mode={layoutMode}
                     onModeChange={setLayoutMode}
+                    onOpenSettings={() => setActiveTab("settings")}
                   />
                   <CalculatorSurface
                     onManagePrinters={() => setActiveTab("catalog")}
@@ -400,6 +399,10 @@ export const StudioLayout: React.FC = () => {
                 </div>
               )}
 
+              {activeTab === "settings" && (
+                <StudioSettingsView onTabChange={setActiveTab} />
+              )}
+
               {activeTab === "privacy" && !isBetaChannel && (
                 <div className="w-full mx-auto pb-10">
                   <PrivacyScreen />
@@ -417,7 +420,6 @@ export const StudioLayout: React.FC = () => {
           onToggleFocusMode={() => setFocusMode(!focusMode)}
           onOpenShortcuts={() => setIsShortcutsOpen(true)}
           onTabChange={setActiveTab}
-          onOpenCopilot={() => setIsCopilotOpen(true)}
           onOpenNewQuote={() => openQuoteModalWithSeed()}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         />
@@ -436,7 +438,6 @@ export const StudioLayout: React.FC = () => {
           });
           setIsWhatsAppModalOpen(true);
         }}
-        onOpenCopilot={() => setIsCopilotOpen(true)}
         onOpenMiniDash={() => setIsMiniDashOpen(true)}
         onToggleFocusMode={() => setFocusMode((prev) => !prev)}
         onOpenShortcuts={() => setIsShortcutsOpen(true)}
@@ -446,12 +447,6 @@ export const StudioLayout: React.FC = () => {
         isOpen={isMiniDashOpen}
         onClose={() => setIsMiniDashOpen(false)}
         onTabChange={setActiveTab}
-      />
-
-      <StudioCopilotModal
-        isOpen={isCopilotOpen}
-        onClose={() => setIsCopilotOpen(false)}
-        projectName={currentProjectName || "Peça 3D"}
       />
 
       <StudioShortcutsModal

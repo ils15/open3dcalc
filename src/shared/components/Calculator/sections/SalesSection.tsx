@@ -10,6 +10,7 @@ import { SectionHeader } from "./SectionHeader";
 import { DerivedMarginDisplay } from "../DerivedMarginDisplay";
 import { isFieldVisibleForLevel } from "../Calculator.constants";
 import { MarketplaceComparison } from "../MarketplaceComparison";
+import { resolveMarketplaceImageSource } from "@/shared/components/marketplaceImageSource";
 
 const MARKUP_PRESETS = [100, 150, 200, 250, 300, 500];
 
@@ -149,7 +150,7 @@ export function SalesSection({ step }: { step?: number }) {
             options={catalogMarketplaces.map((m) => ({
               label: m.name,
               value: m.id,
-              image: m.logo,
+              image: resolveMarketplaceImageSource(m.logo) ?? undefined,
               subtitle: `${m.feePercent}% + ${currencySymbol} ${m.feeFixed}`,
             }))}
             search

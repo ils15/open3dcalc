@@ -33,11 +33,18 @@ export interface TabSurfaceInfo {
  * lookup TOTAL: every id `Tab` can hold resolves, and no destination can ever
  * render a raw i18n key in the chrome.
  */
-const FOOTER_ONLY_SURFACES: Record<"wiki" | "changelog", TabSurfaceInfo> = {
+const FOOTER_ONLY_SURFACES: Record<
+  "wiki" | "changelog" | "settings",
+  TabSurfaceInfo
+> = {
   wiki: { titleKey: "nav.wiki", descKey: "breadcrumb.wiki.description" },
   changelog: {
     titleKey: "nav.changelog",
     descKey: "breadcrumb.changelog.description",
+  },
+  settings: {
+    titleKey: "nav.settings",
+    descKey: "settings.manageVisibility",
   },
 };
 

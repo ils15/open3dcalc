@@ -45,6 +45,14 @@ interface StudioWhatsAppModalDialogProps {
   initialData?: StudioWhatsAppModalInitialData;
 }
 
+const MOBILE_TEMPLATE_LABEL: Record<string, string> = {
+  quick_quote: "Rápida",
+  detailed_quote: "Completa",
+  in_production: "Em Produção",
+  order_ready: "Peça Pronta",
+  followup_friendly: "Follow-up",
+};
+
 const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
   onClose,
   initialData,
@@ -68,9 +76,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
     return found ? found.id : "";
   });
 
-  const [clientName, setClientName] = useState(
-    initialData?.clientName || "",
-  );
+  const [clientName, setClientName] = useState(initialData?.clientName || "");
   const [clientPhone, setClientPhone] = useState(
     initialData?.clientPhone || "",
   );
@@ -108,9 +114,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
   const [newTemplateContent, setNewTemplateContent] = useState("");
 
   const currentTemplate = useMemo(() => {
-    return (
-      templates.find((t) => t.id === selectedTemplateId) || templates[0]
-    );
+    return templates.find((t) => t.id === selectedTemplateId) || templates[0];
   }, [templates, selectedTemplateId]);
 
   const context: WhatsAppTemplateContext = useMemo(
@@ -150,7 +154,6 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
 
   const messageText = customMessageText ?? computedMessage;
 
-
   const handleCustomerSelect = (id: string) => {
     setSelectedCustomerId(id);
     const found = customers.find((c) => c.id === id);
@@ -170,7 +173,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
     // If phone has at least 8 digits and lacks 55 country code for Brazil, format gracefully
     let destinationUrl = "https://wa.me/?text=" + encoded;
     if (cleanDigits.length >= 8) {
-      const fullNumber = cleanDigits.startsWith("55") ? cleanDigits : `55${cleanDigits}`;
+      const fullNumber = cleanDigits.startsWith("55")
+        ? cleanDigits
+        : `55${cleanDigits}`;
       destinationUrl = `https://wa.me/${fullNumber}?text=${encoded}`;
     }
 
@@ -210,21 +215,25 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
     >
       <div className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-text-primary">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-subtle bg-surface-raised shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[var(--color-positive-fill)] flex items-center justify-center text-[var(--color-positive-fill-fg)] shadow-sm">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-border-subtle bg-surface-raised shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-[var(--color-positive-fill)] flex items-center justify-center text-[var(--color-positive-fill-fg)] shadow-sm">
               <BrandIcon brand="whatsapp" className="w-4 h-4" />
             </div>
-            <div>
-              <h2 id="whatsapp-modal-title" className="font-bold text-sm sm:text-base leading-tight">
+            <div className="min-w-0">
+              <h2
+                id="whatsapp-modal-title"
+                className="font-bold text-sm sm:text-base leading-tight truncate"
+              >
                 Mensagens & Propostas para WhatsApp
               </h2>
-              <p className="text-[11px] text-text-secondary leading-tight">
-                Modelos inteligentes com pré-visualização em tempo real e dados da sua oficina
+              <p className="text-[11px] text-text-secondary leading-tight truncate">
+                Modelos inteligentes com pré-visualização em tempo real e dados
+                da sua oficina
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsManagingTemplates(!isManagingTemplates)}
@@ -254,25 +263,34 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4">
           {/* Template Selector Ribbon */}
           {!isManagingTemplates && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:overflow-x-auto pb-1 max-w-full">
               {templates.map((tpl) => {
                 const isActive = tpl.id === selectedTemplateId;
+                const mobileLabel = MOBILE_TEMPLATE_LABEL[tpl.id];
                 return (
                   <button
                     key={tpl.id}
                     type="button"
+                    aria-label={tpl.name}
                     onClick={() => {
                       setSelectedTemplateId(tpl.id);
                       setCustomMessageText(null);
                       setIsEditingMessage(false);
                     }}
-                    className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    className={`min-h-10 shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       isActive
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                         : "bg-surface-sunken border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-raised"
                     }`}
                   >
-                    <span>{tpl.name}</span>
+                    {mobileLabel ? (
+                      <>
+                        <span className="sm:hidden">{mobileLabel}</span>
+                        <span className="hidden sm:inline">{tpl.name}</span>
+                      </>
+                    ) : (
+                      <span>{tpl.name}</span>
+                    )}
                   </button>
                 );
               })}
@@ -304,8 +322,12 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                     className="flex items-center justify-between p-2.5 rounded-lg bg-surface-overlay border border-border-subtle text-xs"
                   >
                     <div className="flex flex-col min-w-0 pr-3">
-                      <span className="font-bold truncate text-text-primary">{tpl.name}</span>
-                      <span className="text-[11px] text-text-muted truncate">{tpl.content}</span>
+                      <span className="font-bold truncate text-text-primary">
+                        {tpl.name}
+                      </span>
+                      <span className="text-[11px] text-text-muted truncate">
+                        {tpl.content}
+                      </span>
                     </div>
                     {templates.length > 1 && (
                       <button
@@ -323,7 +345,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
 
               {/* Add New Template Form */}
               <div className="flex flex-col gap-2 pt-2 border-t border-border-subtle">
-                <span className="text-xs font-bold text-text-primary">Criar Novo Modelo</span>
+                <span className="text-xs font-bold text-text-primary">
+                  Criar Novo Modelo
+                </span>
                 <input
                   type="text"
                   placeholder="Nome do Modelo (ex: Promoção Fim de Ano)"
@@ -341,7 +365,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 <button
                   type="button"
                   onClick={handleAddCustomTemplate}
-                  disabled={!newTemplateName.trim() || !newTemplateContent.trim()}
+                  disabled={
+                    !newTemplateName.trim() || !newTemplateContent.trim()
+                  }
                   className="self-end flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -372,7 +398,8 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                       <option value="">Digitação manual / Selecionar...</option>
                       {customers.map((c) => (
                         <option key={c.id} value={c.id}>
-                          {c.name} {c.company ? `(${c.company})` : ""} {c.phone ? `• ${c.phone}` : ""}
+                          {c.name} {c.company ? `(${c.company})` : ""}{" "}
+                          {c.phone ? `• ${c.phone}` : ""}
                         </option>
                       ))}
                     </select>
@@ -486,9 +513,12 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 {/* Oficina Quick Info Badge */}
                 <div className="mt-1 p-2.5 rounded-xl bg-surface-sunken border border-border-subtle flex items-center justify-between text-xs">
                   <div className="flex flex-col min-w-0 pr-2">
-                    <span className="font-bold text-text-primary truncate">{profile.workshopName}</span>
+                    <span className="font-bold text-text-primary truncate">
+                      {profile.workshopName}
+                    </span>
                     <span className="text-[11px] text-text-muted truncate">
-                      PIX ({profile.pixType.toUpperCase()}): {profile.pixKey || "Não cadastrada"}
+                      PIX ({profile.pixType.toUpperCase()}):{" "}
+                      {profile.pixKey || "Não cadastrada"}
                     </span>
                   </div>
                   <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-raised border border-border-subtle text-text-secondary shrink-0">
@@ -509,7 +539,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                     onClick={() => setIsEditingMessage(!isEditingMessage)}
                     className="text-[11px] font-medium text-accent hover:underline"
                   >
-                    {isEditingMessage ? "Voltar à Prévia Formatada" : "Editar Texto Livremente"}
+                    {isEditingMessage
+                      ? "Voltar à Prévia Formatada"
+                      : "Editar Texto Livremente"}
                   </button>
                 </div>
 
@@ -533,9 +565,16 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                           <div key={idx} className="min-h-[1.1rem]">
                             {/* Render basic bold *...* inline */}
                             {line.split(/(\*[^*]+\*)/g).map((chunk, cIdx) => {
-                              if (chunk.startsWith("*") && chunk.endsWith("*") && chunk.length > 2) {
+                              if (
+                                chunk.startsWith("*") &&
+                                chunk.endsWith("*") &&
+                                chunk.length > 2
+                              ) {
                                 return (
-                                  <strong key={cIdx} className="font-bold text-text-primary">
+                                  <strong
+                                    key={cIdx}
+                                    className="font-bold text-text-primary"
+                                  >
                                     {chunk.slice(1, -1)}
                                   </strong>
                                 );
@@ -549,7 +588,10 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                       {/* Bubble footer with time and double checkmark */}
                       <div className="self-end flex items-center gap-1 text-[10px] text-text-muted select-none mt-1">
                         <span>
-                          {new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+                          {new Date().toLocaleTimeString("pt-BR", {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
                         </span>
                         <span className="text-info font-bold">✓✓</span>
                       </div>
@@ -560,7 +602,13 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 {/* Quick Placeholders hint */}
                 <div className="flex items-center gap-1.5 text-[11px] text-text-muted overflow-x-auto py-0.5">
                   <span className="shrink-0 font-medium">Placeholders:</span>
-                  {["{cliente}", "{projeto}", "{valor_total}", "{prazo}", "{chave_pix}"].map((ph) => (
+                  {[
+                    "{cliente}",
+                    "{projeto}",
+                    "{valor_total}",
+                    "{prazo}",
+                    "{chave_pix}",
+                  ].map((ph) => (
                     <span
                       key={ph}
                       className="shrink-0 px-1.5 py-0.5 rounded bg-surface-sunken border border-border-subtle font-mono text-[10px]"
@@ -579,11 +627,13 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
           <div className="text-xs text-text-secondary flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[var(--color-positive)] inline-block animate-pulse" />
             <span>
-              {clientPhone ? `Destino: ${clientPhone}` : "Sem telefone informado (abrirá seletor)"}
+              {clientPhone
+                ? `Destino: ${clientPhone}`
+                : "Sem telefone informado (abrirá seletor)"}
             </span>
           </div>
 
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <button
               type="button"
               onClick={handleCopy}
@@ -626,9 +676,6 @@ export const StudioWhatsAppModal: React.FC<StudioWhatsAppModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <StudioWhatsAppModalDialog
-      onClose={onClose}
-      initialData={initialData}
-    />
+    <StudioWhatsAppModalDialog onClose={onClose} initialData={initialData} />
   );
 };

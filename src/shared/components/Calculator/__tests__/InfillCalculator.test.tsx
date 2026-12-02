@@ -74,4 +74,17 @@ describe("InfillCalculator", () => {
       /Dimensões|Largura|Profundidade|Altura|Espessura Parede|Camadas Topo|Peso Estimado|Custo Material|Volume Sólido|Comparação de Infill|Diferença/,
     );
   });
+
+  it("ensures preset pills and apply CTA meet min-h-10 touch targets", () => {
+    render(<InfillCalculator onApplyInfill={vi.fn()} />);
+    const applyBtn = screen.getByRole("button", {
+      name: "infillCalculator.applyInfill",
+    });
+    expect(applyBtn.className).toContain("min-h-10");
+
+    for (const pct of ["10%", "15%", "20%", "30%", "50%", "80%", "100%"]) {
+      const presetBtn = screen.getByRole("button", { name: pct });
+      expect(presetBtn.className).toContain("min-h-10");
+    }
+  });
 });

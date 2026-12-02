@@ -57,6 +57,11 @@ describe("DemoModeIndicator", () => {
 
     expect(screen.getByText("demo.indicator.title")).toBeInTheDocument();
     expect(screen.getByText("demo.indicator.description")).toBeInTheDocument();
+    expect(screen.getByText("Modo Demo")).toBeInTheDocument();
+    expect(screen.getByText("Sair")).toBeInTheDocument();
+
+    const region = screen.getByRole("region", { name: "demo.indicator.title" });
+    expect(region.firstElementChild).toHaveClass("flex-wrap");
   });
 
   it("exposes the banner as a labelled region landmark", () => {

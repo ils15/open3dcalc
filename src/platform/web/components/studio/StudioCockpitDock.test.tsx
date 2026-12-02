@@ -14,7 +14,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -30,7 +29,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -48,7 +46,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -57,9 +54,9 @@ describe("StudioCockpitDock Stable layout", () => {
     expect(root.className).toMatch(/\bfixed\b/);
     expect(root.className).toMatch(/inset-x-0/);
     expect(root.className).toMatch(/bottom-0/);
-    expect(screen.getByRole("toolbar", { name: "Barra do Studio" })).toHaveClass(
-      "w-full",
-    );
+    expect(
+      screen.getByRole("toolbar", { name: "Barra do Studio" }),
+    ).toHaveClass("w-full");
   });
 
   it("keeps every dock action reachable with theme tokens (no hardcoded navy)", () => {
@@ -69,7 +66,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -96,7 +92,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -109,15 +104,14 @@ describe("StudioCockpitDock Stable layout", () => {
     expect(clearance.querySelector("button")).toBeNull();
   });
 
-  it("keeps the global dock actions unique and reachable from quick actions", () => {
-    const onOpenCopilot = vi.fn();
+  it("keeps the global dock actions unique and navigates to Settings from quick actions", () => {
+    const onTabChange = vi.fn();
     render(
       <StudioCockpitDock
         onOpenMiniDash={vi.fn()}
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
-        onTabChange={vi.fn()}
-        onOpenCopilot={onOpenCopilot}
+        onTabChange={onTabChange}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -129,10 +123,8 @@ describe("StudioCockpitDock Stable layout", () => {
       1,
     );
     fireEvent.click(screen.getByRole("button", { name: /Ações Rápidas/ }));
-    fireEvent.click(
-      screen.getByRole("button", { name: "Assistente IA de Impressão" }),
-    );
-    expect(onOpenCopilot).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
+    expect(onTabChange).toHaveBeenCalledWith("settings");
   });
 
   it("shows the app version and opens the changelog from the bar", () => {
@@ -143,7 +135,6 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={onTabChange}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -162,14 +153,21 @@ describe("StudioCockpitDock Stable layout", () => {
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Ações Rápidas" }));
-    expect(screen.getByRole("group", { name: "Menu de ações rápidas" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("group", { name: "Menu de ações rápidas" }),
+    ).toBeInTheDocument();
+    const widthGroup = screen.getByRole("group", {
+      name: /Largura do workspace/i,
+    });
+    expect(widthGroup.parentElement).toHaveClass("hidden", "md:block");
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("group", { name: "Menu de ações rápidas" })).toBeNull();
+    expect(
+      screen.queryByRole("group", { name: "Menu de ações rápidas" }),
+    ).toBeNull();
   });
 });

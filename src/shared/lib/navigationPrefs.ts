@@ -66,6 +66,7 @@ export const SURFACE_IDS = [
   "inventory",
   "marketplace",
   "changelog",
+  "settings",
   "wiki",
 ] as const satisfies readonly Tab[];
 

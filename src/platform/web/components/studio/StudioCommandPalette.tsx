@@ -19,7 +19,6 @@ import {
   ListOrdered,
   Printer,
   FlaskConical,
-  Sparkles,
   Maximize,
   Sun,
   Moon,
@@ -29,6 +28,7 @@ import {
   Check,
   X,
   Monitor,
+  Settings,
 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { Tab } from "@/shared/components/AppShell/tabs";
@@ -48,7 +48,6 @@ export interface StudioCommandPaletteProps {
   onTabChange: (tab: Tab) => void;
   onOpenQuoteModal: () => void;
   onOpenWhatsAppModal: () => void;
-  onOpenCopilot: () => void;
   onOpenMiniDash: () => void;
   onToggleFocusMode: () => void;
   onOpenShortcuts: () => void;
@@ -79,7 +78,6 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
   onTabChange,
   onOpenQuoteModal,
   onOpenWhatsAppModal,
-  onOpenCopilot,
   onOpenMiniDash,
   onToggleFocusMode,
   onOpenShortcuts,
@@ -263,6 +261,19 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
         onSelect: () => goTab("wiki"),
       },
       {
+        id: "nav-settings",
+        group: "nav",
+        label: isEn ? "Settings & Preferences" : "Configurações & Preferências",
+        hint: isEn
+          ? "Calculator layout, theme, currency, backup"
+          : "Layout da calculadora, tema, moeda e backup",
+        keywords:
+          "configuracoes preferencias settings tema idioma moeda largura backup local-first",
+        icon: <Settings className="w-4 h-4 text-accent" />,
+        isActive: activeTab === "settings",
+        onSelect: () => goTab("settings"),
+      },
+      {
         id: "nav-changelog",
         group: "nav",
         label: isEn ? "Release Notes" : "Notas de Versão",
@@ -385,22 +396,6 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
         onSelect: () => {
           onClose();
           onOpenWhatsAppModal();
-        },
-      },
-      {
-        id: "act-copilot",
-        group: "actions",
-        label: isEn
-          ? "3D Printing AI Assistant"
-          : "Assistente IA de Impressão (Copilot)",
-        hint: isEn
-          ? "Analyze slicer params & margins"
-          : "Dicas técnicas e revisão de precificação",
-        keywords: "ia copilot assistente inteligencia artificial dicas",
-        icon: <Sparkles className="w-4 h-4 text-warning" />,
-        onSelect: () => {
-          onClose();
-          onOpenCopilot();
         },
       },
       {
@@ -546,7 +541,6 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
     layoutMode,
     workspaceWidth,
     onClose,
-    onOpenCopilot,
     onOpenMiniDash,
     onOpenQuoteModal,
     onOpenShortcuts,

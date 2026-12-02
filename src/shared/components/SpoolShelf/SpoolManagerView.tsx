@@ -298,7 +298,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shadow-accent/40 self-start md:self-auto"
+          className="flex min-h-10 sm:min-h-9 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shadow-accent/40 self-start md:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>
@@ -310,20 +310,20 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       </div>
 
       {/* Category Switcher: FDM Filaments vs SLA/DLP Resins */}
-      <div className="flex items-center gap-2 bg-surface-raised border border-border-subtle p-1.5 rounded-2xl w-fit">
+      <div className="flex flex-wrap items-center gap-2 bg-surface-raised border border-border-subtle p-1.5 rounded-2xl w-full sm:w-fit">
         <button
           type="button"
           onClick={() => {
             setCategoryTab("fdm");
             setSelectedMaterial("Todos");
           }}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             categoryTab === "fdm"
               ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-md shadow-accent/50"
               : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
           }`}
         >
-          <Package className="w-4 h-4" />
+          <Package className="w-4 h-4 shrink-0" />
           <span>Carretéis de Filamento (FDM)</span>
           <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-sunken">
             {spools.filter((s) => !isResin(s.material)).length}
@@ -336,13 +336,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             setCategoryTab("resin");
             setSelectedMaterial("Todos");
           }}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             categoryTab === "resin"
               ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-md shadow-accent/50"
               : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
           }`}
         >
-          <Droplet className="w-4 h-4" />
+          <Droplet className="w-4 h-4 shrink-0" />
           <span>Garrafas de Resina (SLA / DLP)</span>
           <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-sunken">
             {spools.filter((s) => isResin(s.material)).length}
@@ -447,7 +447,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             placeholder="Buscar cor, marca, material ou anotações..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-surface-raised border border-border-subtle rounded-lg pl-8 pr-3 py-2 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
+            className="w-full min-h-10 sm:min-h-9 bg-surface-raised border border-border-subtle rounded-lg pl-8 pr-3 py-2 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
           />
           <Search className="w-3.5 h-3.5 text-text-secondary absolute left-2.5 top-1/2 -translate-y-1/2" />
         </div>
@@ -455,13 +455,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Material selector */}
-          <div className="flex items-center gap-1 overflow-x-auto py-1">
+          <div className="flex items-center gap-1 overflow-x-auto py-1 min-w-0">
             {materials.map((type) => (
               <button
                 key={type}
                 type="button"
                 onClick={() => setSelectedMaterial(type)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                   selectedMaterial === type
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                     : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
@@ -477,7 +477,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             data-testid="spool-manager-low-stock-filter"
             aria-pressed={onlyLowStock}
             onClick={() => setOnlyLowStock((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`inline-flex min-h-10 sm:min-h-8 items-center gap-1.5 rounded-lg border px-3 sm:px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
               onlyLowStock
                 ? "border-[var(--color-warning)] bg-[var(--color-warning-subtle)] text-[var(--color-warning)]"
                 : "border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary"
@@ -493,7 +493,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             onChange={(e) =>
               setSelectedStatus(e.target.value as "all" | SpoolStatus)
             }
-            className="bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer"
+            className="min-h-10 sm:min-h-8 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer"
           >
             <option value="all">Todos os Status</option>
             <option value="in_stock">Em Estoque</option>
@@ -803,9 +803,11 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                   {/* Notes & Purchase Store snippet */}
                   {(spool.notes || spool.purchaseStore) && (
-                    <div className="mt-2.5 flex items-center justify-between text-[11px] text-text-secondary truncate">
+                    <div className="mt-2.5 flex flex-wrap items-start justify-between gap-x-3 gap-y-1 text-[11px] text-text-secondary">
                       {spool.notes && (
-                        <span className="truncate italic">"{spool.notes}"</span>
+                        <span className="min-w-0 flex-1 break-words italic leading-snug">
+                          "{spool.notes}"
+                        </span>
                       )}
                       {spool.purchaseStore && (
                         <span className="ml-auto flex items-center gap-1 text-[10px] text-text-muted shrink-0 font-medium">
@@ -818,14 +820,14 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 {/* Footer Actions */}
-                <div className="flex items-center justify-between pt-2 border-t border-border-subtle text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border-subtle text-xs">
                   <button
                     type="button"
                     onClick={() => handleUseSpoolInCalc(spool)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 border border-accent/40 text-info font-semibold text-[11px] transition-all"
+                    className="flex min-h-10 sm:min-h-8 items-center gap-1.5 px-3 sm:px-2.5 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 border border-accent/40 text-info font-semibold text-[11px] transition-all"
                     title="Definir na calculadora como material de trabalho"
                   >
-                    <Calculator className="w-3 h-3" />
+                    <Calculator className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                     <span>Usar no Cálculo</span>
                   </button>
 
@@ -837,28 +839,28 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         setDeductModalSpool(spool);
                         setGramsToDeduct(50);
                       }}
-                      className="p-1.5 text-text-secondary hover:text-warning rounded-lg hover:bg-surface-overlay transition-colors"
+                      className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-warning rounded-lg hover:bg-surface-overlay transition-colors"
                       title="Descontar peso impresso"
                     >
-                      <MinusCircle className="w-3.5 h-3.5" />
+                      <MinusCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => openEditModal(spool)}
-                      className="p-1.5 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-overlay transition-colors"
+                      className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-overlay transition-colors"
                       title="Editar Carretel"
                     >
-                      <Edit2 className="w-3.5 h-3.5" />
+                      <Edit2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => removeSpool(spool.id)}
-                      className="p-1.5 text-text-secondary hover:text-critical rounded-lg hover:bg-critical-subtle transition-colors"
+                      className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-critical rounded-lg hover:bg-critical-subtle transition-colors"
                       title="Excluir Carretel"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
                   </div>
                 </div>

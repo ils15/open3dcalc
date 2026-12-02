@@ -1,17 +1,14 @@
 /* Match the calculator's wider three-column desktop composition. */
 .calculator-layout--three-region {
-  grid-template-columns: minmax(8rem, 0.85fr) minmax(32rem, 3.8fr) minmax(
-      18rem,
-      1.9fr
-    );
-  column-gap: 1.5rem;
+  grid-template-columns: 9.75rem minmax(30rem, 3.8fr) minmax(17.5rem, 1.9fr);
+  column-gap: 1.25rem;
 }
 
 /* Focused display profile (1280px–1440px laptops & standard monitors):
    slightly tighter rail and results column so 3-region fits comfortably with
    the expanded sidebar and the center form crosses 38rem earlier. */
 [data-workspace-width="focused"] .calculator-layout--three-region {
-  grid-template-columns: 7.25rem minmax(32rem, 1fr) minmax(17.5rem, 19rem);
+  grid-template-columns: 9.75rem minmax(30rem, 1fr) minmax(17.5rem, 19rem);
   column-gap: 1rem;
 }
 
@@ -27,11 +24,12 @@
   }
 
   .calculator-layout--three-region {
-    grid-template-columns: 8.125rem minmax(32rem, 1fr) minmax(18rem, 20.5625rem);
+    grid-template-columns: 10.25rem minmax(32rem, 1fr) minmax(18rem, 20.5625rem);
+    column-gap: 1.5rem;
   }
 
   [data-workspace-width="wide"] .calculator-layout--three-region {
-    grid-template-columns: 8.5rem minmax(36rem, 1fr) minmax(20rem, 25rem);
+    grid-template-columns: 10.25rem minmax(36rem, 1fr) minmax(20rem, 25rem);
     column-gap: 2rem;
   }
 

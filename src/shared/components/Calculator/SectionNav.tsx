@@ -12,9 +12,14 @@ import {
 interface SectionNavProps {
   activeSection: string;
   onSectionClick: (id: string) => void;
+  onOpenMobileResults?: () => void;
 }
 
-export function SectionNav({ activeSection, onSectionClick }: SectionNavProps) {
+export function SectionNav({
+  activeSection,
+  onSectionClick,
+  onOpenMobileResults,
+}: SectionNavProps) {
   const { t } = useTranslation();
   const { calcLevel, enabledSections } = useCalculatorStore(
     useShallow((s) => ({
@@ -71,7 +76,7 @@ export function SectionNav({ activeSection, onSectionClick }: SectionNavProps) {
       </nav>
 
       {/* Desktop sidebar — icon + label + cost toggle dot */}
-      <nav className="hidden lg:flex flex-col gap-1 w-[134px] xl:w-[142px] shrink-0 sticky top-4 h-fit px-1.5 py-1">
+      <nav className="hidden lg:flex flex-col gap-1 w-[156px] xl:w-[164px] shrink-0 sticky top-4 h-fit px-1 py-1">
         <div className="text-[9px] font-mono font-bold uppercase tracking-widest text-[var(--color-text-muted)] mb-1 ml-2">
           {t("sections.title")}
         </div>
@@ -91,7 +96,7 @@ export function SectionNav({ activeSection, onSectionClick }: SectionNavProps) {
                     .getElementById(`section-${s.id}`)
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
-                className={`relative w-full py-2.5 px-2.5 rounded-xl flex items-center gap-2 min-h-[44px] transition-all text-left focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+                className={`relative w-full py-2.5 px-2 rounded-xl flex items-center gap-1.5 min-h-[44px] transition-all text-left focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
                   isActive
                     ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-semibold border border-[var(--color-accent)]/20 shadow-xs"
                     : `text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent ${
@@ -110,7 +115,7 @@ export function SectionNav({ activeSection, onSectionClick }: SectionNavProps) {
                 <s.Icon
                   className={`w-4 h-4 shrink-0 ${isActive ? "text-[var(--color-accent)]" : ""}`}
                 />
-                <span className="text-[11px] font-medium leading-tight truncate flex-1">
+                <span className="text-[11px] font-medium leading-tight whitespace-nowrap flex-1">
                   {t(s.shortKey)}
                 </span>
                 {keys.length > 0 && (
@@ -125,6 +130,51 @@ export function SectionNav({ activeSection, onSectionClick }: SectionNavProps) {
                 )}
               </button>
             </div>
+          );
+        })}
+      </nav>
+
+      {/* Mobile horizontal scrollable pill bar (< md) */}
+      <nav
+        aria-label={t("sections.title")}
+        data-testid="section-nav-mobile"
+        className="flex md:hidden items-center overflow-x-auto gap-1.5 pb-1"
+      >
+        {visibleSections.map((s) => {
+          const keys = SECTION_ENABLES[s.id] || [];
+          const anyEnabled =
+            keys.length === 0 || keys.some((k) => enabledSections[k]);
+          const step = stepById.get(s.id);
+          const isActive = activeSection === s.id;
+          const isResults = s.id === "results";
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                onSectionClick(s.id);
+                if (isResults && onOpenMobileResults) {
+                  onOpenMobileResults();
+                  return;
+                }
+                document
+                  .getElementById(`section-${s.id}`)
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className={`shrink-0 min-h-10 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+                isActive
+                  ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] font-semibold border border-[var(--color-border-accent)]"
+                  : `bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-[var(--color-border-subtle)] ${
+                      keys.length > 0 && !anyEnabled ? "opacity-50" : ""
+                    }`
+              }`}
+            >
+              {step !== undefined && <StepBadge step={step} size="sm" />}
+              <s.Icon
+                className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[var(--color-accent)]" : ""}`}
+              />
+              <span>{t(s.shortKey)}</span>
+            </button>
           );
         })}
       </nav>

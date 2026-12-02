@@ -32,7 +32,6 @@ function renderDock() {
       onToggleFocusMode={vi.fn()}
       onOpenShortcuts={vi.fn()}
       onTabChange={vi.fn()}
-      onOpenCopilot={vi.fn()}
       onOpenNewQuote={vi.fn()}
     />,
   );
@@ -58,6 +57,7 @@ describe("Wave4 Beta shell: ONE navigation model", () => {
       "nav.quotes",
       "nav.customers",
       "nav.products",
+      "nav.settings",
     ]) {
       expect(
         screen.getByRole("button", { name }),

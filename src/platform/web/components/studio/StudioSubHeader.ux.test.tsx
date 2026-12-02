@@ -11,6 +11,7 @@ vi.mock("react-i18next", () => ({
 import { StudioSidebar } from "./StudioSidebar";
 import { StudioSubHeader } from "./StudioSubHeader";
 import { StudioHeader } from "./StudioHeader";
+import { StudioSettingsView } from "./StudioSettingsView";
 
 function renderSidebar(collapsed = false): void {
   render(
@@ -66,6 +67,7 @@ describe("StudioSubHeader global controls", () => {
       "nav.quotes",
       "nav.customers",
       "nav.products",
+      "nav.settings",
       "nav.privacy",
       "nav.docsWiki",
       "nav.releaseNotes",
@@ -84,7 +86,7 @@ describe("StudioSubHeader global controls", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("exposes currency selection in the global header", () => {
+  it("exposes settings trigger in the header and currency selection in Settings", () => {
     render(
       <StudioHeader
         activeTab="calculator"
@@ -94,6 +96,14 @@ describe("StudioSubHeader global controls", () => {
       />,
     );
 
+    expect(
+      screen.queryByRole("combobox", { name: "Moeda base" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /nav\.settings|Configurações/i }),
+    ).toBeInTheDocument();
+
+    render(<StudioSettingsView />);
     expect(
       screen.getByRole("combobox", { name: "Moeda base" }),
     ).toBeInTheDocument();

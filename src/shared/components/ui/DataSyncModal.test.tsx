@@ -83,4 +83,26 @@ describe("DataSyncModal", () => {
     render(<DataSyncModal open={true} />);
     expect(screen.getByText(/sync.lgpd_notice/)).toBeInTheDocument();
   });
+
+  it("closes the sync dialog backdrop when opening PrivacyPolicy and restores it on close", () => {
+    render(<DataSyncModal open={true} />);
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(screen.getByRole("dialog")).toHaveAttribute(
+      "aria-label",
+      "sync.title",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "sync.privacy_link" }));
+    const privacyDialogs = screen.getAllByRole("dialog");
+    expect(privacyDialogs).toHaveLength(1);
+    expect(privacyDialogs[0]).toHaveAttribute(
+      "aria-label",
+      "privacy.policy.title",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "common.close" }));
+    const syncDialogs = screen.getAllByRole("dialog");
+    expect(syncDialogs).toHaveLength(1);
+    expect(syncDialogs[0]).toHaveAttribute("aria-label", "sync.title");
+  });
 });

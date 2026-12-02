@@ -17,7 +17,6 @@ vi.mock("./StudioSpoolView", () => ({ StudioSpoolView: () => null }));
 vi.mock("./StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./StudioCopilotModal", () => ({ StudioCopilotModal: () => null }));
 vi.mock("./StudioShortcutsModal", () => ({ StudioShortcutsModal: () => null }));
 vi.mock("./StudioHistoryView", () => ({ StudioHistoryView: () => null }));
 vi.mock("./StudioCustomerView", () => ({ StudioCustomerView: () => null }));

@@ -27,8 +27,11 @@ export function TechToggle({
       } items-center rounded-xl p-1 bg-[var(--color-bg-secondary)] border border-[var(--color-border-subtle)]`}
     >
       <button
+        type="button"
         onClick={() => setActiveTab("fdm")}
-        className={`min-h-[44px] min-w-[44px] flex items-center gap-2 rounded-lg py-1.5 text-[13px] font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+        aria-label={t("calc.fdm")}
+        aria-pressed={activeTab === "fdm"}
+        className={`min-h-[44px] min-w-[44px] flex items-center gap-2 rounded-lg py-1.5 text-[13px] font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
           wrapOnNarrow
             ? "flex-1 justify-center px-2 sm:flex-none sm:px-4"
             : "px-4"
@@ -38,12 +41,16 @@ export function TechToggle({
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
         }`}
       >
-        <Printer className="w-3.5 h-3.5" />
-        {t("calc.fdm")}
+        <Printer className="w-3.5 h-3.5 shrink-0" />
+        <span className="sm:hidden">{t("catalog.fdm")}</span>
+        <span className="hidden sm:inline">{t("calc.fdm")}</span>
       </button>
       <button
+        type="button"
         onClick={() => setActiveTab("resin")}
-        className={`min-h-[44px] min-w-[44px] flex items-center gap-2 rounded-lg py-1.5 text-[13px] font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+        aria-label={t("calc.resin")}
+        aria-pressed={activeTab === "resin"}
+        className={`min-h-[44px] min-w-[44px] flex items-center gap-2 rounded-lg py-1.5 text-[13px] font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
           wrapOnNarrow
             ? "flex-1 justify-center px-2 sm:flex-none sm:px-4"
             : "px-4"
@@ -53,8 +60,9 @@ export function TechToggle({
             : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
         }`}
       >
-        <FlaskConical className="w-3.5 h-3.5" />
-        {t("calc.resin")}
+        <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+        <span className="sm:hidden">{t("catalog.resin")}</span>
+        <span className="hidden sm:inline">{t("calc.resin")}</span>
       </button>
     </div>
   );

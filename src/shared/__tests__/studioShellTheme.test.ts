@@ -115,7 +115,7 @@ const SHELL_SURFACES: ReadonlyArray<readonly [string, string, string]> = [
   [
     "StudioSidebar",
     shell.sidebar,
-    "bg-surface-raised border-r border-border-subtle flex flex-col",
+    "bg-surface-raised border-r border-border-subtle hidden md:flex flex-col",
   ],
   ["StudioLayout focus banner", shell.layout, "Sair do Modo Foco (Esc)"],
 ];
@@ -398,7 +398,7 @@ describe("Studio views and overlays use theme tokens", () => {
     "StudioPrinterView",
     "StudioMiniDashOverlay",
     "StudioShortcutsModal",
-    "StudioCopilotModal",
+    "StudioSettingsView",
     "StudioQuoteModal",
   ];
 

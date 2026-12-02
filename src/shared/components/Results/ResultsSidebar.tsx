@@ -1,30 +1,13 @@
 import { useState, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  BarChart3,
-  LayoutGrid,
-  ListChecks,
-  PanelBottom,
-  Rows3,
-  type LucideIcon,
-} from "lucide-react";
-import { useLayoutStore, type SidebarMode } from "@/shared/stores/layoutStore";
-import {
-  ResultsPanel,
-  type ResultsCompactView,
-  type ResultsSidebarTab,
-} from "./ResultsPanel";
+import { BarChart3, ListChecks, type LucideIcon } from "lucide-react";
+import { useLayoutStore } from "@/shared/stores/layoutStore";
+import { ResultsPanel, type ResultsSidebarTab } from "./ResultsPanel";
 
 export interface ResultsSidebarProps {
   readonly onExportBlocked?: (message: string) => void;
   /** Keep one mounted result tree while the calculator relocates its grid cell. */
   readonly presentation?: "inline" | "sidebar";
-}
-
-interface SidebarModeOption {
-  readonly mode: SidebarMode;
-  readonly labelKey: string;
-  readonly icon: LucideIcon;
 }
 
 interface SidebarTabOption {
@@ -33,28 +16,14 @@ interface SidebarTabOption {
   readonly icon: LucideIcon;
 }
 
-const MODE_OPTIONS: readonly SidebarModeOption[] = [
-  { mode: "compact", labelKey: "results.sidebar.compact", icon: LayoutGrid },
-  { mode: "tabs", labelKey: "results.sidebar.tabs", icon: ListChecks },
-  { mode: "dock", labelKey: "results.sidebar.dock", icon: PanelBottom },
-  { mode: "expanded", labelKey: "results.sidebar.expanded", icon: Rows3 },
-];
-
 const TAB_OPTIONS: readonly SidebarTabOption[] = [
   { tab: "chart", labelKey: "results.sidebar.chart", icon: BarChart3 },
   { tab: "bars", labelKey: "results.sidebar.bars", icon: BarChart3 },
   { tab: "actions", labelKey: "results.sidebar.actions", icon: ListChecks },
 ];
 
-function controlClass(active: boolean, compact = false): string {
-  // The four-mode group lives in a ~20rem column: horizontal icon+text makes
-  // "Expandido"/"Expanded" truncate, so the compact variant stacks the icon
-  // above the label and drops the size/padding.
-  return `inline-flex min-h-[44px] items-center justify-center rounded-lg ${
-    compact
-      ? "flex-col gap-0.5 px-1 py-1 text-[10px]"
-      : "gap-1.5 px-2.5 text-xs"
-  } font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
+function controlClass(active: boolean): string {
+  return `inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
     active
       ? "bg-[var(--accent)] text-[var(--text-inverse)] shadow-sm"
       : "text-[var(--text-secondary)] hover:bg-[var(--surface-sunken)] hover:text-[var(--text-primary)]"
@@ -65,9 +34,10 @@ function controlClass(active: boolean, compact = false): string {
  * Presentation shell for the classic results inspector.
  *
  * The global calculator layout remains in `layoutMode`; this component reads
- * the independent `sidebarMode` preference from the same layout store. The
- * content region remains a normal scrollable sidebar when content exceeds
- * the available height; no overflow status is presented to the user.
+ * `sidebarMode` and `compactView` from the same layout store (configured in
+ * Settings). The content region remains a normal scrollable sidebar when
+ * content exceeds the available height; no overflow status is presented to the
+ * user.
  */
 export function ResultsSidebar({
   onExportBlocked,
@@ -75,9 +45,8 @@ export function ResultsSidebar({
 }: ResultsSidebarProps): ReactElement {
   const { t } = useTranslation();
   const sidebarMode = useLayoutStore((state) => state.sidebarMode);
-  const setSidebarMode = useLayoutStore((state) => state.setSidebarMode);
+  const compactView = useLayoutStore((state) => state.compactView ?? "chart");
   const [activeTab, setActiveTab] = useState<ResultsSidebarTab>("chart");
-  const [compactView, setCompactView] = useState<ResultsCompactView>("chart");
 
   return (
     <div
@@ -86,94 +55,35 @@ export function ResultsSidebar({
       data-testid="results-sidebar-shell"
       data-sidebar-mode={sidebarMode}
       data-presentation={presentation}
-      className="flex min-h-0 lg:min-h-fit flex-col gap-2.5"
+      className="flex min-h-0 flex-1 lg:flex-none lg:min-h-fit flex-col gap-2.5"
     >
-      <div className="min-w-0 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label={t("results.sidebar.modeLabel")}
-            className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-xl border border-[var(--border-default)] bg-[var(--surface-overlay)] p-1"
-          >
-            {MODE_OPTIONS.map(({ mode, labelKey, icon: Icon }) => {
-              const active = sidebarMode === mode;
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  data-testid={`sidebar-mode-${mode}`}
-                  data-sidebar-mode={mode}
-                  aria-label={t(labelKey)}
-                  aria-pressed={active}
-                  title={t(labelKey)}
-                  onClick={() => setSidebarMode(mode)}
-                  className={`${controlClass(active, true)} min-w-0`}
-                >
-                  <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{t(labelKey)}</span>
-                </button>
-              );
-            })}
-          </div>
+      {sidebarMode === "tabs" && (
+        <div
+          role="tablist"
+          aria-label={t("results.sidebar.viewLabel")}
+          className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] p-1"
+        >
+          {TAB_OPTIONS.map(({ tab, labelKey, icon: Icon }) => {
+            const active = activeTab === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                id={`results-sidebar-tab-${tab}`}
+                data-testid={`sidebar-tab-${tab}`}
+                aria-selected={active}
+                aria-controls="results-sidebar-panel"
+                onClick={() => setActiveTab(tab)}
+                className={controlClass(active)}
+              >
+                <Icon className="size-3.5" aria-hidden="true" />
+                {t(labelKey)}
+              </button>
+            );
+          })}
         </div>
-
-        {sidebarMode === "compact" && (
-          <div
-            role="group"
-            aria-label={t("results.sidebar.viewLabel")}
-            className="grid grid-cols-2 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] p-1"
-          >
-            {(["chart", "bars"] as const).map((view) => {
-              const active = compactView === view;
-              return (
-                <button
-                  key={view}
-                  type="button"
-                  data-testid={`sidebar-compact-${view}`}
-                  aria-pressed={active}
-                  onClick={() => setCompactView(view)}
-                  className={controlClass(active)}
-                >
-                  <BarChart3 className="size-3.5" aria-hidden="true" />
-                  {t(
-                    view === "chart"
-                      ? "results.sidebar.chart"
-                      : "results.sidebar.bars",
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {sidebarMode === "tabs" && (
-          <div
-            role="tablist"
-            aria-label={t("results.sidebar.viewLabel")}
-            className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] p-1"
-          >
-            {TAB_OPTIONS.map(({ tab, labelKey, icon: Icon }) => {
-              const active = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  id={`results-sidebar-tab-${tab}`}
-                  data-testid={`sidebar-tab-${tab}`}
-                  aria-selected={active}
-                  aria-controls="results-sidebar-panel"
-                  onClick={() => setActiveTab(tab)}
-                  className={controlClass(active)}
-                >
-                  <Icon className="size-3.5" aria-hidden="true" />
-                  {t(labelKey)}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      )}
 
       <div
         id="results-sidebar-panel"

@@ -99,36 +99,35 @@ describe("Studio Classic surface — shared calculator parity", () => {
   });
 });
 
-describe("Studio calculator mode selector placement", () => {
-  it("keeps presentation modes with calculator content and changes the active surface", () => {
+describe("Studio calculator utility strip placement", () => {
+  it("keeps calculator utility actions inside main content and switches active surface via layoutMode", async () => {
+    const { act } = await import("@testing-library/react");
     render(<App />);
 
     const main = screen.getByRole("main");
-    const modeGroup = within(main).getByRole("group", {
-      name: "Modo da calculadora",
-    });
+    expect(
+      within(main).getByRole("button", {
+        name: /Fixar Cenário Base \(A\/B\)|Pin Baseline \(A\/B\)/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(main).queryByRole("group", { name: "Modo da calculadora" }),
+    ).toBeNull();
     expect(
       screen
         .getByRole("banner")
         .querySelector('[aria-label="Modo da calculadora"]'),
     ).toBeNull();
-    expect(
-      within(modeGroup).getByRole("button", { name: "Clássico" }),
-    ).toHaveAttribute("aria-pressed", "true");
 
-    fireEvent.click(within(modeGroup).getByRole("button", { name: "Bento" }));
+    // Switching layoutMode (now controlled in Settings) swaps the active calculator surface.
+    act(() => {
+      useLayoutStore.getState().setLayoutMode("bento");
+    });
 
     expect(useLayoutStore.getState().layoutMode).toBe("bento");
     expect(
-      within(screen.getByRole("main")).getByRole("group", {
-        name: "Modo da calculadora",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      within(screen.getByRole("main")).getByRole("button", {
-        name: "Clássico",
-      }),
-    ).toHaveAttribute("aria-pressed", "false");
+      within(screen.getByRole("main")).queryByTestId("calculator-inputs"),
+    ).toBeNull();
   });
 });
 

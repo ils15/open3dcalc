@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { BookOpen } from "lucide-react";
@@ -83,11 +77,11 @@ export function WikiPage() {
   // loading, and `bundleLocale` still points at the previous one — whose
   // articles stayed in i18n — so content never flashes or drops to a skeleton.
   // It flips to the new locale only once that bundle has actually landed.
-  const bundle = bundleLocale === undefined
-    ? undefined
-    : (i18n.getResourceBundle(bundleLocale, WIKI_NAMESPACE) as
-        | WikiBundle
-        | undefined);
+  const bundle =
+    bundleLocale === undefined
+      ? undefined
+      : (i18n.getResourceBundle(bundleLocale, WIKI_NAMESPACE) as
+          WikiBundle | undefined);
 
   const entries = useMemo<WikiEntry[]>(() => {
     if (!bundle) return [];
@@ -98,7 +92,8 @@ export function WikiPage() {
 
   // Falls back to the first entry by order when nothing is selected yet or
   // the selection vanished with a language switch.
-  const active = entries.find((entry) => entry.slug === selectedSlug) ?? entries[0];
+  const active =
+    entries.find((entry) => entry.slug === selectedSlug) ?? entries[0];
 
   // `undefined` while the bundle has not landed (skeleton render); the click
   // handler and effects key off this and short-circuit while there is no
@@ -248,8 +243,8 @@ export function WikiPage() {
   if (!ready || !active) return <WikiSkeleton ariaLabel={t("wiki.loading")} />;
 
   return (
-    <div className="space-y-5">
-      <header className="surface flex items-center gap-2 rounded-xl p-5 sm:p-6">
+    <div className="space-y-4 sm:space-y-5">
+      <header className="surface flex items-center gap-2 rounded-xl p-4 sm:p-6">
         <BookOpen
           className="h-5 w-5 shrink-0 text-[var(--color-accent)]"
           aria-hidden="true"
@@ -259,7 +254,7 @@ export function WikiPage() {
 
       <nav
         aria-label={t("nav.wiki")}
-        className="flex flex-wrap gap-2"
+        className="flex flex-nowrap gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
       >
         {entries.map(({ slug, article }) => {
           const isActive = slug === active.slug;
@@ -269,7 +264,7 @@ export function WikiPage() {
               type="button"
               onClick={() => setSelectedSlug(slug)}
               aria-current={isActive ? "true" : undefined}
-              className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+              className={`min-h-10 shrink-0 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                 isActive
                   ? "border-transparent bg-[var(--color-accent-muted)] text-[var(--color-accent-light)]"
                   : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"

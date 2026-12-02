@@ -1,8 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Maximize2,
-  Minimize2,
   Calculator,
   BarChart3,
   Warehouse,
@@ -18,30 +16,13 @@ import {
   ShieldCheck,
   BookOpen,
   Search,
-  Sun,
-  Moon,
-  Globe,
-  Monitor,
-  Columns3,
-  MoveHorizontal,
+  Settings,
+  Menu,
 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { isWorkshopRoute, Tab } from "@/shared/components/AppShell/tabs";
-import { DemoModeButton } from "@/shared/components/DemoMode/DemoModeButton";
 import { guardExport } from "@/shared/lib/demoExportGuard";
-import { useCurrency } from "@/shared/hooks/useCurrency";
-import {
-  useCurrencyPreference,
-  useSetCurrency,
-} from "@/shared/contexts/CurrencyContext";
-import type { CurrencySetting } from "@/shared/lib/currency";
-import { DataSyncButton } from "@/shared/components/ui/DataSyncButton";
-import {
-  useLayoutStore,
-  type WorkspaceWidth,
-} from "@/shared/stores/layoutStore";
 import { StudioSubHeader } from "./StudioSubHeader";
-import { useSafeStudioTheme } from "./useSafeStudioTheme";
 
 interface StudioHeaderProps {
   activeTab: Tab;
@@ -50,6 +31,7 @@ interface StudioHeaderProps {
   onOpenQuoteModal: () => void;
   onOpenWhatsAppModal?: () => void;
   onOpenCommandPalette?: () => void;
+  onOpenMobileMenu?: () => void;
   currentProjectName?: string;
 }
 
@@ -60,83 +42,16 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   onOpenQuoteModal,
   onOpenWhatsAppModal,
   onOpenCommandPalette,
+  onOpenMobileMenu,
   currentProjectName,
 }) => {
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const { t, i18n } = useTranslation();
   const isEn = Boolean(i18n?.language?.startsWith("en"));
-  const { theme, toggleTheme } = useSafeStudioTheme();
-  const isDark = theme === "dark";
-  const { currencySetting } = useCurrencyPreference();
-  const { currency: resolvedCurrency } = useCurrency();
-  const setCurrency = useSetCurrency();
-
-  const workspaceWidth = useLayoutStore(
-    (state) => state.workspaceWidth ?? "standard",
-  );
-  const cycleWorkspaceWidth = useLayoutStore(
-    (state) => state.cycleWorkspaceWidth,
-  );
 
   const tr = (key: string, ptFallback: string, enFallback: string): string => {
     const resolved = t(key);
     if (resolved && resolved !== key) return resolved;
     return isEn ? enFallback : ptFallback;
-  };
-
-  const widthMeta: Record<
-    WorkspaceWidth,
-    { label: string; title: string; icon: React.ReactElement }
-  > = {
-    focused: {
-      label: tr("studio.widthFocused", "Focado", "Focused"),
-      title: tr(
-        "studio.widthFocusedHint",
-        "Largura Focado (Monitor Padrão / Notebook) — Clique ou Alt+W para alternar",
-        "Focused Width (Standard Monitor / Laptop) — Click or Alt+W to switch",
-      ),
-      icon: <Columns3 className="h-3.5 w-3.5 text-[var(--color-accent)]" />,
-    },
-    standard: {
-      label: tr("studio.widthStandard", "Padrão", "Standard"),
-      title: tr(
-        "studio.widthStandardHint",
-        "Largura Padrão (Equilibrada) — Clique ou Alt+W para alternar",
-        "Standard Width (Balanced) — Click or Alt+W to switch",
-      ),
-      icon: <Monitor className="h-3.5 w-3.5 text-[var(--color-accent)]" />,
-    },
-    wide: {
-      label: tr("studio.widthWide", "Amplo", "Wide"),
-      title: tr(
-        "studio.widthWideHint",
-        "Largura Amplo (Ultrawide / Tela Cheia) — Clique ou Alt+W para alternar",
-        "Wide Width (Ultrawide) — Click or Alt+W to switch",
-      ),
-      icon: (
-        <MoveHorizontal className="h-3.5 w-3.5 text-[var(--color-accent)]" />
-      ),
-    },
-  };
-  const currentWidthMeta = widthMeta[workspaceWidth];
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-      setIsFullscreen(true);
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-      setIsFullscreen(false);
-    }
-  };
-
-  const toggleLanguage = () => {
-    const next = isEn ? "pt-BR" : "en-US";
-    if (typeof i18n?.changeLanguage === "function") {
-      void i18n.changeLanguage(next);
-    }
   };
 
   const getBreadcrumbInfo = () => {
@@ -247,6 +162,16 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             "Finished items and pricing history",
           ),
         };
+      case "settings":
+        return {
+          icon: <Settings className="w-3.5 h-3.5 text-[var(--color-accent)]" />,
+          title: tr("nav.settings", "Configurações", "Settings"),
+          subtitle: tr(
+            "studio.settingsSubtitle",
+            "Preferências da calculadora, aparência, região e dados",
+            "Calculator preferences, appearance, region, and data",
+          ),
+        };
       case "privacy":
         return {
           icon: (
@@ -324,10 +249,29 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 flex min-h-16 flex-col items-stretch justify-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-xs text-[var(--color-text-primary)] select-none sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-1">
-      {/* Global navigation and page hierarchy stay in the shell on every module. */}
+    <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between gap-2 border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs text-[var(--color-text-primary)] select-none sm:gap-3 sm:px-4">
+      {/* Left: Mobile drawer trigger + Home + Breadcrumb / Page Title */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5">
-        <nav aria-label="Navegação global" className="shrink-0">
+        {onOpenMobileMenu && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label={tr(
+              "studio.openMenu",
+              "Abrir menu de navegação",
+              "Open navigation menu",
+            )}
+            title={tr(
+              "studio.openMenu",
+              "Abrir menu de navegação",
+              "Open navigation menu",
+            )}
+            className="flex md:hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+          >
+            <Menu className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+        <nav aria-label="Navegação global" className="hidden sm:block shrink-0">
           <button
             type="button"
             onClick={() => onTabChange("dashboard")}
@@ -339,10 +283,10 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           </button>
         </nav>
         <ChevronRight
-          className="h-3 w-3 shrink-0 text-[var(--color-text-muted)]"
+          className="hidden sm:block h-3 w-3 shrink-0 text-[var(--color-text-muted)]"
           aria-hidden="true"
         />
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]">
+        <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]">
           {breadcrumb.icon}
         </div>
         <div className="min-w-0 flex-1">
@@ -422,9 +366,8 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         </div>
       </div>
 
-      {/* Zone 2 (Utilities & Preferences) + Zone 3 (Commercial Output CTAs).
-          Direct parent of #studio-currency keeps gap-1 sm:gap-2 (8px at >=640px). */}
-      <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
+      {/* Right: Search (⌘K), active tech pill, primary CTAs, Settings button */}
+      <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
         {onOpenCommandPalette && (
           <button
             type="button"
@@ -443,7 +386,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             className="hidden md:inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <Search className="h-3.5 w-3.5 text-[var(--color-accent)] shrink-0" />
-            <span className="hidden 2xl:inline text-[var(--color-text-muted)]">
+            <span className="hidden xl:inline text-[var(--color-text-muted)]">
               {tr("studio.cmdTrigger", "Buscar...", "Search...")}
             </span>
             <kbd className="hidden lg:inline-block rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-text-muted)]">
@@ -461,7 +404,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
                 ? "Tecnologia ativa: Resina (MSLA)"
                 : "Tecnologia ativa: Filamento (FDM)"
             }
-            className="flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-1.5 text-[10px] font-semibold text-[var(--color-text-secondary)] sm:px-2.5 sm:text-[11px]"
+            className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 text-[11px] font-semibold text-[var(--color-text-secondary)]"
           >
             <span
               aria-hidden="true"
@@ -471,100 +414,13 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           </div>
         )}
 
-        <label className="sr-only" htmlFor="studio-currency">
-          Moeda base
-        </label>
-        <select
-          id="studio-currency"
-          aria-label="Moeda base"
-          aria-describedby="studio-currency-status"
-          value={currencySetting}
-          onChange={(event) =>
-            setCurrency(event.currentTarget.value as CurrencySetting)
-          }
-          className="min-h-11 w-[5.25rem] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-1.5 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:w-[5.5rem] sm:px-2"
-        >
-          <option value="auto">Auto</option>
-          <option value="BRL">BRL</option>
-          <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
-        </select>
-        <span
-          id="studio-currency-status"
-          className="sr-only"
-          role="status"
-          aria-live="polite"
-        >
-          Moeda ativa: {resolvedCurrency}
-        </span>
-
-        {/* Language Toggle (Desktop/Laptop; also available in Command Palette & Dock) */}
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          aria-label={tr("nav.language", "Mudar idioma", "Change language")}
-          title={tr("nav.language", "Mudar idioma", "Change language")}
-          className="hidden xl:inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 text-[11px] font-bold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-        >
-          <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{isEn ? "PT" : "EN"}</span>
-        </button>
-
-        {/* Theme Toggle (Tablet/Desktop; also available in Dock Quick Actions for mobile) */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={
-            isDark ? "Alternar para modo claro" : "Alternar para modo escuro"
-          }
-          title={
-            isDark ? "Alternar para modo claro" : "Alternar para modo escuro"
-          }
-          className="hidden md:inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-        >
-          {isDark ? (
-            <Sun className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Moon className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
-
-        {/* Workspace Display Width Switcher (Focused / Standard / Wide) */}
-        <button
-          type="button"
-          data-testid="studio-width-toggle"
-          onClick={cycleWorkspaceWidth}
-          aria-label={currentWidthMeta.title}
-          title={currentWidthMeta.title}
-          className="hidden lg:inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-        >
-          {currentWidthMeta.icon}
-          <span className="hidden 2xl:inline">{currentWidthMeta.label}</span>
-        </button>
-
-        {/* Dados & Backup Modal Quick Access (compact icon-only button matching ThemeToggle) */}
-        <DataSyncButton
-          variant="icon"
-          hideLabel
-          className="min-h-11 min-w-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-bg-hover)]"
-        />
-
-        {/* Modo Demo Button (only appears when not in demo mode) */}
-        <DemoModeButton />
-
-        <div
-          aria-hidden="true"
-          className="hidden sm:block h-5 w-px bg-[var(--color-border)] shrink-0"
-        />
-
         <StudioSubHeader onOpenQuoteModal={onOpenQuoteModal} />
 
         {/* Proposta WhatsApp button */}
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-1.5 py-1.5 font-semibold text-[var(--color-positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-2 py-1.5 font-semibold text-[var(--color-positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
           title="Gerar proposta rápida para WhatsApp"
           aria-label="Proposta WhatsApp"
         >
@@ -572,19 +428,20 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           <span className="hidden sm:inline">Proposta WhatsApp</span>
         </button>
 
-        {/* Fullscreen toggle */}
+        {/* Settings button */}
         <button
           type="button"
-          onClick={toggleFullscreen}
-          className="hidden sm:inline-flex items-center justify-center min-h-11 min-w-11 p-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-          title="Alternar Tela Cheia"
-          aria-label="Alternar Tela Cheia"
+          onClick={() => onTabChange("settings")}
+          aria-label={tr("nav.settings", "Configurações", "Settings")}
+          aria-current={activeTab === "settings" ? "page" : undefined}
+          title={tr("nav.settings", "Configurações", "Settings")}
+          className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            activeTab === "settings"
+              ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
+              : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
+          }`}
         >
-          {isFullscreen ? (
-            <Minimize2 className="w-3.5 h-3.5" />
-          ) : (
-            <Maximize2 className="w-3.5 h-3.5" />
-          )}
+          <Settings className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </header>

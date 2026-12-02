@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import { DataSyncButton } from "@/shared/components/ui/DataSyncButton";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
@@ -53,35 +53,37 @@ describe("Phase 2 — Studio Ergonomics, Workshop Sub-Routes & Calculator Workbe
     expect(useCalculatorStore.getState().lastAppliedPresetId).toBeNull();
   });
 
-  it("renders Calculator Workbench Control Deck with Quick Presets and Live Scenario A/B Comparator", () => {
-    const onModeChange = vi.fn();
+  it("renders slim Calculator Utility Strip without mode/preset clutter and operates Live Scenario A/B Comparator", () => {
+    const onOpenSettings = vi.fn();
     render(
       <StudioCalculatorModeSelector
         mode="classic"
-        onModeChange={onModeChange}
+        onOpenSettings={onOpenSettings}
       />,
     );
 
-    // Mode group remains unique and accessible
-    const modeGroup = screen.getByRole("group", {
-      name: "Modo da calculadora",
-    });
+    // Mode pills and 2-row preset deck moved to Settings
     expect(
-      within(modeGroup).getByRole("button", { name: "Clássico" }),
-    ).toHaveAttribute("aria-pressed", "true");
+      screen.queryByRole("group", { name: "Modo da calculadora" }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("group", {
+        name: /Perfis rápidos de cálculo|Quick calculation presets/i,
+      }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /Exemplo|Example/i }),
+    ).toBeNull();
 
-    // Quick Presets group renders all 4 presets
-    const presetsGroup = screen.getByRole("group", {
-      name: /Perfis rápidos de cálculo|Quick calculation presets/i,
-    });
-    const petgBtn = within(presetsGroup).getByRole("button", {
-      name: /PETG Funcional|Functional PETG/i,
-    });
-    fireEvent.click(petgBtn);
-    expect(useCalculatorStore.getState().lastAppliedPresetId).toBe(
-      "petg_functional",
+    // Preferences and Reset actions remain available in the slim strip
+    fireEvent.click(
+      screen.getByRole("button", { name: /Preferências|Preferences/i }),
     );
-    expect(petgBtn).toHaveAttribute("aria-pressed", "true");
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+
+    expect(
+      screen.getByRole("button", { name: /Resetar|Reset/i }),
+    ).toBeInTheDocument();
 
     // Scenario A/B Comparator is initially hidden until pinned
     expect(
@@ -101,11 +103,12 @@ describe("Phase 2 — Studio Ergonomics, Workshop Sub-Routes & Calculator Workbe
     });
     expect(compareRegion).toBeInTheDocument();
 
-    // Apply Marketplace Premium preset (80% markup + marketplace fees) to create a positive price delta in Scenario B
-    const mpBtn = within(presetsGroup).getByRole("button", {
-      name: /Marketplace Premium/i,
+    // Mutate calculator state via preset store action (80% markup + marketplace fees) to create a price delta in Scenario B
+    act(() => {
+      useCalculatorStore
+        .getState()
+        .applyCalculatorPreset("marketplace_premium");
     });
-    fireEvent.click(mpBtn);
 
     const pinned = useScenarioComparisonStore.getState().pinnedScenario;
     const liveResults = useCalculatorStore.getState().results;

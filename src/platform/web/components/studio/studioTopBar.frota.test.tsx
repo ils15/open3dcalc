@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -40,6 +40,7 @@ import { StudioSidebar } from "./StudioSidebar";
 import { StudioSubHeader } from "./StudioSubHeader";
 import { StudioCalculatorModeSelector } from "./StudioCalculatorModeSelector";
 import { StudioCockpitDock } from "./StudioCockpitDock";
+import { StudioSettingsView } from "./StudioSettingsView";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 
@@ -82,43 +83,26 @@ function renderSidebar(): {
   return { onTabChange, container };
 }
 
-describe("StudioCalculatorModeSelector (calculator-context pills)", () => {
-  it("switches layout modes from a single labelled pill group", () => {
-    const onLayoutChange = vi.fn();
+describe("StudioCalculatorModeSelector (slim calculator utility strip)", () => {
+  it("exposes A/B baseline pinning, reset, and optional settings shortcut", () => {
+    const onOpenSettings = vi.fn();
     render(
       <StudioCalculatorModeSelector
         mode="classic"
-        onModeChange={onLayoutChange}
+        onOpenSettings={onOpenSettings}
       />,
     );
 
-    const group = screen.getByRole("group", { name: "Modo da calculadora" });
-    const classic = within(group).getByRole("button", { name: "Clássico" });
-    const bento = within(group).getByRole("button", { name: "Bento" });
-    const guided = within(group).getByRole("button", { name: "Guiado" });
+    expect(
+      screen.getByRole("button", { name: /Fixar Cenário Base/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Resetar/i }),
+    ).toBeInTheDocument();
 
-    expect(classic).toHaveAttribute("aria-pressed", "true");
-    expect(bento).toHaveAttribute("aria-pressed", "false");
-    expect(guided).toHaveAttribute("aria-pressed", "false");
-
-    fireEvent.click(guided);
-    expect(onLayoutChange).toHaveBeenCalledWith("guided");
-    fireEvent.click(bento);
-    expect(onLayoutChange).toHaveBeenCalledWith("bento");
-    fireEvent.click(classic);
-    expect(onLayoutChange).toHaveBeenCalledWith("classic");
-  });
-
-  it("marks the active pill with the accent fill token, not a palette step", () => {
-    render(
-      <StudioCalculatorModeSelector mode="bento" onModeChange={vi.fn()} />,
-    );
-
-    const group = screen.getByRole("group", { name: "Modo da calculadora" });
-    const active = within(group).getByRole("button", { name: "Bento" });
-    expect(active).toHaveAttribute("aria-pressed", "true");
-    expect(active.className).toContain("bg-[var(--color-accent-fill)]");
-    expect(active.className).toContain("text-[var(--color-accent-fill-fg)]");
+    const prefsBtn = screen.getByRole("button", { name: /Preferências/i });
+    fireEvent.click(prefsBtn);
+    expect(onOpenSettings).toHaveBeenCalledOnce();
   });
 
   it("renders the Orçamento action on the token accent fill", () => {
@@ -157,16 +141,11 @@ describe("StudioSidebar shell (Frota breadcrumb-and-pill pattern)", () => {
   });
 });
 
-describe("StudioHeader global currency control", () => {
+describe("StudioSettingsView global currency control", () => {
   it("updates calculator formatting and persists a selected currency", () => {
     render(
       <>
-        <StudioHeader
-          activeTab="calculator"
-          onTabChange={vi.fn()}
-          activeTechnology="fdm"
-          onOpenQuoteModal={vi.fn()}
-        />
+        <StudioSettingsView />
         <CurrencyValueProbe />
       </>,
     );
@@ -194,7 +173,6 @@ describe("StudioCockpitDock quick actions (Frota aligned-action pattern)", () =>
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={onTabChange}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );
@@ -213,7 +191,6 @@ describe("StudioCockpitDock quick actions (Frota aligned-action pattern)", () =>
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
         onTabChange={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenNewQuote={vi.fn()}
       />,
     );

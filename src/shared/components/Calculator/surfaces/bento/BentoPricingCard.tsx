@@ -16,6 +16,7 @@ import { BentoCard } from "./BentoCard";
 import { BentoField } from "./BentoField";
 import { BentoMetric } from "./BentoMetric";
 import { MarketplaceComparison } from "../../MarketplaceComparison";
+import { resolveMarketplaceImageSource } from "@/shared/components/marketplaceImageSource";
 
 export interface BentoPricingCardProps {
   readonly result: CalculationResult;
@@ -169,7 +170,8 @@ export function BentoPricingCard({
               options={catalogMarketplaces.map((marketplace) => ({
                 label: marketplace.name,
                 value: marketplace.id,
-                image: marketplace.logo,
+                image:
+                  resolveMarketplaceImageSource(marketplace.logo) ?? undefined,
                 subtitle: `${marketplace.feePercent}% + ${symbol} ${marketplace.feeFixed}`,
               }))}
               search

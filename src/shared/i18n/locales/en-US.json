@@ -176,10 +176,10 @@
     },
     "ws": {
       "label": "Dashboard workspaces",
-      "finance": "Overview & Finances",
-      "pricing": "Profitability & Prices",
-      "operations": "Operations & Stock",
-      "engineering": "Engineering & Slicer"
+      "finance": "Finances",
+      "pricing": "Profit & Prices",
+      "operations": "Operations",
+      "engineering": "Engineering"
     }
   },
   "sections": {
@@ -1031,6 +1031,7 @@
       "bars": "Bars",
       "actions": "Actions"
     },
+    "viewDetails": "View details",
     "breakEven": {
       "title": "Machine break-even",
       "pieces": "{{count}} pieces",
@@ -3074,7 +3075,7 @@
     "printers": "Printers",
     "materials": "Materials",
     "stock": "Stock",
-    "salesChannels": "Stores & sales channels",
+    "salesChannels": "Channels & Fees",
     "businessProfile": "Business & WhatsApp",
     "toolbox": "Maker Toolbox",
     "stockViewLabel": "Stock view",
@@ -3103,10 +3104,14 @@
     "estimatedFeeLive": "Fee on current calc: {{fee}} ({{pct}}%)",
     "quickActionsLabel": "Quick result actions",
     "quickCopySummary": "Copy Summary",
+    "quickCopyShort": "Copy",
     "quickCopied": "Copied!",
     "quickPinScenario": "Pin Baseline A/B",
+    "quickPinShort": "Pin A/B",
     "quickPinned": "Baseline A Pinned",
+    "quickPinnedShort": "Pinned A",
     "quickSaveHistory": "Quick Save",
+    "quickSaveShort": "Save",
     "quickSaved": "Saved!",
     "sortPrintersLabel": "Sort printers",
     "sortPowerAsc": "Lowest Power (W)",

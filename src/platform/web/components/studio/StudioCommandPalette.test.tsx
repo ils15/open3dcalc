@@ -28,7 +28,6 @@ function renderPalette(
   const onTabChange = vi.fn();
   const onOpenQuoteModal = vi.fn();
   const onOpenWhatsAppModal = vi.fn();
-  const onOpenCopilot = vi.fn();
   const onOpenMiniDash = vi.fn();
   const onToggleFocusMode = vi.fn();
   const onOpenShortcuts = vi.fn();
@@ -42,7 +41,6 @@ function renderPalette(
         onTabChange={onTabChange}
         onOpenQuoteModal={onOpenQuoteModal}
         onOpenWhatsAppModal={onOpenWhatsAppModal}
-        onOpenCopilot={onOpenCopilot}
         onOpenMiniDash={onOpenMiniDash}
         onToggleFocusMode={onToggleFocusMode}
         onOpenShortcuts={onOpenShortcuts}
@@ -57,7 +55,6 @@ function renderPalette(
     onTabChange,
     onOpenQuoteModal,
     onOpenWhatsAppModal,
-    onOpenCopilot,
     onOpenMiniDash,
     onToggleFocusMode,
     onOpenShortcuts,
@@ -78,7 +75,6 @@ describe("StudioCommandPalette & modernized Studio navigation", () => {
         onTabChange={vi.fn()}
         onOpenQuoteModal={vi.fn()}
         onOpenWhatsAppModal={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenMiniDash={vi.fn()}
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
@@ -95,7 +91,6 @@ describe("StudioCommandPalette & modernized Studio navigation", () => {
         onTabChange={vi.fn()}
         onOpenQuoteModal={vi.fn()}
         onOpenWhatsAppModal={vi.fn()}
-        onOpenCopilot={vi.fn()}
         onOpenMiniDash={vi.fn()}
         onToggleFocusMode={vi.fn()}
         onOpenShortcuts={vi.fn()}
@@ -145,13 +140,14 @@ describe("StudioCommandPalette & modernized Studio navigation", () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
-  it("wires the StudioHeader quick search trigger and theme toggle", () => {
+  it("wires the StudioHeader quick search and settings triggers", () => {
     const onOpenCommandPalette = vi.fn();
+    const onTabChange = vi.fn();
     render(
       <PreferenceProvider>
         <StudioHeader
           activeTab="calculator"
-          onTabChange={vi.fn()}
+          onTabChange={onTabChange}
           activeTechnology="fdm"
           onOpenQuoteModal={vi.fn()}
           onOpenCommandPalette={onOpenCommandPalette}
@@ -168,14 +164,11 @@ describe("StudioCommandPalette & modernized Studio navigation", () => {
     fireEvent.click(cmdBtn);
     expect(onOpenCommandPalette).toHaveBeenCalledTimes(1);
 
-    const initialDark = document.documentElement.classList.contains("dark");
-    const themeBtn = screen.getByRole("button", {
-      name: /Alternar para modo/i,
+    const settingsBtn = screen.getByRole("button", {
+      name: /nav\.settings|Configurações/i,
     });
-    fireEvent.click(themeBtn);
-    expect(document.documentElement.classList.contains("dark")).toBe(
-      !initialDark,
-    );
+    fireEvent.click(settingsBtn);
+    expect(onTabChange).toHaveBeenCalledWith("settings");
   });
 
   it("groups StudioSidebar destinations by domain and caps live count badges at 99+", () => {

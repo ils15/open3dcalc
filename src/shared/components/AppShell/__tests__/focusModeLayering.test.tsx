@@ -867,7 +867,6 @@ describe("focus mode — a passive surface never buries the exit", () => {
       // The Studio's dimming backdrops. Each is re-checked against the
       // backdrop+panel rule by the occurrence loop below, so a Studio overlay
       // that stops being a scrim fails here rather than going quietly.
-      "src/platform/web/components/studio/StudioCopilotModal.tsx",
       "src/platform/web/components/studio/StudioCustomerView.tsx",
       "src/platform/web/components/studio/StudioMiniDashOverlay.tsx",
       "src/platform/web/components/studio/StudioProductsView.tsx",

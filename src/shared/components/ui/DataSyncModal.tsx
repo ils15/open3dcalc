@@ -29,6 +29,22 @@ interface DataSyncModalProps {
 
 export function DataSyncModal({ open, onRequestClose }: DataSyncModalProps) {
   const { t } = useTranslation();
+  const [showPrivacy, setShowPrivacy] = useState(false);
+  const [prevOpen, setPrevOpen] = useState(open);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (!open) setShowPrivacy(false);
+  }
+
+  const handleClose = () => {
+    setShowPrivacy(false);
+    onRequestClose?.();
+  };
+
+  if (open && showPrivacy) {
+    return <PrivacyPolicy open onClose={() => setShowPrivacy(false)} />;
+  }
 
   return (
     <AnimatePresence>
@@ -41,15 +57,16 @@ export function DataSyncModal({ open, onRequestClose }: DataSyncModalProps) {
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
           onClick={(e) => {
-            // Only close when the backdrop itself is clicked — not when a
-            // nested overlay (e.g. PrivacyPolicy) is dismissed.
-            if (e.target === e.currentTarget) onRequestClose?.();
+            if (e.target === e.currentTarget) handleClose();
           }}
           role="dialog"
           aria-modal="true"
           aria-label={t("sync.title")}
         >
-          <DataSyncModalContent onRequestClose={onRequestClose} />
+          <DataSyncModalContent
+            onRequestClose={handleClose}
+            onOpenPrivacy={() => setShowPrivacy(true)}
+          />
         </motion.div>
       )}
     </AnimatePresence>
@@ -63,15 +80,16 @@ export function DataSyncModal({ open, onRequestClose }: DataSyncModalProps) {
  */
 function DataSyncModalContent({
   onRequestClose,
+  onOpenPrivacy,
 }: {
   onRequestClose?: () => void;
+  onOpenPrivacy: () => void;
 }) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const [activeTab, setActiveTab] = useState<TabId>("export");
-  const [showPrivacy, setShowPrivacy] = useState(false);
 
   // Export state
   const [exportPhase, setExportPhase] = useState<Phase>("idle");
@@ -274,7 +292,7 @@ function DataSyncModalContent({
           <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
             {t("sync.lgpd_notice")}{" "}
             <button
-              onClick={() => setShowPrivacy(true)}
+              onClick={onOpenPrivacy}
               className="text-[var(--color-accent)] hover:text-[var(--color-accent-light)] underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             >
               {t("sync.privacy_link")}
@@ -282,8 +300,6 @@ function DataSyncModalContent({
           </p>
         </div>
       </motion.div>
-
-      <PrivacyPolicy open={showPrivacy} onClose={() => setShowPrivacy(false)} />
     </>
   );
 }

@@ -55,6 +55,7 @@ describe("WorkshopHub", () => {
     const shelfToggle = screen.getByRole("button", {
       name: "workshop.stockViewShelf",
     });
+    expect(shelfToggle).toHaveClass("min-h-10", "sm:min-h-9");
     fireEvent.click(shelfToggle);
 
     expect(setStockView).toHaveBeenCalledWith("shelf");
@@ -92,7 +93,9 @@ describe("WorkshopHub", () => {
     const onTabChange = vi.fn();
     render(<WorkshopHub activeTab="catalog" onTabChange={onTabChange} />);
 
-    fireEvent.click(screen.getByRole("tab", { name: "workshop.businessProfile" }));
+    fireEvent.click(
+      screen.getByRole("tab", { name: "workshop.businessProfile" }),
+    );
 
     expect(onTabChange).toHaveBeenCalledWith("catalog");
     expect(
@@ -103,4 +106,3 @@ describe("WorkshopHub", () => {
     ).toBeInTheDocument();
   });
 });
-
