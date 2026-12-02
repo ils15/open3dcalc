@@ -7,7 +7,7 @@
  *
  * Cross-cutting constraints enforced here (TEST-MATRIX §1):
  *  - the three shared customer/quote/history keys keep their exact declared
- *    logical and per-platform destinations (1.2)
+ *    IndexedDB/Web and SQLite/Desktop destinations (1.2)
  *  - legal_basis not_personal_data is valid ONLY for pii:false keys (1.3)
  *  - onboarding_flag: pii:false, sync:never, export:never (1.4)
  *  - consent_record: pii:false, sync:never, export:never,
@@ -187,13 +187,13 @@ const PLAINTEXT_PII_DESTINATIONS: Record<string, PlatformDestination[]> = {
     },
     {
       platform: "web",
-      key: "open3dcalc_customers_v1",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/customers",
+      surface: "indexeddb",
     },
     {
       platform: "pwa",
-      key: "open3dcalc_customers_v1",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/customers",
+      surface: "indexeddb",
     },
   ],
   open3dcalc_quotes_v1: [
@@ -204,13 +204,13 @@ const PLAINTEXT_PII_DESTINATIONS: Record<string, PlatformDestination[]> = {
     },
     {
       platform: "web",
-      key: "open3dcalc_quotes_v1",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/quotes",
+      surface: "indexeddb",
     },
     {
       platform: "pwa",
-      key: "open3dcalc_quotes_v1",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/quotes",
+      surface: "indexeddb",
     },
   ],
   open3dcalc_history_v2: [
@@ -221,13 +221,13 @@ const PLAINTEXT_PII_DESTINATIONS: Record<string, PlatformDestination[]> = {
     },
     {
       platform: "web",
-      key: "open3dcalc_history_v2",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/history",
+      surface: "indexeddb",
     },
     {
       platform: "pwa",
-      key: "open3dcalc_history_v2",
-      surface: "localStorage",
+      key: "open3dcalc-web-pii-v1/history",
+      surface: "indexeddb",
     },
   ],
 };
@@ -373,7 +373,7 @@ export function validateManifestEntry(
     approvedPlaintextPiiKey &&
     (typed.pii !== true ||
       typed.persistence !== "plaintext_allowed" ||
-      typed.surface !== "localStorage" ||
+      typed.surface !== "indexeddb" ||
       typed.platforms.length !== PLAINTEXT_PII_PLATFORMS.length ||
       !PLAINTEXT_PII_PLATFORMS.every(
         (platform, index) => typed.platforms[index] === platform,

@@ -1,14 +1,16 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { registerPiiPersistStore } from "@/shared/lib/localPiiPersistence";
+import { isBetaChannel } from "@/shared/config/betaChannel";
 import {
   isElectronRuntime,
   stablePiiPersistStorage,
 } from "@/shared/lib/manifestStorage";
+import { isValidCustomerName } from "@/shared/lib/piiMigrationValidation";
 import type { Customer, CustomerFormData } from "@/shared/types";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const deferDesktopHydration = isElectronRuntime();
+const deferPiiHydration = isElectronRuntime() || !isBetaChannel;
 
 function generateId(): string {
   return `cust_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -40,10 +42,10 @@ export const useCustomerStore = create<CustomerStore>()(
       searchQuery: "",
 
       addCustomer: (data) => {
-        const name = data.name.trim();
-        if (name.length < 2) {
+        if (!isValidCustomerName(data.name)) {
           throw new Error("Name must be at least 2 characters");
         }
+        const name = data.name.trim();
         if (data.email && !EMAIL_REGEX.test(data.email)) {
           throw new Error("Invalid email format");
         }
@@ -151,9 +153,7 @@ export const useCustomerStore = create<CustomerStore>()(
                 if (
                   !e ||
                   typeof e !== "object" ||
-                  !e.name ||
-                  typeof e.name !== "string" ||
-                  e.name.trim().length < 2
+                  !isValidCustomerName(e.name)
                 ) {
                   skipped++;
                   return [];
@@ -205,11 +205,11 @@ export const useCustomerStore = create<CustomerStore>()(
       storage: stablePiiPersistStorage<CustomerStore>(
         "open3dcalc_customers_v1",
       ),
-      skipHydration: deferDesktopHydration,
+      skipHydration: deferPiiHydration,
     },
   ),
 );
 
-if (deferDesktopHydration) {
+if (deferPiiHydration) {
   registerPiiPersistStore("open3dcalc_customers_v1", useCustomerStore.persist);
 }

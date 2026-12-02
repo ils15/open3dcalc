@@ -5,7 +5,7 @@
  * and consumed by `src/overrides/db-bridge.ts`.
  *
  * Beta channel (Web-only): while `VITE_BETA_CHANNEL` is exactly `"true"`,
- * every PII member below (`piiNew`, `erasure`, `withdrawal`,
+ * every PII member below (`piiNew`, `erasure`,
  * `privacy`, and the diagnostic `db.exportDatabase`) refuses fail-closed —
  * first in the preload bridge, then independently in the main process — and
  * the generic `db:*` storage additionally withholds the consent row. `db`
@@ -17,19 +17,15 @@
 // Type-only: derives the legacy-rows contract from the main-process reader, so
 // a change to the report shape is a compile error here, not a silent drift.
 import type { LegacyPiiRowsReport } from "../../../../electron/legacyRows.js";
+import type {
+  LegacyDesktopPreview,
+  LegacyDesktopReport,
+} from "../../../../electron/legacyDesktopMigration.js";
 
 /** S2: explicit v1.14 desktop migration routes (read-only detect + apply). */
 export interface ElectronPiiLegacyApi {
-  detect: () => Promise<{
-    sources: Array<{ type: string; records: number; corrupt: boolean }>;
-    total: number;
-    hasAny: boolean;
-  }>;
-  apply: () => Promise<{
-    imported: number;
-    skipped: number;
-    perType: Record<string, number>;
-  }>;
+  detect: () => Promise<LegacyDesktopPreview>;
+  apply: () => Promise<LegacyDesktopReport>;
 }
 
 /** Database operations available through IPC. */
@@ -41,25 +37,38 @@ export interface ElectronAPI {
   erasure: ElectronErasureApi;
   piiNew: ElectronPiiNewApi;
   piiLegacy: ElectronPiiLegacyApi;
-  withdrawal: ElectronWithdrawalApi;
+  consent: ElectronConsentApi;
 }
 
-/** Receipt-scoped withdrawal purge (Beta12 follow-up). */
+/** Main-owned consent transitions; reconsent persists before PII unlock. */
 declare global {
-  interface ElectronWithdrawalApi {
-    /** Persist a durable receipt-scoped journal and return its one-use nonce. */
-    request: (input: { receiptId: string; scope: string[] }) => Promise<{
-      token: string;
-      expiresAt: string;
-      targets: Array<{ surface: string; id: string }>;
+  interface ElectronConsentApi {
+    status: () => Promise<{ locked: boolean }>;
+    withdraw: (receiptId: string) => Promise<{
+      state: "withdrawn";
+      locked: true;
+      receiptId: string;
+      withdrawnAt: string;
     }>;
-
-    /** Consume the nonce and purge ONLY the linked new-PII rows. */
-    purge: (
-      token: string,
-    ) => Promise<
-      { ok: true; purged: string[] } | { ok: false; reason: string }
-    >;
+    reconsent: (
+      receipt: {
+        receipt_id: string;
+        receipt_version: string;
+        policy_version: string;
+        policy_hash: string;
+        granted_at: string;
+        scope: string[];
+        legal_basis: "consent";
+        purposes: string[];
+        withdrawn_at: null;
+      },
+      digest: string,
+    ) => Promise<{
+      state: "reconsented";
+      locked: false;
+      receiptId: string;
+      grantedAt: string;
+    }>;
   }
 }
 
@@ -118,11 +127,7 @@ declare global {
       stores?: Array<{ store: string; state: string; attempts: number }>;
     }>;
 
-    /**
-     * EXACT new-namespace delete-all. Erases ONLY the three passwordless
-     * new-PII storage rows; legacy rows, domain tables and mixed backups stay
-     * unavailable.
-     */
+    /** Exact Desktop-local delete-all with a renderer-memory acknowledgement barrier. */
     newPii: {
       authorize: () => Promise<{
         token: string;
@@ -133,10 +138,53 @@ declare global {
         token: string,
       ) => Promise<{ targets: Array<{ surface: string; id: string }> }>;
       start: (token: string) => Promise<{
-        request_id: string;
-        completed_at: string;
-        purged: string[];
+        state: "completed";
+        receipt: {
+          request_id: string;
+          completed_at: string;
+          purged: string[];
+        };
       }>;
+      /** Resume the same main-confirmed journal without renderer-held authority. */
+      resume: () => Promise<
+        | {
+            state: "pending";
+            request_id: string;
+            waitingRenderers: number;
+          }
+        | { state: "blocked"; reason: string }
+        | {
+            state: "completed";
+            receipt: {
+              request_id: string;
+              completed_at: string;
+              purged: string[];
+            };
+          }
+      >;
+      /** Acknowledge only after synchronously clearing every PII store in this renderer. */
+      ackRendererCleared: (
+        token: string,
+        requestId: string,
+      ) => Promise<
+        | {
+            state: "erase_pending_renderer_clear";
+            request_id: string;
+            waitingRenderers: number;
+          }
+        | {
+            state: "completed";
+            receipt: {
+              request_id: string;
+              completed_at: string;
+              purged: string[];
+            };
+          }
+      >;
+      /** Main-originated request; handle it by clearing memory, then acking. */
+      onRendererClearRequested: (
+        callback: (request: { requestId: string; token: string }) => void,
+      ) => () => void;
       status: () => Promise<{
         active: boolean;
         available: boolean;

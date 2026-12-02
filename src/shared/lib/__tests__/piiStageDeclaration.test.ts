@@ -17,7 +17,7 @@ import {
   receiptDigest,
   type ConsentReceipt,
 } from "@/shared/lib/consentReceipt";
-import { PII_CONTENT_TABLES } from "../../../../electron/piiDomainTables";
+import { PII_ERASURE_TABLES } from "../../../../electron/piiDomainTables";
 
 const doc = manifestFixture as ManifestDocument;
 const manifest = loadManifest(doc);
@@ -39,21 +39,21 @@ async function receiptUnderPolicy(
   return { receipt: under, digest: await receiptDigest(under) };
 }
 
-describe("SPEC-01 policy 1.9: former staged migration targets are retired", () => {
+describe("SPEC-01 policy 2.0: all Desktop erasure tables are declared", () => {
   it.each(["pii_stage", "legacy_residue"])(
-    "%s is not an active manifest destination",
+    "%s is a declared PII erasure destination",
     (key) => {
-      expect(isKnownKey(manifest, key)).toBe(false);
-      expect(doc.keys.some((entry) => entry.key === key)).toBe(false);
+      expect(isKnownKey(manifest, key)).toBe(true);
+      expect(doc.keys.some((entry) => entry.key === key)).toBe(true);
     },
   );
 
-  it("declares retained PII SQLite tables as readable plaintext", () => {
+  it("declares all six SQLite erasure tables as readable plaintext", () => {
     const entries = doc.keys.filter(
       (entry) => entry.surface === "sqlite_domain_tables" && entry.pii,
     );
     expect(entries.map((entry) => entry.key).sort()).toEqual(
-      [...PII_CONTENT_TABLES].sort(),
+      [...PII_ERASURE_TABLES].sort(),
     );
     expect(
       entries.every((entry) => entry.persistence === "plaintext_allowed"),
@@ -66,11 +66,11 @@ describe("SPEC-01 policy 1.9: former staged migration targets are retired", () =
   it("does not turn retirement into a data migration or cleanup", () => {
     // The policy version changes the active contract only; historical profile
     // bytes are outside this fixture-level test and remain untouched.
-    expect(doc.policy_version).toBe("1.9");
+    expect(doc.policy_version).toBe("2.0");
   });
 });
 
-describe("SPEC-04: policy 1.9 re-consents a policy 1.8 receipt", () => {
+describe("SPEC-04: policy 2.0 re-consents a policy 1.8 receipt", () => {
   it("marks an intact old receipt policy_mismatch, not tampered", async () => {
     const { receipt, digest } = await receiptUnderPolicy(
       "1.8",
@@ -80,7 +80,7 @@ describe("SPEC-04: policy 1.9 re-consents a policy 1.8 receipt", () => {
     expect(evaluation.status).toBe("policy_mismatch");
     expect(evaluation.consentGiven).toBe(false);
     expect(evaluation.receipt?.policy_version).toBe("1.8");
-    expect(evaluation.currentPolicyVersion).toBe("1.9");
+    expect(evaluation.currentPolicyVersion).toBe("2.0");
   });
 
   it("accepts a receipt issued under the current policy", async () => {
@@ -92,7 +92,7 @@ describe("SPEC-04: policy 1.9 re-consents a policy 1.8 receipt", () => {
       receipt,
       digest: await receiptDigest(receipt),
     });
-    expect(receipt.policy_version).toBe("1.9");
+    expect(receipt.policy_version).toBe("2.0");
     expect(evaluation.status).toBe("valid");
     expect(evaluation.consentGiven).toBe(true);
   });

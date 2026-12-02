@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.0",
-  "policy_version": "1.9",
+  "policy_version": "2.0",
   "keys": [
     {
       "key": "open3dcalc_consent_v1",
@@ -99,7 +99,7 @@
     },
     {
       "key": "open3dcalc_customers_v1",
-      "surface": "localStorage",
+      "surface": "indexeddb",
       "platforms": ["electron", "web", "pwa"],
       "platform_destinations": [
         {
@@ -109,13 +109,13 @@
         },
         {
           "platform": "web",
-          "key": "open3dcalc_customers_v1",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/customers",
+          "surface": "indexeddb"
         },
         {
           "platform": "pwa",
-          "key": "open3dcalc_customers_v1",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/customers",
+          "surface": "indexeddb"
         }
       ],
       "class": "user_content",
@@ -128,7 +128,7 @@
         "policy": "user_controlled",
         "max_days": 0
       },
-      "purpose": "PROVISIONAL — Customer directory (name, company, email, phone, address, notes) used to issue quotes. Desktop stores this logical key as open3dcalc_pwless_customers_v1 in SQLite storage; Web/PWA use the listed localStorage key. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
+      "purpose": "PROVISIONAL — Customer directory (name, company, email, phone, address, notes) used to issue quotes. Desktop stores this logical key as open3dcalc_pwless_customers_v1 in SQLite storage; Stable Web/PWA use the customers object store in open3dcalc-web-pii-v1. The exact original localStorage migration bytes are retained in that database's snapshots object store. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
       "legal_basis": "contract_performance",
       "owner": "hermes",
       "version": "1.0"
@@ -154,7 +154,7 @@
     },
     {
       "key": "open3dcalc_quotes_v1",
-      "surface": "localStorage",
+      "surface": "indexeddb",
       "platforms": ["electron", "web", "pwa"],
       "platform_destinations": [
         {
@@ -164,13 +164,13 @@
         },
         {
           "platform": "web",
-          "key": "open3dcalc_quotes_v1",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/quotes",
+          "surface": "indexeddb"
         },
         {
           "platform": "pwa",
-          "key": "open3dcalc_quotes_v1",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/quotes",
+          "surface": "indexeddb"
         }
       ],
       "class": "user_content",
@@ -183,7 +183,7 @@
         "policy": "user_controlled",
         "max_days": 0
       },
-      "purpose": "PROVISIONAL — Quotes including customerSnapshot blobs (name, company, email, phone). Desktop stores this logical key as open3dcalc_pwless_quotes_v1 in SQLite storage; Web/PWA use the listed localStorage key. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
+      "purpose": "PROVISIONAL — Quotes including customerSnapshot blobs (name, company, email, phone). Desktop stores this logical key as open3dcalc_pwless_quotes_v1 in SQLite storage; Stable Web/PWA use the quotes object store in open3dcalc-web-pii-v1. The exact original localStorage migration bytes are retained in that database's snapshots object store. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
       "legal_basis": "contract_performance",
       "owner": "hermes",
       "version": "1.0"
@@ -246,8 +246,46 @@
       "version": "1.0"
     },
     {
+      "key": "pii_stage",
+      "surface": "sqlite_domain_tables",
+      "platforms": ["electron"],
+      "class": "user_content",
+      "pii": true,
+      "persistence": "plaintext_allowed",
+      "sync": "never",
+      "export": "never",
+      "erasure": "erase_on_delete_all",
+      "retention": {
+        "policy": "user_controlled",
+        "max_days": 0
+      },
+      "purpose": "Retired SQLite staging table included as a PII-bearing Desktop erasure target for historical profile residue. The current profile contents are not assumed or inspected by the manifest.",
+      "legal_basis": "consent",
+      "owner": "demeter",
+      "version": "1.0"
+    },
+    {
+      "key": "legacy_residue",
+      "surface": "sqlite_domain_tables",
+      "platforms": ["electron"],
+      "class": "user_content",
+      "pii": true,
+      "persistence": "plaintext_allowed",
+      "sync": "never",
+      "export": "never",
+      "erasure": "erase_on_delete_all",
+      "retention": {
+        "policy": "user_controlled",
+        "max_days": 0
+      },
+      "purpose": "Retired SQLite table included as a PII-bearing Desktop erasure target for opaque historical residues. The current profile contents are not assumed or inspected by the manifest.",
+      "legal_basis": "consent",
+      "owner": "demeter",
+      "version": "1.0"
+    },
+    {
       "key": "open3dcalc_history_v2",
-      "surface": "localStorage",
+      "surface": "indexeddb",
       "platforms": ["electron", "web", "pwa"],
       "platform_destinations": [
         {
@@ -257,13 +295,13 @@
         },
         {
           "platform": "web",
-          "key": "open3dcalc_history_v2",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/history",
+          "surface": "indexeddb"
         },
         {
           "platform": "pwa",
-          "key": "open3dcalc_history_v2",
-          "surface": "localStorage"
+          "key": "open3dcalc-web-pii-v1/history",
+          "surface": "indexeddb"
         }
       ],
       "class": "user_content",
@@ -276,7 +314,7 @@
         "policy": "user_controlled",
         "max_days": 0
       },
-      "purpose": "PROVISIONAL — Calculation history entries; PII-derived because entries can reference product/customer names. Desktop stores this logical key as open3dcalc_pwless_history_v1 in SQLite storage; Web/PWA use the listed localStorage key. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
+      "purpose": "PROVISIONAL — Calculation history entries; PII-derived because entries can reference product/customer names. Desktop stores this logical key as open3dcalc_pwless_history_v1 in SQLite storage; Stable Web/PWA use the history object store in open3dcalc-web-pii-v1. The exact original localStorage migration bytes are retained in that database's snapshots object store. Legal basis contract_performance is a policy declaration only and requires qualified legal review; it is not an engineering or legal determination.",
       "legal_basis": "contract_performance",
       "owner": "hermes",
       "version": "1.0"
@@ -561,7 +599,7 @@
         "policy": "fixed",
         "max_days": 14
       },
-      "purpose": "Operator-requested, unredacted diagnostic SQLite backups written to a user-chosen path behind the diagnostic gate. Backups may contain readable personal data and are not encrypted; retention is 14 days with a metadata sidecar.",
+      "purpose": "Operator-requested, unredacted diagnostic SQLite backups written to a user-chosen path behind the diagnostic gate. Backups may contain readable personal data and are not encrypted; retention is 14 days with a metadata sidecar. These user-selected paths are explicitly excluded from Desktop delete-all and are never cleaned by that operation.",
       "legal_basis": "consent",
       "owner": "hermes",
       "version": "1.0"

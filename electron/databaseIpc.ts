@@ -8,6 +8,12 @@ import {
 } from "./storageRows.js";
 import { resolveKeyPolicy } from "./manifestPolicy.js";
 import { isNewPiiNamespaceKey } from "../src/shared/lib/localData/newPiiNamespace.js";
+import { newPiiErasureLocksPii } from "./newPiiErasure.js";
+import {
+  consentWithdrawalLocksPii,
+  persistConsentWithdrawalLock,
+  withdrawnReceiptToLock,
+} from "./consentWithdrawalGate.js";
 
 /**
  * Exact non-PII storage rows still used by the desktop preferences/catalog
@@ -124,7 +130,11 @@ export function registerDatabaseStorageHandlers(
   ipcMain: Pick<IpcMain, "handle">,
   database: DatabaseHandle,
   assertTrustedSender: TrustedSenderAssertion,
-  options?: { excludedKeys: readonly string[] },
+  options?: {
+    excludedKeys?: readonly string[];
+    piiWriteLockDir?: string;
+    consentWithdrawalProfile?: string;
+  },
 ): void {
   const excludedKeys = new Set(options?.excludedKeys ?? []);
   const allowedKeys: Set<string> = new Set(
@@ -164,6 +174,42 @@ export function registerDatabaseStorageHandlers(
         // consent record shape is accepted.
         if (key === CONSENT_STORAGE_KEY && !isValidConsentRecordValue(value)) {
           throw new DatabaseIpcDeniedError();
+        }
+        if (
+          key === CONSENT_STORAGE_KEY &&
+          options?.piiWriteLockDir !== undefined &&
+          newPiiErasureLocksPii(
+            options.piiWriteLockDir,
+            options.consentWithdrawalProfile,
+          )
+        ) {
+          throw new DatabaseIpcDeniedError();
+        }
+        if (
+          key === CONSENT_STORAGE_KEY &&
+          options?.piiWriteLockDir !== undefined &&
+          options.consentWithdrawalProfile !== undefined
+        ) {
+          const withdrawal = withdrawnReceiptToLock(value);
+          if (withdrawal) {
+            // Withdrawal is metadata-only: persist its main-process lock before
+            // writing the renderer's receipt update or acknowledging the call.
+            persistConsentWithdrawalLock(
+              options.piiWriteLockDir,
+              options.consentWithdrawalProfile,
+              withdrawal.receiptId,
+              withdrawal.withdrawnAt,
+            );
+          } else if (
+            consentWithdrawalLocksPii(
+              database.$client,
+              options.piiWriteLockDir,
+              options.consentWithdrawalProfile,
+            )
+          ) {
+            // Generic renderer persistence can never release a withdrawal lock.
+            throw new DatabaseIpcDeniedError();
+          }
         }
         writeStoredRow(database.$client, key, value);
       } catch (error) {

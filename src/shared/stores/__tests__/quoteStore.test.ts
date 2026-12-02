@@ -55,6 +55,16 @@ describe("useQuoteStore (integration)", () => {
     expect(quotes[0].updatedAt).toBe(quotes[0].createdAt);
   });
 
+  it("does not mutate state when incrementing nextNumber would exceed the persistable limit", () => {
+    useQuoteStore.setState({ nextNumber: Number.MAX_SAFE_INTEGER - 1 });
+    const before = useQuoteStore.getState();
+
+    expect(() => before.addQuote(validFormData())).toThrow(
+      "Quote number limit reached",
+    );
+    expect(useQuoteStore.getState()).toBe(before);
+  });
+
   it("addQuote() auto-increments the number each quote", () => {
     useQuoteStore.getState().addQuote(validFormData({ title: "First" }));
     useQuoteStore.getState().addQuote(validFormData({ title: "Second" }));

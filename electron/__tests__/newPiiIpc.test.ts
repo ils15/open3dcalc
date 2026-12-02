@@ -14,6 +14,80 @@ import { registerDatabaseStorageHandlers } from "../databaseIpc.js";
 import { requestNewPiiErasure } from "../newPiiErasure.js";
 import type { MinimalStorageDb } from "../storageRows.js";
 
+const syntheticDesktopPolicy = vi.hoisted(() => ({
+  available: true,
+  blockerCodes: [] as string[],
+  targets: [
+    { surface: "sqlite_domain_tables", id: "customers" },
+    { surface: "sqlite_domain_tables", id: "quotes" },
+    { surface: "sqlite_domain_tables", id: "quote_items" },
+    { surface: "sqlite_domain_tables", id: "history_entries" },
+    { surface: "sqlite_domain_tables", id: "pii_stage" },
+    { surface: "sqlite_domain_tables", id: "legacy_residue" },
+    {
+      surface: "sqlite_storage_table",
+      id: "open3dcalc_pwless_customers_v1",
+    },
+    { surface: "sqlite_storage_table", id: "open3dcalc_pwless_quotes_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_pwless_history_v1" },
+    { surface: "localStorage", id: "open3dcalc_customers_v1" },
+    { surface: "localStorage", id: "open3dcalc_quotes_v1" },
+    { surface: "localStorage", id: "open3dcalc_history_v2" },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/new-pii-erasure-snapshot.json",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/new-pii-erasure-snapshot.json.tmp-<pid>",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/erasure/erasure-snapshots/snapshot-<uuid>.bin",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/erasure/erasure-snapshots/snapshot-<uuid>.meta.json",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/.open3dcalc-import-<timestamp>.tmp",
+    },
+  ],
+  approvedProtocolTargets: [
+    { surface: "sqlite_storage_table", id: "open3dcalc_customers_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_quotes_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_history_v2" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_migration_done_v2" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_consent_v1" },
+  ],
+  approvedExclusions: [
+    {
+      manifestKey: "appdata_diagnostic_backup",
+      surface: "appdata_files",
+      reason: "user_selected_external_path",
+    },
+  ],
+}));
+
+vi.mock("../erasurePolicy.js", () => ({
+  ELECTRON_LOCALSTORAGE_PII_KEYS: [
+    "open3dcalc_customers_v1",
+    "open3dcalc_quotes_v1",
+    "open3dcalc_history_v2",
+  ],
+  getDesktopErasurePolicy: () => syntheticDesktopPolicy,
+  validateDesktopPiiTargetPlan: (candidate: unknown, expected: unknown) => {
+    if (!Array.isArray(candidate) || !Array.isArray(expected)) return false;
+    const key = (target: unknown) => JSON.stringify(target);
+    return (
+      candidate.length === expected.length &&
+      [...candidate].map(key).sort().join("\n") ===
+        [...expected].map(key).sort().join("\n")
+    );
+  },
+}));
+
 type Handler = (...args: unknown[]) => unknown;
 
 const ENVELOPE = JSON.stringify({
@@ -235,7 +309,7 @@ describe("exact Desktop plaintext PII route", () => {
   });
 
   it("keeps the durable exact-key erasure lock ahead of reads and writes", async () => {
-    requestNewPiiErasure(profileDir, "synthetic-profile");
+    requestNewPiiErasure(profileDir, "d".repeat(64));
     const { db, rows, sql } = makeDatabase();
     const handlers = registerRoute(db, profileDir);
     expect(handlers.get(NEW_PII_CHANNELS.capability)!(TRUSTED_EVENT)).toEqual({

@@ -1,6 +1,6 @@
 /**
- * Durable, PII-free journal contract for the EXACT new-namespace delete-all
- * (Beta12 follow-up) — the pure half of `electron/newPiiErasure.ts`.
+ * Durable, PII-free journal contract for the exact Desktop PII delete-all —
+ * the pure half of `electron/newPiiErasure.ts`.
  *
  * ## Why a second journal and not the consent-withdrawal one
  *
@@ -18,22 +18,66 @@
  *
  * ## Fail-closed
  *
- * The plan is the EXACT three new-namespace rows — no prefixes, no wildcards,
- * no legacy key, no domain table. `isExactNewPiiErasurePlan` refuses anything
- * else, and `verifyNewPiiErasureClaim` refuses an expired request, a replayed
- * nonce, or a claim whose operation/profile/targets differ from the journal's.
+ * The plan is the exact approved Desktop matrix. It deliberately excludes
+ * browser stores, user-selected exports/backups, and arbitrary appdata.
  * There is no "close enough" path.
  */
 
 import { NEW_PII_STORAGE_KEYS, isNewPiiStorageKey } from "./newPiiNamespace.js";
 
 /** The only operation this journal authorises. */
-export const NEW_PII_ERASURE_OPERATION = "delete_all_new_pii" as const;
+export const NEW_PII_ERASURE_OPERATION = "delete_all_desktop_pii" as const;
+/** Bump only when the durable journal contract changes incompatibly. */
+export const NEW_PII_ERASURE_JOURNAL_VERSION = 1 as const;
 
-export type NewPiiErasureState = "pending" | "incomplete" | "completed";
+export type NewPiiErasureState =
+  | "pending"
+  | "incomplete"
+  | "erase_pending_renderer_clear"
+  | "erase_finalizing"
+  | "completed";
 
 /** The exact storage surface the new-namespace rows live on. */
 export const NEW_PII_ERASURE_SURFACE = "sqlite_storage_table" as const;
+export const NEW_PII_ERASURE_TABLE_SURFACE = "sqlite_domain_table" as const;
+export const NEW_PII_ERASURE_FILE_SURFACE = "app_owned_file_pattern" as const;
+
+/** Exact legacy storage keys that may still contain Desktop PII. */
+export const DESKTOP_LEGACY_PII_STORAGE_KEYS = [
+  "open3dcalc_customers_v1",
+  "open3dcalc_quotes_v1",
+  "open3dcalc_history_v2",
+  // The migration bridge retained a raw serialized pre-migration history here.
+  "open3dcalc_migration_done_v2",
+] as const;
+
+/** The consent receipt is included and removed only after the other targets. */
+export const DESKTOP_CONSENT_STORAGE_KEY = "open3dcalc_consent_v1" as const;
+
+/** Exact active and historical Desktop SQLite PII tables. */
+export const DESKTOP_PII_TABLES = [
+  "customers",
+  "quotes",
+  "quote_items",
+  "history_entries",
+  "pii_stage",
+  "legacy_residue",
+] as const;
+
+/** Approved direct-file grammars; no other userData paths are in scope. */
+export const DESKTOP_PII_FILE_TARGET_IDS = [
+  "userData/new-pii-erasure-snapshot.json",
+  "userData/new-pii-erasure-snapshot.json.tmp-<pid>",
+  "userData/erasure/erasure-snapshots/snapshot-<uuid>.bin",
+  "userData/erasure/erasure-snapshots/snapshot-<uuid>.meta.json",
+  "userData/.open3dcalc-import-<timestamp>.tmp",
+] as const;
+
+const DESKTOP_ERASURE_STORAGE_KEYS = [
+  ...NEW_PII_STORAGE_KEYS,
+  ...DESKTOP_LEGACY_PII_STORAGE_KEYS,
+  DESKTOP_CONSENT_STORAGE_KEY,
+] as const;
 
 /** One exact target the delete-all may touch. No prefixes, no wildcards. */
 export interface NewPiiErasureTarget {
@@ -46,10 +90,20 @@ export interface NewPiiErasureTarget {
  * one storage surface the route writes to.
  */
 export function newPiiErasureTargets(): NewPiiErasureTarget[] {
-  return NEW_PII_STORAGE_KEYS.map((id) => ({
-    surface: NEW_PII_ERASURE_SURFACE,
-    id,
-  }));
+  return [
+    ...DESKTOP_ERASURE_STORAGE_KEYS.map((id) => ({
+      surface: NEW_PII_ERASURE_SURFACE,
+      id,
+    })),
+    ...DESKTOP_PII_TABLES.map((id) => ({
+      surface: NEW_PII_ERASURE_TABLE_SURFACE,
+      id,
+    })),
+    ...DESKTOP_PII_FILE_TARGET_IDS.map((id) => ({
+      surface: NEW_PII_ERASURE_FILE_SURFACE,
+      id,
+    })),
+  ];
 }
 
 /**
@@ -76,24 +130,31 @@ export function isExactNewPiiErasurePlan(
   targets: readonly NewPiiErasureTarget[],
 ): boolean {
   if (!Array.isArray(targets)) return false;
-  if (targets.length !== NEW_PII_STORAGE_KEYS.length) return false;
+  const expected = newPiiErasureTargets();
+  if (targets.length !== expected.length) return false;
   const keys = new Set<string>();
   for (const target of targets) {
-    const key = newPiiErasureKeyForTarget(target);
-    if (key === null) return false;
+    if (!isTarget(target)) return false;
+    const key = targetKey(target);
+    if (!expected.some((item) => targetKey(item) === key)) return false;
     if (keys.has(key)) return false;
     keys.add(key);
   }
-  return NEW_PII_STORAGE_KEYS.every((key) => keys.has(key));
+  return expected.every((target) => keys.has(targetKey(target)));
 }
 
 export interface NewPiiErasureJournal {
+  version: typeof NEW_PII_ERASURE_JOURNAL_VERSION;
   request_id: string;
   operation: typeof NEW_PII_ERASURE_OPERATION;
   /** Opaque profile identifier — never a name, email or device identifier. */
   profile: string;
   /** Exact, sorted, de-duplicated targets. */
   targets: NewPiiErasureTarget[];
+  /** SHA-256 binding of the exact scope, including target-pattern identifiers. */
+  scope_hash: string;
+  /** Main-process confirmation timestamp; renderer confirmation is not authority. */
+  confirmed_at: string;
   issued_at: string;
   expires_at: string;
   /** One-use nonce, presented by a trusted verification. */
@@ -111,6 +172,7 @@ export interface NewPiiErasureClaim {
   operation: typeof NEW_PII_ERASURE_OPERATION;
   profile: string;
   targets: NewPiiErasureTarget[];
+  scope_hash: string;
 }
 
 export type NewPiiErasureClaimRejection =
@@ -122,13 +184,18 @@ export type NewPiiErasureClaimResult =
 const STATES: readonly NewPiiErasureState[] = [
   "pending",
   "incomplete",
+  "erase_pending_renderer_clear",
+  "erase_finalizing",
   "completed",
 ];
 const ALLOWED_KEYS = new Set([
+  "version",
   "request_id",
   "operation",
   "profile",
   "targets",
+  "scope_hash",
+  "confirmed_at",
   "issued_at",
   "expires_at",
   "nonce",
@@ -150,6 +217,10 @@ function isIsoTimestamp(value: unknown): value is string {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.length > 0;
+}
+
+function isProfileBinding(value: unknown): value is string {
+  return typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
 }
 
 function isTarget(value: unknown): value is NewPiiErasureTarget {
@@ -191,6 +262,8 @@ export interface CreateNewPiiErasureJournalInput {
   requestId: string;
   profile: string;
   targets: readonly NewPiiErasureTarget[];
+  scopeHash: string;
+  confirmedAt: string;
   nonce: string;
   issuedAt: string;
   expiresAt: string;
@@ -198,7 +271,7 @@ export interface CreateNewPiiErasureJournalInput {
 
 /**
  * Build a pending journal. Throws on an invalid input or a plan that is not the
- * exact three-key set: a malformed request must never become a durable record.
+ * exact Desktop matrix: a malformed request must never become a durable record.
  */
 export function createNewPiiErasureJournal(
   input: CreateNewPiiErasureJournalInput,
@@ -206,14 +279,17 @@ export function createNewPiiErasureJournal(
   if (!isNonEmptyString(input.requestId)) {
     throw new Error("new-PII erasure requestId must be a non-empty string");
   }
-  if (!isNonEmptyString(input.profile)) {
-    throw new Error("new-PII erasure profile must be a non-empty string");
+  if (!isProfileBinding(input.profile)) {
+    throw new Error("new-PII erasure profile must be a SHA-256 binding");
   }
   if (!isNonEmptyString(input.nonce)) {
     throw new Error("new-PII erasure nonce must be a non-empty string");
   }
   if (!Array.isArray(input.targets) || !input.targets.every(isTarget)) {
     throw new Error("new-PII erasure targets must be a non-empty target list");
+  }
+  if (!/^[a-f0-9]{64}$/.test(input.scopeHash)) {
+    throw new Error("Desktop erasure scopeHash must be a SHA-256 hex digest");
   }
   if (!isExactNewPiiErasurePlan(input.targets)) {
     throw new Error(
@@ -231,6 +307,7 @@ export function createNewPiiErasureJournal(
   if (
     !isIsoTimestamp(input.issuedAt) ||
     !isIsoTimestamp(input.expiresAt) ||
+    !isIsoTimestamp(input.confirmedAt) ||
     Date.parse(input.expiresAt) <= Date.parse(input.issuedAt)
   ) {
     throw new Error(
@@ -238,10 +315,13 @@ export function createNewPiiErasureJournal(
     );
   }
   return {
+    version: NEW_PII_ERASURE_JOURNAL_VERSION,
     request_id: input.requestId,
     operation: NEW_PII_ERASURE_OPERATION,
     profile: input.profile,
     targets: normalized,
+    scope_hash: input.scopeHash,
+    confirmed_at: input.confirmedAt,
     issued_at: input.issuedAt,
     expires_at: input.expiresAt,
     nonce: input.nonce,
@@ -257,11 +337,22 @@ export function isValidNewPiiErasureJournal(
   value: unknown,
 ): value is NewPiiErasureJournal {
   if (!isRecord(value)) return false;
-  if (!Object.keys(value).every((key) => ALLOWED_KEYS.has(key))) return false;
+  if (
+    Object.keys(value).length !== ALLOWED_KEYS.size ||
+    !Object.keys(value).every((key) => ALLOWED_KEYS.has(key))
+  )
+    return false;
+  if (value.version !== NEW_PII_ERASURE_JOURNAL_VERSION) return false;
   if (!isNonEmptyString(value.request_id)) return false;
   if (value.operation !== NEW_PII_ERASURE_OPERATION) return false;
-  if (!isNonEmptyString(value.profile)) return false;
+  if (!isProfileBinding(value.profile)) return false;
   if (!isNonEmptyString(value.nonce)) return false;
+  if (
+    typeof value.scope_hash !== "string" ||
+    !/^[a-f0-9]{64}$/.test(value.scope_hash)
+  )
+    return false;
+  if (!isIsoTimestamp(value.confirmed_at)) return false;
   if (value.claimed_nonce !== null && !isNonEmptyString(value.claimed_nonce)) {
     return false;
   }
@@ -313,6 +404,7 @@ export function verifyNewPiiErasureClaim(
     claim.operation !== journal.operation ||
     claim.profile !== journal.profile ||
     claim.nonce !== journal.nonce ||
+    claim.scope_hash !== journal.scope_hash ||
     !targetsMatch(claim.targets, journal.targets)
   ) {
     return { ok: false, reason: "binding_mismatch" };
@@ -326,7 +418,11 @@ export function verifyNewPiiErasureClaim(
  */
 export function applyNewPiiErasureOutcome(
   journal: NewPiiErasureJournal,
-  outcome: "incomplete" | "completed",
+  outcome:
+    | "incomplete"
+    | "erase_pending_renderer_clear"
+    | "erase_finalizing"
+    | "completed",
   completedAt?: string,
 ): NewPiiErasureJournal {
   if (journal.state === "completed") return journal;

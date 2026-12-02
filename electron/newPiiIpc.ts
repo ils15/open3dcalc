@@ -17,8 +17,8 @@ import {
   writeStoredRow,
   type MinimalStorageDb,
 } from "./storageRows.js";
-import { withdrawalLocksPii } from "./withdrawalJournal.js";
 import { newPiiErasureLocksPii } from "./newPiiErasure.js";
+import { consentWithdrawalLocksPii } from "./consentWithdrawalGate.js";
 import {
   betaElectronPiiRefusal,
   isBetaElectronRuntime,
@@ -56,9 +56,17 @@ interface DatabaseHandle {
 type TrustedSenderAssertion = (event: IpcMainInvokeEvent) => void;
 
 /** Treat unreadable journals as active locks so an interrupted erasure cannot be bypassed. */
-function withdrawalLocked(dir: string): boolean {
+function piiDeletionLocked(
+  dir: string,
+  database: DatabaseHandle,
+  profile: string | undefined,
+): boolean {
   try {
-    return withdrawalLocksPii(dir) || newPiiErasureLocksPii(dir);
+    return (
+      newPiiErasureLocksPii(dir, profile) ||
+      (profile !== undefined &&
+        consentWithdrawalLocksPii(database.$client, dir, profile))
+    );
   } catch {
     return true;
   }
@@ -91,13 +99,14 @@ export function registerPasswordlessPiiHandlers(
   database: DatabaseHandle,
   assertTrustedSender: TrustedSenderAssertion,
   withdrawalDir: string,
+  profile?: string,
 ): void {
   ipcMain.handle(NEW_PII_CHANNELS.capability, (event): NewPiiCapability => {
     if (isBetaElectronRuntime()) {
       throw betaElectronPiiRefusal(NEW_PII_CHANNELS.capability);
     }
     assertTrustedSender(event);
-    if (withdrawalLocked(withdrawalDir)) {
+    if (piiDeletionLocked(withdrawalDir, database, profile)) {
       return { available: false, reason: WITHDRAWAL_PENDING_REASON };
     }
     return { available: true, backend: "plaintext" };
@@ -110,7 +119,7 @@ export function registerPasswordlessPiiHandlers(
         throw betaElectronPiiRefusal(NEW_PII_CHANNELS.load);
       }
       assertTrustedSender(event);
-      if (withdrawalLocked(withdrawalDir)) {
+      if (piiDeletionLocked(withdrawalDir, database, profile)) {
         throw new NewPiiRouteRefusedError(WITHDRAWAL_PENDING_REASON);
       }
       // Exact-key authorization must precede every SQL operation.
@@ -139,7 +148,7 @@ export function registerPasswordlessPiiHandlers(
         throw betaElectronPiiRefusal(NEW_PII_CHANNELS.save);
       }
       assertTrustedSender(event);
-      if (withdrawalLocked(withdrawalDir)) {
+      if (piiDeletionLocked(withdrawalDir, database, profile)) {
         throw new NewPiiRouteRefusedError(WITHDRAWAL_PENDING_REASON);
       }
       try {

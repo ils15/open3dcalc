@@ -1,26 +1,9 @@
 /**
- * Production caller for receipt-scoped withdrawal purge (Beta12 follow-up).
- *
- * ## What it does
- *
- * When a durable, receipt-scoped withdrawal journal exists, this purges ONLY
- * the new-namespace rows linked to that receipt's scope, then records the
- * verified completion through `completeWithdrawal`. The PII write lock releases
- * only after the trusted-process rescan proves the scoped rows are gone; an
- * incomplete purge is recorded `incomplete`, the lock stays engaged and a retry
- * is idempotent. It never reports a success it cannot prove.
- *
- * ## Fail-closed
- *
- * The journal's targets are validated against the exact new-PII allowlist. A
- * legacy key, a domain table or a mixed target refuses BEFORE the purge and
- * keeps the lock — this caller never deletes anything the new namespace does
- * not own.
+ * Legacy pure receipt-scoped purge helpers. No Electron IPC route exposes this
+ * module: consent withdrawal is non-destructive and uses `consentIpc.ts`.
  */
 
 import type { WithdrawalClaim } from "../src/shared/lib/consent/withdrawal.js";
-import { randomUUID } from "node:crypto";
-import type { IpcMain, IpcMainInvokeEvent } from "electron";
 import {
   NEW_PII_ERASURE_SURFACE,
   newPiiErasureKeyForTarget,
@@ -38,12 +21,7 @@ import {
   completeWithdrawal,
   loadWithdrawalJournal,
   markWithdrawalIncomplete,
-  requestWithdrawal,
 } from "./withdrawalJournal.js";
-import {
-  betaElectronPiiRefusal,
-  isBetaElectronRuntime,
-} from "./betaRuntime.js";
 
 export type WithdrawalPurgeResult =
   { ok: true; purged: string[] } | { ok: false; reason: string };
@@ -137,127 +115,4 @@ export function runWithdrawalPurge(
 
   completeWithdrawal(dir, current.request_id);
   return { ok: true, purged: keys };
-}
-
-/* ------------------------------------------------------------------ */
-/*  IPC registration (main process)                                    */
-/* ------------------------------------------------------------------ */
-
-/** The exact channels the receipt-scoped withdrawal purge owns. */
-export const WITHDRAWAL_PURGE_CHANNELS = {
-  request: "withdrawal:request",
-  purge: "withdrawal:purge",
-} as const;
-
-/** The default lifetime of an issued withdrawal nonce. */
-export const WITHDRAWAL_TTL_MS = 10 * 60 * 1000;
-
-export interface WithdrawalRequestInput {
-  profile?: unknown;
-  receiptId?: unknown;
-  scope?: unknown;
-}
-
-interface DatabaseHandle {
-  $client: MinimalStorageDb;
-}
-
-type TrustedSenderAssertion = (event: IpcMainInvokeEvent) => void;
-
-function isStringArray(value: unknown): value is string[] {
-  return (
-    Array.isArray(value) && value.every((item) => typeof item === "string")
-  );
-}
-
-/**
- * Register the production withdrawal-purge route.
- *
- * `request` persists a durable, receipt-scoped journal with ONLY the new-PII
- * targets the receipt scope authorises and returns a one-use nonce. `purge`
- * consumes that nonce, purges exactly those rows and records the verified
- * completion through `completeWithdrawal`. A pending/incomplete journal is
- * returned as-is, so a retry never rewrites the request; a COMPLETED journal is
- * terminal and is replaced by a fresh journal for a new receipt/scope.
- */
-export function registerWithdrawalPurgeHandlers(
-  ipcMain: Pick<IpcMain, "handle">,
-  database: DatabaseHandle,
-  assertTrustedSender: TrustedSenderAssertion,
-  dir: string,
-  profile: string,
-): void {
-  ipcMain.handle(
-    WITHDRAWAL_PURGE_CHANNELS.request,
-    (event, input: WithdrawalRequestInput = {}) => {
-      // Beta is Web-only: refuse before the sender check, the journal read and
-      // any nonce minting. Per call, never cached.
-      if (isBetaElectronRuntime()) {
-        throw betaElectronPiiRefusal(WITHDRAWAL_PURGE_CHANNELS.request);
-      }
-      assertTrustedSender(event);
-      const existing = loadWithdrawalJournal(dir);
-      // A live request (pending/incomplete) is returned verbatim so a retry
-      // never rewrites the durable record. A COMPLETED journal is terminal: it
-      // must NOT be reused for a new receipt/scope, or its `purge` would report
-      // a false `{ ok: true, purged: [] }` while the new rows remain. Fall
-      // through and persist a fresh journal for the new request.
-      if (existing && existing.state !== "completed") {
-        return {
-          token: existing.nonce,
-          expiresAt: existing.expires_at,
-          targets: existing.targets,
-        };
-      }
-      if (typeof input.receiptId !== "string" || input.receiptId.length === 0) {
-        throw new Error("withdrawal receiptId must be a non-empty string");
-      }
-      if (!isStringArray(input.scope)) {
-        throw new Error("withdrawal scope must be a string array");
-      }
-      const targets = newPiiWithdrawalTargets(input.scope);
-      if (targets.length === 0) {
-        throw new Error("withdrawal scope has no new-PII targets");
-      }
-      const now = new Date();
-      const journal = requestWithdrawal(dir, {
-        requestId: randomUUID(),
-        profile,
-        targets,
-        receiptId: input.receiptId,
-        nonce: randomUUID(),
-        issuedAt: now.toISOString(),
-        expiresAt: new Date(now.getTime() + WITHDRAWAL_TTL_MS).toISOString(),
-      });
-      return {
-        token: journal.nonce,
-        expiresAt: journal.expires_at,
-        targets: journal.targets,
-      };
-    },
-  );
-
-  ipcMain.handle(WITHDRAWAL_PURGE_CHANNELS.purge, (event, token: unknown) => {
-    if (isBetaElectronRuntime()) {
-      throw betaElectronPiiRefusal(WITHDRAWAL_PURGE_CHANNELS.purge);
-    }
-    assertTrustedSender(event);
-    const journal = loadWithdrawalJournal(dir);
-    if (!journal) throw new Error("no withdrawal request");
-    if (typeof token !== "string" || token.length === 0) {
-      throw new Error("withdrawal token must be a non-empty string");
-    }
-    const claim: WithdrawalClaim = {
-      nonce: token,
-      operation: "withdraw_consent",
-      profile: journal.profile,
-      targets: journal.targets,
-    };
-    return runWithdrawalPurge({
-      dir,
-      db: database.$client,
-      claim,
-      now: new Date(),
-    });
-  });
 }

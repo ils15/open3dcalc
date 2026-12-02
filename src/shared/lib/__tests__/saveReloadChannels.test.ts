@@ -164,65 +164,42 @@ describe("saveReloadChannels", () => {
     });
   }
 
-  it.each([
-    ["Stable Web", "Mozilla/5.0 (compatible; web)"],
-    ["Desktop renderer", "Mozilla/5.0 Electron/43.0"],
-  ])(
-    "saves and reloads a Stable customer on %s",
-    async (_channel, userAgent) => {
-      setUserAgent(userAgent);
-      const { resetManifestForTests } =
-        await import("@/shared/lib/manifestGate");
-      resetManifestForTests(undefined);
-      const { guardedStorage } = await import("@/shared/lib/manifestStorage");
-
-      guardedStorage.setItem(CUSTOMER_KEY, SYNTHETIC_CUSTOMER);
-      expect(window.localStorage.getItem(CUSTOMER_KEY)).toBe(
-        SYNTHETIC_CUSTOMER,
-      );
-
-      vi.resetModules();
-      const { resetManifestForTests: resetAfterReload } =
-        await import("@/shared/lib/manifestGate");
-      resetAfterReload(undefined);
-      const { guardedStorage: reloadedStorage } =
-        await import("@/shared/lib/manifestStorage");
-      expect(reloadedStorage.getItem(CUSTOMER_KEY)).toBe(SYNTHETIC_CUSTOMER);
-    },
-  );
-
-  it("hydrates a Stable Web customer before a later store action writes", async () => {
-    setUserAgent("Mozilla/5.0 (compatible; web)");
-    window.localStorage.setItem(CUSTOMER_KEY, SYNTHETIC_CUSTOMER);
+  it("saves and reloads a Desktop customer through the guarded storage path", async () => {
+    setUserAgent("Mozilla/5.0 Electron/43.0");
     const { resetManifestForTests } = await import("@/shared/lib/manifestGate");
     resetManifestForTests(undefined);
+    const { guardedStorage } = await import("@/shared/lib/manifestStorage");
 
-    const { useCustomerStore } = await import("@/shared/stores/customerStore");
-    expect(useCustomerStore.getState().getAllCustomers()).toHaveLength(1);
-    useCustomerStore.getState().addCustomer({
-      name: "Another Example",
-      company: "",
-      email: "another@example.invalid",
-      phone: "",
-      address: "",
-      notes: "",
-    });
-
-    const persisted = JSON.parse(
-      window.localStorage.getItem(CUSTOMER_KEY) ?? "null",
-    ) as { state: { customers: unknown[] } };
-    expect(persisted.state.customers).toHaveLength(2);
+    guardedStorage.setItem(CUSTOMER_KEY, SYNTHETIC_CUSTOMER);
+    expect(window.localStorage.getItem(CUSTOMER_KEY)).toBe(SYNTHETIC_CUSTOMER);
 
     vi.resetModules();
-    const { resetManifestForTests: resetReloaded } =
+    const { resetManifestForTests: resetAfterReload } =
       await import("@/shared/lib/manifestGate");
-    resetReloaded(undefined);
-    const { useCustomerStore: reloadedStore } =
-      await import("@/shared/stores/customerStore");
-    expect(reloadedStore.getState().getAllCustomers()).toHaveLength(2);
+    resetAfterReload(undefined);
+    const { guardedStorage: reloadedStorage } =
+      await import("@/shared/lib/manifestStorage");
+    expect(reloadedStorage.getItem(CUSTOMER_KEY)).toBe(SYNTHETIC_CUSTOMER);
   });
 
-  it("preserves v1.14 Stable customer, quote, and history data across write and reload", async () => {
+  it("uses IndexedDB for Stable Web PII without replacing its localStorage source", async () => {
+    setUserAgent("Mozilla/5.0 (compatible; web)");
+    window.localStorage.setItem(CUSTOMER_KEY, SYNTHETIC_CUSTOMER);
+    const { stablePiiPersistStorage } =
+      await import("@/shared/lib/manifestStorage");
+    const storage =
+      stablePiiPersistStorage<Record<string, unknown>>(CUSTOMER_KEY);
+
+    await storage.getItem(CUSTOMER_KEY);
+    await storage.setItem(CUSTOMER_KEY, {
+      state: { customers: [{ id: "synthetic-new-customer", name: "Example" }] },
+      version: 1,
+    });
+
+    expect(window.localStorage.getItem(CUSTOMER_KEY)).toBe(SYNTHETIC_CUSTOMER);
+  });
+
+  it("does not hydrate Stable Web stores directly from legacy localStorage", async () => {
     setUserAgent("Mozilla/5.0 (compatible; web)");
     for (const [key, value] of Object.entries(STABLE_V1_14_PII_FIXTURES)) {
       window.localStorage.setItem(key, value);
@@ -243,76 +220,12 @@ describe("saveReloadChannels", () => {
       useQuoteStore.persist.rehydrate(),
     ]);
 
-    expect(useCustomerStore.getState().customers[0]?.id).toBe(
-      "stable-v114-customer",
-    );
-    expect(useQuoteStore.getState().quotes[0]?.customerSnapshot?.email).toBe(
-      "customer@example.invalid",
-    );
-    expect(useHistoryStore.getState().entries[0]?.id).toBe(
-      "stable-v114-history",
-    );
-
-    useCustomerStore.getState().addCustomer({
-      name: "Another Example",
-      company: "",
-      email: "another@example.invalid",
-      phone: "",
-      address: "",
-      notes: "",
-    });
-    useQuoteStore.getState().setQuoteStatus("stable-v114-quote", "sent");
-    useHistoryStore.getState().setSearch("Example Print");
+    expect(useCustomerStore.getState().customers).toEqual([]);
+    expect(useQuoteStore.getState().quotes).toEqual([]);
+    expect(useHistoryStore.getState().entries).toEqual([]);
 
     for (const [key, original] of Object.entries(STABLE_V1_14_PII_FIXTURES)) {
-      const saved = JSON.parse(window.localStorage.getItem(key) ?? "null") as {
-        version?: number;
-        state?: Record<string, unknown>;
-      } | null;
-      expect(saved?.state).toBeDefined();
-      expect(saved?.version).toBe(JSON.parse(original).version);
-      expect(JSON.stringify(saved?.state)).toContain("stable-v114-");
+      expect(window.localStorage.getItem(key)).toBe(original);
     }
-
-    vi.resetModules();
-    const { resetManifestForTests: resetAfterReload } =
-      await import("@/shared/lib/manifestGate");
-    resetAfterReload(undefined);
-    const [
-      { useCustomerStore: reloadedCustomers },
-      { useHistoryStore: reloadedHistory },
-      { useQuoteStore: reloadedQuotes },
-    ] = await Promise.all([
-      import("@/shared/stores/customerStore"),
-      import("@/shared/stores/historyStore"),
-      import("@/shared/stores/quoteStore"),
-    ]);
-    await Promise.all([
-      reloadedCustomers.persist.rehydrate(),
-      reloadedHistory.persist.rehydrate(),
-      reloadedQuotes.persist.rehydrate(),
-    ]);
-
-    expect(reloadedCustomers.getState().customers).toHaveLength(2);
-    expect(reloadedCustomers.getState().customers[0]).toMatchObject({
-      id: "stable-v114-customer",
-      address: "1 Example Street",
-      notes: "synthetic v1.14 fixture",
-    });
-    expect(reloadedHistory.getState().entries[0]).toMatchObject({
-      id: "stable-v114-history",
-      summary: "PLA, 12 g",
-      result: { materialCost: 1, unitWeight: 12 },
-      snapshot: null,
-    });
-    expect(reloadedQuotes.getState().quotes[0]).toMatchObject({
-      id: "stable-v114-quote",
-      status: "sent",
-      customerSnapshot: {
-        name: "Example Customer",
-        email: "customer@example.invalid",
-      },
-      items: [{ historyEntryId: "stable-v114-history", totalPrice: 12.5 }],
-    });
   });
 });

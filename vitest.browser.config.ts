@@ -32,7 +32,11 @@ export default defineConfig(
         // `process.env.CI`, or a local `npm run test:browser` would try to open
         // a window. These specs assert storage behavior, not pixels.
         headless: true,
-        provider: playwright(),
+        provider: playwright({
+          launchOptions: process.env.CHROME_PATH
+            ? { executablePath: process.env.CHROME_PATH }
+            : undefined,
+        }),
         instances: [{ browser: "chromium" }],
         // Vitest defaults this to `true` in a non-UI run and writes a screenshot
         // into `__screenshots__/` beside the spec. These specs assert storage

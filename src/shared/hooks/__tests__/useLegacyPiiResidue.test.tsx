@@ -22,10 +22,19 @@ import {
   toLegacyPiiRowMap,
   type LegacyPiiRowMap,
 } from "@/shared/lib/migration/desktopLegacyRows";
+import { webPiiDatabase } from "@/shared/lib/webPiiDatabase";
 
 const CUSTOMERS = "open3dcalc_customers_v1";
 const QUOTES = "open3dcalc_quotes_v1";
 const HISTORY = "open3dcalc_history_v2";
+const originalUserAgent = navigator.userAgent;
+
+function setElectronUserAgent(): void {
+  Object.defineProperty(navigator, "userAgent", {
+    configurable: true,
+    value: "Mozilla/5.0 Electron/43.0",
+  });
+}
 
 function installLegacyRows(
   rows: Array<{ key: string; value: string | null; status: string }>,
@@ -43,6 +52,11 @@ function installLegacyRows(
 afterEach(() => {
   delete (window as { electronAPI?: unknown }).electronAPI;
   window.localStorage.clear();
+  Object.defineProperty(navigator, "userAgent", {
+    configurable: true,
+    value: originalUserAgent,
+  });
+  vi.restoreAllMocks();
 });
 
 describe("mergeLegacyPiiRead", () => {
@@ -91,10 +105,11 @@ describe("fetchDesktopLegacyPiiRows", () => {
 });
 
 describe("useLegacyPiiResidue", () => {
-  it("reads localStorage when the desktop source is not applicable", async () => {
-    window.localStorage.setItem(
-      CUSTOMERS,
-      JSON.stringify({ state: { customers: [{ id: "a" }, { id: "b" }] } }),
+  it("reads snapshotted localStorage sources from IndexedDB on Stable Web", async () => {
+    vi.spyOn(webPiiDatabase, "readSnapshot").mockImplementation(async (key) =>
+      key === CUSTOMERS
+        ? JSON.stringify({ state: { customers: [{ id: "a" }, { id: "b" }] } })
+        : null,
     );
     const { result } = renderHook(() => useLegacyPiiResidue());
     await waitFor(() => expect(result.current.status).toBe("ready"));
@@ -102,9 +117,22 @@ describe("useLegacyPiiResidue", () => {
       expect(result.current.report.present).toBe(true);
       expect(result.current.report.total).toBe(2);
     }
+    expect(webPiiDatabase.readSnapshot).toHaveBeenCalledWith(CUSTOMERS);
+    expect(webPiiDatabase.readSnapshot).toHaveBeenCalledWith(QUOTES);
+    expect(webPiiDatabase.readSnapshot).toHaveBeenCalledWith(HISTORY);
+  });
+
+  it("does not report an empty residue when any IndexedDB source snapshot is unavailable", async () => {
+    vi.spyOn(webPiiDatabase, "readSnapshot").mockRejectedValue(
+      new Error("required legacy snapshot missing"),
+    );
+    const { result } = renderHook(() => useLegacyPiiResidue());
+
+    await waitFor(() => expect(result.current.status).toBe("unavailable"));
   });
 
   it("merges the desktop rows over localStorage", async () => {
+    setElectronUserAgent();
     installLegacyRows([
       {
         key: CUSTOMERS,

@@ -67,8 +67,28 @@ describe("preload privacy contract", () => {
     },
   );
 
+  it("does not expose or invoke legacy withdrawal IPC", () => {
+    expect(preloadCode).not.toMatch(/\bwithdrawal\s*:/);
+    expect(typesCode).not.toMatch(/ElectronWithdrawalApi|\bwithdrawal\s*:/);
+    expect(preloadCode).not.toContain("withdrawal:request");
+    expect(preloadCode).not.toContain("withdrawal:purge");
+  });
+
   it("still exposes the live privacy surface (the desktop re-home reader)", () => {
     expect(preloadCode).toContain("privacy:legacy-rows");
     expect(typesCode).toMatch(/\blegacyRows\b/);
+  });
+
+  it("exposes main-owned withdrawal and reconsent acknowledgements", () => {
+    expect(preloadCode).toContain('ipcRenderer.invoke("consent:status")');
+    expect(preloadCode).toContain(
+      'ipcRenderer.invoke("consent:withdraw", receiptId)',
+    );
+    expect(preloadCode).toContain(
+      'ipcRenderer.invoke("consent:reconsent", { receipt, digest })',
+    );
+    expect(typesCode).toMatch(/interface ElectronConsentApi/);
+    expect(typesCode).toMatch(/withdraw: \(receiptId: string\)/);
+    expect(typesCode).toMatch(/reconsent:/);
   });
 });

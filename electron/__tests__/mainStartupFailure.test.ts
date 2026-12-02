@@ -48,6 +48,7 @@ vi.mock("electron", () => {
         if (name === "userData") return h.state.userData;
         throw new Error(`unexpected path: ${name}`);
       },
+      getName: () => "Open3DCalc",
       whenReady: vi.fn(() => Promise.resolve()),
       on: vi.fn(),
       quit: vi.fn(),

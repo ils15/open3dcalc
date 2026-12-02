@@ -25,6 +25,7 @@ import { DesktopResourceLinks } from "./components/DesktopResourceLinks";
 import { rehydratePiiStores } from "@/shared/lib/localPiiPersistence";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 import { installNewPiiStorageForDesktop } from "./overrides/newPiiStorage";
+import { ConsentAccessGate } from "@/shared/components/Privacy/ConsentAccessGate";
 
 // The TABS contract is re-exported here so tabsParity.test keeps locking the
 // web/desktop/tutorial sets together after the array moved into AppShell.
@@ -38,11 +39,13 @@ installNewPiiStorageForDesktop();
 
 function App(): React.ReactElement {
   return (
-    <PreferenceProvider>
-      <NavigationProvider>
-        <AppContent />
-      </NavigationProvider>
-    </PreferenceProvider>
+    <ConsentAccessGate>
+      <PreferenceProvider>
+        <NavigationProvider>
+          <AppContent />
+        </NavigationProvider>
+      </PreferenceProvider>
+    </ConsentAccessGate>
   );
 }
 

@@ -30,6 +30,12 @@ import {
   ManifestError,
 } from "./manifestGate.js";
 import { isBetaChannel } from "@/shared/config/betaChannel";
+import { webPiiPersistStorage } from "./webPiiPersistence";
+import {
+  isWebPiiErasureLocked,
+  WEB_PII_ERASURE_CONSENT_KEY,
+  WEB_PII_ERASURE_LOCAL_STORAGE_KEYS,
+} from "./webPiiErasureJournal";
 
 /**
  * Ephemeral demo-data mode (onboarding Fase 0).
@@ -75,10 +81,10 @@ export function isElectronRuntime(): boolean {
 }
 
 /**
- * Refuse web plaintext PII writes outside the exact policy-approved scope.
- * Stable policy 1.9 explicitly allows the three localStorage user-content
- * entries; other PII remains denied below the UI. Denials log key names only
- * and never touch the backing store.
+ * Keep the Stable web user-content keys off localStorage. Those three stores
+ * use the IndexedDB adapter; their localStorage values are read only by the
+ * one-time migration. Denials log key names only and never touch the backing
+ * store.
  *
  * Desktop is out of scope for this slice: its PII path is gated elsewhere and
  * is deliberately left unchanged.
@@ -86,22 +92,24 @@ export function isElectronRuntime(): boolean {
 function denyWebPlaintextPiiWrite(key: string): boolean {
   if (isElectronRuntime()) return false;
   const entry = getKeyEntry(key);
-  // Only current user-content persistence is allowed through its dedicated
-  // adapters. Rollback snapshots use their separately declared manifest key.
   if (!entry || entry.pii !== true || entry.class !== "user_content") {
     return false;
   }
-  if (
-    entry.persistence === "plaintext_allowed" &&
-    entry.surface === "localStorage" &&
-    entry.platforms.includes("web")
-  ) {
-    return false;
-  }
+  if (isBetaChannel) return false;
   console.warn(
-    `[manifestStorage] refused plaintext PII write on web for key "${key}"`,
+    `[manifestStorage] refused Stable web localStorage PII write for key "${key}"`,
   );
   return true;
+}
+
+function denyStableWebPiiRead(key: string): boolean {
+  if (isElectronRuntime() || isBetaChannel) return false;
+  const entry = getKeyEntry(key);
+  if (!entry || entry.pii !== true || entry.class !== "user_content")
+    return false;
+  throw new ManifestError(
+    `[manifestStorage] Stable PII key "${key}" must be read from IndexedDB`,
+  );
 }
 
 const PII_PERSISTED_SCHEMAS: Readonly<
@@ -111,6 +119,23 @@ const PII_PERSISTED_SCHEMAS: Readonly<
   open3dcalc_quotes_v1: { field: "quotes", version: 1 },
   open3dcalc_history_v2: { field: "entries", version: 2 },
 };
+
+const WEB_ERASURE_LOCAL_KEYS = new Set<string>([
+  ...WEB_PII_ERASURE_LOCAL_STORAGE_KEYS,
+  WEB_PII_ERASURE_CONSENT_KEY,
+]);
+
+function assertWebErasureUnlocked(key: string): void {
+  if (
+    !isElectronRuntime() &&
+    WEB_ERASURE_LOCAL_KEYS.has(key) &&
+    isWebPiiErasureLocked()
+  ) {
+    throw new ManifestError(
+      `[manifestStorage] Web PII access is blocked while erasure is pending (${key})`,
+    );
+  }
+}
 
 /**
  * The retired disposable-Beta namespace may contain records from earlier
@@ -162,12 +187,14 @@ function requiredLocalStorage(key: string): Storage {
 function validateStablePiiKey(key: string): { field: string; version: number } {
   const schema = PII_PERSISTED_SCHEMAS[key];
   const entry = getKeyEntry(key);
+  const stableWebSurface =
+    isElectronRuntime() || isBetaChannel || entry?.surface === "indexeddb";
   if (
     !schema ||
     !entry ||
     entry.pii !== true ||
     entry.persistence !== "plaintext_allowed" ||
-    entry.surface !== "localStorage" ||
+    !stableWebSurface ||
     !entry.platforms.includes("web")
   ) {
     throw new ManifestError(
@@ -232,6 +259,9 @@ function mergeById(
  * rather than replacing them with the store's initial state.
  */
 export function stablePiiPersistStorage<S>(key: string): PersistStorage<S> {
+  if (!isElectronRuntime() && !isBetaChannel) {
+    return webPiiPersistStorage<S>(key);
+  }
   let readable = false;
 
   function validateName(name: string): void {
@@ -244,6 +274,7 @@ export function stablePiiPersistStorage<S>(key: string): PersistStorage<S> {
     getItem(name: string): StorageValue<S> | null {
       validateName(name);
       try {
+        assertWebErasureUnlocked(key);
         const schema = validateStablePiiKey(key);
         const storage = requiredLocalStorage(key);
         let raw = storage.getItem(key);
@@ -315,6 +346,7 @@ export function stablePiiPersistStorage<S>(key: string): PersistStorage<S> {
     setItem(name: string, value: StorageValue<S>): void {
       validateName(name);
       if (demoPersistenceSuppressed) return;
+      assertWebErasureUnlocked(key);
       if (!readable) {
         throw new Error(
           `[manifestStorage] refusing write before readable hydration for "${key}"`,
@@ -334,6 +366,7 @@ export function stablePiiPersistStorage<S>(key: string): PersistStorage<S> {
     removeItem(name: string): void {
       validateName(name);
       if (demoPersistenceSuppressed) return;
+      assertWebErasureUnlocked(key);
       validateStablePiiKey(key);
       requiredLocalStorage(key).removeItem(key);
       readable = true;
@@ -358,18 +391,22 @@ function gatedStateStorage(): StateStorage {
     getItem: (name) => {
       // Deny = no-op: dev throws inside checkKey; production returns
       // allowed:false and we never touch the backing store.
+      denyStableWebPiiRead(name);
+      assertWebErasureUnlocked(name);
       if (!checkKey(name).allowed) return null;
       return backing.getItem(name);
     },
     setItem: (name, value) => {
       // Demo mode: ephemeral by design — never persist.
       if (demoPersistenceSuppressed) return;
+      assertWebErasureUnlocked(name);
       if (denyWebPlaintextPiiWrite(name)) return;
       if (!checkKey(name).allowed) return;
       backing.setItem(name, value);
     },
     removeItem: (name) => {
       if (demoPersistenceSuppressed) return;
+      assertWebErasureUnlocked(name);
       if (!checkKey(name).allowed) return;
       backing.removeItem(name);
     },
@@ -394,6 +431,8 @@ export function manifestStorage<S>(): PersistStorage<S, unknown> | undefined {
 export const guardedStorage = {
   getItem(key: string): string | null {
     const backing = rawStorage();
+    assertWebErasureUnlocked(key);
+    denyStableWebPiiRead(key);
     if (!checkKey(key).allowed) return null;
     // rawStorage() is always the synchronous window.localStorage (or the
     // no-op stub), so the Promise variant of StateStorage never occurs.
@@ -402,6 +441,7 @@ export const guardedStorage = {
   setItem(key: string, value: string): void {
     // Demo mode: ephemeral by design — never persist.
     if (demoPersistenceSuppressed) return;
+    assertWebErasureUnlocked(key);
     if (denyWebPlaintextPiiWrite(key)) return;
     const backing = rawStorage();
     if (!checkKey(key).allowed) return;
@@ -409,6 +449,7 @@ export const guardedStorage = {
   },
   removeItem(key: string): void {
     if (demoPersistenceSuppressed) return;
+    assertWebErasureUnlocked(key);
     const backing = rawStorage();
     if (!checkKey(key).allowed) return;
     backing.removeItem(key);

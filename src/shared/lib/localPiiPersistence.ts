@@ -1,5 +1,7 @@
 import type { PersistStorage, StorageValue } from "zustand/middleware";
 import { isElectronRuntime } from "./manifestStorage";
+import { isBetaChannel } from "@/shared/config/betaChannel";
+import { isWithdrawalPending } from "./localDataLifecycle";
 
 export const PII_STORE_KEY = {
   customers: "open3dcalc_customers_v1",
@@ -15,7 +17,7 @@ export const PII_STORE_KEYS = [
 
 export type PiiStoreKey = (typeof PII_STORE_KEYS)[number];
 export type PiiHydrationStatus = "idle" | "hydrating" | "hydrated" | "failed";
-export type PiiPersistenceReason = "storage_not_ready";
+export type PiiPersistenceReason = "storage_not_ready" | "withdrawal_pending";
 
 export type PiiRehydrateOutcome =
   | { key: PiiStoreKey; status: "hydrated" }
@@ -73,6 +75,9 @@ export function getPiiStoreHydrationStatus(key: string): PiiHydrationStatus {
 export function getPiiSurfaceWriteBlockReason(
   key: string,
 ): PiiPersistenceReason | null {
+  if (!isElectronRuntime() && !isBetaChannel && isWithdrawalPending()) {
+    return "withdrawal_pending";
+  }
   if (!isElectronRuntime() || getPiiStoreHydrationStatus(key) === "hydrated") {
     return null;
   }

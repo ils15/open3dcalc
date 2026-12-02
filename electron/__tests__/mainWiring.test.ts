@@ -16,6 +16,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const h = vi.hoisted(() => {
   const handlers = new Map<string, (...args: unknown[]) => unknown>();
@@ -25,6 +26,8 @@ const h = vi.hoisted(() => {
     initDatabaseThrows: false,
     browserWindowThrows: false,
     gateEnabled: false,
+    rendererUrl: "",
+    confirmationResponse: 1,
     saveDialog: { canceled: true } as { canceled: boolean; filePath?: string },
     createdWindows: [] as unknown[],
   };
@@ -53,7 +56,10 @@ const h = vi.hoisted(() => {
 vi.mock("electron", () => {
   class FakeBrowserWindow {
     static all: FakeBrowserWindow[] = [];
+    static nextId = 1;
     webContents = {
+      id: FakeBrowserWindow.nextId++,
+      send: vi.fn(),
       on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => {
         h.webContentsHandlers.set(event, cb);
       }),
@@ -65,7 +71,9 @@ vi.mock("electron", () => {
       openDevTools: vi.fn(),
     };
     loadURL = vi.fn(async () => undefined);
-    loadFile = vi.fn(async () => undefined);
+    loadFile = vi.fn(async (file: string) => {
+      h.state.rendererUrl = pathToFileURL(file).href;
+    });
     on = vi.fn((event: string, cb: (...args: unknown[]) => unknown) => {
       h.windowHandlers.set(event, cb);
     });
@@ -77,6 +85,7 @@ vi.mock("electron", () => {
     isMaximized = vi.fn(() => false);
     getBounds = vi.fn(() => ({ x: 1, y: 2, width: 800, height: 600 }));
     isMinimized = vi.fn(() => true);
+    isDestroyed = vi.fn(() => false);
     restore = vi.fn();
     focus = vi.fn();
     static getAllWindows(): FakeBrowserWindow[] {
@@ -96,6 +105,7 @@ vi.mock("electron", () => {
         if (name === "userData") return h.state.userData;
         throw new Error(`unexpected path: ${name}`);
       },
+      getName: () => "Open3DCalc",
       whenReady: vi.fn(() => Promise.resolve()),
       on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => {
         h.appHandlers.set(event, cb);
@@ -108,6 +118,9 @@ vi.mock("electron", () => {
     dialog: {
       showErrorBox: vi.fn(),
       showSaveDialog: vi.fn(async () => h.state.saveDialog),
+      showMessageBox: vi.fn(async () => ({
+        response: h.state.confirmationResponse,
+      })),
     },
     ipcMain: {
       handle: vi.fn((channel: string, cb: (...args: unknown[]) => unknown) => {
@@ -124,7 +137,16 @@ vi.mock("../../db/database.js", () => ({
     if (h.state.initDatabaseThrows) {
       throw new Error("synthetic database failure");
     }
-    return { $client: { pragma: vi.fn() } };
+    return {
+      $client: {
+        pragma: vi.fn(),
+        prepare: vi.fn(() => ({
+          get: vi.fn(() => undefined),
+          run: vi.fn(),
+          all: vi.fn(() => []),
+        })),
+      },
+    };
   }),
   getDbPath: vi.fn(() => "/synthetic/open3dcalc.db"),
 }));
@@ -175,8 +197,19 @@ vi.mock("../diagnosticGate.js", () => ({
   isDiagnosticGateEnabled: vi.fn(() => h.state.gateEnabled),
 }));
 
-const TRUSTED = { senderFrame: { url: "file:///app/index.html" } };
-const UNTRUSTED = { senderFrame: null };
+const trustedFrame = {
+  get url(): string {
+    return h.state.rendererUrl;
+  },
+};
+const TRUSTED = {
+  sender: { id: 1, mainFrame: trustedFrame },
+  senderFrame: trustedFrame,
+};
+const UNTRUSTED = {
+  sender: { id: 1, mainFrame: trustedFrame },
+  senderFrame: null,
+};
 
 function handler(channel: string): (...args: unknown[]) => unknown {
   const found = h.handlers.get(channel);
@@ -231,13 +264,19 @@ describe("electron main process wiring", () => {
         expect.anything(),
         expect.any(Function),
         h.state.userData,
+        expect.stringMatching(/^[a-f0-9]{64}$/),
       ],
     ]);
   });
 
   it("registers the closed storage, import, and legacy surfaces", () => {
     expect(h.storageCalls).toEqual([
-      [expect.anything(), expect.anything(), expect.any(Function)],
+      [
+        expect.anything(),
+        expect.anything(),
+        expect.any(Function),
+        expect.objectContaining({ piiWriteLockDir: h.state.userData }),
+      ],
     ]);
     expect(h.importCalls).toEqual([[expect.anything(), expect.any(Function)]]);
     expect(h.legacyCalls).toEqual([[expect.anything()]]);
@@ -251,6 +290,9 @@ describe("electron main process wiring", () => {
         "erasure:claim",
         "erasure:start",
         "erasure:status",
+        "consent:status",
+        "consent:withdraw",
+        "consent:reconsent",
         "update:check",
         "update:download",
         "update:install",
@@ -260,6 +302,28 @@ describe("electron main process wiring", () => {
     );
   });
 
+  it("leaves every legacy withdrawal IPC channel unregistered and non-mutating", async () => {
+    for (const channel of [
+      "withdrawal:request",
+      "withdrawal:claim",
+      "withdrawal:start",
+      "withdrawal:purge",
+      "withdrawal:status",
+    ]) {
+      await expect(
+        invoke(channel, TRUSTED, { receiptId: "synthetic" }),
+      ).rejects.toThrow(`handler not registered: ${channel}`);
+    }
+    expect(
+      [...h.handlers.keys()].filter((channel) =>
+        channel.startsWith("withdrawal:"),
+      ),
+    ).toEqual([]);
+    expect(
+      fs.existsSync(path.join(h.state.userData, "withdrawal-journal.json")),
+    ).toBe(false);
+  });
+
   it("rejects an untrusted sender before erasure or export work", async () => {
     await expect(invoke("erasure:authorize", UNTRUSTED)).rejects.toThrow(
       /Untrusted IPC sender/,
@@ -267,12 +331,88 @@ describe("electron main process wiring", () => {
     await expect(invoke("db:export", UNTRUSTED)).rejects.toThrow(
       /Untrusted IPC sender/,
     );
+    await expect(
+      invoke("erasure:new-pii:authorize", UNTRUSTED),
+    ).rejects.toThrow(/Untrusted IPC sender/);
     // The status handler wraps the assertion in try/catch and rethrows.
     for (const channel of ["erasure:status"]) {
       await expect(invoke(channel, UNTRUSTED)).rejects.toThrow(
         /Untrusted IPC sender/,
       );
     }
+  });
+
+  it("trusts file:// renderer URLs with a #hash fragment while rejecting queries or foreign files", async () => {
+    const hashFrame = {
+      url: `${h.state.rendererUrl}#shared-calculation=abc`,
+    };
+    await expect(
+      invoke("erasure:new-pii:status", {
+        sender: { id: 1, mainFrame: hashFrame },
+        senderFrame: hashFrame,
+      }),
+    ).resolves.toMatchObject({
+      active: false,
+    });
+
+    const queryFrame = {
+      url: `${h.state.rendererUrl}?evil=1#shared-calculation`,
+    };
+    await expect(
+      invoke("erasure:new-pii:status", {
+        sender: { id: 1, mainFrame: queryFrame },
+        senderFrame: queryFrame,
+      }),
+    ).rejects.toThrow(/Untrusted IPC sender/);
+
+    const foreignHashFrame = {
+      url: "file:///tmp/untrusted.html#shared-calculation",
+    };
+    await expect(
+      invoke("erasure:new-pii:status", {
+        sender: { id: 1, mainFrame: foreignHashFrame },
+        senderFrame: foreignHashFrame,
+      }),
+    ).rejects.toThrow(/Untrusted IPC sender/);
+  });
+
+  it("rejects subframes and unrelated file origins for erasure acknowledgements", async () => {
+    await expect(
+      invoke(
+        "erasure:new-pii:ack-renderer-cleared",
+        {
+          sender: { id: 1, mainFrame: trustedFrame },
+          senderFrame: { url: h.state.rendererUrl },
+        },
+        {},
+      ),
+    ).rejects.toThrow(/Untrusted IPC sender/);
+    await expect(
+      invoke(
+        "erasure:new-pii:ack-renderer-cleared",
+        {
+          sender: { id: 1, mainFrame: trustedFrame },
+          senderFrame: { url: "file:///tmp/untrusted.html" },
+        },
+        {},
+      ),
+    ).rejects.toThrow(/Untrusted IPC sender/);
+  });
+
+  it("requires native main-process confirmation before minting a Desktop authorization", async () => {
+    const { dialog } = (await import("electron")) as unknown as {
+      dialog: { showMessageBox: ReturnType<typeof vi.fn> };
+    };
+    h.state.confirmationResponse = 1;
+    await expect(invoke("erasure:new-pii:authorize", TRUSTED)).rejects.toThrow(
+      /user_cancelled/,
+    );
+    expect(dialog.showMessageBox).toHaveBeenCalledOnce();
+    expect(
+      fs.existsSync(
+        path.join(h.state.userData, "new-pii-erasure-journal.json"),
+      ),
+    ).toBe(false);
   });
 
   it("hardens the window: blocks navigation and denies popups", async () => {
@@ -367,6 +507,19 @@ describe("electron main process wiring", () => {
     await expect(invoke("db:export", TRUSTED)).resolves.toBe(
       "/synthetic/backup.sqlite3",
     );
+
+    const inProfileExport = path.join(
+      h.state.userData,
+      ".open3dcalc-import-1700000000005.tmp",
+    );
+    h.state.saveDialog = { canceled: false, filePath: inProfileExport };
+    await expect(invoke("db:export", TRUSTED)).resolves.toBe(inProfileExport);
+    const exportPathRegistry = path.join(
+      h.state.userData,
+      "diagnostic-export-paths.json",
+    );
+    const pathRegistryRaw = fs.readFileSync(exportPathRegistry, "utf8");
+    expect(pathRegistryRaw).not.toContain(inProfileExport);
   });
 
   it("validates update inputs and leaves legacy crypto IPC unregistered", async () => {

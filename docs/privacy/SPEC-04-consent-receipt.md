@@ -1,6 +1,6 @@
 # SPEC-04 — Consent Receipt
 
-## Policy 1.9 supersession — receipts are historical, not save gates
+## Policy 2.0 current behavior — receipts are not save gates; withdrawal preserves data
 
 The receipt issuance, consent prerequisite, and withdrawal-as-a-condition-of-saving rules in
 this specification are superseded for current local saves in both Stable and Beta. Neither
@@ -11,30 +11,52 @@ authorize inspection or conversion of historical vault bytes, which remain inert
 current deletion scope.
 
 Receipts issued under earlier policy versions remain untouched historical records. Under
-policy 1.9 they evaluate as `policy_mismatch`; they are not silently rewritten and do not
+policy 2.0 they evaluate as `policy_mismatch`; they are not silently rewritten and do not
 gate saves. The retained `contract_performance` declaration for the three Stable PII keys is
 provisional and requires qualified legal review; this specification does not make a legal
 determination. Current JSON export/import does not require or use a password.
 
+Current withdrawal revokes the active receipt and retains the withdrawn receipt as an audit
+record; it does **not** delete customer, quote, history, or other PII. Erasure is a separate,
+explicitly confirmed operation. Desktop policy availability now reflects the manifest-derived
+target plan after target/exclusion mapping; `available` is not end-to-end or release readiness.
+Renderer recovery, operation-resume capability, and other operational/review gates remain distinct
+and may still block the flow. The scoped candidate is Desktop-profile local data only. Web
+withdrawal uses a durable same-origin IndexedDB lock; this does not provide Web erasure, and this
+build has no actual Web erasure backend to promise. User-selected exports/backups and external
+copies remain outside scope, and file deletion makes no physical-overwrite claim (SPEC-02).
+Web reconsent must persist and validate a new receipt, hydrate the preserved records while the
+gate and durable lock remain closed, then release that lock as its final step. Any failure keeps
+access locked for explicit recovery.
+
+Desktop withdrawal uses a main-process durable lock, persisted before the consent-receipt write
+and readback. The renderer closes its access gate and clears in-memory PII immediately, while
+preserving stored records. An ambiguous/error response triggers a `consent.status` read only for
+reconciliation; it never silently reopens access or reports success. A retry can finish an
+incomplete receipt transition. After withdrawal is confirmed, explicit reconsent persists and
+verifies a new receipt before main releases the lock. This is an implementation-status statement,
+not a legal conclusion.
+
 ## Next V2 candidate amendment — privacy disclosure is not consent receipt
 
-The current policy-1.9 receipt behavior remains applicable to the current runtime. The next
-candidate must not treat a receipt, banner dismissal, or privacy disclosure as a save
-prerequisite. The first-run disclosure about readable local data and the explicit V1 migration
-preview are separate user interactions: the disclosure explains who can read local profiles
-and exports; migration preview authorizes reading named legacy sources for a one-time copy.
-Neither permits background migration or makes a malformed/unavailable source count as empty.
-The data handling and source-preservation requirements are in ADR-004/SPEC-05; no new legal
-basis is selected by this engineering amendment.
+Policy 2.0 already does not treat a receipt, banner dismissal, or privacy disclosure as a save
+prerequisite. The next candidate must keep those separate from one another. The first-run
+disclosure about readable local data and the explicit V1 migration preview are separate user
+interactions: the disclosure explains who can read local profiles and exports; migration preview
+authorizes reading named legacy sources for a one-time copy. Neither permits background
+migration or makes a malformed/unavailable source count as empty. The data handling and
+source-preservation requirements are in ADR-004/SPEC-05; no new legal basis is selected by this
+engineering amendment.
 
 **Track:** D1 — Privacy & Data Contracts
-**Status:** Superseded for save prerequisites by approved policy 1.9; historical receipts retained
+**Status:** Superseded for save prerequisites by policy 2.0; historical receipts retained
 **Addresses findings:** R5 (consent), R14 (receipt canonicalização)
 **Related:** SPEC-01 (manifest), SPEC-02 (erasure), ADR-002 (quarantine)
 
 > **Historical D1.0 material below.** Sections 1–8 preserve the former consent-receipt and
-> withdrawal proposal, including default-deny language. Policy 1.9 above supersedes it for
-> current local saves; old receipts remain historical records and do not gate saves.
+> withdrawal proposal, including default-deny and withdrawal-triggered-erasure language. That
+> proposal is superseded by policy 2.0 above: receipts do not gate current saves, and withdrawal
+> does not erase data. Retained old receipts remain historical records.
 
 ## 1. Goal
 
@@ -256,7 +278,7 @@ and policy-version test coverage is in TEST-MATRIX §7.
 
 ## Status
 
-**Status:** Superseded for current local-save prerequisites by policy 1.9; historical receipt
+**Status:** Superseded for current local-save prerequisites by policy 2.0; historical receipt
 format and interpretation remain relevant to previously issued records.
 
 ## Superseded historical Beta test-only profile addendum
@@ -268,4 +290,4 @@ access browser storage. The first-run notice is informational and not a consent 
 This addendum does not change the retained receipt format or historical receipt interpretation.
 Beta first-run disclosure and reachability removals are implemented on the current branch;
 final Themis review is pending and no publication is authorized or performed. Stable saves
-follow policy 1.9 and are not gated on receipt state.
+follow policy 2.0 and are not gated on receipt state.

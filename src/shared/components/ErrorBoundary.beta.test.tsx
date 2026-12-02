@@ -18,7 +18,7 @@ const BETA_KEYS = [
   "open3dcalc_beta_test_history_v1",
 ] as const;
 
-describe("ErrorBoundary Beta cache reset", () => {
+describe("ErrorBoundary Beta recovery", () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
@@ -32,7 +32,7 @@ describe("ErrorBoundary Beta cache reset", () => {
     });
   });
 
-  it("clears only the three beta_test keys and keeps Stable canaries", () => {
+  it("preserves source keys and user preferences while clearing disposable state", () => {
     window.localStorage.setItem(STABLE_CANARY_KEY, STABLE_CANARY_VALUE);
     window.localStorage.setItem(STABLE_THEME_KEY, "dark");
     window.sessionStorage.setItem(STABLE_CANARY_KEY, STABLE_CANARY_VALUE);
@@ -52,7 +52,7 @@ describe("ErrorBoundary Beta cache reset", () => {
     fireEvent.click(resetButton);
 
     for (const key of BETA_KEYS) {
-      expect(window.localStorage.getItem(key)).toBeNull();
+      expect(window.localStorage.getItem(key)).toBe("synthetic-beta-payload");
     }
     expect(window.localStorage.getItem(STABLE_CANARY_KEY)).toBe(
       STABLE_CANARY_VALUE,

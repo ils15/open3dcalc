@@ -19,7 +19,7 @@
  */
 
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
@@ -42,7 +42,10 @@ const h = vi.hoisted(() => {
 vi.mock("electron", () => {
   class FakeBrowserWindow {
     static all: FakeBrowserWindow[] = [];
+    static nextId = 1;
     webContents = {
+      id: FakeBrowserWindow.nextId++,
+      send: vi.fn(),
       on: vi.fn(),
       setWindowOpenHandler: vi.fn(),
       openDevTools: vi.fn(),
@@ -56,6 +59,7 @@ vi.mock("electron", () => {
     isMaximized = vi.fn(() => false);
     getBounds = vi.fn(() => ({ x: 1, y: 2, width: 800, height: 600 }));
     isMinimized = vi.fn(() => true);
+    isDestroyed = vi.fn(() => false);
     restore = vi.fn();
     focus = vi.fn();
     static getAllWindows(): FakeBrowserWindow[] {
@@ -72,6 +76,7 @@ vi.mock("electron", () => {
         if (name === "userData") return h.state.userData;
         throw new Error(`unexpected path: ${name}`);
       },
+      getName: () => "Open3DCalc",
       whenReady: vi.fn(() => Promise.resolve()),
       on: vi.fn((event: string, cb: (...args: unknown[]) => unknown) => {
         h.appHandlers.set(event, cb);
@@ -147,7 +152,15 @@ import {
 } from "../betaRuntime.js";
 import { resumeErasureIfNeeded } from "../erasure.js";
 
-const TRUSTED = { senderFrame: { url: "file:///app/index.html" } };
+const trustedFrame = {
+  url: pathToFileURL(
+    path.resolve(process.cwd(), "../../dist/index.desktop.html"),
+  ).href,
+};
+const TRUSTED = {
+  sender: { id: 1, mainFrame: trustedFrame },
+  senderFrame: trustedFrame,
+};
 
 function handler(channel: string): (...args: unknown[]) => unknown {
   const found = h.handlers.get(channel);
@@ -219,10 +232,10 @@ describe("preload bridge Beta parity (source-pinned, toolchain cannot load it)",
     );
   });
 
-  it("gates every retained PII method exactly once (19: export/pii/legacy/erasure/withdrawal/privacy)", () => {
+  it("gates every exposed PII method exactly once (19 total)", () => {
     const gated = preloadCode.match(/betaPiiUnavailable\("/g) ?? [];
     // db.exportDatabase(1) + piiNew(3) + piiLegacy(2) + erasure(4) +
-    // erasure.newPii(4) + withdrawal(2) + privacy(3) = 19. A different count
+    // erasure.newPii(6) + privacy(3) = 19. A different count
     // means a PII method lost its gate or a non-PII method gained one.
     expect(gated).toHaveLength(19);
     for (const channel of [
@@ -239,9 +252,9 @@ describe("preload bridge Beta parity (source-pinned, toolchain cannot load it)",
       "erasure:new-pii:authorize",
       "erasure:new-pii:claim",
       "erasure:new-pii:start",
+      "erasure:new-pii:resume",
+      "erasure:new-pii:ack-renderer-cleared",
       "erasure:new-pii:status",
-      "withdrawal:request",
-      "withdrawal:purge",
       "privacy:migrate-key",
       "privacy:eliminate-key",
       "privacy:legacy-rows",
@@ -291,9 +304,9 @@ describe("Beta Electron main process (real main.ts, mocked shell)", () => {
     "erasure:new-pii:authorize",
     "erasure:new-pii:claim",
     "erasure:new-pii:start",
+    "erasure:new-pii:resume",
+    "erasure:new-pii:ack-renderer-cleared",
     "erasure:new-pii:status",
-    "withdrawal:request",
-    "withdrawal:purge",
     "db:export",
   ])("refuses the PII channel %s fail-closed on Beta", async (channel) => {
     await expect(invoke(channel, TRUSTED, "synthetic", {})).rejects.toThrow(

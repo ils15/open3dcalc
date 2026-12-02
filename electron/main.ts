@@ -4,7 +4,7 @@ import type {
   IpcMainInvokeEvent,
 } from "electron";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import fs from "node:fs/promises";
 import { initDatabase, getDbPath } from "../db/database.js";
 import {
@@ -22,9 +22,16 @@ import {
   registerDisabledDatabaseImportHandler,
 } from "./databaseIpc.js";
 import { registerPasswordlessPiiHandlers } from "./newPiiIpc.js";
+import { registerConsentHandlers } from "./consentIpc.js";
+import { consentWithdrawalLocksPii } from "./consentWithdrawalGate.js";
 import { registerLegacyDesktopMigrationHandlers } from "./legacyDesktopMigration.js";
-import { registerNewPiiErasureHandlers } from "./newPiiErasure.js";
-import { registerWithdrawalPurgeHandlers } from "./withdrawalPurge.js";
+import {
+  createNewPiiErasureProfileBinding,
+  newPiiErasureLocksPii,
+  protectDiagnosticExportPath,
+  registerNewPiiErasureHandlers,
+  NEW_PII_ERASURE_CHANNELS,
+} from "./newPiiErasure.js";
 import { registerDisabledLegacyPrivacyHandlers } from "./disabledLegacyPrivacyIpc.js";
 import {
   createDiagnosticBackup,
@@ -53,15 +60,6 @@ const __dirname = path.dirname(__filename);
 
 const isDev = process.env.NODE_ENV === "development";
 
-/**
- * Opaque profile identifier bound into the new-PII erasure/withdrawal nonces.
- *
- * It is a stable, non-identifying constant, never a name, email or device
- * identifier: the journal already lives in the profile directory, so the value
- * only has to distinguish "this profile" for the binding check.
- */
-const NEW_PII_ERASURE_PROFILE_ID = "desktop-local-profile";
-
 /* ------------------------------------------------------------------ */
 /*  Window state persistence                                           */
 /* ------------------------------------------------------------------ */
@@ -75,6 +73,17 @@ interface WindowState {
 }
 
 const DEFAULT_STATE: WindowState = { width: 1280, height: 800 };
+
+function desktopRendererPath(): string {
+  return path.resolve(
+    __dirname,
+    "..",
+    "..",
+    "..",
+    "dist",
+    "index.desktop.html",
+  );
+}
 
 function windowStatePath(): string {
   return path.join(app.getPath("userData"), "window-state.json");
@@ -171,9 +180,7 @@ async function createWindow(): Promise<void> {
     mainWindow.webContents.openDevTools({ mode: "detach" });
   } else {
     // In production, load from the built files
-    await mainWindow.loadFile(
-      path.join(__dirname, "..", "..", "..", "dist", "index.desktop.html"),
-    );
+    await mainWindow.loadFile(desktopRendererPath());
   }
 
   mainWindow.once("ready-to-show", () => {
@@ -194,16 +201,19 @@ let db: ReturnType<typeof initDatabase>;
  */
 function isTrustedSender(event: IpcMainInvokeEvent): boolean {
   const frame = event.senderFrame;
-  if (!frame) return false;
+  const sender = event.sender;
+  if (!sender || !frame || frame !== sender.mainFrame) return false;
   try {
     const url = new URL(frame.url);
     if (isDev) {
       return (
-        (url.protocol === "http:" || url.protocol === "https:") &&
-        (url.hostname === "localhost" || url.hostname === "127.0.0.1")
+        (url.origin === "http://localhost:5173" ||
+          url.origin === "http://127.0.0.1:5173") &&
+        url.username === "" &&
+        url.password === ""
       );
     }
-    return url.protocol === "file:";
+    return url.href.split("#")[0] === pathToFileURL(desktopRendererPath()).href;
   } catch {
     return false;
   }
@@ -217,6 +227,11 @@ function assertTrustedSender(event: IpcMainInvokeEvent): void {
 }
 
 function setupIpcHandlers(): void {
+  const userDataDir = app.getPath("userData");
+  const profileBinding = createNewPiiErasureProfileBinding(
+    userDataDir,
+    app.getName(),
+  );
   try {
     db = initDatabase();
     console.log("[main] Database initialized");
@@ -232,14 +247,18 @@ function setupIpcHandlers(): void {
   // On Beta (Web-only channel) the consent row is additionally excluded: Beta
   // consent lives on Web, so Electron must neither read nor write it. The
   // exclusion is registration-time by construction — the allowlist is a closed
-  // set snapshotted once — while every PII refusal below is per call. Stable
-  // keeps the exact three-argument registration it has always had.
+  // set snapshotted once — while PII write locks are checked per call.
   if (isBetaElectronRuntime()) {
     registerDatabaseStorageHandlers(ipcMain, db, assertTrustedSender, {
       excludedKeys: [...BETA_EXCLUDED_STORAGE_KEYS],
+      piiWriteLockDir: app.getPath("userData"),
+      consentWithdrawalProfile: profileBinding,
     });
   } else {
-    registerDatabaseStorageHandlers(ipcMain, db, assertTrustedSender);
+    registerDatabaseStorageHandlers(ipcMain, db, assertTrustedSender, {
+      piiWriteLockDir: app.getPath("userData"),
+      consentWithdrawalProfile: profileBinding,
+    });
   }
 
   // ── pii:new:* — Desktop exact-key plaintext PII route ──────────────────
@@ -252,37 +271,74 @@ function setupIpcHandlers(): void {
     ipcMain,
     db,
     assertTrustedSender,
-    app.getPath("userData"),
+    userDataDir,
+    profileBinding,
+  );
+
+  // Consent withdrawal/reconsent is owned by main: durable profile lock first,
+  // receipt validation and persistence before the lock can be released.
+  registerConsentHandlers(
+    ipcMain,
+    db,
+    assertTrustedSender,
+    userDataDir,
+    profileBinding,
   );
 
   // ── pii:legacy:detect/apply — S2 explicit v1.14 desktop migration ─────────
-  // Read-only detect + merge-by-id apply from the inherited v1.14 storage keys
-  // into the pwless namespace. The legacy keys are never written or deleted.
-  registerLegacyDesktopMigrationHandlers(ipcMain, db, assertTrustedSender);
+  // Read-only detect + transactional merge-by-id apply from the inherited
+  // v1.14 storage keys. Legacy keys remain untouched; deletion locks block apply.
+  registerLegacyDesktopMigrationHandlers(
+    ipcMain,
+    db,
+    assertTrustedSender,
+    userDataDir,
+    profileBinding,
+  );
 
   // ── erasure:new-pii:* — EXACT new-namespace delete-all (Beta12 follow-up) ─
-  // Erases ONLY the three passwordless new-PII storage rows through a durable,
-  // one-use, expiring nonce and a trusted-process postcondition. Legacy rows,
-  // domain tables and mixed backups stay unavailable; this route never names
-  // them. A pending/incomplete request locks the new-PII route fail-closed.
+  // Erases only the exact Desktop target matrix through a durable, one-use,
+  // expiring nonce. It keeps the write lock through every renderer memory reset,
+  // removes consent last, and records completion only after main-process rescan.
   registerNewPiiErasureHandlers(
     ipcMain,
     db,
     assertTrustedSender,
-    app.getPath("userData"),
-    NEW_PII_ERASURE_PROFILE_ID,
-  );
-
-  // ── withdrawal:* — receipt-scoped purge of the new-PII rows ──────────────
-  // The production caller for `completeWithdrawal`: it purges ONLY the linked
-  // new-PII targets in the receipt scope and releases the lock only after the
-  // trusted-process rescan proves the rows are gone.
-  registerWithdrawalPurgeHandlers(
-    ipcMain,
-    db,
-    assertTrustedSender,
-    app.getPath("userData"),
-    NEW_PII_ERASURE_PROFILE_ID,
+    userDataDir,
+    profileBinding,
+    async () => {
+      if (!mainWindow) return false;
+      const confirmation = await dialog.showMessageBox(mainWindow, {
+        type: "warning",
+        title: "Erase local Desktop data?",
+        message:
+          "Permanently erase this Desktop profile's local personal data?",
+        detail:
+          "This includes current and legacy customer, quote and history records, normalized SQLite PII tables, and exact app-owned erasure/import staging files. It does not erase browser data, the database file, diagnostic backups or exports, preferences, or arbitrary app data.",
+        buttons: ["Erase Desktop data", "Cancel"],
+        defaultId: 1,
+        cancelId: 1,
+        noLink: true,
+      });
+      return confirmation.response === 0;
+    },
+    {
+      getRendererIds: () =>
+        BrowserWindow.getAllWindows()
+          .filter((window) => !window.isDestroyed())
+          .map((window) => window.webContents.id),
+      notifyRendererClear: (rendererIds, request) => {
+        const targets = new Set(rendererIds);
+        for (const window of BrowserWindow.getAllWindows()) {
+          if (!window.isDestroyed() && targets.has(window.webContents.id)) {
+            window.webContents.send(
+              NEW_PII_ERASURE_CHANNELS.rendererClearRequested,
+              request,
+            );
+          }
+        }
+      },
+    },
   );
 
   // ── db:export (D1.1 S6 — ADR-003 §2.2 reclassification) ─────────────
@@ -306,6 +362,22 @@ function setupIpcHandlers(): void {
         if (deletionState.active || deletionState.state === "invalid") {
           throw new Error(
             "Diagnostic export is unavailable while deletion is pending or invalid",
+          );
+        }
+        if (newPiiErasureLocksPii(app.getPath("userData"), profileBinding)) {
+          throw new Error(
+            "Diagnostic export is unavailable while Desktop PII deletion is pending",
+          );
+        }
+        if (
+          consentWithdrawalLocksPii(
+            db.$client,
+            app.getPath("userData"),
+            profileBinding,
+          )
+        ) {
+          throw new Error(
+            "Diagnostic export is unavailable while consent is withdrawn",
           );
         }
         // §2.2.1 authorized access only — fail-closed without the gate.
@@ -335,6 +407,11 @@ function setupIpcHandlers(): void {
         if (result.canceled || !result.filePath) {
           throw new Error("Export cancelled");
         }
+
+        // Record user-chosen paths before async copy/redaction work so an
+        // overlapping erasure can never mistake an export inside userData for
+        // an owned snapshot/import temporary.
+        protectDiagnosticExportPath(app.getPath("userData"), result.filePath);
 
         const backup = await createDiagnosticBackup({
           dbPath,

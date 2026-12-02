@@ -22,6 +22,7 @@ const h = vi.hoisted(() => {
   const handlers = new Map<string, (...args: unknown[]) => unknown>();
   const state = {
     userData: "",
+    rendererUrl: "",
     createdWindows: [] as Array<{
       loadUrl: string[];
       loadFile: string[];
@@ -45,6 +46,7 @@ vi.mock("electron", () => {
       }),
     };
     loadURL = vi.fn(async (url: string) => {
+      h.state.rendererUrl = url;
       const record = h.state.createdWindows.at(-1);
       if (record) record.loadUrl.push(url);
     });
@@ -75,6 +77,7 @@ vi.mock("electron", () => {
   }
   return {
     app: {
+      getName: () => "Open3DCalc",
       getPath: (name: string): string => {
         if (name === "userData") return h.state.userData;
         throw new Error(`unexpected path: ${name}`);
@@ -136,7 +139,15 @@ vi.mock("../diagnosticGate.js", () => ({
   isDiagnosticGateEnabled: vi.fn(() => false),
 }));
 
-const TRUSTED_DEV = { senderFrame: { url: "http://localhost:3000" } };
+const trustedDevFrame = {
+  get url(): string {
+    return h.state.rendererUrl;
+  },
+};
+const TRUSTED_DEV = {
+  sender: { id: 1, mainFrame: trustedDevFrame },
+  senderFrame: trustedDevFrame,
+};
 
 function invoke(channel: string, ...args: unknown[]): Promise<unknown> {
   const handler = h.handlers.get(channel);
@@ -178,7 +189,14 @@ describe("electron main development wiring", () => {
     });
     await expect(
       invoke("erasure:status", {
-        senderFrame: { url: "file:///app/index.html" },
+        sender: { id: 1, mainFrame: trustedDevFrame },
+        senderFrame: { url: "http://localhost:5173/" },
+      }),
+    ).rejects.toThrow(/Untrusted IPC sender/);
+    await expect(
+      invoke("erasure:status", {
+        sender: { id: 1, mainFrame: trustedDevFrame },
+        senderFrame: { url: "http://localhost.evil:5173/" },
       }),
     ).rejects.toThrow(/Untrusted IPC sender/);
   });

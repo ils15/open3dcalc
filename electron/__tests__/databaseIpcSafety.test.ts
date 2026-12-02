@@ -1,8 +1,66 @@
 /** @vitest-environment node */
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 const manifestState = vi.hoisted(() => ({ unavailable: false }));
+const syntheticDesktopPolicy = vi.hoisted(() => ({
+  available: true,
+  blockerCodes: [] as string[],
+  targets: [
+    { surface: "sqlite_domain_tables", id: "customers" },
+    { surface: "sqlite_domain_tables", id: "quotes" },
+    { surface: "sqlite_domain_tables", id: "quote_items" },
+    { surface: "sqlite_domain_tables", id: "history_entries" },
+    { surface: "sqlite_domain_tables", id: "pii_stage" },
+    { surface: "sqlite_domain_tables", id: "legacy_residue" },
+    {
+      surface: "sqlite_storage_table",
+      id: "open3dcalc_pwless_customers_v1",
+    },
+    { surface: "sqlite_storage_table", id: "open3dcalc_pwless_quotes_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_pwless_history_v1" },
+    { surface: "localStorage", id: "open3dcalc_customers_v1" },
+    { surface: "localStorage", id: "open3dcalc_quotes_v1" },
+    { surface: "localStorage", id: "open3dcalc_history_v2" },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/new-pii-erasure-snapshot.json",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/new-pii-erasure-snapshot.json.tmp-<pid>",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/erasure/erasure-snapshots/snapshot-<uuid>.bin",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/erasure/erasure-snapshots/snapshot-<uuid>.meta.json",
+    },
+    {
+      surface: "app_owned_file_pattern",
+      id: "userData/.open3dcalc-import-<timestamp>.tmp",
+    },
+  ],
+  approvedProtocolTargets: [
+    { surface: "sqlite_storage_table", id: "open3dcalc_customers_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_quotes_v1" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_history_v2" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_migration_done_v2" },
+    { surface: "sqlite_storage_table", id: "open3dcalc_consent_v1" },
+  ],
+  approvedExclusions: [
+    {
+      manifestKey: "appdata_diagnostic_backup",
+      surface: "appdata_files",
+      reason: "user_selected_external_path",
+    },
+  ],
+}));
 
 vi.mock("../manifestSource.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../manifestSource.js")>();
@@ -19,10 +77,29 @@ vi.mock("../manifestSource.js", async (importOriginal) => {
   };
 });
 
+vi.mock("../erasurePolicy.js", () => ({
+  ELECTRON_LOCALSTORAGE_PII_KEYS: [
+    "open3dcalc_customers_v1",
+    "open3dcalc_quotes_v1",
+    "open3dcalc_history_v2",
+  ],
+  getDesktopErasurePolicy: () => syntheticDesktopPolicy,
+  validateDesktopPiiTargetPlan: (candidate: unknown, expected: unknown) => {
+    if (!Array.isArray(candidate) || !Array.isArray(expected)) return false;
+    const key = (target: unknown) => JSON.stringify(target);
+    return (
+      candidate.length === expected.length &&
+      [...candidate].map(key).sort().join("\n") ===
+        [...expected].map(key).sort().join("\n")
+    );
+  },
+}));
+
 import {
   registerDatabaseStorageHandlers,
   registerDisabledDatabaseImportHandler,
 } from "../databaseIpc.js";
+import { requestNewPiiErasure } from "../newPiiErasure.js";
 import { isNewPiiNamespaceKey } from "../../src/shared/lib/localData/newPiiNamespace.js";
 import type { MinimalStorageDb } from "../storageRows.js";
 
@@ -79,7 +156,7 @@ function makeDatabase() {
 
 function register(
   db: MinimalStorageDb,
-  options?: { excludedKeys: readonly string[] },
+  options?: { excludedKeys?: readonly string[]; piiWriteLockDir?: string },
 ) {
   const handlers = new Map<string, Handler>();
   const ipcMain = {
@@ -261,6 +338,31 @@ describe("closed Electron database IPC policy", () => {
       handlers.get("db:save")!(trustedEvent, "open3dcalc_consent_v1", valid),
     ).resolves.toBeUndefined();
     expect(rows.get("open3dcalc_consent_v1")).toBe(valid);
+  });
+
+  it("denies consent writes while a PII erasure journal is pending", async () => {
+    const userDataDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "o3dc-consent-erasure-lock-"),
+    );
+    try {
+      requestNewPiiErasure(userDataDir, "c".repeat(64));
+      const { db, rows, calls } = makeDatabase();
+      const { handlers } = register(db, { piiWriteLockDir: userDataDir });
+      const before = rows.get("open3dcalc_consent_v1");
+      const valid = JSON.stringify({
+        state: { consentGiven: false, withdrawnReceipts: [] },
+        version: 1,
+      });
+
+      await expect(
+        handlers.get("db:save")!(trustedEvent, "open3dcalc_consent_v1", valid),
+      ).rejects.toThrow(/not permitted/i);
+
+      expect(rows.get("open3dcalc_consent_v1")).toBe(before);
+      expect(calls.prepare).toEqual([]);
+    } finally {
+      fs.rmSync(userDataDir, { recursive: true, force: true });
+    }
   });
 
   it("preserves the consent receipt against generic deletion", async () => {

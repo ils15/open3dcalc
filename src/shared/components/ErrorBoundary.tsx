@@ -1,6 +1,6 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
-import { isBetaChannel } from "@/shared/config/betaChannel";
 import { LEGACY_BETA_USER_CONTENT_KEYS } from "@/shared/lib/manifestStorage";
+import { getKeyEntry } from "@/shared/lib/manifestGate";
 
 interface Props {
   children: ReactNode;
@@ -9,6 +9,38 @@ interface Props {
 interface State {
   hasError: boolean;
   error: Error | null;
+}
+
+const USER_CONTENT_SOURCE_KEYS = new Set<string>([
+  "open3dcalc_customers_v1",
+  "open3dcalc_quotes_v1",
+  "open3dcalc_history_v2",
+  ...LEGACY_BETA_USER_CONTENT_KEYS,
+]);
+
+function preserveDuringRecovery(key: string): boolean {
+  if (USER_CONTENT_SOURCE_KEYS.has(key)) return true;
+  const entry = getKeyEntry(key);
+  if (!entry) return true;
+  return [
+    "consent_record",
+    "user_preference",
+    "ui_preference",
+    "ui_state",
+  ].includes(entry.class);
+}
+
+function clearRecoverableStorage(storage: Storage): void {
+  try {
+    for (let index = storage.length - 1; index >= 0; index -= 1) {
+      const key = storage.key(index);
+      if (key !== null && !preserveDuringRecovery(key)) {
+        storage.removeItem(key);
+      }
+    }
+  } catch {
+    // Storage denial must never trap the user inside the error boundary.
+  }
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -26,27 +58,18 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   private handleReset = () => {
-    // Beta shares Stable's origin and user-content keys. Never clear the
-    // user's current data as an error-recovery action; only remove the retired
-    // disposable-Beta copies, if any, then reload.
-    if (isBetaChannel) {
-      for (const key of LEGACY_BETA_USER_CONTENT_KEYS) {
-        try {
-          localStorage.removeItem(key);
-        } catch {
-          // Fail-closed: a denied storage must not block the reload.
-        }
-        try {
-          sessionStorage.removeItem(key);
-        } catch {
-          // Same: never let a storage denial trap the boundary.
-        }
-      }
-      window.location.reload();
-      return;
+    // Error recovery may clear disposable state, but all legacy PII source
+    // bytes and declared user preferences remain untouched.
+    try {
+      clearRecoverableStorage(window.localStorage);
+    } catch {
+      // Accessing the Storage object itself can be denied by the browser.
     }
-    localStorage.clear();
-    sessionStorage.clear();
+    try {
+      clearRecoverableStorage(window.sessionStorage);
+    } catch {
+      // Keep recovery available even when session storage is unavailable.
+    }
     window.location.reload();
   };
 
