@@ -5,6 +5,7 @@ import { Tutorial } from "@/shared/components/ui/Tutorial";
 import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { useTutorialStore } from "@/shared/stores/tutorialStore";
 import { StudioLayout } from "./components/studio/StudioLayout";
+import { ConsentAccessGate } from "@/shared/components/Privacy/ConsentAccessGate";
 
 // The TABS contract is re-exported here for compatibility
 export { TABS } from "@/shared/components/AppShell/tabs";
@@ -22,10 +23,12 @@ function App(): React.ReactElement {
 
   return (
     <PreferenceProvider>
-      <NavigationProvider>
-        <StudioLayout />
-        {layoutMode === "classic" && <Tutorial />}
-      </NavigationProvider>
+      <ConsentAccessGate>
+        <NavigationProvider>
+          <StudioLayout />
+          {layoutMode === "classic" && <Tutorial />}
+        </NavigationProvider>
+      </ConsentAccessGate>
     </PreferenceProvider>
   );
 }

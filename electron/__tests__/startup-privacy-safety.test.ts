@@ -20,7 +20,7 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => {
@@ -40,7 +40,10 @@ const h = vi.hoisted(() => {
 vi.mock("electron", () => {
   class FakeBrowserWindow {
     static all: FakeBrowserWindow[] = [];
+    static nextId = 1;
     webContents = {
+      id: FakeBrowserWindow.nextId++,
+      send: vi.fn(),
       on: vi.fn(),
       setWindowOpenHandler: vi.fn(),
       openDevTools: vi.fn(),
@@ -54,6 +57,7 @@ vi.mock("electron", () => {
     isMaximized = vi.fn(() => false);
     getBounds = vi.fn(() => ({ x: 1, y: 2, width: 800, height: 600 }));
     isMinimized = vi.fn(() => true);
+    isDestroyed = vi.fn(() => false);
     restore = vi.fn();
     focus = vi.fn();
     static getAllWindows(): FakeBrowserWindow[] {
@@ -70,6 +74,7 @@ vi.mock("electron", () => {
         if (name === "userData") return h.state.userData;
         throw new Error(`unexpected path: ${name}`);
       },
+      getName: () => "Open3DCalc",
       whenReady: vi.fn(() => Promise.resolve()),
       on: vi.fn(),
       quit: vi.fn(),
@@ -97,7 +102,16 @@ vi.mock("../../db/database.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../db/database.js")>();
   return {
     ...actual,
-    initDatabase: vi.fn(() => ({ $client: { pragma: vi.fn() } })),
+    initDatabase: vi.fn(() => ({
+      $client: {
+        pragma: vi.fn(),
+        prepare: vi.fn(() => ({
+          get: vi.fn(() => undefined),
+          run: vi.fn(),
+          all: vi.fn(() => []),
+        })),
+      },
+    })),
     getDbPath: vi.fn(() => "/synthetic/open3dcalc.db"),
   };
 });
@@ -149,8 +163,19 @@ import {
 } from "../disabledLegacyPrivacyIpc.js";
 import { resumeErasureIfNeeded } from "../erasure.js";
 
-const TRUSTED = { senderFrame: { url: "file:///app/index.html" } };
-const UNTRUSTED = { senderFrame: null };
+const trustedFrame = {
+  url: pathToFileURL(
+    path.resolve(process.cwd(), "../../dist/index.desktop.html"),
+  ).href,
+};
+const TRUSTED = {
+  sender: { id: 1, mainFrame: trustedFrame },
+  senderFrame: trustedFrame,
+};
+const UNTRUSTED = {
+  sender: { id: 1, mainFrame: trustedFrame },
+  senderFrame: null,
+};
 
 function handler(channel: string): (...args: unknown[]) => unknown {
   const found = h.handlers.get(channel);

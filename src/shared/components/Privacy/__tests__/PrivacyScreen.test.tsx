@@ -131,13 +131,16 @@ beforeEach(() => {
     ],
   });
   hoisted.newPiiStart.mockResolvedValue({
-    request_id: "req-new-pii",
-    completed_at: "2026-10-07T00:00:00.000Z",
-    purged: [
-      "open3dcalc_pwless_customers_v1",
-      "open3dcalc_pwless_quotes_v1",
-      "open3dcalc_pwless_history_v1",
-    ],
+    state: "completed",
+    receipt: {
+      request_id: "req-new-pii",
+      completed_at: "2026-10-07T00:00:00.000Z",
+      purged: [
+        "open3dcalc_pwless_customers_v1",
+        "open3dcalc_pwless_quotes_v1",
+        "open3dcalc_pwless_history_v1",
+      ],
+    },
   });
   hoisted.startErasure.mockResolvedValue({
     receipt: {
@@ -773,7 +776,7 @@ describe("PrivacyScreen (Beta12) — exact new-namespace delete vs unavailable l
       expect(erasure.newPiiFailed.length).toBeGreaterThan(0);
       expect(erasure.legacyScopeTitle.length).toBeGreaterThan(0);
       // The legacy scope note must state the limitation, not promise erasure.
-      expect(erasure.legacyScopeNote).toMatch(/unavailable|indisponível/i);
+      expect(erasure.legacyScopeNote).toMatch(/outside|fora/i);
     },
   );
 });

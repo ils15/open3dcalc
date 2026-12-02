@@ -9,10 +9,9 @@
  * silent plaintext residue in an already-shipped feature.
  *
  * Every erasure/backup site imports this constant, so those lists cannot drift.
- * Active content tables are declared in SPEC-01. The retired staging/residue
- * tables are intentionally absent from the current data manifest: current code
- * neither creates nor reads them, but erasure/backup still accounts for old
- * rows if an authorized operation encounters them.
+ * All six tables are declared in SPEC-01's Desktop erasure inventory. The
+ * retired staging/residue tables remain included because historical profile
+ * rows are in scope even though current code neither creates nor reads them.
  *
  * Adapters MUST treat a missing table as already-empty (idempotent): profiles
  * created before a table was introduced do not have it.
@@ -53,9 +52,8 @@ export const PII_STAGE_TABLE = "pii_stage";
 export const LEGACY_RESIDUE_TABLE = "legacy_residue";
 
 /**
- * Active content plus retired migration tables included in cleanup coverage.
- * Only active content is part of the current manifest inventory; the two
- * retired tables stay here so old profile data is covered without reading it.
+ * Active content plus retired migration tables included in cleanup coverage
+ * and declared in the Desktop manifest erasure inventory.
  */
 export const PII_DOMAIN_TABLES = [
   ...PII_CONTENT_TABLES,

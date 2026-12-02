@@ -14,11 +14,11 @@
 - Users must be able to export and delete their data.
 - Privacy documentation and a privacy review are required before every release.
 
-## Estado dos canais publicados — atualizado em 18/11/2026
+## Estado dos canais publicados — atualizado em 02/12/2026
 
 - **Estável (`/`)**: `v2.0.2` (publicado na raiz do GitHub Pages + builds Desktop Windows e Linux).
-- **Beta web (`/beta/`)**: `v2.1.0-beta.1` (Simulador Multi-Cor AMS/CFS/ACE/MMU + Ferramentas de Bancada Maker em validação no `/beta/`).
-- **Candidata atual no `main`**: `2.1.0-beta.1` (em validação no canal `/beta/` antes da promoção para `v2.1.0` Estável).
+- **Beta web (`/beta/`)**: `v2.1.0-beta.2` (Privacidade 2.0 LGPD + Simulador Multi-Cor AMS/CFS/ACE/MMU + Ferramentas de Bancada Maker em validação no `/beta/`).
+- **Candidata atual no `main`**: `2.1.0-beta.2` (em validação no canal `/beta/` antes da promoção para `v2.1.0` Estável).
 
 ### 🚀 Evolução UX, Ergonomia & Gestão de Oficina (Fases 1, 2, 3 e 4 — `v2.0.1`)
 
@@ -47,7 +47,7 @@ Orquestração executada em 3 camadas (**Hydrogen `flash_lite` → Carbon High `
 Os itens remanescentes identificados na auditoria das Fases 1–4 que não entraram no corte da `v2.0.1` foram registrados formalmente para as próximas versões (`v2.0.2` / `v2.1.0`):
 
 - **Tokens Semânticos Puros (`#357` — `[VIS-005]`):** Migrar os `50` arquivos / `518` ocorrências restantes de cores fixas em `tokenOnlyColors.test.ts` (componentes legados/compartilhados Web + Desktop como `FilamentInventory.tsx`, `Dashboard.tsx`, `SpoolManagerView.tsx`, `CostDistributionBars.tsx`, `QuoteSection.tsx`, `StudioWhatsAppModal.tsx` e revisão do módulo morto `slicerOptimizer.ts`). ([Issue #357](https://github.com/ils15/open3dcalc/issues/357))
-- **Evoluções UX & Calculadoras Pendentes (`#358`):** Estender `StudioSplitInspector` para a tela de `Produtos` (edição rápida de margem/custo), converter cenários A/B diretamente em rascunho de Orçamento com 1 clique, conectar a tabela pronta de *Hole Tolerance & Press-Fit* (`Phase 6 P2`), expandir o multi-material AMS/CFS/ACE 2 (`Phase 7m`) além de `M1` e retomar a especificação do *Modo Farm* (`Phase 7e`). ([Issue #358](https://github.com/ils15/open3dcalc/issues/358))
+- **Evoluções UX & Calculadoras Pendentes (`#358`):** Estender `StudioSplitInspector` para a tela de `Produtos` (edição rápida de margem/custo), converter cenários A/B diretamente em rascunho de Orçamento com 1 clique, conectar a tabela pronta de _Hole Tolerance & Press-Fit_ (`Phase 6 P2`), expandir o multi-material AMS/CFS/ACE 2 (`Phase 7m`) além de `M1` e retomar a especificação do _Modo Farm_ (`Phase 7e`). ([Issue #358](https://github.com/ils15/open3dcalc/issues/358))
 - **Qualidade, Métricas de Coverage & Pendências 7q/7r (`#359`):** Atualizar a tabela `Quality Metrics` abaixo com a medição real de coverage da base `v2.0.1+`, formalizar a unidade definitiva de `usefulLife` (`Phase 7q`), revisar itens residuais do censo de contraste WCAG AA (`Phase 7r`) e registrar o fechamento do gate transversal `v1→v2`. ([Issue #359](https://github.com/ils15/open3dcalc/issues/359))
 - **IA/BYOK (`Deferred`):** Mantida fora do escopo da linha `v2.0.x` (sem backend nem telemetria oculta).
 
@@ -55,38 +55,46 @@ Os itens remanescentes identificados na auditoria das Fases 1–4 que não entra
 
 ### 🗺️ Plano Mestre de Próximos Lançamentos (`v2.0.2` → `v2.1.0` → `v2.2.0` → `v2.3.0`)
 
-A partir da `v2.0.1`, todas as próximas atualizações seguem este cronograma orientado a releases (orquestração **Hydrogen `flash_lite` → Carbon High `pro` → Argon High**), combinando o aproveitamento de motores já prontos no código com os melhores diferenciais identificados no benchmark global (*3DCoster*, *Stimalo*, *InfillQuote*, *Maph Pro 3D*, *Calc3D*, *Creative3DP Tools*):
+A partir da `v2.0.1`, todas as próximas atualizações seguem este cronograma orientado a releases (orquestração **Hydrogen `flash_lite` → Carbon High `pro` → Argon High**), combinando o aproveitamento de motores já prontos no código com os melhores diferenciais identificados no benchmark global (_3DCoster_, _Stimalo_, _InfillQuote_, _Maph Pro 3D_, _Calc3D_, _Creative3DP Tools_):
 
 #### 🔹 Release `v2.0.2` — Ativação de Módulos Prontos, Inspector de Produtos & Polimento Semântico (Curto Prazo)
-*Foco: Destravar funcionalidades de alto valor já codificadas e testadas no repositório, mas ainda desconectadas da shell `StudioLayout`.*
+
+_Foco: Destravar funcionalidades de alto valor já codificadas e testadas no repositório, mas ainda desconectadas da shell `StudioLayout`._
+
 - [x] **Montar `ProfitAnalyticsModule` e `MaterialEfficiencyHeatmap` no `StudioDashboardView.tsx`:** Exibir a matriz de eficiência de materiais (`MaterialEfficiencyHeatmap.tsx`, já montada na aba `engineering`) e a análise avançada de rentabilidade/break-even (`ProfitAnalyticsModule.tsx`, montada na aba `pricing`) no Dashboard Studio.
 - [x] **`StudioSplitInspector` em `StudioProductsView.tsx` (`#358`):** Evoluído com edição rápida inline de markup/preço, alternância rápida de disponibilidade e simulação de lucro por canal (`compareMarketplaces.ts`).
-- [x] **Conversão 1-Clique do Comparador A/B para Orçamento (`#358`):** Botão *"Gerar Orçamento (A vs. B)"* na barra de comparação A/B (`StudioCalculatorModeSelector.tsx`), criando rascunho de orçamento com as duas opções prontas para o cliente escolher.
+- [x] **Conversão 1-Clique do Comparador A/B para Orçamento (`#358`):** Botão _"Gerar Orçamento (A vs. B)"_ na barra de comparação A/B (`StudioCalculatorModeSelector.tsx`), criando rascunho de orçamento com as duas opções prontas para o cliente escolher.
 - [x] **Redução de Dívida Semântica (`#357` — Lote 1) & Métricas (`#359`):** Migrados `CostDistributionBars.tsx`, `QuoteSection.tsx` e `StudioWhatsAppModal.tsx` para tokens semânticos puros (`50 → 46` arquivos e `518 → 441` ocorrências), removido o módulo morto `src/utils/slicerOptimizer.ts` e atualizada a contagem de testes em `Quality Metrics`.
 
 #### 🔹 Release `v2.1.0` — Precisão Multi-Cor (AMS / CFS / ACE Pro / MMU) & Ferramentas de Bancada Maker
-*Foco: Resolver a maior dor atual da impressão 3D moderna — o desperdício real em impressões multicoloridas — e inaugurar utilitários práticos de engenharia.*
+
+_Foco: Resolver a maior dor atual da impressão 3D moderna — o desperdício real em impressões multicoloridas — e inaugurar utilitários práticos de engenharia._
+
 - [x] **Motor Multi-Material M2/M3: Purga ("Poop"), Torre de Prime e Diluição em Mesa Cheia (`Phase 7m` + `#358`):**
   - Criado motor puro `amsPurge.ts` e painel interativo `AmsPurgePanel.tsx` em `MaterialSection.tsx` com estimativa de desperdício por troca de filamento (`purgeGramsPerSwap` × `filamentChanges`) + peso da Torre de Prime (`primeTowerGrams`).
   - **Simulador de Diluição em Lote ("1 Peça vs. Mesa Cheia"):** Demonstra em tempo real como imprimir $N$ peças coloridas na mesma bandeja dilui o mesmo peso de purga/torre entre todas as unidades, com aplicação em 1 clique do peso diluído e quantidade na calculadora (`useCalculatorStore`).
   - Extração automática de metadados de purga/trocas em comentários `.gcode` do Bambu Studio e OrcaSlicer (`flushedWeightGrams`, `wipeTowerGrams`, `filamentChangeCount` em `gcodeParser.ts`).
-- [x] **Aba "Ferramentas de Bancada" (*Maker Toolbox*) na Oficina (`WorkshopHub.tsx` + `MakerToolboxView.tsx`):**
-  - **Calculadora de Folga de Furos, Pinos & Insertos Térmicos (*Hole Tolerance & Press-Fit* — `Phase 6 P2` + `#358`):** Módulo puro `holeTolerance.ts` com compensação dimensional por material (`PLA`, `PETG`, `ABS`, `ASA`, `TPU`), tipo de encaixe (*Deslizante*, *Firme*, *Interferência*) e tabela rápida de insertos térmicos de latão `M2`–`M6`.
-  - **Balança de Carretel Dedicada (*Kitchen Scale Spool Checker*):** Interface dedicada sobre `filamentRemaining.ts` + `brandTare.ts` com busca de tara por marca, tara manual e botão de 1 clique *"Atualizar Carretel no Estoque"*.
-  - **Calibrador Rápido de Vazão / *Max Volumetric Speed* ($\text{mm}^3/\text{s}$):** Utilitário visual relacionando `altura de camada × largura de linha × velocidade (mm/s)` ao limite volumétrico do hotend (PTFE, All-Metal, High-Flow, Ultra High-Flow).
+- [x] **Aba "Ferramentas de Bancada" (_Maker Toolbox_) na Oficina (`WorkshopHub.tsx` + `MakerToolboxView.tsx`):**
+  - **Calculadora de Folga de Furos, Pinos & Insertos Térmicos (_Hole Tolerance & Press-Fit_ — `Phase 6 P2` + `#358`):** Módulo puro `holeTolerance.ts` com compensação dimensional por material (`PLA`, `PETG`, `ABS`, `ASA`, `TPU`), tipo de encaixe (_Deslizante_, _Firme_, _Interferência_) e tabela rápida de insertos térmicos de latão `M2`–`M6`.
+  - **Balança de Carretel Dedicada (_Kitchen Scale Spool Checker_):** Interface dedicada sobre `filamentRemaining.ts` + `brandTare.ts` com busca de tara por marca, tara manual e botão de 1 clique _"Atualizar Carretel no Estoque"_.
+  - **Calibrador Rápido de Vazão / _Max Volumetric Speed_ ($\text{mm}^3/\text{s}$):** Utilitário visual relacionando `altura de camada × largura de linha × velocidade (mm/s)` ao limite volumétrico do hotend (PTFE, All-Metal, High-Flow, Ultra High-Flow).
 
 #### 🔹 Release `v2.2.0` — Fechamento Comercial Brasileiro (PIX QR no PDF, Tabela Reversa de Marketplaces & Baixa de Estoque)
-*Foco: Transformar o orçamento em venda fechada instantânea e automatizar a baixa física dos carretéis.*
+
+_Foco: Transformar o orçamento em venda fechada instantânea e automatizar a baixa física dos carretéis._
+
 - [ ] **QR Code PIX Estático Offline (Padrão EMV BRCode) no Orçamento PDF e WhatsApp:**
   - Gerador 100% local (`pixPayloadGenerator.ts`, zero servidor externo, 100% LGPD) de payload EMV BRCode estático a partir da chave PIX configurada localmente na Oficina, renderizado diretamente no rodapé do PDF (`QuoteDoc.tsx`) e copiável como "PIX Copia e Cola" no `StudioWhatsAppModal.tsx`.
 - [ ] **Tabela Reversa Multi-Marketplace ao Vivo na Calculadora & Produtos:**
-  - Card comparativo compacto usando `compareMarketplaces.ts` e `suggestedPrice.ts` mostrando simultaneamente: *"Para lucrar R\$ X limpos nesta peça, anuncie por: R\$ A na Venda Direta | R\$ B no Mercado Livre Clássico | R\$ C na Shopee Frete Grátis | R\$ D na Amazon"*.
+  - Card comparativo compacto usando `compareMarketplaces.ts` e `suggestedPrice.ts` mostrando simultaneamente: _"Para lucrar R\$ X limpos nesta peça, anuncie por: R\$ A na Venda Direta | R\$ B no Mercado Livre Clássico | R\$ C na Shopee Frete Grátis | R\$ D na Amazon"_.
 - [ ] **Fluxo "Orçamento Aprovado → Ordem de Produção & Baixa de Estoque FIFO":**
-  - Ao marcar um orçamento como **Aprovado / Concluído** em `QuotesView.tsx`, oferecer o botão *"Deduzir Filamento do Estoque"* (consumo FIFO ou seleção de bobina em `spoolInventoryStore.ts`) e registrar a receita diretamente no Histórico.
+  - Ao marcar um orçamento como **Aprovado / Concluído** em `QuotesView.tsx`, oferecer o botão _"Deduzir Filamento do Estoque"_ (consumo FIFO ou seleção de bobina em `spoolInventoryStore.ts`) e registrar a receita diretamente no Histórico.
 
 #### 🔹 Release `v2.3.0` — Projetos Multi-Bandeja, BOM de Hardware & Modo Farm Lite
-*Foco: Atender makers que vendem produtos compostos (várias placas + parafusos/ímãs/embalagem) e pequenas farms de impressão.*
-- [ ] **Projetos Multi-Bandeja (*Multi-Plate Assembly*) & BOM de Ferragens/Embalagem Detalhado:**
+
+_Foco: Atender makers que vendem produtos compostos (várias placas + parafusos/ímãs/embalagem) e pequenas farms de impressão._
+
+- [ ] **Projetos Multi-Bandeja (_Multi-Plate Assembly_) & BOM de Ferragens/Embalagem Detalhado:**
   - Agrupar múltiplas bandejas `.3mf`/`.gcode` em um único Produto/Orçamento e cadastrar itens unitários de BOM (insertos M3, ímãs de neodímio, rolamentos 608, caixas, plástico-bolha) somados automaticamente ao custo unitário.
 - [ ] **Horímetro de Manutenção Preventiva por Impressora (`SPEC-01`):**
   - Rastrear horas acumuladas por impressora no catálogo com alertas visuais de revisão preventiva (lubrificação de eixos, troca de bico, tensão de correias, troca de FEP/película em resina).
@@ -2084,13 +2092,13 @@ IA foi explicitamente confirmada como fora da V2.0. A única área deferred é I
 
 ## 📊 Quality Metrics
 
-| Metric                  | Current                                               | Target                                  |
-| ----------------------- | ----------------------------------------------------- | --------------------------------------- |
-| Test coverage (overall) | ⚠️ **Não medida para a beta.11** — ver nota abaixo    | ≥60% (Beta 5, aprovado pelo utilizador) |
-| Coverage (calculation)  | ⚠️ Não medida para a beta.11                          | ≥90%                                    |
+| Metric                  | Current                                                               | Target                                  |
+| ----------------------- | --------------------------------------------------------------------- | --------------------------------------- |
+| Test coverage (overall) | ⚠️ **Não medida para a beta.11** — ver nota abaixo                    | ≥60% (Beta 5, aprovado pelo utilizador) |
+| Coverage (calculation)  | ⚠️ Não medida para a beta.11                                          | ≥90%                                    |
 | Tests                   | 4.421+ (353+ files, exceto teste local de gitleaks sem binário na VM) | 500+                                    |
-| Components with tests   | Partial                                               | 100%                                    |
-| Accessibility (a11y)    | —                                                     | WCAG A                                  |
+| Components with tests   | Partial                                                               | 100%                                    |
+| Accessibility (a11y)    | —                                                                     | WCAG A                                  |
 
 #### ⚠️ A cobertura da beta.11 não foi medida
 

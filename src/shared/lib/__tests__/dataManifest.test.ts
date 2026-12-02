@@ -141,7 +141,7 @@ describe("dataManifest loader (SPEC-01)", () => {
     }
   });
 
-  it("SPEC-01 policy 1.9: declares the shared customer, quote, and history keys", () => {
+  it("SPEC-01 policy 2.0: declares the shared customer, quote, and history keys", () => {
     const doc = manifestFixture as ManifestDocument;
     const approvedKeys = [
       "open3dcalc_customers_v1",
@@ -152,13 +152,13 @@ describe("dataManifest loader (SPEC-01)", () => {
       approvedKeys.includes(entry.key),
     );
 
-    expect(doc.policy_version).toBe("1.9");
+    expect(doc.policy_version).toBe("2.0");
     expect(currentSharedPiiEntries.map((entry) => entry.key).sort()).toEqual(
       [...approvedKeys].sort(),
     );
     for (const entry of currentSharedPiiEntries) {
       expect(entry).toMatchObject({
-        surface: "localStorage",
+        surface: "indexeddb",
         platforms: ["electron", "web", "pwa"],
         class: "user_content",
         legal_basis: "contract_performance",
@@ -178,7 +178,7 @@ describe("dataManifest loader (SPEC-01)", () => {
     ).toBe(true);
   });
 
-  it("SPEC-01 policy 1.9: declares the actual desktop storage destinations", () => {
+  it("SPEC-01 policy 2.0: declares the actual desktop and Stable Web destinations", () => {
     const doc = manifestFixture as ManifestDocument;
     const expected = {
       open3dcalc_customers_v1: "open3dcalc_pwless_customers_v1",
@@ -194,9 +194,18 @@ describe("dataManifest loader (SPEC-01)", () => {
           key: desktopKey,
           surface: "sqlite_storage_table",
         },
-        { platform: "web", key: logicalKey, surface: "localStorage" },
-        { platform: "pwa", key: logicalKey, surface: "localStorage" },
+        {
+          platform: "web",
+          key: `open3dcalc-web-pii-v1/${logicalKey.replace("open3dcalc_", "").replace(/_v[0-9]+$/, "")}`,
+          surface: "indexeddb",
+        },
+        {
+          platform: "pwa",
+          key: `open3dcalc-web-pii-v1/${logicalKey.replace("open3dcalc_", "").replace(/_v[0-9]+$/, "")}`,
+          surface: "indexeddb",
+        },
       ]);
+      expect(entry?.purpose).toContain("snapshots object store");
     }
   });
 
@@ -221,9 +230,10 @@ describe("dataManifest loader (SPEC-01)", () => {
   // TEST-MATRIX 1.2–1.3 — shared user-data destinations are explicit
   // -----------------------------------------------------------------------
 
-  it("TEST-MATRIX 1.2: pins shared data destinations and permits declared local PII", () => {
+  it("TEST-MATRIX 1.2: pins shared IndexedDB destinations and permits declared local PII", () => {
     const approved = validEntry({
       key: "open3dcalc_customers_v1",
+      surface: "indexeddb",
       platforms: ["electron", "web", "pwa"],
       platform_destinations: [
         {
@@ -233,13 +243,13 @@ describe("dataManifest loader (SPEC-01)", () => {
         },
         {
           platform: "web",
-          key: "open3dcalc_customers_v1",
-          surface: "localStorage",
+          key: "open3dcalc-web-pii-v1/customers",
+          surface: "indexeddb",
         },
         {
           platform: "pwa",
-          key: "open3dcalc_customers_v1",
-          surface: "localStorage",
+          key: "open3dcalc-web-pii-v1/customers",
+          surface: "indexeddb",
         },
       ],
       class: "user_content",

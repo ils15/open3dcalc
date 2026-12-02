@@ -4,11 +4,15 @@ import App from "@/platform/desktop/App";
 import "@/shared/i18n/i18n";
 import "./index.css";
 import { initTheme } from "@/platform/desktop/hooks/useTheme";
+import { installDesktopNewPiiErasureRenderer } from "@/platform/desktop/newPiiErasureRenderer";
+import { ErasureRendererLockedScreen } from "@/platform/desktop/components/ErasureRendererLockedScreen";
 import {
   DbErrorBanner,
   PiiUnavailableBanner,
   StartupBridgeFailure,
 } from "@/platform/desktop/components/PersistenceBridgeError/PersistenceBridgeError";
+
+let appRoot: ReturnType<typeof ReactDOM.createRoot> | null = null;
 
 // Initialize theme BEFORE React renders to prevent flash of wrong theme.
 initTheme();
@@ -33,7 +37,27 @@ const persistenceReady = isBetaBuild
 
 persistenceReady
   .then(() => {
-    ReactDOM.createRoot(document.getElementById("root")!).render(
+    const rootElement = document.getElementById("root");
+    if (!rootElement) throw new Error("Desktop renderer root is unavailable");
+    appRoot = ReactDOM.createRoot(rootElement);
+
+    // Main may ask any renderer (including auxiliary BrowserWindows) to clear
+    // memory. Tear down the complete React tree before the bridge clears the
+    // persistent stores and acknowledges the request.
+    installDesktopNewPiiErasureRenderer({
+      teardown: () => {
+        if (!appRoot) throw new Error("Desktop renderer root is unavailable");
+        appRoot.unmount();
+        appRoot = ReactDOM.createRoot(rootElement);
+        appRoot.render(
+          <React.StrictMode>
+            <ErasureRendererLockedScreen />
+          </React.StrictMode>,
+        );
+      },
+    });
+
+    appRoot.render(
       <React.StrictMode>
         {/* The production subscribers for the bridge's two signals. They live
             here rather than in App because the app is not guaranteed to mount —

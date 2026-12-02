@@ -75,6 +75,10 @@ describe("betaImport — S2 explicit Beta → Stable import", () => {
     expect(byType.get("customers")).toBe(2); // invalid record filtered
     expect(byType.get("quotes")).toBe(2);
     expect(byType.get("history")).toBe(2);
+    expect(preview.rejected).toBe(1);
+    expect(preview.sources.find((s) => s.type === "customers")?.rejected).toBe(
+      1,
+    );
   });
 
   it("is read-only: the source snapshot survives a full detect+apply cycle", () => {
@@ -93,6 +97,8 @@ describe("betaImport — S2 explicit Beta → Stable import", () => {
     const customers = preview.sources.find((s) => s.type === "customers");
     expect(customers?.corrupt).toBe(true);
     expect(customers?.records).toBe(0);
+    expect(customers?.rejected).toBe(1);
+    expect(preview.rejected).toBe(1);
   });
 
   it("mergeById preserves ids and is idempotent on re-run", () => {

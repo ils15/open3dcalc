@@ -9,14 +9,15 @@
  * the historical value-free disclosure; it does not migrate or re-home data.
  *
  * These hooks bridge the two: they start from the sync `localStorage` reader
- * (so the web behaviour and every existing test are unchanged) and, when a
- * desktop source answers, merge the fetched values in. The merge NEVER writes
- * anything and never persists PII — it only feeds the residue disclosure.
+ * (the IndexedDB source snapshots on web) and, when a desktop source answers,
+ * merge the fetched values in. The merge NEVER writes anything and never
+ * persists PII — it only feeds the residue disclosure.
  */
 
 import { useEffect, useMemo, useState } from "react";
 import {
   detectLegacyPlaintextPii,
+  LEGACY_PII_PLAINTEXT_KEYS,
   type LegacyPiiPlaintextReport,
 } from "@/shared/lib/legacyPiiPlaintext";
 import type { LegacyPiiPlaintextKey } from "@/shared/lib/legacyPiiPlaintext";
@@ -25,6 +26,7 @@ import {
   fetchDesktopLegacyPiiRows,
   type LegacyPiiRowMap,
 } from "@/shared/lib/migration/desktopLegacyRows";
+import { webPiiDatabase } from "@/shared/lib/webPiiDatabase";
 
 /** A sync reader of a raw storage value, the shape the detection half takes. */
 export type LegacyPiiRead = (key: string) => string | null;
@@ -51,6 +53,23 @@ export function mergeLegacyPiiRead(
   return (key) => rows[key as LegacyPiiPlaintextKey] ?? localRead(key);
 }
 
+async function readWebLegacyPiiSnapshots(): Promise<LegacyPiiRead> {
+  const snapshotValues = await Promise.all(
+    LEGACY_PII_PLAINTEXT_KEYS.map((key) => webPiiDatabase.readSnapshot(key)),
+  );
+  const snapshots = new Map<LegacyPiiPlaintextKey, string>();
+  LEGACY_PII_PLAINTEXT_KEYS.forEach((key, index) => {
+    const raw = snapshotValues[index];
+    if (raw !== null) snapshots.set(key, raw);
+  });
+  return (key) => {
+    if (LEGACY_PII_PLAINTEXT_KEYS.includes(key as LegacyPiiPlaintextKey)) {
+      return snapshots.get(key as LegacyPiiPlaintextKey) ?? null;
+    }
+    return guardedStorage.getItem(key);
+  };
+}
+
 /**
  * Fetches the source only when enabled. An unavailable desktop source never
  * falls through to a local-only empty report.
@@ -65,6 +84,21 @@ export function useLegacyPiiRead(enabled = true): LegacyPiiReadLoad {
         if (cancelled) return;
         if (fetched.status === "unavailable") {
           setSource({ status: "unavailable", reason: fetched.reason });
+          return;
+        }
+        if (fetched.status === "not_applicable") {
+          void readWebLegacyPiiSnapshots()
+            .then((read) => {
+              if (!cancelled) setSource({ status: "ready", read });
+            })
+            .catch(() => {
+              if (!cancelled) {
+                setSource({
+                  status: "unavailable",
+                  reason: "legacy_source_unavailable",
+                });
+              }
+            });
           return;
         }
         const rows = fetched.status === "available" ? fetched.rows : null;

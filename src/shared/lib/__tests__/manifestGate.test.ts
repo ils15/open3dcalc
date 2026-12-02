@@ -135,11 +135,11 @@ describe("manifestGate (W0 SPEC-01 v1.4 ui_preference keys)", () => {
     expect(decision.entry?.legal_basis).toBe("not_personal_data");
   });
 
-  it("W0: ships policy_version 1.9", () => {
-    // Policy 1.9 supersedes the former Stable plaintext restriction for the
-    // exact customer/quote/history key scope; policy 1.8 remains historical.
-    expect((manifestFixture as ManifestDocument).policy_version).toBe("1.9");
-    expect(MANIFEST_POLICY_VERSION).toBe("1.9");
+  it("ships policy_version 2.0", () => {
+    // Policy 2.0 records the Stable Web IndexedDB destinations while policy
+    // 1.9 remains historical.
+    expect((manifestFixture as ManifestDocument).policy_version).toBe("2.0");
+    expect(MANIFEST_POLICY_VERSION).toBe("2.0");
   });
 
   it("W0: still denies an unregistered key in dev (fail-closed)", () => {

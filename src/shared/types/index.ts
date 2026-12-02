@@ -304,10 +304,10 @@ export interface CalculationResult {
   totalHoursForProfit?: number;
 }
 
-export { type Customer, type CustomerFormData } from "./customer";
-export { type Quote, type QuoteItem, type QuoteFormData } from "./quote";
-export { type Product, type ProductFormData } from "./product";
-export { type EstimationMode, type EstimateOptions } from "./estimation";
+export { type Customer, type CustomerFormData } from "./customer.js";
+export { type Quote, type QuoteItem, type QuoteFormData } from "./quote.js";
+export { type Product, type ProductFormData } from "./product.js";
+export { type EstimationMode, type EstimateOptions } from "./estimation.js";
 
 export interface HistoryEntry {
   id: string;

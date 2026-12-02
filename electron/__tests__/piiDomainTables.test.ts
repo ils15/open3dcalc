@@ -34,7 +34,6 @@ import {
   restoreSnapshotPayload,
   type PayloadDb,
 } from "../erasurePayload.js";
-import { PII_CONTENT_TABLES } from "../piiDomainTables.js";
 import {
   createDiagnosticBackup,
   DiagnosticGateError,
@@ -173,9 +172,7 @@ describe("PII erasure table coverage", () => {
     ]);
   });
 
-  it("keeps active PII content tables aligned with the manifest", async () => {
-    // Active content tables are declared. Retired migration tables are kept
-    // only in the cleanup inventory for compatibility with older profiles.
+  it("declares active and retained PII erasure tables in the manifest", async () => {
     const { default: fixture } =
       await import("../../docs/privacy/SPEC-01-manifest-fixture.json");
     const declared = fixture.keys
@@ -184,11 +181,9 @@ describe("PII erasure table coverage", () => {
           k.surface === "sqlite_domain_tables" && k.pii,
       )
       .map((k: { key: string }) => k.key);
-    for (const table of PII_CONTENT_TABLES) {
+    for (const table of EXPECTED_PII_TABLES) {
       expect(declared).toContain(table);
     }
-    expect(declared).not.toContain("pii_stage");
-    expect(declared).not.toContain("legacy_residue");
   });
 });
 

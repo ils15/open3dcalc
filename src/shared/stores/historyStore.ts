@@ -1,13 +1,14 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { registerPiiPersistStore } from "@/shared/lib/localPiiPersistence";
+import { isBetaChannel } from "@/shared/config/betaChannel";
 import {
   isElectronRuntime,
   stablePiiPersistStorage,
 } from "@/shared/lib/manifestStorage";
 import type { HistoryEntry } from "@/shared/types";
 
-const deferDesktopHydration = isElectronRuntime();
+const deferPiiHydration = isElectronRuntime() || !isBetaChannel;
 
 interface HistoryStore {
   entries: HistoryEntry[];
@@ -201,11 +202,11 @@ export const useHistoryStore = create<HistoryStore>()(
       name: "open3dcalc_history_v2",
       version: 2,
       storage: stablePiiPersistStorage<HistoryStore>("open3dcalc_history_v2"),
-      skipHydration: deferDesktopHydration,
+      skipHydration: deferPiiHydration,
     },
   ),
 );
 
-if (deferDesktopHydration) {
+if (deferPiiHydration) {
   registerPiiPersistStore("open3dcalc_history_v2", useHistoryStore.persist);
 }

@@ -16,6 +16,7 @@
 declare global {
   interface ImportMetaEnv {
     readonly VITE_BETA_CHANNEL?: boolean;
+    MODE: string;
   }
   interface ImportMeta {
     readonly env: ImportMetaEnv;

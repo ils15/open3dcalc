@@ -1,13 +1,18 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { registerPiiPersistStore } from "@/shared/lib/localPiiPersistence";
+import { isBetaChannel } from "@/shared/config/betaChannel";
 import {
   isElectronRuntime,
   stablePiiPersistStorage,
 } from "@/shared/lib/manifestStorage";
 import type { Quote, QuoteItem, QuoteFormData } from "@/shared/types";
+import {
+  isPersistableQuoteNextNumber,
+  MAX_PERSISTED_QUOTE_NEXT_NUMBER,
+} from "@/shared/lib/quoteNumberLimits";
 
-const deferDesktopHydration = isElectronRuntime();
+const deferPiiHydration = isElectronRuntime() || !isBetaChannel;
 
 function generateId(): string {
   return `quote_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -58,6 +63,12 @@ export const useQuoteStore = create<QuoteStore>()(
 
       addQuote: (data) => {
         const { nextNumber } = get();
+        if (
+          !isPersistableQuoteNextNumber(nextNumber) ||
+          nextNumber >= MAX_PERSISTED_QUOTE_NEXT_NUMBER
+        ) {
+          throw new Error("Quote number limit reached");
+        }
         const now = Date.now();
         const id = generateId();
 
@@ -220,11 +231,11 @@ export const useQuoteStore = create<QuoteStore>()(
       name: "open3dcalc_quotes_v1",
       version: 1,
       storage: stablePiiPersistStorage<QuoteStore>("open3dcalc_quotes_v1"),
-      skipHydration: deferDesktopHydration,
+      skipHydration: deferPiiHydration,
     },
   ),
 );
 
-if (deferDesktopHydration) {
+if (deferPiiHydration) {
   registerPiiPersistStore("open3dcalc_quotes_v1", useQuoteStore.persist);
 }

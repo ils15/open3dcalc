@@ -1,4 +1,5 @@
 import { LEGACY_BETA_PII_KEYS } from "./manifestStorage";
+import type { WebPiiImportReason } from "./webPiiDatabase";
 import type { Customer, Quote } from "@/shared/types";
 
 /**
@@ -18,20 +19,42 @@ import type { Customer, Quote } from "@/shared/types";
  */
 
 export type BetaSourceType = "customers" | "quotes" | "history";
+export type BetaRejectionCategory =
+  | "corrupt_envelope"
+  | "invalid_record"
+  | "duplicate_source_id"
+  | "invalid_relation"
+  | "duplicate_quote_number";
 
 export interface BetaSourceReport {
   readonly type: BetaSourceType;
   readonly storageKey: string;
-  /** Parsed records that look valid for import. */
+  /** Valid records that are candidates for this migration preview. */
   readonly records: number;
+  /** Valid source records already present in the destination, when known. */
+  readonly duplicates?: number;
+  /** Invalid or malformed source records; never includes record values. */
+  readonly rejected: number;
   /** Envelope present but unparseable. */
   readonly corrupt: boolean;
+  /** The destination could not be safely read and classified. */
+  readonly destinationCorrupt?: boolean;
 }
 
 export interface BetaImportPreview {
   readonly sources: BetaSourceReport[];
   readonly total: number;
+  /** Destination duplicates, when the preview can distinguish them. */
+  readonly duplicates?: number;
+  readonly rejected: number;
   readonly hasAny: boolean;
+  readonly unmigratedTables: Array<{ table: string; records: number }>;
+  readonly blockedReason?: WebPiiImportReason;
+  readonly categories?: Partial<Record<BetaRejectionCategory, number>>;
+  /** Desktop IPC metadata; candidate totals remain potential when blocked. */
+  readonly rejectedPerType?: Partial<Record<BetaSourceType, number>>;
+  readonly blocked?: boolean;
+  readonly blockReasons?: readonly string[];
 }
 
 type ReadFn = (key: string) => string | null;
@@ -108,6 +131,7 @@ const VALIDATORS: Record<BetaSourceType, (record: unknown) => boolean> = {
 export function detectBetaData(read: ReadFn): BetaImportPreview {
   const sources: BetaSourceReport[] = [];
   let total = 0;
+  let rejected = 0;
 
   for (const type of ["customers", "quotes", "history"] as const) {
     const legacy =
@@ -122,26 +146,44 @@ export function detectBetaData(read: ReadFn): BetaImportPreview {
         type,
         storageKey: legacy.key,
         records: 0,
+        rejected: 0,
         corrupt: false,
       });
       continue;
     }
     const records = parsePersistedArray(raw, legacy.field, legacy.version);
     if (records === null) {
-      sources.push({ type, storageKey: legacy.key, records: 0, corrupt: true });
+      sources.push({
+        type,
+        storageKey: legacy.key,
+        records: 0,
+        rejected: 1,
+        corrupt: true,
+      });
+      rejected += 1;
       continue;
     }
     const valid = records.filter(VALIDATORS[type]).length;
+    const invalid = records.length - valid;
     sources.push({
       type,
       storageKey: legacy.key,
       records: valid,
+      rejected: invalid,
       corrupt: false,
     });
     total += valid;
+    rejected += invalid;
   }
 
-  return { sources, total, hasAny: total > 0 };
+  return {
+    sources,
+    total,
+    rejected,
+    hasAny: total > 0,
+    unmigratedTables: [],
+    categories: {},
+  };
 }
 
 /** Merge-by-id: target wins on conflict, source records keep their ids. */

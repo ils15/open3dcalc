@@ -96,17 +96,20 @@ describe("SPEC-01: PII-bearing domain tables are declared", () => {
     expect(purpose).toMatch(/name/i);
   });
 
-  it("declares the four active PII content tables and no retired migration tables", async () => {
-    const { PII_CONTENT_TABLES } =
+  it("declares active and residual PII tables for the Desktop erasure inventory", async () => {
+    const { PII_CONTENT_TABLES, PII_ERASURE_TABLES } =
       await import("../../../../electron/piiDomainTables");
     const declared = domainTables(true);
     expect(declared.length).toBeGreaterThan(0);
     for (const table of declared) {
-      expect([...PII_CONTENT_TABLES]).toContain(table);
+      expect([...PII_ERASURE_TABLES]).toContain(table);
     }
-    expect(declared.sort()).toEqual([...PII_CONTENT_TABLES].sort());
-    expect(isKnownKey(manifest, "pii_stage")).toBe(false);
-    expect(isKnownKey(manifest, "legacy_residue")).toBe(false);
+    expect(declared.sort()).toEqual([...PII_ERASURE_TABLES].sort());
+    expect(
+      [...PII_CONTENT_TABLES].every((table) => declared.includes(table)),
+    ).toBe(true);
+    expect(isKnownKey(manifest, "pii_stage")).toBe(true);
+    expect(isKnownKey(manifest, "legacy_residue")).toBe(true);
   });
 });
 
@@ -200,8 +203,6 @@ describe("SPEC-01 policy 1.9: retired vault and migration declarations", () => {
     "open3dcalc_legacy_keep_readonly_v1",
     "open3dcalc_migration_fingerprint_v1",
     "open3dcalc_pii_vault",
-    "pii_stage",
-    "legacy_residue",
     "session_passphrase_key",
     "open3dcalc_legacy_pii_rehomed_v1",
   ])("does not treat %s as an active manifest destination", (key) => {
@@ -270,21 +271,22 @@ describe("SPEC-01: the appdata PII-bearing surfaces are declared truthfully", ()
     expect(purpose).toMatch(/unredacted/i);
     expect(purpose).toMatch(/not encrypted/i);
     expect(purpose).toMatch(/14/i);
+    expect(purpose).toMatch(/excluded from desktop delete-all/i);
   });
 });
 
 // ---------------------------------------------------------------------------
-// Policy version — policy 1.9 supersedes the former 1.8 contract
+// Policy version — policy 2.0 supersedes the former 1.9 contract
 // ---------------------------------------------------------------------------
 
-describe("SPEC-01: policy_version reflects the policy 1.9 decision", () => {
+describe("SPEC-01: policy_version reflects the policy 2.0 decision", () => {
   it("supersedes policy 1.8 without rewriting existing receipt bytes", () => {
-    expect(doc.policy_version).toBe("1.9");
+    expect(doc.policy_version).toBe("2.0");
   });
 });
 
 // ---------------------------------------------------------------------------
-// Policy 1.9 invariant — readable storage is declared accurately
+// Policy 2.0 invariant — IndexedDB storage and snapshots are declared accurately
 // ---------------------------------------------------------------------------
 
 describe("SPEC-01: PII storage declarations are readable and explicit", () => {
@@ -307,14 +309,33 @@ describe("SPEC-01: PII storage declarations are readable and explicit", () => {
     );
     expect(actual).toEqual(expect.arrayContaining(allowed));
     for (const key of allowed) {
+      const store = {
+        open3dcalc_customers_v1: "customers",
+        open3dcalc_quotes_v1: "quotes",
+        open3dcalc_history_v2: "history",
+      }[key];
       expect(getEntry(manifest, key)).toMatchObject({
-        surface: "localStorage",
+        surface: "indexeddb",
         platforms: ["electron", "web", "pwa"],
         class: "user_content",
         pii: true,
         persistence: "plaintext_allowed",
         legal_basis: "contract_performance",
       });
+      expect(getEntry(manifest, key)?.platform_destinations).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            platform: "web",
+            surface: "indexeddb",
+            key: `open3dcalc-web-pii-v1/${store}`,
+          }),
+          expect.objectContaining({
+            platform: "pwa",
+            surface: "indexeddb",
+            key: `open3dcalc-web-pii-v1/${store}`,
+          }),
+        ]),
+      );
     }
     expect(
       doc.keys

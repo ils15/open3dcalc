@@ -1,32 +1,56 @@
 # Open3DCalc Privacy Contracts
 
-## Current policy — 1.9 (supersedes conflicting D1.0 and Beta addenda)
+## Current policy — 2.0 (supersedes conflicting D1.0 and Beta addenda)
 
-Stable Web/PWA, Beta Web, and Desktop directly save the exact three customer, quote, and history
-manifest keys as readable local data, without a password or consent/receipt prerequisite.
-Web/PWA use their listed `localStorage` keys; Desktop maps them to the corresponding
-`open3dcalc_pwless_*` keys in SQLite's `storage` table (SPEC-01). This is an approved policy
-change, not a claim that the former zero-plaintext contract was fulfilled. `contract_performance`
-is provisional and requires qualified legal review; this engineering document does not select
-or validate a legal basis. Logical exports are readable JSON without password or encryption; a
-checksum detects accidental corruption only.
+Stable Web/PWA directly save the three customer, quote, and history manifest keys as readable
+data in the `customers`, `quotes`, and `history` object stores of IndexedDB database
+`open3dcalc-web-pii-v1`. Existing Stable `localStorage` source values are left untouched, with
+their exact bytes transactionally preserved in that database's `snapshots` object store during
+one-time migration. Desktop maps the same logical keys to the corresponding `open3dcalc_pwless_*`
+keys in SQLite's `storage` table (SPEC-01). This remains readable plaintext storage, without an
+app password or encryption. `contract_performance` is provisional and requires qualified legal
+review; this engineering document does not select or validate a legal basis. Logical exports are
+readable JSON without password or encryption; a checksum detects accidental corruption only.
 
-Web Beta is not a separate user-data profile and has no synthetic-only restriction. It reuses the
-Stable customer, quote, and history keys. Valid records in the retired `open3dcalc_beta_test_*`
-keys are merged into the shared keys before hydration. The data is plaintext at rest; same-origin
-scripts, browser extensions, DevTools, and people with access to the browser profile can access
-browser storage. Import/export and backup availability remain a separate release-readiness item.
+Stable Web offers an explicit all-or-nothing import from the retired
+`open3dcalc_beta_test_*` localStorage keys; it does not silently merge or remove those sources.
+After importing, do not reopen older Beta builds: they may change or remove those localStorage
+keys. Downgrade, concurrent Beta/Stable use, and synchronization with older Beta builds are
+unsupported. The data is readable at rest; same-origin scripts, browser extensions, DevTools, and
+people with access to the browser profile can access browser storage. Import/export and backup
+availability remain separate release-readiness items.
 
 Bytes already written to `open3dcalc_pii_vault` are inert historical data and cannot be recovered
-by the current app. Current production startup and user-facing flows have no call site that reads, inspects, converts, recovers,
-migrates, or cleans up those vault records; startup also does not read retired migration markers
-or legacy history/product sources. The vault is excluded from current deletion scope; its bytes
-may remain in the profile. Current deletion applies only to current application-owned data
-within the declared supported scope.
+by the current app. Current production startup and user-facing flows have no call site that reads,
+inspects, converts, recovers, migrates, or cleans up those vault records; startup also does not
+read retired migration markers or legacy history/product sources. These access constraints do
+not mean those bytes, or any other local or historical data, have been erased.
 
-Receipts created under older policies remain historical records and evaluate as
-`policy_mismatch` under policy 1.9. No consent, withdrawal, or receipt action gates current
-local saves. See the dated decision at the start of each superseding ADR/spec below.
+Desktop delete-all erasure is currently unavailable: the manifest inventory blockers prevent
+authorization of the erasure route (SPEC-02). No erasure has been run against a real profile.
+If an explicitly authorized Desktop clear flow runs after those blockers are resolved, each live
+renderer must clear PII in memory and acknowledge only after verifying removal of the three exact
+v1.14.0 legacy `localStorage` keys (`open3dcalc_customers_v1`, `open3dcalc_quotes_v1`, and
+`open3dcalc_history_v2`) from the Desktop Electron origin. Other preferences and unrelated keys
+remain untouched; the Web origin is outside this renderer's scope. This would still be scoped
+profile erasure, not full-device erasure. Browser/Web stores, the database file, preferences,
+arbitrary app data, and user-selected exports/backups are excluded. File deletion does not
+guarantee physical overwrite. Synthetic tests do not authorize or prove a real erasure.
+
+Withdrawal is separate and non-destructive: it revokes the active receipt and preserves stored
+records. Stable Web may retain a durable IndexedDB lock that pauses PII hydration and access; the
+app shell can still render, and verified explicit reconsent is required before the Web lock is
+released. Desktop withdrawal uses a main-process durable lock, persisted before receipt readback.
+The renderer closes its access gate (`ConsentAccessGate`) and clears in-memory PII immediately;
+ambiguous results stay locked and are reconciled through status without silently resuming. A
+verified explicit reconsent persists and reads back a new receipt before the main lock is
+released. Withdrawal itself does not erase PII. Do not bypass either channel's lock. Older-policy
+receipts remain historical and evaluate as `policy_mismatch` under policy 2.0; normal saves are
+not gated on receipt state. Desktop delete-all and full-device/all-surfaces erasure remain
+unavailable while manifest inventory blockers remain. User-selected exports/backups are excluded,
+and no physical-overwrite guarantee is made. This engineering document does not determine legal
+requirements or authorize an erasure. See SPEC-02 and the dated decision at the start of each
+superseding ADR/spec below.
 
 ## V2 candidate (`v2.0.0-rc.1`) — real data, readable local storage, explicit migration
 
@@ -50,7 +74,7 @@ Desktop v1.14→2.x SQLite (`#327`, `electron/legacyDesktopMigration.ts`). See
 
 > The sections below preserve the D1.0 project's original charter and codebase snapshot as
 > historical context. Their former phase gates and blocked-work language are not current
-> requirements; policy 1.9 and the current implementation status above take precedence.
+> requirements; policy 2.0 and the current implementation status above take precedence.
 
 ## 1. D1.0 scope (historical)
 
@@ -101,15 +125,15 @@ Those operations are separate from the Copilot's local suggestions.
 | `ADR-004-real-data-v2.md`                 | Real-data profile, plaintext local policy, and explicit migration direction           | Next V2     |
 | `SPEC-01-v2-candidate.md`                 | Candidate classification and exact source inventory; migration contract               | Next V2     |
 | `SPEC-01-manifest.schema.json`            | Versioned JSON Schema of the per-key/surface/platform data manifest                   | R1, R8      |
-| `SPEC-01-manifest-fixture.json`           | Stable policy 1.9 exact PII scope; synthetic contract fixture                         | R1, R8      |
+| `SPEC-01-manifest-fixture.json`           | Stable policy 2.0 PII scope and IndexedDB destinations; synthetic contract fixture    | R1, R8      |
 | `SPEC-01-beta-test-manifest.schema.json`  | Separate exact-key schema for app-mediated Web Beta storage (synthetic intended use)  | Beta D1, D2 |
 | `SPEC-01-beta-test-manifest-fixture.json` | Three-key, plaintext Web Beta fixture; content is not validated as synthetic          | Beta D1, D2 |
-| `SPEC-02-erasure.md`                      | Deletion limited to current owned data; historical vault excluded; Beta refuses       | R4, R9, R10 |
+| `SPEC-02-erasure.md`                      | Exact Desktop-profile PII erasure scope; full-device erasure unavailable              | R4, R9, R10 |
 | `SPEC-03-export-envelope.md`              | Retired encrypted export format retained as audit history                             | R12         |
 | `SPEC-04-consent-receipt.md`              | Historical receipts; no consent/receipt prerequisite for local saves                  | R5, R14     |
 | `SPEC-05-v1-to-v2-migration.md`           | Exact-source, user-confirmed, lossless readable V1/current-profile migration gate     | Next V2     |
 | `COMPLIANCE-MATRIX.md`                    | Traceability of every finding R1–R15 → document/section → status                      | R1–R15      |
-| `TEST-MATRIX.md`                          | Policy 1.9 direct-save, reload, failure, Beta-boundary, and export tests              | R6          |
+| `TEST-MATRIX.md`                          | Stable policy 2.0 save, migration, failure, Beta-boundary, and export tests           | R6          |
 | `OWNERS-RUNBOOK.md`                       | Policy versioning, verification, and rollback rules                                   | R6, R15     |
 
 Reading order for reviewers: README → COMPLIANCE-MATRIX (map of findings) → ADRs → SPECs →
@@ -195,7 +219,7 @@ across stores and `dataSync.ts` (R1/R8). These are not current implementation cl
 ## 7. Superseded Beta-only addendum (historical) and current channel boundary
 
 The Beta-only addendum below is retained as a historical record. Its claims that Stable policy
-1.0 / policy 1.8 and consent requirements remain unchanged are superseded by policy 1.9 above.
+1.0 / policy 1.8 and consent requirements remain unchanged are superseded by policy 2.0 above.
 The old Wave 1 RED-only status is also superseded by the current branch status stated below.
 
 The Web-Beta profile is intended for synthetic test data and uses these exact browser keys:
@@ -209,15 +233,15 @@ exported. Synthetic-only is an intended-use restriction; the app does not inspec
 contents to prove they are generated synthetic data.
 The Beta fixture and strict schema are separate from the Stable manifest; they do not add
 Beta keys to `SPEC-01-manifest-fixture.json`. Stable data keys and encrypted export formats
-remain unchanged; the three Stable customer/quote/history declarations are updated under
-policy 1.9 as specified by D06/D07.
+remain unchanged; the three Stable customer/quote/history declarations and their Web/PWA
+destinations are updated under policy 2.0, building on the policy-1.9 D06/D07 scope.
 
 The Beta app must not read Stable keys or legacy residue, sweep namespaces, migrate or delete
 data, open IndexedDB/vault, Cache API, SQLite, snapshots, or desktop bridges, or expose import,
 export, backup, consent, password, withdrawal, or erasure gates. The Beta first-run disclosure
 must plainly say “test data only”, “stored unencrypted”, “no password”, “no migration”, “no
 export”, and that the browser profile is disposable. Beta is web-only; Desktop follows the
-policy 1.9 Stable plaintext manifest and remains distinct from Beta.
+policy 2.0 Stable plaintext manifest and remains distinct from Beta.
 
 Beta storage isolation is enforced by the app's own adapters and guards, not by browser-origin
 security: same-origin scripts, extensions, and DevTools can still access `localStorage`. The
@@ -225,16 +249,18 @@ implementation was merged into `main` by PR #279 and is present in web Beta `v2.
 Final Themis review and explicit owner/legal approval remain required before Stable promotion;
 publication of the restricted Beta channel does not approve the separate Stable/Desktop policy.
 
-## 8. SPEC-01 fixture changes in policy 1.9
+## 8. SPEC-01 fixture changes in policy 2.0
 
-The Stable fixture keeps `manifest_version: 1.0` and advances `policy_version` from 1.8 to 1.9.
-Only `open3dcalc_customers_v1`, `open3dcalc_quotes_v1`, and `open3dcalc_history_v2` change to
-`pii:true`, `persistence:plaintext_allowed`, and provisional `legal_basis:contract_performance`.
-Their renderer-facing `surface` remains `localStorage`; `platform_destinations` declares the
-physical Electron aliases `open3dcalc_pwless_customers_v1`, `open3dcalc_pwless_quotes_v1`, and
-`open3dcalc_pwless_history_v1` in SQLite's `storage` table, while Web/PWA use the logical keys
-in `localStorage`. Other PII destinations—including SQLite domain tables—retain their prior
-persistence restrictions; the exact three-key exception must not be generalized.
+The Stable fixture keeps `manifest_version: 1.0` and advances `policy_version` to 2.0.
+`open3dcalc_customers_v1`, `open3dcalc_quotes_v1`, and `open3dcalc_history_v2` remain the only
+shared plaintext PII logical keys, with provisional `legal_basis:contract_performance`. Their
+renderer-facing `surface` is `indexeddb`; `platform_destinations` declares Electron aliases
+`open3dcalc_pwless_customers_v1`, `open3dcalc_pwless_quotes_v1`, and
+`open3dcalc_pwless_history_v1` in SQLite's `storage` table, while Stable Web/PWA use the
+corresponding object stores in `open3dcalc-web-pii-v1`. The exact original localStorage bytes
+are preserved in that database's `snapshots` object store during atomic migration. Other PII
+destinations—including SQLite domain tables—retain their prior persistence restrictions; the
+exact three-key exception must not be generalized.
 
 Nine former vault, migration, and re-homing entries are retired from the active manifest:
 

@@ -4,17 +4,17 @@ Onde os dados ficam, o que é legível e o que a exclusão cobre. Os contratos t
 
 ## Privacidade e seus dados
 
-**Política atual (1.9):** no Stable, os dados de clientes, orçamentos e histórico são gravados
-diretamente em texto legível no armazenamento local do navegador e do Desktop. Não é necessária
-senha ou consentimento para salvar; use apenas dispositivos e perfis sob
-seu controle. A base legal `contract_performance` é provisória e aguarda revisão jurídica
-qualificada — não é uma conclusão legal. No código proposto nesta branch, a Beta Web usa as
-mesmas chaves e os mesmos dados locais da versão Stable; não é um perfil separado nem exige
-senha para salvar. Os registros legados da
-namespace `open3dcalc_beta_test_*` são copiados/mesclados para as chaves compartilhadas antes da
-hidratação. Dados históricos do antigo armazenamento protegido `open3dcalc_pii_vault` são
-inertes: não são abertos, lidos, convertidos nem incluídos na exclusão atual; seus bytes podem
-permanecer no perfil e não podem ser recuperados por esta versão.
+**Política atual (2.0):** no Stable, os dados de clientes, orçamentos e histórico são gravados
+diretamente em texto legível no armazenamento local do navegador (IndexedDB `open3dcalc-web-pii-v1`,
+mantendo os bytes originais do `localStorage` no object store `snapshots` durante a migração) e
+do Desktop (tabela `storage` do SQLite). Não é necessária senha ou consentimento para salvar;
+use apenas dispositivos e perfis sob seu controle. A base legal `contract_performance` é
+provisória e aguarda revisão jurídica qualificada — não é uma conclusão legal. O Stable Web
+oferece importação explícita e atômica das antigas chaves `open3dcalc_beta_test_*` do
+`localStorage`, sem mesclagem silenciosa nem remoção da origem. Dados históricos do antigo
+armazenamento protegido `open3dcalc_pii_vault` são inertes: não são abertos, lidos, convertidos
+nem incluídos na exclusão atual; seus bytes podem permanecer no perfil e não podem ser
+recuperados por esta versão.
 
 **Próxima Beta (trabalho em andamento, ainda não disponível):** o destino aprovado é aceitar
 dados reais em armazenamento local legível, sem criptografia, senhas ou chaves do aplicativo,
@@ -33,8 +33,9 @@ O Open3DCalc é **local-first** para os dados de cálculo salvos no dispositivo,
 
 - **Aba 🔒 Privacidade** — um só lugar para ver e agir sobre seus dados:
   - **Dados locais**: gravação direta de clientes, orçamentos e histórico, sem senha nem consentimento como pré-requisito;
-  - **Recibos antigos**: permanecem como registros históricos; sob a política 1.9 são avaliados como `policy_mismatch` e não gateiam gravações;
-  - **Excluir dados atuais**: a ação abrange somente dados atuais que o aplicativo possui e consegue acessar; não promete remover bytes históricos e inertes do antigo armazenamento protegido.
+  - **Recibos antigos**: permanecem como registros históricos; sob a política 2.0 são avaliados como `policy_mismatch` e não gateiam gravações;
+  - **Retirada de consentimento**: interrompe o uso baseado no recibo, preserva os registros e fecha a gravação/acesso até recuperação explícita; retirada não apaga dados.
+  - **Eliminação Desktop**: a disponibilidade da política após mapear alvos/exclusões não significa que o fluxo esteja pronto para release. O escopo candidato é somente o perfil Desktop local; recuperação do renderer/processo principal e outros gates ainda podem impedir a operação. A Web não tem backend de eliminação nesta versão. Exportações/backups selecionados pelo usuário e cópias externas ficam fora do escopo, e exclusão de arquivo não garante sobrescrita física.
 - **Exportação local em JSON legível**: os arquivos `.open3dcalc` incluem clientes, orçamentos, histórico e demais dados locais sem senha. Qualquer pessoa com acesso ao arquivo pode lê-lo; guarde-o em um local seguro. Exportação e importação permitem usar dados reais e migrar backups JSON legíveis entre versões. Backups antigos protegidos por senha não são mais importáveis.
 - **Backup bruto deixou de ser recurso de usuário**: a cópia bruta do banco SQLite agora é um artefato de diagnóstico interno, bloqueado por padrão (gate de desenvolvimento), com modo de redação de dados pessoais e retenção máxima de 14 dias. Para levar seus dados a outra máquina, use a exportação local JSON.
 - **Dados históricos protegidos:** os bytes antigos de `open3dcalc_pii_vault` ficam inertes. Nenhum fluxo atual os abre, lê, converte, recupera ou remove; eles não pertencem ao escopo de exclusão de dados atuais e não podem ser recuperados por esta versão.

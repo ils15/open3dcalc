@@ -1,36 +1,38 @@
 # COMPLIANCE-MATRIX — D1.0 Themis Findings Traceability
 
-## Current policy 1.9 trace — approved change, not legacy compliance
+## Historical policy 1.9 trace — approved change, not legacy compliance
 
-Policy 1.9 explicitly approves direct plaintext persistence for only
-`open3dcalc_customers_v1`, `open3dcalc_quotes_v1`, and `open3dcalc_history_v2` on the
-declared Stable Web/PWA and Desktop destinations. Web/PWA use the logical `localStorage` keys;
-Desktop maps them to `open3dcalc_pwless_customers_v1`, `open3dcalc_pwless_quotes_v1`, and
-`open3dcalc_pwless_history_v1` in SQLite's `storage` table (SPEC-01). This is a change in policy and is **not**
-described as fulfillment of the historical zero-plaintext requirement in R3. `contract_performance`
-is provisional and requires qualified legal review. Logical export is readable JSON with no
-password or encryption; the optional checksum only detects accidental corruption. Historical
-`open3dcalc_pii_vault` bytes are inert and expressly excluded from current deletion scope
-(ADR-002, SPEC-02); no access, conversion, migration, recovery, or purge is promised.
+Policy 1.9 explicitly approved direct plaintext persistence for only
+`open3dcalc_customers_v1`, `open3dcalc_quotes_v1`, and `open3dcalc_history_v2`. The current
+policy-2.0 Stable Web/PWA destination is IndexedDB database `open3dcalc-web-pii-v1`; exact
+original `localStorage` migration bytes are retained in its `snapshots` object store. Desktop
+continues to map the keys to `open3dcalc_pwless_customers_v1`,
+`open3dcalc_pwless_quotes_v1`, and `open3dcalc_pwless_history_v1` in SQLite's `storage` table
+(SPEC-01). This is readable plaintext persistence, not fulfillment of the historical
+zero-plaintext requirement in R3. `contract_performance` is provisional and requires qualified
+legal review. Logical export is readable JSON with no password or encryption; the optional
+checksum only detects accidental corruption. Historical `open3dcalc_pii_vault` bytes are inert
+and expressly excluded from current deletion scope (ADR-002, SPEC-02); no access, conversion,
+migration, recovery, or purge is promised.
 
 The R1–R15 table below is a historical trace of the former D1.0 contract and must be read
-through the current owner decisions. Current policy-1.9 runtime facts and the next-candidate
+through the current owner decisions. Current policy-2.0 runtime facts and the next-candidate
 direction are separated in ADR-001–004, SPEC-01–05, and TEST-MATRIX. SPEC-03 is retained as a
 historical record only; it does not define an active encrypted format.
 
-**Implementation status (`v2.0.0-rc.1`):** policy-1.9 implementation evidence was merged by PR #279; S0/S1 readable local persistence and JSON export/import with SHA-256 integrity checksum, S2 Web Beta→Stable import (`#324`), and S2 Desktop v1.14→2.x SQLite migration with pre-write backup (`#327`) are implemented and covered by automated tests.
+**Implementation status (`v2.0.0-rc.1` + policy 2.0 updates):** policy-1.9 implementation evidence was merged by PR #279; S0/S1 readable local persistence and JSON export/import with SHA-256 integrity checksum, S2 Web Beta→Stable import (`#324`, updated for IndexedDB `open3dcalc-web-pii-v1` + `snapshots`), and S2 Desktop v1.14→2.x SQLite migration with pre-write backup (`#327`) are implemented, alongside non-destructive withdrawal locks (`ConsentAccessGate`) and Desktop renderer-clear erasure.
 
 ## V2 candidate trace — ADR-004/SPEC-05 (`v2.0.0-rc.1`)
 
-The R1–R15 table below remains the historical D1.0 finding trace under current policy 1.9.
+The R1–R15 table below remains the historical D1.0 finding trace under policy 1.9.
 The real-data V2 candidate release obligations and their implementation status are:
 
-| Requirement                                                                        | Normative contract                                                      | Current state                                                                                            |
-| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Readable local persistence for real records; no app password/key/encryption flow   | ADR-004 §2.2; SPEC-01 V2 Candidate §§1–3; TEST-MATRIX §1                | Implemented and tested (`manifestStorage.ts`, `newPiiStorage.ts`, `saveReloadChannels.test.ts`)          |
-| Exact-source, user-selected, previewed and retry-safe V1/current-profile migration | ADR-002 candidate amendment; SPEC-05 §§2–5; TEST-MATRIX §4              | Implemented for Web (`#324`, `betaImport.ts`) and Desktop (`#327`, `electron/legacyDesktopMigration.ts`) |
-| Readable JSON export/import with checksum validation and exact-scope deletion      | ADR-003 candidate amendment; SPEC-02/03; ADR-004 §2.4; TEST-MATRIX §2–3 | Implemented and tested (`dataSync.ts`, `erasureSaga`, `PrivacyScreen.tsx`)                               |
-| Honest readable-data disclosure and demo isolation                                 | ADR-004 §§2.1, 2.2, 2.4; SPEC-04 candidate amendment; TEST-MATRIX §3    | Implemented and tested (`PrivacyOnboarding.tsx`, `DemoModeIndicator.tsx`, `#323`, `#329`)                |
+| Requirement                                                                        | Normative contract                                                      | Current state                                                                                                                    |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Readable local persistence for real records; no app password/key/encryption flow   | ADR-004 §2.2; SPEC-01 V2 Candidate §§1–3; TEST-MATRIX §1                | Implemented and tested (`manifestStorage.ts`, `newPiiStorage.ts`, `webPiiDatabase.ts` IndexedDB `open3dcalc-web-pii-v1`)         |
+| Exact-source, user-selected, previewed and retry-safe V1/current-profile migration | ADR-002 candidate amendment; SPEC-05 §§2–5; TEST-MATRIX §4              | Implemented for Web (`#324`, `betaImport.ts`, `snapshots` store) and Desktop (`#327`, `electron/legacyDesktopMigration.ts`)      |
+| Readable JSON export/import with checksum validation and exact-scope deletion      | ADR-003 candidate amendment; SPEC-02/03; ADR-004 §2.4; TEST-MATRIX §2–3 | Implemented (`dataSync.ts`, `newPiiErasure.ts` renderer-clear barrier, `webPiiErasure.ts`, `ConsentAccessGate`, `PrivacyScreen`) |
+| Honest readable-data disclosure and demo isolation                                 | ADR-004 §§2.1, 2.2, 2.4; SPEC-04 candidate amendment; TEST-MATRIX §3    | Implemented and tested (`PrivacyOnboarding.tsx`, `DemoModeIndicator.tsx`, `#323`, `#329`); policy 2.0 review evidence pending    |
 
 **Track:** D1 — Privacy & Data Contracts (D1.0, documentation only)
 **DRI:** Hermes
@@ -82,7 +84,7 @@ this deliverable and traced below. Status legend:
 
 The `Addressed` values above record the historical D1.0 document-review disposition. They are
 not claims that every D1.0 runtime requirement was implemented or remains operative. Current
-policy 1.9 and implementation status are stated at the start of this matrix; final Themis
+policy 2.0 and implementation status are stated at the start of this matrix; final Themis
 review remains pending and publication has not been authorized.
 
 ## Approved Beta strip-down trace (D1–D12; additive)
@@ -95,20 +97,20 @@ namespace isolation is app-mediated rather than a same-origin security boundary.
 | Decision | Required scope                                                                                                | Contract / evidence                                                   |
 | -------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | D1       | Add exactly three plaintext Web-Beta keys designated for synthetic test data                                  | `SPEC-01-beta-test-manifest-fixture.json`                             |
-| D2       | Separate strict exact-key Beta schema remains unchanged; Stable schema is separately updated under policy 1.9 | `SPEC-01-beta-test-manifest.schema.json`; SPEC-01 Stable schema       |
+| D2       | Separate strict exact-key Beta schema remains unchanged; Stable schema is separately updated under policy 2.0 | `SPEC-01-beta-test-manifest.schema.json`; SPEC-01 Stable schema       |
 | D3       | No Beta deletion, erasure saga, snapshot, or cleanup contract                                                 | SPEC-02 Beta addendum; `betaNoDestructiveOps`                         |
 | D4       | Encrypted export remains Stable/Desktop-only; Beta has no export/import/password path                         | SPEC-03 Beta addendum; `betaNoExport`                                 |
-| D5       | Beta and Stable saves have no consent prerequisite; old Stable receipts remain historical and mismatch on 1.9 | SPEC-04 §Policy 1.9; `noGatePrerequisites`                            |
+| D5       | Beta and Stable saves have no consent prerequisite; old Stable receipts remain historical and mismatch on 2.0 | SPEC-04 §Policy 2.0; `noGatePrerequisites`                            |
 | D6       | Exclude crypto capability, vault, and password session from Beta                                              | ADR-001 Beta addendum; `betaTestStorage`                              |
 | D7       | Synthetic-only intended use; app-mediated namespace guard and no legacy access                                | ADR-002 Beta addendum; `betaFreshNamespace` / `betaIsolation.browser` |
 | D8       | No user export or backup in Beta                                                                              | ADR-003 Beta addendum; `betaNoExport`                                 |
 | D9       | Preserve app-mediated Beta namespace checks and disclose same-origin limitation; retain Stable suites         | TEST-MATRIX §3                                                        |
-| D10      | Distinct Beta contract and fail-closed deployment restrictions; Stable policy version is 1.9                  | OWNERS-RUNBOOK; TEST-MATRIX §3                                        |
+| D10      | Distinct Beta contract and fail-closed deployment restrictions; Stable policy version is 2.0                  | OWNERS-RUNBOOK; TEST-MATRIX §3                                        |
 | D11      | Document Beta limitations and the separately approved Stable/Desktop direct-plaintext scope                   | Root/privacy/Web/Desktop READMEs                                      |
 | D12      | Mark test-only Beta capabilities absent without rewriting history                                             | ROADMAP Beta strip-down note                                          |
 
 The Beta schema and fixture declare exactly three keys intended for synthetic test data; they
 do not validate content or secure browser storage from same-origin code. The Stable fixture is
-policy 1.9, while manifest version 1.0 and encrypted-entry versions remain frozen. Earlier
+policy 2.0, while manifest version 1.0 and encrypted-entry versions remain frozen. Earlier
 receipt bytes/hashes are preserved and evaluate as `policy_mismatch`; no workflow, publication,
 PR, or release action is authorized by this trace.

@@ -706,6 +706,7 @@ describe("i18n locales (privacy.localData.*) — write refusal", () => {
     const expected = [
       ...LOCAL_DATA_KEYS,
       "writeRefusedMessage",
+      "refusalReason",
       "syncTitle",
       "syncDescription",
     ].sort();
@@ -713,6 +714,23 @@ describe("i18n locales (privacy.localData.*) — write refusal", () => {
       const localData = resolve(dict, ["privacy", "localData"]) as
         Record<string, unknown> | undefined;
       expect(Object.keys(localData ?? {}).sort()).toEqual(expected);
+    }
+    const refusalReasons = [
+      resolve(ptBR, ["privacy", "localData", "refusalReason"]),
+      resolve(enUS, ["privacy", "localData", "refusalReason"]),
+    ];
+    const expectedReasons = ["storage_not_ready", "withdrawal_pending"];
+    for (const reasons of refusalReasons) {
+      expect(Object.keys(reasons as Record<string, unknown>).sort()).toEqual(
+        expectedReasons,
+      );
+      for (const reason of expectedReasons) {
+        const value = resolve(reasons, [reason]);
+        expect(typeof value, `privacy.localData.refusalReason.${reason}`).toBe(
+          "string",
+        );
+        expect((value as string).length).toBeGreaterThan(0);
+      }
     }
   });
 });

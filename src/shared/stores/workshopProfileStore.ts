@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { registerWebErasureScrubber } from "@/shared/lib/localDataLifecycle";
 import { guardedStorage } from "@/shared/lib/manifestStorage";
 
 export const WORKSHOP_PROFILE_KEY = "open3dcalc_workshop_profile_v1";
@@ -59,7 +60,8 @@ export const DEFAULT_WORKSHOP_PROFILE: WorkshopProfile = {
   logoUrl: "",
   defaultPaymentTerms: "50% de entrada no pedido e 50% na conclusão",
   defaultLeadTime: "3 a 5 dias úteis",
-  defaultWarranty: "Garantia de 90 dias contra defeitos dimensionais de fabricação",
+  defaultWarranty:
+    "Garantia de 90 dias contra defeitos dimensionais de fabricação",
   reportPrimaryColor: "#2563eb",
 };
 
@@ -143,8 +145,7 @@ export function renderWhatsAppMessage(
     "{itens}": context.itens || context.projeto || "1x Peça Personalizada",
     "{valor_total}": context.valor_total || "0,00",
     "{prazo}": context.prazo || "3 a 5 dias úteis",
-    "{condicoes_pagamento}":
-      context.condicoes_pagamento || "A combinar / PIX",
+    "{condicoes_pagamento}": context.condicoes_pagamento || "A combinar / PIX",
     "{validade}": context.validade || "10 dias",
     "{chave_pix}": context.chave_pix || "",
     "{tipo_chave_pix}": (context.tipo_chave_pix || "PIX").toUpperCase(),
@@ -297,3 +298,10 @@ export const useWorkshopProfileStore = create<WorkshopProfileStoreState>(
     },
   }),
 );
+
+registerWebErasureScrubber(() => {
+  useWorkshopProfileStore.setState({
+    profile: { ...DEFAULT_WORKSHOP_PROFILE },
+    templates: [...DEFAULT_WHATSAPP_TEMPLATES],
+  });
+});

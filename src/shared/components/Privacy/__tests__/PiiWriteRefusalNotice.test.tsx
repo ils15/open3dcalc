@@ -51,7 +51,9 @@ describe("H-4 — PiiWriteRefusalNotice", () => {
     expect(alert).toHaveTextContent("privacy.localData.writeRefusedTitle");
     // The area label is resolved through the existing customers.title key.
     expect(alert).toHaveTextContent("customers.title");
-    expect(alert).toHaveTextContent("storage_not_ready");
+    expect(alert).toHaveTextContent(
+      "privacy.localData.refusalReason.storage_not_ready",
+    );
   });
 
   it("only renders a refusal that matches its own store", () => {

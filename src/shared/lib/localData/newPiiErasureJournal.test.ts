@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   applyNewPiiErasureOutcome,
   createNewPiiErasureJournal,
+  DESKTOP_PII_FILE_TARGET_IDS,
+  DESKTOP_PII_TABLES,
   isExactNewPiiErasurePlan,
   isNewPiiErasureExpired,
   isValidNewPiiErasureJournal,
@@ -17,10 +19,13 @@ import {
 import { NEW_PII_STORAGE_KEYS } from "./newPiiNamespace";
 
 const TARGETS = newPiiErasureTargets();
+const SCOPE_HASH = "a".repeat(64);
 const INPUT = {
   requestId: "req-1",
-  profile: "profile-1",
+  profile: "b".repeat(64),
   targets: TARGETS,
+  scopeHash: SCOPE_HASH,
+  confirmedAt: "2026-10-07T00:00:00.000Z",
   nonce: "nonce-1",
   issuedAt: "2026-10-07T00:00:00.000Z",
   expiresAt: "2026-10-07T01:00:00.000Z",
@@ -29,18 +34,41 @@ const INPUT = {
 const CLAIM: NewPiiErasureClaim = {
   nonce: "nonce-1",
   operation: NEW_PII_ERASURE_OPERATION,
-  profile: "profile-1",
+  profile: "b".repeat(64),
   targets: TARGETS,
+  scope_hash: SCOPE_HASH,
 };
 
 describe("new-PII erasure target plan", () => {
-  it("is exactly the three authorised keys on the storage surface", () => {
-    expect(TARGETS).toEqual(
-      NEW_PII_STORAGE_KEYS.map((id) => ({
-        surface: NEW_PII_ERASURE_SURFACE,
-        id,
-      })),
+  it("is the exact approved Desktop matrix, including current and legacy storage keys", () => {
+    expect(
+      TARGETS.filter(
+        (target) => target.surface === NEW_PII_ERASURE_SURFACE,
+      ).map((target) => target.id),
+    ).toEqual(
+      expect.arrayContaining([
+        ...NEW_PII_STORAGE_KEYS,
+        "open3dcalc_customers_v1",
+        "open3dcalc_quotes_v1",
+        "open3dcalc_history_v2",
+        "open3dcalc_migration_done_v2",
+        "open3dcalc_consent_v1",
+      ]),
     );
+    expect(
+      TARGETS.filter((target) => target.surface === "sqlite_domain_table").map(
+        (target) => target.id,
+      ),
+    ).toEqual([...DESKTOP_PII_TABLES]);
+    expect(
+      TARGETS.filter(
+        (target) => target.surface === "app_owned_file_pattern",
+      ).map((target) => target.id),
+    ).toEqual([...DESKTOP_PII_FILE_TARGET_IDS]);
+    expect(TARGETS.some((target) => target.id === "open3dcalc_pii_vault")).toBe(
+      false,
+    );
+    expect(TARGETS).toHaveLength(19);
     expect(isExactNewPiiErasurePlan(TARGETS)).toBe(true);
   });
 
@@ -103,7 +131,7 @@ describe("new-PII erasure journal", () => {
     expect(raw).not.toContain("customerSnapshot");
   });
 
-  it("refuses a plan that is not the exact three-key set", () => {
+  it("refuses a plan that is not the exact Desktop matrix", () => {
     expect(() =>
       createNewPiiErasureJournal({
         ...INPUT,
@@ -257,6 +285,16 @@ describe("new-PII erasure journal", () => {
     expect(
       newPiiErasureBlocksPiiWrites(
         applyNewPiiErasureOutcome(journal, "incomplete"),
+      ),
+    ).toBe(true);
+    expect(
+      newPiiErasureBlocksPiiWrites(
+        applyNewPiiErasureOutcome(journal, "erase_pending_renderer_clear"),
+      ),
+    ).toBe(true);
+    expect(
+      newPiiErasureBlocksPiiWrites(
+        applyNewPiiErasureOutcome(journal, "erase_finalizing"),
       ),
     ).toBe(true);
     expect(

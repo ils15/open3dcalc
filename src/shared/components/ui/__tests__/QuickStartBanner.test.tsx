@@ -69,4 +69,25 @@ describe("QuickStartBanner", () => {
       /Quer ver como funciona|Preencha a calculadora|Limpar|Exemplo/,
     );
   });
+
+  it("uses the shipped manifest key for the QuickStart dismissal in a browser profile", () => {
+    const key = "open3dcalc_quickstart_dismissed";
+    window.localStorage.removeItem(key);
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    try {
+      render(<QuickStartBanner />);
+      fireEvent.click(
+        screen.getByRole("button", { name: "quickStart.dismiss" }),
+      );
+
+      expect(window.localStorage.getItem(key)).toBe("true");
+      expect(warning).not.toHaveBeenCalledWith(
+        expect.stringContaining(`denied unknown storage key "${key}"`),
+      );
+    } finally {
+      warning.mockRestore();
+      window.localStorage.removeItem(key);
+    }
+  });
 });

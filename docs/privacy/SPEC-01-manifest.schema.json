@@ -93,7 +93,7 @@
         "open3dcalc_quotes_v1",
         "open3dcalc_history_v2"
       ],
-      "description": "The complete and exclusive Stable/Desktop plaintext-PII logical key scope approved by policy 1.9. Physical per-platform destinations are declared in platform_destinations."
+      "description": "The complete and exclusive customer/quote/history plaintext-PII logical key scope. Stable Web/PWA destinations use IndexedDB; Desktop destinations use SQLite. Exact physical destinations are declared in platform_destinations."
     },
     "retentionPolicy": {
       "type": "string",
@@ -165,7 +165,7 @@
           "then": {
             "properties": {
               "key": { "$ref": "#/$defs/plaintextPiiKey" },
-              "surface": { "const": "localStorage" },
+              "surface": { "const": "indexeddb" },
               "platforms": { "const": ["electron", "web", "pwa"] },
               "class": { "const": "user_content" }
             },
@@ -182,7 +182,7 @@
           "then": {
             "properties": {
               "pii": { "const": true },
-              "surface": { "const": "localStorage" },
+              "surface": { "const": "indexeddb" },
               "platforms": { "const": ["electron", "web", "pwa"] },
               "class": { "const": "user_content" },
               "persistence": { "const": "plaintext_allowed" },
@@ -206,13 +206,13 @@
                   },
                   {
                     "platform": "web",
-                    "key": "open3dcalc_customers_v1",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/customers",
+                    "surface": "indexeddb"
                   },
                   {
                     "platform": "pwa",
-                    "key": "open3dcalc_customers_v1",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/customers",
+                    "surface": "indexeddb"
                   }
                 ]
               }
@@ -235,13 +235,13 @@
                   },
                   {
                     "platform": "web",
-                    "key": "open3dcalc_quotes_v1",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/quotes",
+                    "surface": "indexeddb"
                   },
                   {
                     "platform": "pwa",
-                    "key": "open3dcalc_quotes_v1",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/quotes",
+                    "surface": "indexeddb"
                   }
                 ]
               }
@@ -264,13 +264,13 @@
                   },
                   {
                     "platform": "web",
-                    "key": "open3dcalc_history_v2",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/history",
+                    "surface": "indexeddb"
                   },
                   {
                     "platform": "pwa",
-                    "key": "open3dcalc_history_v2",
-                    "surface": "localStorage"
+                    "key": "open3dcalc-web-pii-v1/history",
+                    "surface": "indexeddb"
                   }
                 ]
               }

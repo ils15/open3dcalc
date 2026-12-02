@@ -64,16 +64,15 @@ describe("guardedStorage (S1)", () => {
     expect(guardedStorage.getItem("open3dcalc_rogue")).toBeNull();
   });
 
-  it("persists approved Stable PII without logging stored values", () => {
+  it("refuses Stable PII localStorage writes without logging stored values", () => {
     const sensitiveValue = "João da Silva <joao@example.com>";
     guardedStorage.setItem("open3dcalc_customers_v1", sensitiveValue);
-    expect(window.localStorage.getItem("open3dcalc_customers_v1")).toBe(
-      sensitiveValue,
-    );
+    expect(window.localStorage.getItem("open3dcalc_customers_v1")).toBeNull();
     const logged = vi
       .mocked(console.warn)
       .mock.calls.map((args) => String(args[0]))
       .join(" ");
+    expect(logged).toContain("open3dcalc_customers_v1");
     expect(logged).not.toContain("João da Silva");
     expect(logged).not.toContain("joao@example.com");
   });
@@ -201,11 +200,11 @@ describe("manifestStorage (S1 zustand persist wrapper)", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Stable Web plaintext persistence is restricted to the exact policy-approved
-// keys. Sync remains separately denied above.
+// Stable Web PII uses IndexedDB; generic adapters cannot read or write these
+// keys through localStorage. Sync remains separately denied above.
 // ---------------------------------------------------------------------------
 
-describe("Stable Web plaintext PII persistence", () => {
+describe("Stable Web IndexedDB PII persistence routing", () => {
   const OLD_ENV = process.env.NODE_ENV;
   const OLD_UA = navigator.userAgent;
 
@@ -238,112 +237,42 @@ describe("Stable Web plaintext PII persistence", () => {
     "open3dcalc_customers_v1",
     "open3dcalc_quotes_v1",
     "open3dcalc_history_v2",
-  ])("persists the approved Stable key %s", (key) => {
+  ])("refuses a Stable localStorage write for %s", (key) => {
     setUserAgent("Mozilla/5.0 (compatible; web)");
     guardedStorage.setItem(key, '{"state":{"name":"synthetic"}}');
 
-    expect(window.localStorage.getItem(key)).toBe(
-      '{"state":{"name":"synthetic"}}',
-    );
+    expect(window.localStorage.getItem(key)).toBeNull();
   });
 
-  it("persists a declared PII key through manifestStorage", () => {
+  it("does not read or write a Stable PII key through generic manifestStorage", () => {
     setUserAgent("Mozilla/5.0 (compatible; web)");
     const storage = manifestStorage();
 
     storage!.setItem("open3dcalc_history_v2", { state: { v: 1 }, version: 1 });
 
-    expect(window.localStorage.getItem("open3dcalc_history_v2")).toBe(
-      '{"state":{"v":1},"version":1}',
+    expect(window.localStorage.getItem("open3dcalc_history_v2")).toBeNull();
+    expect(() => storage!.getItem("open3dcalc_history_v2")).toThrow(
+      /must be read from IndexedDB/,
     );
-    expect(storage!.getItem("open3dcalc_history_v2")).toEqual({
-      state: { v: 1 },
-      version: 1,
-    });
-  });
-
-  it("does not overwrite a corrupt persisted state after failed hydration", () => {
-    setUserAgent("Mozilla/5.0 (compatible; web)");
-    const key = "open3dcalc_customers_v1";
-    const corrupt = "{not-json";
-    window.localStorage.setItem(key, corrupt);
-    const storage = stablePiiPersistStorage<{ customers: unknown[] }>(key);
-
-    expect(() => storage.getItem(key)).toThrow();
-    expect(() =>
-      storage.setItem(key, {
-        state: { customers: [] },
-        version: 1,
-      }),
-    ).toThrow();
-    expect(window.localStorage.getItem(key)).toBe(corrupt);
-  });
-
-  it("does not overwrite persisted bytes with an unsupported store version", () => {
-    setUserAgent("Mozilla/5.0 (compatible; web)");
-    const key = "open3dcalc_customers_v1";
-    const unsupported = JSON.stringify({
-      state: { customers: [] },
-      version: 9,
-    });
-    window.localStorage.setItem(key, unsupported);
-    const storage = stablePiiPersistStorage<{ customers: unknown[] }>(key);
-
-    expect(() => storage.getItem(key)).toThrow(/failed to hydrate/);
-    expect(() =>
-      storage.setItem(key, { state: { customers: [] }, version: 1 }),
-    ).toThrow(/before readable hydration/);
-    expect(window.localStorage.getItem(key)).toBe(unsupported);
-  });
-
-  it("reports unavailable localStorage and refuses to claim a save", () => {
-    setUserAgent("Mozilla/5.0 (compatible; web)");
-    const original = Object.getOwnPropertyDescriptor(window, "localStorage");
-    Object.defineProperty(window, "localStorage", {
-      configurable: true,
-      get: () => {
-        throw new DOMException("storage unavailable", "SecurityError");
-      },
-    });
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const storage = stablePiiPersistStorage<{ customers: unknown[] }>(
-      "open3dcalc_customers_v1",
-    );
-
-    try {
-      expect(() => storage.getItem("open3dcalc_customers_v1")).toThrow(
-        /failed to hydrate/,
-      );
-      expect(() =>
-        storage.setItem("open3dcalc_customers_v1", {
-          state: { customers: [] },
-          version: 1,
-        }),
-      ).toThrow(/before readable hydration/);
-    } finally {
-      if (original) {
-        Object.defineProperty(window, "localStorage", original);
-      }
-      vi.restoreAllMocks();
-    }
   });
 
   it.each([
     ["open3dcalc_customers_v1", "customers", 1],
     ["open3dcalc_quotes_v1", "quotes", 1],
     ["open3dcalc_history_v2", "entries", 2],
-  ] as const)("round-trips the approved store %s", (key, field, version) => {
-    setUserAgent("Mozilla/5.0 (compatible; web)");
-    const storage = stablePiiPersistStorage<Record<string, unknown[]>>(key);
-    expect(storage.getItem(key)).toBeNull();
-    storage.setItem(key, {
-      state: { [field]: [] },
-      version,
-    });
-    expect(window.localStorage.getItem(key)).toBe(
-      JSON.stringify({ state: { [field]: [] }, version }),
-    );
-  });
+  ] as const)(
+    "routes %s through IndexedDB without localStorage",
+    async (key, field, version) => {
+      setUserAgent("Mozilla/5.0 (compatible; web)");
+      const storage = stablePiiPersistStorage<Record<string, unknown[]>>(key);
+      await expect(storage.getItem(key)).resolves.toBeNull();
+      await storage.setItem(key, {
+        state: { [field]: [] },
+        version,
+      });
+      expect(window.localStorage.getItem(key)).toBeNull();
+    },
+  );
 
   it("still persists a non-PII key on the web target", () => {
     setUserAgent("Mozilla/5.0 (compatible; web)");

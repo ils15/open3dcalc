@@ -55,6 +55,7 @@ export function PiiWriteRefusalNotice({
   const area = t(
     AREA_LABEL_KEY[refusal.key] ?? "privacy.localData.writeRefusedAreaUnknown",
   );
+  const reason = t(`privacy.localData.refusalReason.${refusal.reason}`);
 
   return (
     <div
@@ -69,7 +70,7 @@ export function PiiWriteRefusalNotice({
         <p className="text-xs sm:text-[13px]">
           {t("privacy.localData.writeRefusedMessage", {
             area,
-            reason: refusal.reason,
+            reason,
           })}
         </p>
       </div>

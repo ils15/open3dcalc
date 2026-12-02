@@ -1,41 +1,148 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, CheckCircle2, AlertCircle, Database } from "lucide-react";
+import { Database } from "lucide-react";
 
 import {
-  detectBetaData,
-  mergeById,
   snapshotBetaSources,
-  validRecords,
   verifySourceIntact,
   type BetaImportPreview,
+  type BetaSourceType,
 } from "@/shared/lib/betaImport";
-import { useCustomerStore } from "@/shared/stores/customerStore";
-import { useQuoteStore } from "@/shared/stores/quoteStore";
-import { useHistoryStore } from "@/shared/stores/historyStore";
+import { isBetaChannel } from "@/shared/config/betaChannel";
 import { useIsDemoMode } from "@/shared/hooks/useDemoMode";
+import {
+  webPiiDatabase,
+  type WebPiiImportReason,
+} from "@/shared/lib/webPiiDatabase";
+import { refreshWebPiiStoresFromDatabase } from "@/shared/lib/webPiiStartup";
+import {
+  ErrorReport,
+  PreviewReport,
+  ResultReport,
+  type ImportResult,
+  type MigrationErrorReport,
+} from "./BetaDataImportReport";
+import { TABLE_TRANSLATION } from "./betaDataImportTables";
 
 type Phase = "idle" | "preview" | "done" | "error";
 
-/**
- * S2 — "Importar dados do perfil de teste (Beta)".
- *
- * The Beta build writes to the open3dcalc_beta_test_* keys of the SAME
- * browser profile; Stable never reads them automatically (test-only
- * namespace contract). This section gives the plan's explicit path:
- * detect → preview per type → import (merge-by-id, source preserved) →
- * report. Idempotent: running it again imports nothing.
- */
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : "";
+}
+
+function safeResidualTables(
+  reason: string,
+): Array<{ table: string; records: number }> {
+  return reason
+    .slice("unmigrated_data_present:".length)
+    .split(",")
+    .flatMap((part) => {
+      const match = part.match(/^([a-z_]+)=(\d+)$/);
+      if (!match || !(match[1] in TABLE_TRANSLATION)) return [];
+      const records = Number(match[2]);
+      return Number.isSafeInteger(records)
+        ? [{ table: match[1], records }]
+        : [];
+    });
+}
+
+function parseRejectedPerType(
+  refusal: string,
+): Partial<Record<BetaSourceType, number>> {
+  const match = refusal.match(
+    /^rejected_records:customers=(\d+),quotes=(\d+),history=(\d+)$/,
+  );
+  if (!match) return {};
+  const counts = [Number(match[1]), Number(match[2]), Number(match[3])];
+  if (!counts.every(Number.isSafeInteger)) return {};
+  return {
+    customers: counts[0],
+    quotes: counts[1],
+    history: counts[2],
+  };
+}
+
+function classifyApplyError(error: unknown): MigrationErrorReport {
+  const refusal = errorMessage(error).match(
+    /\[legacyMigration\] refused \(([^)]+)\)/,
+  )?.[1];
+  if (refusal?.startsWith("rejected_records:")) {
+    return {
+      kind: "rejectedRecords",
+      tables: [],
+      rejectedPerType: parseRejectedPerType(refusal),
+    };
+  }
+  if (refusal?.startsWith("unmigrated_data_present:")) {
+    return { kind: "residual", tables: safeResidualTables(refusal) };
+  }
+  if (refusal === "destination_corrupt") {
+    return { kind: "destinationCorrupt", tables: [] };
+  }
+  if (
+    refusal === "deletion_lock_active" ||
+    refusal === "deletion_lock_unreadable"
+  ) {
+    return { kind: "deletionLock", tables: [] };
+  }
+  if (refusal === "unmigrated_table_scan_failed") {
+    return { kind: "tableScanFailed", tables: [] };
+  }
+  if (refusal === "quote_number_overflow") {
+    return { kind: "quoteNumberOverflow", tables: [] };
+  }
+  if (refusal === "legacy_corrupt" || refusal === "destination_corrupt") {
+    return { kind: "destinationCorrupt", tables: [] };
+  }
+  if (
+    refusal === "transactions_unavailable" ||
+    refusal === "immediate_transaction_unavailable"
+  ) {
+    return { kind: "transactionUnavailable", tables: [] };
+  }
+  return { kind: "outcomeUnknown", tables: [] };
+}
+
+function migrationErrorKind(
+  reason: WebPiiImportReason,
+): MigrationErrorReport["kind"] {
+  switch (reason) {
+    case "invalid_source":
+      return "invalidSource";
+    case "destination_corrupt":
+      return "destinationCorrupt";
+    case "deletion_lock_active":
+    case "deletion_lock_unreadable":
+      return "deletionLock";
+    case "quote_number_overflow":
+      return "quoteNumberOverflow";
+    case "source_changed":
+      return "sourceChanged";
+    case "quota_exceeded":
+      return "quotaExceeded";
+    case "transaction_aborted":
+      return "transactionAborted";
+  }
+}
+
+function typeCountRecord(
+  values: Partial<Record<BetaSourceType, number>> | undefined,
+): Record<BetaSourceType, number> {
+  return {
+    customers: values?.customers ?? 0,
+    quotes: values?.quotes ?? 0,
+    history: values?.history ?? 0,
+  };
+}
+
 export function BetaDataImportSection(): React.ReactElement | null {
   const { t } = useTranslation();
   const isDemo = useIsDemoMode();
   const [phase, setPhase] = useState<Phase>("idle");
   const [preview, setPreview] = useState<BetaImportPreview | null>(null);
-  const [result, setResult] = useState<{
-    imported: number;
-    skipped: number;
-    sourceIntact: boolean;
-  } | null>(null);
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [error, setError] = useState<MigrationErrorReport | null>(null);
+  const focusRef = useRef<HTMLDivElement>(null);
 
   const isDesktop =
     typeof navigator !== "undefined" &&
@@ -47,72 +154,109 @@ export function BetaDataImportSection(): React.ReactElement | null {
     [],
   );
 
-  // Web: read the beta_test keys from localStorage and merge through the
-  // stores. Desktop: the v1.14 rows live in the SQLite `storage` table under
-  // the inherited key names and the generic db IPC refuses PII — so the
-  // migration runs in the main process behind pii:legacy:*.
-  const detectWeb = useMemo(() => detectBetaData(read), [read]);
+  const detectWeb = useCallback(async (): Promise<BetaImportPreview> => {
+    const result = await webPiiDatabase.inspectBeta(read);
+    return { ...result, unmigratedTables: [] };
+  }, [read]);
+
+  useLayoutEffect(() => {
+    if (phase !== "idle") focusRef.current?.focus();
+  }, [phase]);
 
   const detectDesktop = useCallback(async (): Promise<BetaImportPreview> => {
-    const cap = await window.electronAPI?.piiLegacy?.detect();
-    const sources = (cap?.sources ?? []).map((s) => ({
-      type: s.type as BetaImportPreview["sources"][number]["type"],
+    const api = window.electronAPI?.piiLegacy;
+    if (!api) throw new Error("Desktop migration API unavailable");
+    const cap = await api.detect();
+    const sources = (cap?.sources ?? []).map((source) => ({
+      type: source.type,
       storageKey: "",
-      records: s.records,
-      corrupt: s.corrupt,
+      records: source.candidateCount,
+      duplicates: source.duplicateCount,
+      rejected: cap.rejectedPerType[source.type] ?? source.rejected,
+      corrupt: source.corrupt,
+      destinationCorrupt: source.destinationCorrupt,
     }));
+    const total = cap.total;
+    const duplicates = cap.sources.reduce(
+      (sum, source) => sum + source.duplicateCount,
+      0,
+    );
     return {
       sources,
-      total: cap?.total ?? 0,
-      hasAny: cap?.hasAny ?? false,
+      total,
+      duplicates,
+      rejected: cap.rejected,
+      rejectedPerType: cap.rejectedPerType,
+      hasAny: cap.hasAny,
+      unmigratedTables: cap.unmigratedTables,
+      blocked: cap.blocked,
+      blockReasons: cap.blockReasons,
     };
   }, []);
 
-  const runImportDesktop = useCallback(async () => {
+  const runImportDesktop = useCallback(async (): Promise<void> => {
     try {
       const report = await window.electronAPI?.piiLegacy?.apply();
+      if (!report) throw new Error("Migration bridge unavailable");
       setResult({
-        imported: report?.imported ?? 0,
-        skipped: report?.skipped ?? 0,
+        imported: report.imported,
+        duplicates: Math.max(0, report.skipped - report.rejected),
+        rejected: report.rejected,
+        perType: typeCountRecord(report.perType),
+        rejectedPerType: typeCountRecord(report.rejectedPerType),
         sourceIntact: true,
       });
       setPhase("done");
-    } catch {
+    } catch (cause) {
+      setError(classifyApplyError(cause));
       setPhase("error");
     }
   }, []);
 
-  const runImportWeb = useCallback(() => {
-    const snapshot = snapshotBetaSources(read);
+  const runImportWeb = useCallback(async (): Promise<void> => {
     try {
-      const customers = useCustomerStore.getState().customers;
-      const quotes = useQuoteStore.getState().quotes;
-      const history = useHistoryStore.getState().entries;
-
-      const c = mergeById(
-        customers,
-        validRecords("customers", read) as never[],
-      );
-      useCustomerStore.setState({ customers: c.merged });
-      const q = mergeById(quotes, validRecords("quotes", read) as never[]);
-      useQuoteStore.setState({ quotes: q.merged });
-      const h = mergeById(history, validRecords("history", read) as never[]);
-      useHistoryStore.setState({ entries: h.merged });
-
-      const imported = c.imported + q.imported + h.imported;
-      const skipped = c.skipped + q.skipped + h.skipped;
+      const sourceSnapshot = snapshotBetaSources(read);
+      const report = await webPiiDatabase.importBeta(read);
+      if (report.outcome === "aborted") {
+        setError({
+          kind: migrationErrorKind(report.reason ?? "transaction_aborted"),
+          tables: [],
+          categories: report.categories,
+          rejectedPerType: report.rejectedPerType,
+        });
+        setPhase("error");
+        return;
+      }
+      if (report.outcome === "committed") {
+        await refreshWebPiiStoresFromDatabase();
+      }
       setResult({
-        imported,
-        skipped,
-        sourceIntact: verifySourceIntact(read, snapshot),
+        imported: report.imported,
+        duplicates: report.duplicates,
+        rejected: report.rejected,
+        perType: typeCountRecord(report.perType),
+        rejectedPerType: typeCountRecord(report.rejectedPerType),
+        sourceIntact: verifySourceIntact(read, sourceSnapshot),
       });
       setPhase("done");
     } catch {
+      setError({ kind: "outcomeUnknown", tables: [] });
       setPhase("error");
     }
   }, [read]);
 
-  if (isDemo) return null;
+  if (isDemo || (!isDesktop && isBetaChannel)) return null;
+
+  const handleDetect = async (): Promise<void> => {
+    try {
+      setPreview(isDesktop ? await detectDesktop() : await detectWeb());
+      setError(null);
+      setPhase("preview");
+    } catch {
+      setError({ kind: "detection", tables: [] });
+      setPhase("error");
+    }
+  };
 
   return (
     <div
@@ -125,15 +269,18 @@ export function BetaDataImportSection(): React.ReactElement | null {
       <p className="text-xs text-[var(--color-text-secondary)]">
         {t("privacy.betaImport.description")}
       </p>
+      <p
+        role="note"
+        className="rounded-lg border border-[var(--color-warning)]/40 bg-[var(--color-warning)]/5 p-2 text-xs text-[var(--color-text-primary)]"
+      >
+        {t("privacy.betaImport.doNotReopenBeta")}
+      </p>
 
       {phase === "idle" && (
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={async () => {
-              setPreview(isDesktop ? await detectDesktop() : detectWeb);
-              setPhase("preview");
-            }}
+            onClick={() => void handleDetect()}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
@@ -146,92 +293,40 @@ export function BetaDataImportSection(): React.ReactElement | null {
       )}
 
       {phase === "preview" && preview && (
-        <div className="space-y-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-primary)] p-3">
-          {preview.sources.map((source) => (
-            <div
-              key={source.type}
-              className="flex items-center justify-between text-xs"
-            >
-              <span className="text-[var(--color-text-secondary)]">
-                {t(`privacy.betaImport.type.${source.type}`)}
-              </span>
-              {source.corrupt ? (
-                <span className="font-semibold text-[var(--color-warning)]">
-                  {t("privacy.betaImport.corrupt")}
-                </span>
-              ) : (
-                <span className="font-mono font-semibold text-[var(--color-text-primary)]">
-                  {source.records}
-                </span>
-              )}
-            </div>
-          ))}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-2">
-            <span className="text-[11px] text-[var(--color-text-muted)]">
-              {t("privacy.betaImport.sourceHint")}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPhase("idle")}
-                className="min-h-[36px] rounded-lg border border-[var(--color-border)] px-3 text-xs font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-              >
-                {t("privacy.betaImport.cancel")}
-              </button>
-              <button
-                type="button"
-                disabled={!preview.hasAny}
-                onClick={() =>
-                  isDesktop ? runImportDesktop() : runImportWeb()
-                }
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--color-positive-fill)] px-3 text-xs font-bold text-[var(--color-positive-fill-fg)] transition-all hover:brightness-110 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                {t("privacy.betaImport.import")}
-              </button>
-            </div>
-          </div>
-        </div>
+        <PreviewReport
+          preview={preview}
+          blocked={
+            preview.blocked === true ||
+            (preview.blockReasons?.length ?? 0) > 0 ||
+            preview.rejected > 0 ||
+            preview.unmigratedTables.length > 0 ||
+            Boolean(preview.blockedReason)
+          }
+          blockedReasons={[
+            ...(preview.blockReasons ?? []),
+            ...(preview.blockedReason ? [preview.blockedReason] : []),
+            ...(preview.rejected > 0 &&
+            !preview.blockReasons?.includes("rejected_records")
+              ? ["rejected_records"]
+              : []),
+          ]}
+          focusRef={focusRef}
+          onCancel={() => {
+            setPreview(null);
+            setPhase("idle");
+          }}
+          onApply={() =>
+            isDesktop ? void runImportDesktop() : void runImportWeb()
+          }
+        />
       )}
 
       {phase === "done" && result && (
-        <div
-          role="status"
-          className="space-y-1 rounded-xl border border-[var(--color-success)]/40 bg-[var(--color-success)]/5 p-3 text-xs text-[var(--color-text-secondary)]"
-        >
-          <p className="flex items-center gap-1.5 font-semibold text-[var(--color-success)]">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("privacy.betaImport.done", { imported: result.imported })}
-          </p>
-          <p>
-            {t("privacy.betaImport.report", {
-              skipped: result.skipped,
-            })}
-          </p>
-          <p
-            className={`flex items-center gap-1.5 ${
-              result.sourceIntact
-                ? "text-[var(--color-success)]"
-                : "text-[var(--color-warning)]"
-            }`}
-          >
-            <AlertCircle className="h-3 w-3" aria-hidden="true" />
-            {t(
-              result.sourceIntact
-                ? "privacy.betaImport.sourceIntact"
-                : "privacy.betaImport.sourceChanged",
-            )}
-          </p>
-        </div>
+        <ResultReport result={result} focusRef={focusRef} />
       )}
 
-      {phase === "error" && (
-        <div
-          role="alert"
-          className="rounded-xl border border-[var(--color-danger)]/40 bg-[var(--color-danger)]/5 p-3 text-xs text-[var(--color-danger)]"
-        >
-          {t("privacy.betaImport.error")}
-        </div>
+      {phase === "error" && error && (
+        <ErrorReport error={error} focusRef={focusRef} />
       )}
     </div>
   );

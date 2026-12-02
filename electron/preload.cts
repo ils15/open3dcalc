@@ -8,6 +8,10 @@ import { contextBridge, ipcRenderer } from "electron";
 import type { LegacyPiiRowsReport } from "./legacyRows.js" with {
   "resolution-mode": "import",
 };
+import type {
+  LegacyDesktopPreview,
+  LegacyDesktopReport,
+} from "./legacyDesktopMigration.js" with { "resolution-mode": "import" };
 
 /**
  * Beta-channel gate for the preload bridge.
@@ -233,29 +237,55 @@ const electronAPI = {
         : ipcRenderer.invoke("pii:new:save", key, value),
   },
 
+  consent: {
+    /** Metadata-only main-process lock state for this Desktop profile. */
+    status: (): Promise<{ locked: boolean }> =>
+      ipcRenderer.invoke("consent:status"),
+
+    /** Persist the active receipt as withdrawn, then acknowledge the PII lock. */
+    withdraw: (
+      receiptId: string,
+    ): Promise<{
+      state: "withdrawn";
+      locked: true;
+      receiptId: string;
+      withdrawnAt: string;
+    }> => ipcRenderer.invoke("consent:withdraw", receiptId),
+
+    /** Validate and durably persist an explicit replacement receipt before unlock. */
+    reconsent: (
+      receipt: {
+        receipt_id: string;
+        receipt_version: string;
+        policy_version: string;
+        policy_hash: string;
+        granted_at: string;
+        scope: string[];
+        legal_basis: "consent";
+        purposes: string[];
+        withdrawn_at: null;
+      },
+      digest: string,
+    ): Promise<{
+      state: "reconsented";
+      locked: false;
+      receiptId: string;
+      grantedAt: string;
+    }> => ipcRenderer.invoke("consent:reconsent", { receipt, digest }),
+  },
+
   piiLegacy: {
-    /**
-     * S2: read-only detection of v1.14 desktop rows (per-type counts).
-     * Unavailable on Beta (Web-only channel).
-     */
-    detect: (): Promise<{
-      sources: Array<{ type: string; records: number; corrupt: boolean }>;
-      total: number;
-      hasAny: boolean;
-    }> =>
+    /** Read-only counts for v1.14 rows and nonempty tables this migrator cannot import. */
+    detect: (): Promise<LegacyDesktopPreview> =>
       isBetaPreloadRuntime()
         ? betaPiiUnavailable("pii:legacy:detect")
         : ipcRenderer.invoke("pii:legacy:detect"),
 
     /**
-     * S2: merge-by-id apply from the v1.14 keys into the pwless namespace.
-     * The legacy keys are never written or deleted.
+     * Transactional merge-by-id apply. Source rows are preserved; rejected counts
+     * include invalid records and relations. The legacy keys are never deleted.
      */
-    apply: (): Promise<{
-      imported: number;
-      skipped: number;
-      perType: Record<string, number>;
-    }> =>
+    apply: (): Promise<LegacyDesktopReport> =>
       isBetaPreloadRuntime()
         ? betaPiiUnavailable("pii:legacy:apply")
         : ipcRenderer.invoke("pii:legacy:apply"),
@@ -313,9 +343,9 @@ const electronAPI = {
         : ipcRenderer.invoke("erasure:status"),
 
     /**
-     * EXACT new-namespace delete-all (Beta12 follow-up). Erases ONLY the three
-     * passwordless new-PII storage rows through a durable one-use nonce; legacy
-     * rows, domain tables and mixed backups stay unavailable.
+     * Exact Desktop-local delete-all. `start` rejects with
+     * `renderer_clear_required` after durable SQLite/file cleanup; it never
+     * resolves as completed until every renderer acknowledges its memory reset.
      */
     newPii: {
       authorize: (): Promise<{
@@ -337,13 +367,80 @@ const electronAPI = {
       start: (
         token: string,
       ): Promise<{
-        request_id: string;
-        completed_at: string;
-        purged: string[];
+        state: "completed";
+        receipt: {
+          request_id: string;
+          completed_at: string;
+          purged: string[];
+        };
       }> =>
         isBetaPreloadRuntime()
           ? betaPiiUnavailable("erasure:new-pii:start")
           : ipcRenderer.invoke("erasure:new-pii:start", token),
+
+      /** Resume only the exact main-confirmed journal; no renderer token or scope is accepted. */
+      resume: (): Promise<
+        | {
+            state: "pending";
+            request_id: string;
+            waitingRenderers: number;
+          }
+        | { state: "blocked"; reason: string }
+        | {
+            state: "completed";
+            receipt: {
+              request_id: string;
+              completed_at: string;
+              purged: string[];
+            };
+          }
+      > =>
+        isBetaPreloadRuntime()
+          ? betaPiiUnavailable("erasure:new-pii:resume")
+          : ipcRenderer.invoke("erasure:new-pii:resume"),
+
+      /** Acknowledge after this renderer synchronously clears all PII stores. */
+      ackRendererCleared: (
+        token: string,
+        requestId: string,
+      ): Promise<
+        | {
+            state: "erase_pending_renderer_clear";
+            request_id: string;
+            waitingRenderers: number;
+          }
+        | {
+            state: "completed";
+            receipt: {
+              request_id: string;
+              completed_at: string;
+              purged: string[];
+            };
+          }
+      > =>
+        isBetaPreloadRuntime()
+          ? betaPiiUnavailable("erasure:new-pii:ack-renderer-cleared")
+          : ipcRenderer.invoke("erasure:new-pii:ack-renderer-cleared", {
+              token,
+              requestId,
+            }),
+
+      /** Main-originated request to clear this renderer's in-memory PII. */
+      onRendererClearRequested: (
+        callback: (request: { requestId: string; token: string }) => void,
+      ): (() => void) => {
+        if (isBetaPreloadRuntime()) return () => undefined;
+        const handler = (
+          _event: Electron.IpcRendererEvent,
+          request: { requestId: string; token: string },
+        ) => callback(request);
+        ipcRenderer.on("erasure:new-pii:renderer-clear-requested", handler);
+        return () =>
+          ipcRenderer.removeListener(
+            "erasure:new-pii:renderer-clear-requested",
+            handler,
+          );
+      },
 
       status: (): Promise<{
         active: boolean;
@@ -356,39 +453,6 @@ const electronAPI = {
           ? betaPiiUnavailable("erasure:new-pii:status")
           : ipcRenderer.invoke("erasure:new-pii:status"),
     },
-  },
-
-  withdrawal: {
-    /**
-     * Persist a durable, receipt-scoped withdrawal journal and return its
-     * one-use nonce. Only the new-PII targets in the receipt scope are bound.
-     * Unavailable on Beta (Web-only channel).
-     */
-    request: (input: {
-      receiptId: string;
-      scope: string[];
-    }): Promise<{
-      token: string;
-      expiresAt: string;
-      targets: Array<{ surface: string; id: string }>;
-    }> =>
-      isBetaPreloadRuntime()
-        ? betaPiiUnavailable("withdrawal:request")
-        : ipcRenderer.invoke("withdrawal:request", input),
-
-    /**
-     * Consume the nonce, purge ONLY the linked new-PII rows and complete the
-     * withdrawal on a verified postcondition.
-     * Unavailable on Beta (Web-only channel).
-     */
-    purge: (
-      token: string,
-    ): Promise<
-      { ok: true; purged: string[] } | { ok: false; reason: string }
-    > =>
-      isBetaPreloadRuntime()
-        ? betaPiiUnavailable("withdrawal:purge")
-        : ipcRenderer.invoke("withdrawal:purge", token),
   },
 
   privacy: {

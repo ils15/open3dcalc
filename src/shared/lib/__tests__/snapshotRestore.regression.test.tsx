@@ -18,7 +18,6 @@ import type {
 } from "@/shared/types";
 
 const SETTINGS_STORAGE_KEY = "open3dcalc_settings_v2";
-const HISTORY_STORAGE_KEY = "open3dcalc_history_v2";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -416,7 +415,7 @@ describe("snapshot restore result regression", () => {
 });
 
 describe("plain local calculator and history restore", () => {
-  it("rehydrates readable history and restores legacy material data", async () => {
+  it("restores legacy material data from the current history entry", () => {
     const legacyMaterial = {
       ...useCalculatorStore.getState().fdmMaterial,
       type: "Legacy PETG Blend",
@@ -444,13 +443,6 @@ describe("plain local calculator and history restore", () => {
       result: result!,
       snapshot,
     });
-    const readableHistory = localStorage.getItem(HISTORY_STORAGE_KEY);
-    expect(readableHistory).toContain("Legacy material history snapshot");
-
-    // Simulate a fresh store by restoring its readable local JSON record.
-    useHistoryStore.setState({ entries: [] });
-    localStorage.setItem(HISTORY_STORAGE_KEY, readableHistory!);
-    await useHistoryStore.persist.rehydrate();
     useCalculatorStore.setState({
       fdmMaterial: {
         ...legacyMaterial,
@@ -483,7 +475,6 @@ describe("plain local calculator and history restore", () => {
 
     useCalculatorStore.getState().loadHistoryItem(restoredHistory[0].snapshot!);
     expect(useCalculatorStore.getState().fdmMaterial).toEqual(legacyMaterial);
-    expect(localStorage.getItem(HISTORY_STORAGE_KEY)).toBe(readableHistory);
     expect(localStorage.getItem(SETTINGS_STORAGE_KEY)).toBe(serializedSettings);
   });
 });
