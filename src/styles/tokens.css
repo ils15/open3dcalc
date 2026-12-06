@@ -422,9 +422,27 @@
   --radius-lg: 6px;
   --radius-xl: 8px;
   --radius-2xl: 10px;
+
+  /* Clean Technical semantic tokens (Light mode) */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-muted: #edf0f7;
+  --border: #e2e8f0;
+  --text: #111827;
+  --accent-fg: #ffffff;
+  --focus-ring: #4f46e5;
 }
 
 .dark {
+  /* Clean Technical semantic tokens (Dark mode) */
+  --bg: #0a0b10;
+  --surface: #11131c;
+  --surface-muted: #06070b;
+  --border: #272b3b;
+  --text: #f1f5f9;
+  --accent-fg: #ffffff;
+  --focus-ring: #818cf8;
+
   --surface-canvas: #0a0b10;
   --surface-raised: #11131c;
   --surface-overlay: #181b27;
@@ -659,6 +677,13 @@
 
 /* Tailwind v4 consumes semantic values instead of publishing static colors. */
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-accent-fg: var(--accent-fg);
+  --color-focus-ring: var(--focus-ring);
+
   --color-surface-canvas: var(--surface-canvas);
   --color-surface-raised: var(--surface-raised);
   --color-surface-overlay: var(--surface-overlay);

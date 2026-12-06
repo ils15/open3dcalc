@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Box, Code2, RefreshCw } from "lucide-react";
+import { Code2, RefreshCw } from "lucide-react";
+import { LogoMark } from "@/shared/components/ui";
 import { useShallow } from "zustand/react/shallow";
 import { TutorialLauncher } from "@/shared/components/ui/TutorialLauncher";
 import {
@@ -45,19 +46,11 @@ export function Header() {
         <div className="max-w-[1600px] 2xl:max-w-[1920px] mx-auto min-w-0 px-6 sm:px-8 lg:px-12 h-[56px] flex items-center justify-between gap-4">
           {/* Logo */}
           <div className="flex min-w-0 max-w-[248px] items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-lg"
-              style={{
-                background: "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)",
-                boxShadow: "0 2px 12px rgba(79,70,229,0.4)",
-              }}
-            >
-              <Box className="w-4 h-4 text-white" strokeWidth={2} />
-            </div>
+            <LogoMark size="sm" variant="keycap" />
 
             <div className="min-w-0 leading-none">
               <div className="flex items-center gap-2">
-                <span className="truncate text-[17px] sm:text-[19px] font-black tracking-tight gradient-text">
+                <span className="font-display truncate text-[17px] sm:text-[19px] font-black tracking-tight gradient-text">
                   {t("app.title")}
                 </span>
                 <BetaBadge />

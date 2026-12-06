@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { guardExport } from "@/shared/lib/demoExportGuard";
-import { Box, Lightbulb, Maximize2, Minimize2 } from "lucide-react";
+import { Lightbulb, Maximize2, Minimize2 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
+import { LogoMark } from "@/shared/components/ui";
 import { useShallow } from "zustand/react/shallow";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { TutorialLauncher } from "@/shared/components/ui/TutorialLauncher";
@@ -191,10 +192,8 @@ export function Header() {
               className="flex items-center gap-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg group shrink-0 min-h-[44px]"
               aria-label={t("app.title")}
             >
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent-fill)] to-[var(--accent-hover)] flex items-center justify-center text-[var(--accent-fill-fg)] shadow-md shadow-[var(--accent)]/40">
-                <Box className="w-4 h-4" strokeWidth={2.5} />
-              </div>
-              <span className="font-extrabold text-[15px] sm:text-[16px] text-[var(--text-primary)] tracking-tight flex items-center gap-1.5">
+              <LogoMark size="sm" variant="keycap" />
+              <span className="font-display font-extrabold text-[15px] sm:text-[16px] text-[var(--text-primary)] tracking-tight flex items-center gap-1.5">
                 {t("app.title")}
                 <BetaBadge />
               </span>

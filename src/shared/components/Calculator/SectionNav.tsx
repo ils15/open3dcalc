@@ -55,9 +55,9 @@ export function SectionNav({
                   .getElementById(`section-${s.id}`)
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`w-full py-2 rounded-xl flex items-center justify-center min-h-[44px] transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+              className={`w-full py-2 rounded-xl flex items-center justify-center min-h-[44px] transition-all active:translate-y-[1px] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
                 activeSection === s.id
-                  ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/20"
+                  ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/20 shadow-[0_1px_0_0_var(--border)]"
                   : `text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent ${
                       keys.length > 0 && !anyEnabled ? "opacity-50" : ""
                     }`
@@ -96,9 +96,9 @@ export function SectionNav({
                     .getElementById(`section-${s.id}`)
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
-                className={`relative w-full py-2.5 px-2 rounded-xl flex items-center gap-1.5 min-h-[44px] transition-all text-left focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+                className={`relative w-full py-2.5 px-2 rounded-xl flex items-center gap-1.5 min-h-[44px] transition-all active:translate-y-[1px] text-left focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
                   isActive
-                    ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-semibold border border-[var(--color-accent)]/20 shadow-xs"
+                    ? "bg-[var(--color-accent)]/15 text-[var(--color-accent)] font-semibold border border-[var(--color-accent)]/20 shadow-[0_1px_0_0_var(--border)]"
                     : `text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent ${
                         keys.length > 0 && !anyEnabled ? "opacity-50" : ""
                       }`
@@ -161,9 +161,9 @@ export function SectionNav({
                   .getElementById(`section-${s.id}`)
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`shrink-0 min-h-10 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+              className={`shrink-0 min-h-10 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium whitespace-nowrap transition-all active:translate-y-[1px] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
                 isActive
-                  ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] font-semibold border border-[var(--color-border-accent)]"
+                  ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] font-semibold border border-[var(--color-border-accent)] shadow-[0_1px_0_0_var(--border)]"
                   : `bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-[var(--color-border-subtle)] ${
                       keys.length > 0 && !anyEnabled ? "opacity-50" : ""
                     }`

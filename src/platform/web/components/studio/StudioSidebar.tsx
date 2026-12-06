@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import {
-  Box,
   Calculator,
   BarChart3,
   Grid3x3,
@@ -19,6 +18,8 @@ import {
 } from "lucide-react";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { BrandIcon } from "@/shared/components/BrandIcon";
+import { LogoMark } from "@/shared/components/ui";
+import { cn } from "@/shared/lib/cn";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 import { useTranslation } from "react-i18next";
 import { APP_VERSION } from "@/shared/version";
@@ -246,12 +247,10 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
         {/* Top branding and navigation; Beta makes this block internally scrollable. */}
         <div className={sidebarTopClassName}>
           <div className="h-12 border-b border-[var(--color-border)] px-3.5 flex items-center gap-2.5 bg-[var(--color-bg-elevated)]/60">
-            <div className="w-8 h-8 rounded-xl bg-[var(--color-accent-fill)] flex items-center justify-center text-[var(--color-accent-fill-fg)] shadow-sm shrink-0">
-              <Box className="w-4 h-4" />
-            </div>
+            <LogoMark size="sm" variant="keycap" />
             {!isCollapsed && (
               <div className="flex flex-col justify-center min-w-0 flex-1">
-                <span className="font-extrabold text-sm text-[var(--color-text-primary)] tracking-tight leading-none whitespace-nowrap">
+                <span className="font-display font-extrabold text-sm text-[var(--color-text-primary)] tracking-tight leading-none whitespace-nowrap">
                   Open3DCalc
                 </span>
                 <span className="mt-1 text-[10px] font-medium text-[var(--color-text-muted)] leading-none truncate">
@@ -310,15 +309,18 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                           title={m.label}
                           aria-label={m.label}
                           aria-current={isActive ? "page" : undefined}
-                          className={`relative w-full flex ${navTarget} items-center ${
+                          className={cn(
+                            "relative w-full flex",
+                            navTarget,
+                            "items-center",
                             isCollapsed
                               ? "justify-center px-0"
-                              : "gap-2.5 px-2.5"
-                          } py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-primary)] ${
+                              : "gap-2.5 px-2.5",
+                            "py-1.5 rounded-xl text-xs font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-primary)]",
                             isActive
-                              ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-border-accent)] shadow-xs"
-                              : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent"
-                          }`}
+                              ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-border-accent)] shadow-[0_1px_0_0_var(--border)]"
+                              : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent",
+                          )}
                         >
                           {isActive && (
                             <span
@@ -377,11 +379,12 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                                     title={sub.label}
                                     aria-label={sub.label}
                                     aria-pressed={isSubActive}
-                                    className={`flex min-h-11 w-full items-center justify-between gap-1.5 rounded-lg px-2 py-1 text-left text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                                    className={cn(
+                                      "flex min-h-11 w-full items-center justify-between gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
                                       isSubActive
-                                        ? "bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent)]"
-                                        : "font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
-                                    }`}
+                                        ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent)] shadow-[0_1px_0_0_var(--border)]"
+                                        : "border-transparent font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
+                                    )}
                                   >
                                     <span className="flex min-w-0 items-center gap-1.5 truncate">
                                       <span
@@ -540,7 +543,11 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                   ? `v${APP_VERSION} • ${t("nav.expandPanel")}`
                   : undefined
               }
-              className={`w-full flex ${navTarget} items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] transition-colors`}
+              className={cn(
+                "w-full flex",
+                navTarget,
+                "items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]",
+              )}
             >
               {collapsed ? (
                 <ChevronRight className="w-4 h-4" />

@@ -1,8 +1,9 @@
 import { Info, AlertCircle } from "lucide-react";
 import { useId } from "react";
 import { Tooltip } from "@/shared/components/ui/Tooltip";
+import { cn } from "@/shared/lib/cn";
 
-interface InputGroupProps {
+export interface InputGroupProps {
   label: string;
   value: number | string;
   onChange: (value: string) => void;
@@ -12,6 +13,9 @@ interface InputGroupProps {
   tooltip?: string;
   prefix?: string;
   step?: string;
+  min?: string | number;
+  max?: string | number;
+  disabled?: boolean;
   className?: string;
   error?: string | null;
   onBlur?: () => void;
@@ -28,6 +32,9 @@ export function InputGroup({
   tooltip,
   prefix,
   step,
+  min,
+  max,
+  disabled = false,
   className = "",
   error,
   onBlur,
@@ -36,12 +43,15 @@ export function InputGroup({
   const id = useId();
 
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
-      <div className="flex items-center justify-between gap-2 min-h-6">
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <div className="flex items-center justify-between gap-2 min-h-5">
         <div className="flex items-center gap-1.5 min-w-0">
           <label
             htmlFor={id}
-            className={`text-[12px] font-semibold uppercase tracking-wider truncate ${error ? "text-[var(--critical)]" : "text-[var(--text-secondary)]"}`}
+            className={cn(
+              "text-[12px] font-semibold uppercase tracking-wider truncate",
+              error ? "text-[var(--critical)]" : "text-[var(--text-secondary)]",
+            )}
           >
             {label}
           </label>
@@ -54,7 +64,7 @@ export function InputGroup({
       </div>
       <div className="flex items-center gap-1.5">
         {prefix && (
-          <span className="text-[var(--text-muted)] text-[11px] font-mono shrink-0 w-8 text-center">
+          <span className="text-[var(--text-muted)] text-[11px] font-mono tabular-nums shrink-0 w-8 text-center">
             {prefix}
           </span>
         )}
@@ -69,14 +79,22 @@ export function InputGroup({
           aria-describedby={error ? `${id}-error` : undefined}
           placeholder={placeholder}
           step={step}
-          className={`flex-1 min-w-0 bg-[var(--surface-input)] border rounded-lg text-sm text-[var(--text-primary)] min-h-[44px] px-2.5 transition-all placeholder:text-[var(--text-muted)]/70 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-[var(--surface-sunken)] disabled:text-[var(--text-disabled)] ${
+          min={min}
+          max={max}
+          disabled={disabled}
+          className={cn(
+            "flex-1 min-w-0 bg-[var(--surface-input)] border rounded-lg text-sm text-[var(--text)] min-h-[44px] px-2.5 transition-all",
+            "shadow-[inset_0_1px_0_0_var(--surface-muted)]",
+            "placeholder:text-[var(--text-muted)]/70 focus:outline-none focus:ring-2",
+            "disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:text-[var(--text-disabled)]",
+            type === "number" && "font-mono tabular-nums",
             error
-              ? "border-[var(--critical)]/60 focus:border-[var(--critical)] focus:ring-[var(--critical)]/50"
-              : "border-[var(--border-default)] hover:border-[var(--border-strong)] focus:border-[var(--accent)]/60 focus:ring-[var(--accent)]"
-          }`}
+              ? "border-[var(--critical)]/60 focus:border-[var(--critical)] focus:ring-[var(--critical)]/40"
+              : "border-[var(--border)] hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-[var(--focus-ring)]/25",
+          )}
         />
         {unit && (
-          <span className="text-[11px] font-mono text-[var(--text-muted)] w-8 shrink-0">
+          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] w-8 shrink-0">
             {unit}
           </span>
         )}
@@ -95,11 +113,13 @@ export function InputGroup({
   );
 }
 
-interface SelectGroupProps {
+export interface SelectGroupProps {
   label: string;
   value: string;
   onChange: (val: string) => void;
   options: { label: string; value: string; image?: string }[];
+  disabled?: boolean;
+  className?: string;
 }
 
 export function SelectGroup({
@@ -107,22 +127,29 @@ export function SelectGroup({
   value,
   onChange,
   options,
+  disabled = false,
+  className,
 }: SelectGroupProps) {
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <label
         htmlFor={id}
-        className="text-[12px] sm:text-[12px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+        className="text-[12px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
       >
         {label}
       </label>
       <select
         id={id}
         value={value}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-[var(--surface-input)] border border-[var(--border-default)] hover:border-[var(--border-strong)] rounded-xl text-[0.95rem] text-[var(--text-primary)] min-h-[44px] px-3 focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]/60 outline-none transition-all appearance-none cursor-pointer disabled:cursor-not-allowed disabled:bg-[var(--surface-sunken)] disabled:text-[var(--text-disabled)]"
+        className={cn(
+          "w-full bg-[var(--surface-input)] border border-[var(--border)] hover:border-[var(--border-strong)] rounded-lg text-sm text-[var(--text)] min-h-[44px] px-3",
+          "shadow-[0_1px_0_0_var(--border)] focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--accent)] outline-none transition-all appearance-none cursor-pointer",
+          "disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:text-[var(--text-disabled)]",
+        )}
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

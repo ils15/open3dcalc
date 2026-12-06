@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { isWorkshopRoute, Tab } from "@/shared/components/AppShell/tabs";
+import { cn } from "@/shared/lib/cn";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 import { StudioSubHeader } from "./StudioSubHeader";
 
@@ -266,7 +267,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               "Abrir menu de navegação",
               "Open navigation menu",
             )}
-            className="flex md:hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="flex md:hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--surface)] text-[var(--color-text-secondary)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -277,7 +278,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             onClick={() => onTabChange("dashboard")}
             aria-label="Ir para o Dashboard"
             title="Ir para o Dashboard"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -286,12 +287,12 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           className="hidden sm:block h-3 w-3 shrink-0 text-[var(--color-text-muted)]"
           aria-hidden="true"
         />
-        <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)]">
+        <div className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] shadow-[0_1px_0_0_var(--border)]">
           {breadcrumb.icon}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
-            <h1 className="truncate text-sm font-bold tracking-tight text-[var(--color-text-primary)] sm:text-base">
+            <h1 className="font-display truncate text-sm font-bold tracking-tight text-[var(--color-text-primary)] sm:text-base">
               {breadcrumb.title}
             </h1>
             {activeTab === "calculator" && trimmedProject && (
@@ -347,11 +348,12 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
                       type="button"
                       onClick={() => onTabChange(item.id)}
                       aria-pressed={isSubActive}
-                      className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                      className={cn(
+                        "rounded-md px-2 py-1 text-[11px] font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
                         isSubActive
-                          ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
-                          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
-                      }`}
+                          ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                          : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
+                      )}
                     >
                       {item.label}
                     </button>
@@ -383,13 +385,13 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               "Abrir busca rápida e comandos (Ctrl+K)",
               "Open quick search and commands (Ctrl+K)",
             )}
-            className="hidden md:inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="hidden md:inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <Search className="h-3.5 w-3.5 text-[var(--color-accent)] shrink-0" />
             <span className="hidden xl:inline text-[var(--color-text-muted)]">
               {tr("studio.cmdTrigger", "Buscar...", "Search...")}
             </span>
-            <kbd className="hidden lg:inline-block rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-text-muted)]">
+            <kbd className="hidden lg:inline-block rounded border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--color-text-muted)] shadow-[0_1px_0_0_var(--border)]">
               ⌘K
             </kbd>
           </button>
@@ -404,7 +406,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
                 ? "Tecnologia ativa: Resina (MSLA)"
                 : "Tecnologia ativa: Filamento (FDM)"
             }
-            className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 text-[11px] font-semibold text-[var(--color-text-secondary)]"
+            className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)]"
           >
             <span
               aria-hidden="true"
@@ -420,7 +422,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-2 py-1.5 font-semibold text-[var(--color-positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-2 py-1.5 font-semibold text-[var(--color-positive-fill-fg)] shadow-[0_1px_0_0_var(--border)] transition-all hover:brightness-110 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
           title="Gerar proposta rápida para WhatsApp"
           aria-label="Proposta WhatsApp"
         >
@@ -435,11 +437,12 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           aria-label={tr("nav.settings", "Configurações", "Settings")}
           aria-current={activeTab === "settings" ? "page" : undefined}
           title={tr("nav.settings", "Configurações", "Settings")}
-          className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+          className={cn(
+            "flex min-h-11 min-w-11 items-center justify-center rounded-lg border shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
             activeTab === "settings"
               ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
-              : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
-          }`}
+              : "border-[var(--color-border)] bg-[var(--surface)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
+          )}
         >
           <Settings className="h-4 w-4" aria-hidden="true" />
         </button>
