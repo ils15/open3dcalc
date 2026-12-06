@@ -31,14 +31,14 @@ export function DiagnosticDetailsCard({
   return (
     <details
       data-testid="diagnostic-details"
-      className="group min-w-0 rounded-xl border border-[var(--border-default)] bg-[var(--surface-elevated)]"
+      className="group min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)]"
     >
       <summary
         aria-describedby={descriptionId}
-        className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--text-primary)] outline-none hover:bg-[var(--surface-sunken)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-inset sm:px-4"
+        className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--text)] outline-none hover:bg-[var(--surface-muted)] focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-inset sm:px-4"
       >
         <span className="flex min-w-0 flex-col">
-          <span>{t("results.details")}</span>
+          <span className="font-display">{t("results.details")}</span>
           <span
             id={descriptionId}
             className="truncate text-xs font-normal text-[var(--text-muted)]"

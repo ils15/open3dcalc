@@ -255,10 +255,10 @@ export function WorkshopHub({
               aria-controls="workshop-panel"
               aria-selected={selected}
               onClick={() => selectSection(id)}
-              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
+              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-center text-xs font-semibold leading-tight transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
                 selected
-                  ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
-                  : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
+                  ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                  : "border-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

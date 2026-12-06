@@ -59,9 +59,9 @@ export function TabletSidebar({
               type="button"
               onClick={() => onTabChange(tab.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`w-full flex items-center justify-center p-2.5 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
+              className={`w-full flex items-center justify-center p-2.5 rounded-xl transition-all active:translate-y-[1px] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
                 isActive
-                  ? "bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-subtle)]"
+                  ? "bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent-subtle)] shadow-[0_1px_0_0_var(--border)]"
                   : `text-[var(--text-muted)] ${tabletInactiveHoverClassName ?? "hover:text-[var(--text-primary)]"} hover:bg-[var(--surface-sunken)] border border-transparent`
               }`}
               title={t(tab.labelKey)}

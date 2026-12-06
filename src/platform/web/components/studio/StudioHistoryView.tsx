@@ -265,13 +265,13 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
         searchPlaceholder="Buscar por nome da peça, modelo ou material..."
         filters={
           <>
-            <div className="flex items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 font-semibold">
+            <div className="flex flex-wrap items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 font-semibold">
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
-                className={`min-h-10 px-3 py-1 rounded-lg transition-all ${
+                className={`min-h-10 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "all"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -280,9 +280,9 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterType("fdm")}
-                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all ${
+                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "fdm"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -292,9 +292,9 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterType("resin")}
-                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all ${
+                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "resin"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -345,7 +345,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-secondary hover:text-critical rounded-xl border border-border-subtle bg-surface-sunken hover:bg-critical-subtle transition-colors"
+                  className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-secondary hover:text-critical rounded-xl border border-border-subtle bg-surface-sunken shadow-[0_1px_0_0_var(--border)] hover:bg-critical-subtle transition-all active:translate-y-[1px]"
                   title="Limpar Histórico"
                   aria-label="Limpar Histórico"
                 >
@@ -361,7 +361,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal()}
-                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
+                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]"
               >
                 <FileText className="w-3.5 h-3.5 text-info" />
                 <span>Emitir Proposta PDF</span>
@@ -370,7 +370,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => onTabChange("calculator")}
-                className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+                className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] shadow-[0_1px_0_0_var(--border)]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Novo Cálculo</span>
@@ -381,9 +381,9 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
       />
 
       {filteredEntries.length === 0 ? (
-        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-12 flex flex-col items-center justify-center text-center">
+        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-12 flex flex-col items-center justify-center text-center shadow-[0_1px_0_0_var(--border)]">
           <Clock className="w-12 h-12 text-text-disabled mb-3" />
-          <h3 className="text-base font-bold text-text-primary mb-1">
+          <h3 className="font-display text-base font-bold text-text-primary mb-1">
             {search
               ? "Nenhum resultado encontrado"
               : "Nenhum pedido registrado no histórico"}
@@ -397,7 +397,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
             <button
               type="button"
               onClick={() => onTabChange("calculator")}
-              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] shadow-[0_1px_0_0_var(--border)]"
             >
               <Plus className="w-4 h-4" />
               <span>Criar Novo Cálculo</span>
@@ -406,7 +406,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => useDemoModeStore.getState().enter()}
-                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
+                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
                 <span>Carregar Dados de Demonstração</span>

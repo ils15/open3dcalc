@@ -24,3 +24,10 @@ export function BrandIcon({
     </svg>
   );
 }
+
+export { LogoMark } from "@/shared/components/ui/LogoMark";
+export type {
+  LogoMarkProps,
+  LogoMarkSize,
+  LogoMarkVariant,
+} from "@/shared/components/ui/LogoMark";

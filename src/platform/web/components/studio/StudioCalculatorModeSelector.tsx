@@ -141,7 +141,7 @@ export function StudioCalculatorModeSelector({
   };
 
   return (
-    <section className="mb-2.5 flex w-full flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 shadow-[var(--shadow-xs)]">
+    <section className="mb-2.5 flex w-full min-w-0 flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 shadow-[0_1px_0_0_var(--border)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -154,7 +154,7 @@ export function StudioCalculatorModeSelector({
               "Fixar o resultado atual como Cenário A para comparar alterações ao vivo",
               "Pin current result as Scenario A to compare live changes",
             )}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
               pinnedScenario
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -190,7 +190,7 @@ export function StudioCalculatorModeSelector({
                 "Abrir preferências da calculadora em Configurações",
                 "Open calculator preferences in Settings",
               )}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <SlidersHorizontal
                 className="h-3.5 w-3.5 shrink-0"
@@ -214,7 +214,7 @@ export function StudioCalculatorModeSelector({
               "Restaurar todos os valores padrão da calculadora",
               "Restore all default calculator values",
             )}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{tr("studio.workbenchReset", "Resetar", "Reset")}</span>
