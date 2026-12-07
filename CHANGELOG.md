@@ -1,5 +1,31 @@
 # Changelog
 
+## v2.1.0
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.0.2...v2.1.0)
+
+### 🚀 Enhancements
+
+- **v2.1.0:** Multi-color AMS/CFS purge dilution simulator & maker toolbox ([#365](https://github.com/ils15/open3dcalc/pull/365))
+- **privacy:** Integrate privacy 2.0 and prepare v2.1.0-beta.2 ([#369](https://github.com/ils15/open3dcalc/pull/369))
+- **ui:** Declutter studio shell, add settings view, and prepare v2.1.0-beta.3 ([#370](https://github.com/ils15/open3dcalc/pull/370))
+- **ui:** Apply Clean Technical design system ([#371](https://github.com/ils15/open3dcalc/pull/371), [#372](https://github.com/ils15/open3dcalc/pull/372))
+- Resolve VIS-005 token debt, post-v2.0.1 UX & Farm mode, and coverage/ROADMAP (#357, #358, #359) ([#373](https://github.com/ils15/open3dcalc/pull/373), [#357](https://github.com/ils15/open3dcalc/issues/357), [#358](https://github.com/ils15/open3dcalc/issues/358), [#359](https://github.com/ils15/open3dcalc/issues/359))
+
+### 🏡 Chore
+
+- **release:** Prepare v2.1.0-beta.1 ([#366](https://github.com/ils15/open3dcalc/pull/366))
+- **ci:** Bump anomalyco/opencode/github in /.github/workflows ([#368](https://github.com/ils15/open3dcalc/pull/368))
+- **deps-dev:** Bump electron from 43.4.1 to 45.3.2 ([#312](https://github.com/ils15/open3dcalc/pull/312))
+- **deps-dev:** Bump vitest from 5.0.0 to 5.1.0 ([#311](https://github.com/ils15/open3dcalc/pull/311))
+- **deps-dev:** Bump @electron/rebuild from 4.2.0 to 4.2.1 ([#308](https://github.com/ils15/open3dcalc/pull/308))
+- **deps-dev:** Bump prettier from 3.9.6 to 3.10.1 ([#307](https://github.com/ils15/open3dcalc/pull/307))
+- **ci:** Install pinned gitleaks in release preparation workflow ([#374](https://github.com/ils15/open3dcalc/pull/374))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v1.14.0
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v1.13.0...v1.14.0)
