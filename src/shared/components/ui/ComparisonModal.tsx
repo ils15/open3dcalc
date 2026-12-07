@@ -123,7 +123,7 @@ export function ComparisonModal({ entryA, entryB, onClose }: ComparisonModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -153,7 +153,7 @@ export function ComparisonModal({ entryA, entryB, onClose }: ComparisonModalProp
           <div className="text-[var(--color-accent)] font-semibold text-center truncate px-1" title={entryA.name}>
             {entryA.name}
           </div>
-          <div className="text-amber-300 font-semibold text-center truncate px-1" title={entryB.name}>
+          <div className="text-[var(--color-warning)] font-semibold text-center truncate px-1" title={entryB.name}>
             {entryB.name}
           </div>
         </div>
@@ -180,7 +180,7 @@ export function ComparisonModal({ entryA, entryB, onClose }: ComparisonModalProp
                   {aIcon}
                 </div>
                 <div className={`flex items-center justify-between min-[400px]:justify-center gap-1 ${bClass || 'text-[var(--color-text-secondary)]'}`}>
-                  <span className="text-[10px] min-[400px]:hidden text-amber-300">{entryB.name}:</span>
+                  <span className="text-[10px] min-[400px]:hidden text-[var(--color-warning)]">{entryB.name}:</span>
                   {formatMoney(valueB)}
                   {bIcon}
                 </div>

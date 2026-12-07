@@ -43,9 +43,9 @@ interface ToastProps {
  */
 const typeStyles: Record<ToastItem["type"], string> = {
   error:
-    "bg-[var(--color-danger-fill)] border-red-500/30 text-[var(--color-danger-fill-fg)]",
+    "bg-[var(--color-danger-fill)] border-[var(--color-danger-fill-fg)]/20 text-[var(--color-danger-fill-fg)]",
   success:
-    "bg-[var(--color-positive-fill)] border-emerald-500/30 text-[var(--color-positive-fill-fg)]",
+    "bg-[var(--color-positive-fill)] border-[var(--color-positive-fill-fg)]/20 text-[var(--color-positive-fill-fg)]",
   info: "bg-[var(--color-accent-fill)] border-[var(--color-accent-muted)] text-[var(--color-accent-fill-fg)]",
 };
 

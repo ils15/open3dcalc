@@ -152,14 +152,55 @@ const GUARDED_DIRS = [
   "src/utils",
 ];
 
+/**
+ * Files whose quoted `#rrggbb` strings are non-DOM / non-theme data:
+ * - `@react-pdf/renderer` PDF documents (white-paper PDFs; CSS `var(--*)` is unsupported)
+ * - Pure data/store defaults for physical 3D-printing filament colors and user brand hexes
+ */
+const NON_THEME_DATA_FILES = new Set([
+  "src/shared/lib/ExecutiveReportDoc.tsx",
+  "src/shared/lib/QuoteDoc.tsx",
+  "src/shared/lib/ReportDoc.tsx",
+  "src/shared/lib/demoDataset.ts",
+  "src/shared/stores/calculatorStore.defaults.ts",
+  "src/shared/stores/colorPalette.ts",
+  "src/shared/stores/spoolStore.ts",
+  "src/shared/stores/workshopProfileStore.ts",
+  "src/platform/web/components/studio/studioData.ts",
+]);
+
+/**
+ * UI components that legitimately hold physical filament swatch hexes or
+ * user-selectable brand hex presets (`hexstring` literals only). All other
+ * `DEBT_RULES` (Tailwind palette utilities, raw white/black ink, arbitrary
+ * `[#hex]`, `rgba(...)`, etc.) remain strictly enforced on these files.
+ */
+const PHYSICAL_SWATCH_HEX_FILES = new Set([
+  "src/shared/components/Catalog/FilamentInventory.tsx",
+  "src/shared/components/Catalog/WorkshopBusinessProfileView.tsx",
+  "src/shared/components/SpoolShelf/SpoolCard.tsx",
+  "src/shared/components/SpoolShelf/SpoolForm.tsx",
+  "src/shared/components/SpoolShelf/SpoolManagerView.tsx",
+  "src/shared/components/SpoolShelf/SpoolThumb.tsx",
+]);
+
+const UI_ONLY_DEBT = new RegExp(
+  DEBT_RULES.filter(([name]) => name !== "hexstring")
+    .map(([, re]) => `(${re.source})`)
+    .join("|"),
+  "gi",
+);
+
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
-    // `__tests__` is excluded: these guards legitimately quote palette names in
-    // their own fixtures, and a guard must not fail for naming what it forbids.
+    // `__tests__` and `*.test.ts(x)` are excluded: tests quote palette/hex
+    // fixtures, and a guard must not fail for naming what it tests.
     if (["node_modules", "dist", "__tests__"].includes(entry)) continue;
     const full = resolve(dir, entry);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (/\.(tsx|ts)$/.test(entry)) out.push(full);
+    else if (/\.(tsx|ts)$/.test(entry) && !/\.test\.(tsx|ts)$/.test(entry)) {
+      out.push(full);
+    }
   }
   return out;
 }
@@ -169,9 +210,12 @@ function measuredDebt(): Map<string, number> {
   const counts = new Map<string, number>();
   for (const rel of GUARDED_DIRS) {
     for (const file of walk(resolve(repoRoot, rel))) {
-      const hits = stripComments(readFileSync(file, "utf-8")).match(DEBT);
+      const relPath = file.replace(`${repoRoot}/`, "");
+      if (NON_THEME_DATA_FILES.has(relPath)) continue;
+      const rule = PHYSICAL_SWATCH_HEX_FILES.has(relPath) ? UI_ONLY_DEBT : DEBT;
+      const hits = stripComments(readFileSync(file, "utf-8")).match(rule);
       if (hits && hits.length) {
-        counts.set(file.replace(`${repoRoot}/`, ""), hits.length);
+        counts.set(relPath, hits.length);
       }
     }
   }
@@ -181,60 +225,11 @@ function measuredDebt(): Map<string, number> {
 const measured = measuredDebt();
 
 /**
- * THE FLOOR — audited after the PR #280 Studio-shell migration, 2026-10-09,
- * 54 files / 657 occurrences. PrivacyOnboarding moved its Beta UI into the
- * token-only BetaVaultOnboarding component.
- *
- * Regenerate after an intentional migration:
- *   node -e '...' (see the PR description) or re-derive with the same regex.
+ * THE FLOOR — VIS-005 (#357) complete: 0 files / 0 occurrences.
+ * Every UI component in `src/shared`, `src/platform/web/components/studio`,
+ * and `src/utils` now uses pure semantic CSS tokens.
  */
-const FLOOR: Readonly<Record<string, number>> = {
-  "src/platform/web/components/studio/StudioCalculatorView.tsx": 3,
-  "src/shared/components/SpoolShelf/SpoolManagerView.tsx": 24,
-  "src/shared/components/Catalog/FilamentInventory.tsx": 61,
-  "src/shared/components/Dashboard/Dashboard.tsx": 60,
-  "src/shared/components/AIAssistant/AIAssistantPanels.tsx": 49,
-  "src/shared/components/AIAssistant/AIAssistantModal.tsx": 48,
-  "src/platform/web/components/studio/StudioMiniDashOverlay.tsx": 1,
-  "src/shared/components/SpoolShelf/SpoolCard.tsx": 20,
-  "src/platform/web/components/studio/StudioShortcutsModal.tsx": 1,
-  "src/shared/components/Catalog/WorkshopBusinessProfileView.tsx": 6,
-  "src/shared/stores/workshopProfileStore.ts": 1,
-  "src/shared/components/AppShell/QuickStatusPill.tsx": 16,
-  "src/shared/components/StlPreview/StlPreview.tsx": 15,
-  "src/shared/lib/QuoteDoc.tsx": 13,
-  "src/shared/components/Calculator/HistoryTab/HistoryTab.tsx": 12,
-  "src/shared/lib/ExecutiveReportDoc.tsx": 11,
-  "src/shared/components/SpoolShelf/SpoolForm.tsx": 10,
-  "src/shared/lib/ReportDoc.tsx": 9,
-  "src/shared/components/Catalog/CustomerTab.tsx": 8,
-  "src/shared/components/Calculator/sections/MaterialSection.tsx": 1,
-  "src/platform/web/components/studio/studioData.ts": 6,
-  "src/shared/components/Catalog/ProductInventory.tsx": 6,
-  "src/shared/components/StlPreview/MeshWarning.tsx": 6,
-  "src/shared/lib/demoDataset.ts": 6,
-  "src/shared/stores/spoolStore.ts": 6,
-  "src/shared/components/GcodePreview/GcodePreviewPanel.tsx": 4,
-  "src/shared/components/ui/ToggleCard.tsx": 4,
-  "src/shared/stores/calculatorStore.defaults.ts": 4,
-  "src/shared/components/ui/ComparisonModal.tsx": 3,
-  "src/shared/components/ui/Tutorial.tsx": 3,
-  "src/shared/components/BetaBadge/BetaBadge.tsx": 2,
-  "src/shared/components/SpoolShelf/SpoolThumb.tsx": 2,
-  "src/shared/components/StlPreview/EstimationModeSection.tsx": 2,
-  "src/shared/components/ui/DataSyncModal.tsx": 2,
-  "src/shared/components/ui/OnboardingModal.tsx": 2,
-  "src/shared/components/ui/PrivacyPolicy.tsx": 2,
-  "src/shared/components/ui/Toast.tsx": 2,
-  "src/shared/stores/colorPalette.ts": 2,
-  "src/shared/components/AppShell/KeyboardShortcutsDialog.tsx": 1,
-  "src/shared/components/AppShell/ManageVisibilityButton.tsx": 1,
-  "src/shared/components/Catalog/PrinterTagEditor.tsx": 1,
-  "src/shared/components/Privacy/LegacyResidueDisclosure.tsx": 1,
-  "src/shared/components/ui/ConfirmDialog.tsx": 1,
-  "src/shared/components/ui/QuickStartBanner.tsx": 1,
-  "src/shared/lib/dataSync.test.ts": 1,
-};
+const FLOOR: Readonly<Record<string, number>> = {};
 
 describe("VIS-005 token-only colours: the guard detects what it claims to", () => {
   /**
@@ -296,8 +291,8 @@ describe("VIS-005 token-only colours: no NEW hardcoded palette literals", () => 
   it("reports the audited inventory so the header can be checked by eye", () => {
     const files = Object.keys(FLOOR).length;
     const occurrences = Object.values(FLOOR).reduce((a, b) => a + b, 0);
-    expect(files).toBe(45);
-    expect(occurrences).toBe(440);
+    expect(files).toBe(0);
+    expect(occurrences).toBe(0);
   });
 
   it("has no file carrying debt that the floor does not name", () => {

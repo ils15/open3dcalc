@@ -96,7 +96,7 @@ export function KeyboardShortcutsDialog({
           returnFocusRef.current?.focus();
         }}
         aria-hidden="true"
-        className="fixed inset-0 z-[70] bg-black/50"
+        className="fixed inset-0 z-[70] bg-[var(--color-overlay-scrim)]"
       />
       <div
         ref={dialogRef}

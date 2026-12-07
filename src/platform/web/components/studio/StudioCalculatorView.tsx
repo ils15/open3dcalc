@@ -1470,7 +1470,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     setMarginPercent(Number(e.target.value));
                     setCustomSellPrice(null);
                   }}
-                  className="w-full accent-emerald-500 cursor-pointer"
+                  className="w-full accent-[var(--color-success)] cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-text-muted font-mono mt-1">
                   <span>10% (Mínimo)</span>
@@ -1550,7 +1550,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     step="5"
                     value={supportPercent}
                     onChange={(e) => setSupportPercent(Number(e.target.value))}
-                    className="w-full accent-blue-500 cursor-pointer"
+                    className="w-full accent-[var(--color-info)] cursor-pointer"
                   />
                   <span className="text-[10px] text-text-muted">
                     Material adicional consumido na estrutura de suporte
@@ -1575,7 +1575,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     onChange={(e) =>
                       setMultiColorPurgePercent(Number(e.target.value))
                     }
-                    className="w-full accent-purple-500 cursor-pointer"
+                    className="w-full accent-[var(--color-accent)] cursor-pointer"
                   />
                   <span className="text-[10px] text-text-muted">
                     Perda por torre de purga e trocas de filamento

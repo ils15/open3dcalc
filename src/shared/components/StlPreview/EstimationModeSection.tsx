@@ -172,7 +172,7 @@ export function EstimationModeSection({
                 key={opt.value}
                 className={`min-h-[44px] flex flex-col items-center justify-center rounded-lg px-3 py-2 text-center cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-[var(--color-accent)] focus-within:outline-none ${
                   active
-                    ? "bg-[var(--accent-fill)] text-white"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)]"
                 }`}
               >
@@ -190,7 +190,7 @@ export function EstimationModeSection({
                 <span
                   id={descId}
                   className={`mt-0.5 text-[10px] leading-tight font-normal ${
-                    active ? "text-white/80" : "text-[var(--color-text-muted)]"
+                    active ? "text-[var(--color-accent-fill-fg)]/80" : "text-[var(--color-text-muted)]"
                   }`}
                 >
                   {opt.description}

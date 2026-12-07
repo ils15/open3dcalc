@@ -169,7 +169,7 @@ export function MaterialSection({
                     tabIndex={0}
                     className="relative h-4 w-9 shrink-0 cursor-not-allowed rounded-full bg-[var(--color-bg-elevated)] opacity-70 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-info)]"
                   >
-                    <span className="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-white shadow-md transition-all duration-200" />
+                    <span className="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-[var(--color-accent-fill-fg)] shadow-md transition-all duration-200" />
                   </button>
                 </div>
                 <p

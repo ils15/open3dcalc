@@ -43,10 +43,11 @@ export const LOW_STOCK_FILTER_GRAMS = 200;
  */
 const STATUS_CLASS: Record<SpoolStatus, string> = {
   in_stock:
-    "bg-emerald-600/20 text-emerald-800 border-emerald-600/30 dark:text-emerald-300",
+    "bg-[var(--color-success-muted)] text-[var(--color-success)] border-[var(--color-success)]/30",
   on_the_way:
-    "bg-amber-600/20 text-amber-800 border-amber-600/30 dark:text-amber-300",
-  empty: "bg-gray-600/20 text-[var(--color-text-secondary)] border-gray-600/30",
+    "bg-[var(--color-warning-muted)] text-[var(--color-warning)] border-[var(--color-warning)]/30",
+  empty:
+    "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)]",
 };
 
 const STATUS_I18N_KEY: Record<SpoolStatus, string> = {
@@ -147,7 +148,7 @@ export const SpoolCard = memo(function SpoolCard({
       aria-labelledby={`spool-${spool.id}-title`}
     >
       {isLow && (
-        <span className="self-start flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-[6px] bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-semibold">
+        <span className="self-start flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-[6px] bg-[var(--color-warning-muted)] text-[var(--color-warning)] border border-[var(--color-warning)]/30 font-semibold">
           <AlertTriangle className="w-2.5 h-2.5" aria-hidden="true" />
           {t("spools.lowStock")}
         </span>
@@ -175,7 +176,7 @@ export const SpoolCard = memo(function SpoolCard({
 
       <div
         data-testid={`spool-color-${spool.id}`}
-        className="rounded-xl border border-black/10 px-3 py-2.5 shadow-sm"
+        className="rounded-xl border border-[var(--color-border)] px-3 py-2.5 shadow-sm"
         style={{ backgroundColor: hex, color: textOnColor }}
       >
         <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest opacity-80">

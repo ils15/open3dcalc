@@ -5,6 +5,7 @@ import {
   BarChart3,
   Check,
   Columns3,
+  Factory,
   Globe,
   Layers,
   LayoutGrid,
@@ -179,7 +180,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
               "Layout da Calculadora",
               "Calculator Layout",
             )}
-            className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-1"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-1"
           >
             {(
               [
@@ -197,6 +198,11 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                   id: "guided" as LayoutMode,
                   label: tr("studio.modeGuided", "Guiado", "Guided"),
                   icon: <ListOrdered className="h-3.5 w-3.5 shrink-0" />,
+                },
+                {
+                  id: "farm" as LayoutMode,
+                  label: tr("layoutSwitcher.farm", "Modo Farm", "Farm Mode"),
+                  icon: <Factory className="h-3.5 w-3.5 shrink-0" />,
                 },
               ] as const
             ).map((opt) => (

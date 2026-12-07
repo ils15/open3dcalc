@@ -32,7 +32,7 @@ export const StudioShortcutsModal: React.FC<StudioShortcutsModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-md shadow-2xl p-5 flex flex-col gap-4 text-text-primary animate-fade-up">
         <div className="flex items-center justify-between border-b border-border-subtle pb-3">

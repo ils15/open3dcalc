@@ -43,13 +43,13 @@ import { ProfitAnalyticsModule } from "./ProfitAnalyticsModule";
 const DASHBOARD_KEY = "open3dcalc_dashboard_v1";
 
 const COLORS = [
-  "#6366f1",
-  "#ec4899",
-  "#10b981",
-  "#f59e0b",
-  "#3b82f6",
-  "#ef4444",
-  "#14b8a6",
+  "var(--cost-filament)",
+  "var(--cost-energy)",
+  "var(--cost-machine)",
+  "var(--cost-labor)",
+  "var(--cost-failure)",
+  "var(--cost-other)",
+  "var(--accent)",
 ];
 
 function loadDashboardSettings() {
@@ -594,8 +594,8 @@ export function Dashboard() {
             <h2 className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight">
               Dashboard Executivo & Métricas 3D
             </h2>
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-400 border border-emerald-800/80">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--color-success-muted)] text-[var(--color-success)] border border-[var(--color-success)]/30">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-success)] animate-pulse" />
               Tempo Real
             </span>
           </div>
@@ -607,15 +607,15 @@ export function Dashboard() {
 
         {/* Quick Filter buttons + Export Button */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center bg-[#070b14] border border-[#1e293b] rounded-lg p-1 text-xs font-semibold">
+          <div className="flex items-center bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-lg p-1 text-xs font-semibold">
             {["7D", "30D", "Mês", "Ano", "Tudo"].map((p, idx) => (
               <button
                 key={p}
                 type="button"
                 className={`px-2.5 py-1 rounded-md transition-colors ${
                   idx === 1
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-xs"
+                    : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
                 }`}
               >
                 {p}
@@ -627,7 +627,7 @@ export function Dashboard() {
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] text-xs font-bold shadow-sm transition-colors disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             {exportingPdf ? "Exportando..." : "Exportar Relatório"}
@@ -646,15 +646,15 @@ export function Dashboard() {
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
               Faturamento Total
             </span>
-            <div className="w-8 h-8 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-8 h-8 rounded-lg bg-[var(--color-info-muted)] border border-[var(--color-info)]/30 flex items-center justify-center text-[var(--color-info)]">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
             {formatMoney(totalRevenue)}
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
-            <span className="flex items-center px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-800/60 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-success)] font-semibold">
+            <span className="flex items-center px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 font-mono text-[10px]">
               <ArrowUpRight className="w-3 h-3 mr-0.5" />
               +14.2%
             </span>
@@ -670,15 +670,15 @@ export function Dashboard() {
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
               Lucro Líquido
             </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-600/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 flex items-center justify-center text-[var(--color-success)]">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-emerald-400">
+          <div className="text-2xl font-black font-mono text-[var(--color-success)]">
             {formatMoney(totalProfit)}
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-800/60 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-success)] font-semibold">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 font-mono text-[10px]">
               57.1%
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">
@@ -693,15 +693,15 @@ export function Dashboard() {
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
               Horas de Impressão
             </span>
-            <div className="w-8 h-8 rounded-lg bg-indigo-600/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-8 h-8 rounded-lg bg-[var(--color-accent-muted)] border border-[var(--color-accent)]/30 flex items-center justify-center text-[var(--color-accent)]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
             {totalHours}h ativas
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-blue-400 font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-blue-950/80 border border-blue-800/60 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-info)] font-semibold">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-info-muted)] border border-[var(--color-info)]/30 font-mono text-[10px]">
               82% OEE
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">
@@ -716,15 +716,15 @@ export function Dashboard() {
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">
               Peças Produzidas
             </span>
-            <div className="w-8 h-8 rounded-lg bg-purple-600/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <div className="w-8 h-8 rounded-lg bg-[var(--color-violet-muted)] border border-[var(--color-violet)]/30 flex items-center justify-center text-[var(--color-violet)]">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
             {totalPieces} impressões
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-purple-400 font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-purple-950/80 border border-purple-800/60 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-violet)] font-semibold">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-violet-muted)] border border-[var(--color-violet)]/30 font-mono text-[10px]">
               96.2%
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">
@@ -987,7 +987,7 @@ export function Dashboard() {
               <p className="text-[10px] text-[var(--color-text-muted)]">
                 {t("calc.monthlyCost")}
               </p>
-              <p className="text-sm font-bold text-pink-400">
+              <p className="text-sm font-bold text-[var(--cost-failure)]">
                 {monthlyProjection
                   ? formatMoney(monthlyProjection.cost)
                   : "---"}
@@ -1010,7 +1010,7 @@ export function Dashboard() {
                 {t("calc.annualProfit")}
               </p>
               <p
-                className={`text-sm font-bold ${monthlyProjection && monthlyProjection.annualProfit >= 0 ? "text-cyan-400" : "text-[var(--color-danger)]"}`}
+                className={`text-sm font-bold ${monthlyProjection && monthlyProjection.annualProfit >= 0 ? "text-[var(--color-info)]" : "text-[var(--color-danger)]"}`}
               >
                 {monthlyProjection
                   ? formatMoney(monthlyProjection.annualProfit)
@@ -1033,7 +1033,7 @@ export function Dashboard() {
                 <p className="text-[10px] text-[var(--color-text-muted)]">
                   {t("dashboard.breakEvenUnits")}
                 </p>
-                <p className="text-lg font-extrabold text-cyan-400">
+                <p className="text-lg font-extrabold text-[var(--color-info)]">
                   {breakEvenUnits} {t("common.units")}
                 </p>
                 <p className="text-[10px] text-[var(--color-text-muted)] mt-1">
@@ -1128,10 +1128,10 @@ export function Dashboard() {
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="5%" stopColor="#818cf8" stopOpacity={0.4} />
+                      <stop offset="5%" stopColor="var(--accent)" stopOpacity={0.4} />
                       <stop
                         offset="95%"
-                        stopColor="#818cf8"
+                        stopColor="var(--accent)"
                         stopOpacity={0.05}
                       />
                     </linearGradient>
@@ -1172,11 +1172,11 @@ export function Dashboard() {
                   <Area
                     type="monotone"
                     dataKey="profit"
-                    stroke="#818cf8"
+                    stroke="var(--accent)"
                     strokeWidth={2}
                     fill="url(#profitGradient)"
-                    dot={{ fill: "#818cf8", r: 3, strokeWidth: 0 }}
-                    activeDot={{ r: 5, fill: "#a5b4fc", strokeWidth: 0 }}
+                    dot={{ fill: "var(--accent)", r: 3, strokeWidth: 0 }}
+                    activeDot={{ r: 5, fill: "var(--accent-hover)", strokeWidth: 0 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -1251,7 +1251,7 @@ export function Dashboard() {
                 <p className="text-[10px] text-[var(--color-text-muted)]">
                   {t("calc.cheaper")}
                 </p>
-                <p className="text-sm font-bold text-cyan-400">
+                <p className="text-sm font-bold text-[var(--color-info)]">
                   {printVsBuy.cheaper === "print"
                     ? t("calc.printCheaper")
                     : t("calc.buyCheaper")}
@@ -1324,7 +1324,7 @@ export function Dashboard() {
                     formatter={(value: unknown) => formatMoney(Number(value))}
                     labelStyle={{ color: "var(--color-text-secondary)" }}
                   />
-                  <Bar dataKey="profit" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="profit" fill="var(--accent)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -1390,7 +1390,7 @@ export function Dashboard() {
                     formatter={(value: unknown) => `${value}`}
                     labelStyle={{ color: "var(--color-text-secondary)" }}
                   />
-                  <Bar dataKey="count" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" fill="var(--positive)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -1493,8 +1493,8 @@ export function Dashboard() {
 
       {/* Low-Margin Alerts */}
       {lowMarginEntries.length > 0 && (
-        <div className="lg:col-span-3 surface rounded-xl p-5 border border-amber-500/30">
-          <h3 className="text-sm font-bold text-amber-400 mb-2">
+        <div className="lg:col-span-3 surface rounded-xl p-5 border border-[var(--color-warning)]/30">
+          <h3 className="text-sm font-bold text-[var(--color-warning)] mb-2">
             {t("dashboard.lowMarginAlerts")}
           </h3>
           <p className="text-xs text-[var(--color-text-secondary)] mb-3">
@@ -1504,12 +1504,12 @@ export function Dashboard() {
             {lowMarginEntries.map((e) => (
               <div
                 key={e.id}
-                className="flex items-center justify-between py-1 px-2 rounded-lg bg-amber-500/5"
+                className="flex items-center justify-between py-1 px-2 rounded-lg bg-[var(--color-warning-muted)]"
               >
                 <span className="text-xs text-[var(--color-text-primary)] truncate mr-2">
                   {e.name}
                 </span>
-                <span className="text-xs font-semibold text-amber-400 shrink-0">
+                <span className="text-xs font-semibold text-[var(--color-warning)] shrink-0">
                   {e.margin.toFixed(1)}%
                 </span>
               </div>

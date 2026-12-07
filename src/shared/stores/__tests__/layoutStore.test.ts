@@ -55,7 +55,7 @@ describe("layoutStore — defaults and transitions", () => {
   });
 
   it("setLayoutMode() accepts every LayoutMode value without narrowing", () => {
-    const modes: LayoutMode[] = ["classic", "guided", "bento"];
+    const modes: LayoutMode[] = ["classic", "guided", "bento", "farm"];
     for (const mode of modes) {
       useLayoutStore.getState().setLayoutMode(mode);
       expect(useLayoutStore.getState().layoutMode).toBe(mode);

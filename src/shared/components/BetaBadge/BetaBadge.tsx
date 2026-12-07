@@ -23,7 +23,7 @@ export function BetaBadge() {
     <span
       role="status"
       aria-label={t("betaBadge.ariaLabel")}
-      className="inline-flex items-center gap-1 rounded-md bg-amber-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+      className="inline-flex items-center gap-1 rounded-md bg-[var(--color-warning-fill)] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[var(--color-warning-fill-fg)]"
     >
       <FlaskConical className="h-3 w-3" aria-hidden="true" />
       <span className="hidden sm:inline">{t("betaBadge.text")}</span>

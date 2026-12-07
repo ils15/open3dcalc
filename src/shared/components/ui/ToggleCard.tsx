@@ -26,7 +26,7 @@ export function ToggleSwitch({
       >
         <div className="flex items-center gap-2">
           <span
-            className={`h-1.5 w-1.5 rounded-full transition-colors ${enabled ? "bg-white" : "bg-gray-600"}`}
+            className={`h-1.5 w-1.5 rounded-full transition-colors ${enabled ? "bg-[var(--color-accent-fill-fg)]" : "bg-[var(--color-text-muted)]"}`}
           />
           {enabled ? "ATIVO" : "INATIVO"}
         </div>
@@ -44,7 +44,7 @@ export function ToggleSwitch({
       aria-pressed={enabled}
     >
       <span
-        className={`absolute top-[3px] h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-all duration-200 ${
+        className={`absolute top-[3px] h-3.5 w-3.5 rounded-full bg-[var(--color-accent-fill-fg)] shadow-sm transition-all duration-200 ${
           enabled ? "left-[19px]" : "left-[3px]"
         }`}
       />
@@ -75,7 +75,7 @@ export function ToggleCard({
         <div className="flex items-center gap-2">
           {icon && (
             <span
-              className={`text-base ${theme === "sky" ? "text-sky-400" : "text-[var(--color-accent)]"}`}
+              className={`text-base ${theme === "sky" ? "text-[var(--color-info)]" : "text-[var(--color-accent)]"}`}
             >
               {icon}
             </span>

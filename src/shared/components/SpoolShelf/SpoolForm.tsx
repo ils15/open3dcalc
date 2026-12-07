@@ -208,7 +208,7 @@ export function SpoolForm({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)] p-4"
           onClick={onClose}
         >
           <motion.div
@@ -250,11 +250,11 @@ export function SpoolForm({
               {compatibleSpool && onUseExisting && (
                 <div
                   role="status"
-                  className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-xs"
+                  className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-success)]/30 bg-[var(--color-success-muted)] p-2.5 text-xs"
                 >
                   <span className="flex min-w-0 items-center gap-1.5 text-[var(--color-text-primary)]">
                     <PackageCheck
-                      className="h-4 w-4 shrink-0 text-emerald-500"
+                      className="h-4 w-4 shrink-0 text-[var(--color-success)]"
                       aria-hidden="true"
                     />
                     {t("spools.compatibleExisting", {
@@ -262,11 +262,10 @@ export function SpoolForm({
                       material: compatibleSpool.material,
                     })}
                   </span>
-                  {/* contrast-site: spool-form-use-existing-button */}
                   <button
                     type="button"
                     onClick={() => onUseExisting(compatibleSpool)}
-                    className="min-h-[36px] rounded-lg bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none"
+                    className="min-h-[36px] rounded-lg bg-[var(--color-positive-fill)] px-3 text-xs font-bold text-[var(--color-positive-fill-fg)] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--color-success)] focus-visible:outline-none"
                   >
                     {t("spools.useExisting")}
                   </button>
@@ -403,7 +402,7 @@ export function SpoolForm({
               <div className="col-span-2 flex gap-2 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 min-h-[44px] rounded-xl bg-[var(--accent-fill)] text-white text-sm font-bold hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  className="flex-1 min-h-[44px] rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-bold hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
                 >
                   {t("spools.form.save")}
                 </button>

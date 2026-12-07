@@ -21,6 +21,10 @@ vi.mock("../BentoSurface", () => ({
   BentoSurface: () => <div data-testid="bento-surface">bento</div>,
 }));
 
+vi.mock("../FarmSurface", () => ({
+  FarmSurface: () => <div data-testid="farm-surface">farm</div>,
+}));
+
 import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { LayoutSwitcher } from "@/shared/components/Header/LayoutSwitcher";
 import { CalculatorSurface } from "../CalculatorSurface";
@@ -85,6 +89,15 @@ describe("CalculatorSurface", () => {
     render(<CalculatorSurface />);
 
     expect(screen.getByTestId("bento-surface")).toBeInTheDocument();
+    expect(screen.queryByTestId("classic-surface")).not.toBeInTheDocument();
+  });
+
+  it("renders the farm surface for the farm mode", () => {
+    useLayoutStore.setState({ layoutMode: "farm" });
+
+    render(<CalculatorSurface />);
+
+    expect(screen.getByTestId("farm-surface")).toBeInTheDocument();
     expect(screen.queryByTestId("classic-surface")).not.toBeInTheDocument();
   });
 

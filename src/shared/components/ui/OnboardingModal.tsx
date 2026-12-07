@@ -105,7 +105,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
   return (
     <div
       className="fixed inset-0 z-[60] flex items-center justify-center p-4"
-      style={{ background: "rgba(0, 0, 0, 0.6)" }}
+      style={{ background: "var(--color-overlay-scrim)" }}
       role="dialog"
       aria-modal="true"
       aria-label={t("onboarding.title")}
@@ -175,7 +175,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
             disabled={isFirstSlide}
             className={`p-2 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
               isFirstSlide
-                ? "text-gray-700 cursor-not-allowed"
+                ? "text-[var(--text-disabled)] cursor-not-allowed"
                 : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
             }`}
             aria-label={t("onboarding.previous")}

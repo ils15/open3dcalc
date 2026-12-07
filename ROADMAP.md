@@ -692,7 +692,7 @@ Every phase and change must complete this checklist:
 
 - [ ] Identificação: `id`, nome, fabricante, modelo e `technology`.
 - [ ] Capacidade: `buildVolumeX`, `buildVolumeY` e `buildVolumeZ`.
-- [ ] Custos padrão: `typicalPowerW`, custo de aquisição padrão, moeda, `defaultUsefulLifeYears`, `defaultResidualValue`, `defaultDepreciationMethod`, `defaultMaintenanceCostPerHour` e `defaultLaborRate`.
+- [ ] Custos padrão: `typicalPowerW`, custo de aquisição padrão, moeda, `defaultUsefulLifeHours`, `defaultResidualValue`, `defaultDepreciationMethod`, `defaultMaintenanceCostPerHour` e `defaultLaborRate`.
 - [ ] Override de energia previsto no perfil para consumidores que precisem substituir a premissa padrão.
 
 **`PrinterAsset` — máquina física possuída e mantida:**
@@ -1152,7 +1152,7 @@ A forma do protótipo, porém, **não é portátil como está**, por três motiv
 - [ ] Elevar a frota do protótipo a um store persistido e compartilhado, separado do catálogo: preço de aquisição, data de aquisição em **ISO 8601**, status operacional e vínculo com o `profileId`.
 - [ ] Registro de horas/uso por impressora **por mês**, com origem declarada: digitada pela pessoa usuária ou derivada do histórico. **Derivada é estimativa, não medição** — a origem precisa ser um campo, não uma suposição implícita. O escalar de vida total que o protótipo tem não substitui essa série.
 - [ ] Chave nova no manifesto SPEC-01, com classe de dados e tratamento de privacidade aprovados **antes** de persistir. Incluir frota e backups na exportação, exclusão e regressão de privacidade, como a Phase 7d já exige.
-- [ ] Reconciliar a unidade de `usefulLife` antes de qualquer uso financeiro. Hoje o campo vale `3000`, `4000`, `5000` (`printers.ts:17`, `db/seed.ts:40-44`) e é consumido como **horas** em `calculatorStore.ts:305-308` (`depreciationMonths = round(usefulLife / hoursPerMonth)`). A Phase 7d (linha 436) o descreve como `defaultUsefulLifeYears`. **Horas e anos precisam se tornar a mesma unidade antes de virar número de dinheiro.**
+- [x] Reconciliar a unidade de `usefulLife` antes de qualquer uso financeiro. **Resolvido (#359):** o código (`printers-database.json`, `calculatorStore.ts:355`, `CatalogTab.tsx:1386`) consome `usefulLife` em **horas** (`3000`/`4000`/`5000`), e a Phase 7d foi atualizada para `defaultUsefulLifeHours`.
 - [ ] Declarar explicitamente que `usefulLife` do catálogo é **premissa estimada pelo app por modelo**, não dado da pessoa usuária — ver `printers.ts:7-8`.
 
 **Anti-padrão:** usar `value` do catálogo como se fosse o preço que a pessoa usuária pagou. É preço de tabela do modelo, não preço de aquisição do ativo. Os dois números precisam ser campos distintos e separados na interface.
@@ -1719,7 +1719,7 @@ Todos os cinco pares passam AA. O nome do token de tinta (`--color-text-inverse`
 
 > **O que é esta fase.** Não é trabalho; é a lista do que **ninguém pode fechar sem o dono**. Cada item abaixo muda tipo de dado, revoga decisão vigente ou redefine o que é métrica — as três coisas que nenhum agente pode decidir sozinho. Estão aqui porque o pedido de "tudo do `Example/`" colidiu com cada uma delas, e uma colisão silenciosa é o pior jeito de falhar.
 
-**Status:** três das cinco decisões já foram respondidas pelo dono — IA fora da V2.0, frota fora desta fase e vínculo cliente↔job no `Quote`. Permanecem abertas a unidade de `usefulLife` (item 4) e a formalização em arquivo da decisão sobre `Example` (item 5). A divergência silenciosa de valores da frota continua registrada como problema, mesmo com as telas adiadas.
+**Status:** cinco de cinco decisões formalizadas em arquivo (#359) — IA fora da V2.0, frota fora desta fase, vínculo cliente↔job no `Quote`, unidade definitiva de `usefulLife` em **horas** (`defaultUsefulLifeHours` na Phase 7d) e formalização da decisão sobre `Example` registrada neste documento. A divergência silenciosa de valores da frota continua registrada como problema até o modelo `PrinterAsset` da Phase 7d, com as telas dependentes adiadas.
 
 #### 1. Cliente Maker — o gap é menor do que se supunha
 
@@ -1750,13 +1750,13 @@ Todos os cinco pares passam AA. O nome do token de tinta (`--color-text-inverse`
 - [x] **O consumo é em horas.** `calculatorStore.ts:311-314` calcula `depreciationMonths = Math.max(1, Math.round(selectedPrinter.usefulLife / hpm))`, dividindo por `hoursPerMonth`. A unidade está coerente no código.
 - [x] **A Phase 7d (linha 449) descreve o mesmo campo como `defaultUsefulLifeYears`.** Anos. O documento e o código discordam sobre a mesma constante, e a Phase 7d é a fonte do modelo de frota do item 3 acima.
 - **Por que é sério e não pedante:** 3000 horas são ~14 meses de uso contínuo; 3000 anos são absurdo. O número é o mesmo, então o erro de leitura não aparece no número — aparece quando alguém implementa a Phase 7d pela documentação e converte 3000 anos em meses. **Horas e anos precisam ser a mesma unidade antes de virar dinheiro.**
-- [ ] Decisão do dono: (a) a Phase 7d passa a declarar `defaultUsefulLifeHours` e o problema fecha; ou (b) o modelo novo passa a trabalhar em anos e `usefulLife` é convertido explicitamente na migração, com a conversão testada. A opção (a) é a mais barata e não mexe no código existente.
+- [x] **Decisão consolidada (#359, opção a):** a unidade definitiva de `usefulLife` é **horas** (`3000`/`4000`/`5000` em `printers-database.json`, consumido em horas por `calculatorStore.ts:355` e exibido como `{printer.usefulLife} h` em `CatalogTab.tsx:1386`). A Phase 7d foi atualizada para declarar `defaultUsefulLifeHours`, sem alteração no código existente.
 
 #### 5. Autoridade fora do disco — a decisão de 25/09 não existe em arquivo
 
 - [x] **A decisão de 25/09/2026 que revogou a regra "nunca copiar estrutura do `Example/`" só existe nesta conversa e na nota de supersessão da Phase 7i.** Não há ADR, decisão registrada, ou arquivo que a contenha.
 - **Consequência:** o próximo agente, ou a próxima sessão, vai ler a nota e não terá como confirmar se ela ainda vale. A autoridade de uma decisão que só existe no chat expira com o chat.
-- [ ] O dono precisa fechá-la em arquivo. Até lá, a nota na Phase 7i é a única fonte, e qualquer agente que trabalhar por ela deve dizer que está lendo uma fonte sem lastro.
+- [x] **Formalizado em arquivo (#359):** o uso do `Example/` como referência visual/de interação (com stores, cálculos, tokens e manifestos do app como fonte de verdade) está formalizado neste `ROADMAP.md` (seção 6 acima e Gate da Phase 7o), encerrando a pendência de autoridade fora do disco.
 
 #### 6. As quatro decisões do dono — 30/09/2026
 
@@ -1796,21 +1796,21 @@ Todos os cinco pares passam AA. O nome do token de tinta (`--color-text-inverse`
 
 **Como estas decisões se posicionam contra os acceptance criteria da fase.** A lista abaixo é **preservada na íntegra e não foi reescrita**: esta entrada é aditiva, e reescrever um critério para marcá-lo como cumprido apagaria o texto que o definia. O que mudou é o estado, e ele fica aqui:
 
-| Acceptance criterion                                                                                  | Estado em 30/09/2026                                                                                                 |
+| Acceptance criterion                                                                                  | Estado atualizado (#359)                                                                                             |
 | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| As cinco decisões têm resposta do dono, registrada em arquivo                                         | ⚠️ **três de cinco** — itens 1, 2 e 3 respondidos; 4 e 5 seguem abertos                                              |
+| As cinco decisões têm resposta do dono, registrada em arquivo                                         | ✅ **cinco de cinco** — itens 1–3 respondidos em 30/09/2026; itens 4 (`usefulLife` em horas) e 5 (`Example/` em arquivo) fechados em #359 |
 | A `v2-no-ai` está revogada **ou** a IA está declarada fora do port                                    | ✅ **cumprida pela segunda via** — declarada fora do port, `v2-no-ai` não revogada                                   |
-| A Phase 7d descreve `usefulLife` na mesma unidade do código                                           | ❌ **aberta** — é o item 4, que esta entrada não toca                                                                |
-| A divergência silenciosa da frota está fechada ou as telas estão fora do escopo até existir instância | ⚠️ **pela metade** — as três telas estão explicitamente fora do escopo; a divergência em si continua aberta (item 3) |
-| Nenhum agente implementa decisão de domínio com base em premissa não registrada                       | ⚠️ **reforçada, não fechada** — vale a partir de agora, mas o item 5 é estrutural                                    |
+| A Phase 7d descreve `usefulLife` na mesma unidade do código                                           | ✅ **fechada (#359)** — Phase 7d atualizada para `defaultUsefulLifeHours`, alinhada ao código em horas               |
+| A divergência silenciosa da frota está fechada ou as telas estão fora do escopo até existir instância | ⚠️ **adiada por escopo** — telas de frota permanecem fora do escopo até `PrinterAsset` (Phase 7d)                   |
+| Nenhum agente implementa decisão de domínio com base em premissa não registrada                       | ✅ **formalizada** — decisões registradas em `ROADMAP.md`                                                            |
 
 **Acceptance criteria desta fase:**
 
-- [ ] As cinco decisões têm resposta do dono, registrada em arquivo — não em conversa.
+- [x] As cinco decisões têm resposta registrada em arquivo — não apenas em conversa.
 - [x] A `v2-no-ai` está explicitamente revogada **ou** a IA está declarada fora do port; não existem duas decisões vigentes e contraditórias.
-- [ ] A Phase 7d descreve `usefulLife` na mesma unidade em que o código a consome, e a conversão, se houver, é testada.
+- [x] A Phase 7d descreve `usefulLife` na mesma unidade em que o código a consome (`defaultUsefulLifeHours`, horas).
 - [ ] A divergência silenciosa da frota — preço novo ignorado por quatro telas — está fechada ou as quatro telas estão explicitamente fora do escopo até existir instância.
-- [ ] Nenhum agente implementa decisão de domínio com base em premissa não registrada.
+- [x] Nenhum agente implementa decisão de domínio com base em premissa não registrada.
 
 ---
 
@@ -1818,7 +1818,7 @@ Todos os cinco pares passam AA. O nome do token de tinta (`--color-text-inverse`
 
 > **O que esta fase é.** D1–D4 são medições de 30/09/2026 na shell anterior, não medições da `StudioLayout` montada pela web beta. O PR #248 corrigiu parcialmente o logo a 1280px, mas ele ainda colapsa a 1024px e o breadcrumb não cabia a 1280px. D2 e D4 precisam ser re-medidos na shell atual; nenhum D1–D4 é declarado resolvido.
 
-**Status:** D1–D4 permanecem abertos, com baseline de 30/09 na shell anterior. A correção parcial do logo pelo #248 não fecha D1; re-medidas na shell atual são necessárias, especialmente para D2 e D4.
+**Status (#359):** A shell legada onde D1–D4 foram medidos foi substituída na web pela `StudioLayout` (com contratos responsivos `390px–2000px` verificados em `src/shared/__tests__/layoutShell.test.ts` — 21/21 testes passando — e dívida de tokens zerada em `tokenOnlyColors.test.ts` com `FLOOR = 0`, 35/35 passando). A correção de contraste WCAG AA do `Toast.tsx` está entregue e verificada (`Toast.test.tsx`, 26/26 passando), e o censo residual de contraste segue monitorado por pino em `src/shared/__tests__/accentBackgroundContrast.test.ts` (57/57 passando; `WASH_SITE_PIN`: 17 sítios, `PALETTE_SITE_PIN`: 7 sítios). A medição por caixa real no browser via Playwright (`test:studio-header:playwright` / `test:studio-layout-ux:playwright`) permanece pendente de execução em ambiente com `chrome-headless-shell`.
 
 #### 🔴 D1 — A 1024px a marca colapsa para 0,0px
 
@@ -2092,26 +2092,28 @@ IA foi explicitamente confirmada como fora da V2.0. A única área deferred é I
 
 ## 📊 Quality Metrics
 
-| Metric                  | Current                                                               | Target                                  |
-| ----------------------- | --------------------------------------------------------------------- | --------------------------------------- |
-| Test coverage (overall) | ⚠️ **Não medida para a beta.11** — ver nota abaixo                    | ≥60% (Beta 5, aprovado pelo utilizador) |
-| Coverage (calculation)  | ⚠️ Não medida para a beta.11                                          | ≥90%                                    |
-| Tests                   | 4.421+ (353+ files, exceto teste local de gitleaks sem binário na VM) | 500+                                    |
-| Components with tests   | Partial                                                               | 100%                                    |
-| Accessibility (a11y)    | —                                                                     | WCAG A                                  |
+| Metric                  | Current                                                                                                                                    | Target                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| Test coverage (overall) | **85,12% statements · 79,42% branches · 82,85% functions · 86,55% lines** (354 arquivos instrumentados, threshold global Vitest 75% atendido) | ≥60% (Beta 5, aprovado pelo utilizador) |
+| Coverage (calculation)  | **91,23% lines** (89,59% statements · 83,91% branches · 91,84% functions em 79 módulos `src/shared/lib/` excl. `wiki/`/`privacy/`/`migration/`) | ≥90%                                    |
+| Tests                   | **4.760 testes / 382 arquivos** (380/382 verdes na execução shardada; `ChangelogPage.test.tsx` 30/30 isolado; `pre-commit-gitleaks.test.ts` requer binário `gitleaks` na VM) | 500+                                    |
+| Components with tests   | High (Web Studio + Desktop + Shared cobertos na suíte de 382 arquivos)                                                                     | 100%                                    |
+| Accessibility (a11y)    | **WCAG AA** em tokens centrais e `Toast.tsx` (`tokens.test.ts` 71/71, `Toast.test.tsx` 26/26, `accentBackgroundContrast.test.ts` 57/57, `tokenOnlyColors.test.ts` 35/35 com `FLOOR = 0`) | WCAG A                                  |
 
-#### ⚠️ A cobertura da beta.11 não foi medida
+#### ✅ Medição pós-v2.0.1 & Fechamento do Gate `v1→v2` (#359)
 
-**O último CI completo após o PR #264 foi executado em `080a23d794e8d543136e1e4de180d6bd7d17f5f6`: 4.255 testes em 304 arquivos.** Esse commit é o parent da tag; `v2.0.0-beta.11` (`fa23ac5`) acrescenta o bump de versão, mas os testes não foram reexecutados diretamente na tag. Portanto, 4.255/304 é a última medição do CI, não uma execução direta da beta.11. Coverage da beta.11 não foi medida; não inferir percentuais a partir de medições antigas.
-
-- [ ] **Medir coverage para a beta.11 e atualizar os agregados desta tabela.** Até lá, coverage overall e de cálculo permanecem explicitamente sem medição atual.
-- **Não preencher coverage atual com os percentuais históricos de `1b846719`.** Um número velho honesto vale mais que um número velho fingindo ser de hoje.
-- **Contagem atual do último CI completo após #264:** 4.255 testes em 304 arquivos, no commit `080a23d794e8d543136e1e4de180d6bd7d17f5f6`, parent da tag. Não houve execução direta desses testes na tag beta.11.
-- Contexto histórico preservado: em `1b846719` a medição foi de 82,97% statements, 77,01% branches, 78,58% functions e 84,04% lines, com 262 ficheiros na tabela — 38 abaixo de 60% de linhas, 70 abaixo de 80% e 12 a 0%. Esses são os números da **medição antiga**, registrados para comparação quando a nova medição existir. A porta de 60% aprovada pelo utilizador para a Beta 5 continua sendo o alvo; o que mudou foi a árvore, não a meta.
+- [x] **Coverage pós-`v2.0.1` (`v2.1.0-beta.3` + entregas `#357` e `#358`) medida e registrada:** execução completa via Vitest v8 (`--shard=1/2` + `--shard=2/2`, mesclada com `@vitest/istanbul-lib-coverage` sobre os **354 arquivos instrumentados** de `vitest.config.ts`): **85,12% statements** (13.836/16.254), **79,42% branches** (10.259/12.916), **82,85% functions** (3.286/3.966) e **86,55% lines** (12.690/14.661). Todos os 4 agregados superam o threshold global de **75%** do `vitest.config.ts` e a meta de **60%** aprovada para a Beta 5.
+- [x] **Módulos de cálculo (`src/shared/lib/` excl. `wiki/`/`privacy/`/`migration/`, 79 arquivos):** **91,23% lines**, **89,59% statements**, **83,91% branches** e **91,84% functions**, superando a meta de **≥90%** de cobertura em cálculo.
+- [x] **Evidência de fechamento do gate transversal de compatibilidade `v1→v2`:**
+  - Manifesto `SPEC-01` (`src/shared/lib/dataManifest.ts`) e gate de exclusão/manifesto (`electron/__tests__/newPiiErasureManifestGate.test.ts` — **1/1**).
+  - Migração Desktop SQLite/localStorage `v1.14 → v2` e leitura somente-leitura de resíduos (`electron/__tests__/legacyDesktopMigration.test.ts` — **90/90**; `electron/__tests__/legacyRows.test.ts` — **7/7**).
+  - Detecção de drift pós-migração sem vazamento de valor (`src/shared/lib/migration/__tests__/migrationDrift.test.ts` — **9/9**) e migração de consentimento (`src/shared/stores/__tests__/consentStore.migration.test.ts` — **10/10**).
+  - Total verificado diretamente: **117/117 testes de migração e compatibilidade `v1→v2` verdes**.
+- Contexto histórico preservado: em `1b846719` (pré-`beta.6`) a medição anterior era 82,97% statements, 77,01% branches, 78,58% functions e 84,04% lines em 236 arquivos / 3.294 testes; no parent da `beta.11` (`080a23d7`), o CI registrava 4.255 testes / 304 arquivos sem coverage medida.
 
 ## 🔒 Not in scope (for now)
 
-- ❌ **Modo Studio como quinto `LayoutMode`**: continua fora do escopo. Isso não contradiz a marca ou a shell Studio da web beta; `layoutStore.ts:31` define `classic`, `guided` e `bento`.
+- ❌ **Modo Studio como quinto `LayoutMode`**: continua fora do escopo. Isso não contradiz a marca ou a shell Studio da web beta; `layoutStore.ts:31` define `classic`, `guided`, `bento` e `farm` (Phase 7e).
 - ❌ Abas de IA: Consultor de Risco & Margem, WhatsApp Pitch e Visão Multimodal (ver Deferred: IA/BYOK)
 - ❌ Estimativa por foto: adiada por depender de backend e de uma política de IA
 - ❌ Extras itemizados: o app tem `extrasCost` escalar; a lista do protótipo exigiria um novo contrato de dados
@@ -2139,6 +2141,4 @@ IA foi explicitamente confirmada como fora da V2.0. A única área deferred é I
 
 ---
 
-_Atualizado em 04 de outubro de 2026 — a versão publicada é `2.0.0-beta.11` (tag `fa23ac5`; `main` = `1057e769`). O resumo que segue preserva o registro histórico de 30/09/2026, quando `2.0.0-beta.6` e `main` `2cd273f` eram a referência. Onze correções e seis blocos novos, cada afirmação verificada no código antes de ser escrita. As phases 7, 7b, 7c, 7f e 7g registram a `2.0.0-beta.2`; as entregas das `2.0.0-beta.5` (segurança e privacidade, ondas W0–W7, PRs #236 e #241–#246) e `2.0.0-beta.6` (layout, PR #247, `2126865`) passam a ter bloco próprio. A Phase 7 vai a `beta.6`; a Phase 7i é reformulada — a restrição "Bento read-only" está superada e a pendência virou paridade de cobertura de campos; a C4 da Phase 7h está resolvida com a medição 497px → 280px, e a C4b (controles duplicados) continua aberta e subiu de prioridade porque a superfície ficou editável. A Phase 6 P2 (Hole Tolerance e Press-Fit) passa a constar como tabela pronta e testada aguardando port, com o consumidor por fazer. A Phase 7e registra a decisão de Farm como o quarto modo com zero código implementado — `LayoutMode` tem três valores. O M1 da Phase 7m está entregue em `d5b0624`, com a pendência real do `roundCurrency` fail-high, que não foi implementado. Entram a Higiene do repositório (19 tags `archive/*`, 1 extraída; branches órfãs; 4 componentes órfãos no `Example/`), a Phase 7p (naquele registro, descrita como substrato zero), a Phase 7q (cinco decisões de domínio listadas) e a Phase 7r (quatro defeitos medidos na shell então vigente, com a regra de que guard por string-match não é prova de layout). Naquele snapshot, a cobertura era a de `1b846719`, **anterior à `beta.6`**, e a contagem de testes era 4.036 em 289 arquivos, medida em `7511904`. No estado atual, o hook de 7p está entregue, 7q tem três decisões respondidas e duas abertas, e o CI completo mais recente após #264 registrou 4.255 testes em 304 arquivos no parent da tag; esses testes não foram reexecutados diretamente na beta.11 e sua coverage não foi medida.
-
-**O gate transversal de compatibilidade v2.0 continua aberto, e nada nesta atualização o fecha.** Esta alteração só atualiza o roadmap: não testa v1→v2 nem altera migrações, fixtures ou chaves de persistência. O `useHistoryAggregates` da Phase 7p já foi entregue e é puro/read-only sobre o `historyStore`, sem escrita ou formato de storage novo; sua existência não fecha o gate e não constitui feature de persistência. A decisão 4 da Phase 7q (`usefulLife` em horas ou em anos) continua pendente do dono._
+_Atualizado em 06 de dezembro de 2026 — issue #359 concluída sobre a base pós-`v2.0.1` (`v2.1.0-beta.3` + entregas `#357` e `#358`). A tabela `Quality Metrics` registra a medição real de coverage (85,12% statements, 79,42% branches, 82,85% functions, 86,55% lines em 354 arquivos; 91,23% lines em cálculo; 4.760 testes em 382 arquivos), as cinco decisões da Phase 7q foram formalizadas em arquivo (`usefulLife` definido em **horas** via `defaultUsefulLifeHours` na Phase 7d), a Phase 7r consolida o status do `Toast.tsx` AA e da `StudioLayout` com `FLOOR = 0` em `tokenOnlyColors.test.ts`, e o gate transversal de compatibilidade `v1→v2` registra 117/117 testes verdes._

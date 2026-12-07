@@ -46,24 +46,24 @@ export function MeshWarning({ validation, t }: MeshWarningProps) {
       role="alert"
       aria-live="polite"
       title={t("stl.meshWarning.tooltip")}
-      className="flex items-start gap-2 rounded-lg border border-amber-500/50 bg-amber-500/10 p-2.5 text-xs text-amber-400"
+      className="flex items-start gap-2 rounded-lg border border-[var(--color-warning)]/40 bg-[var(--color-warning-muted)] p-2.5 text-xs text-[var(--color-warning)]"
     >
       <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <div className="space-y-1">
         <p className="font-semibold">{t("stl.meshWarning.title")}</p>
-        <ul className="space-y-0.5 text-[11px] text-amber-400/90">
+        <ul className="space-y-0.5 text-[11px] text-[var(--color-warning)]/90">
           {lines.map((line) => (
             <li key={line.key} className="flex items-center gap-1.5">
               <span>{t(line.key)}</span>
               {line.count != null && (
-                <span className="rounded-full border border-amber-500/40 px-1.5 text-[10px]">
+                <span className="rounded-full border border-[var(--color-warning)]/40 px-1.5 text-[10px]">
                   {line.count.toLocaleString()}
                 </span>
               )}
             </li>
           ))}
         </ul>
-        <p className="inline-flex items-center rounded-full border border-amber-500/40 px-1.5 py-0.5 text-[10px]">
+        <p className="inline-flex items-center rounded-full border border-[var(--color-warning)]/40 px-1.5 py-0.5 text-[10px]">
           {t("stl.meshWarning.badge")}
         </p>
       </div>

@@ -37,24 +37,24 @@ export function LocalRecommendationsPanel({
       tabIndex={0}
       className="space-y-4"
     >
-      <div className="flex items-start gap-2 rounded-xl border border-blue-900/40 bg-blue-950/20 p-3.5 text-slate-200">
+      <div className="flex items-start gap-2 rounded-xl border border-[var(--color-info)]/30 bg-[var(--color-info-muted)] p-3.5 text-[var(--color-text-primary)]">
         <Info
-          className="mt-0.5 h-4 w-4 shrink-0 text-blue-300"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-info)]"
           aria-hidden="true"
         />
         <div className="space-y-1">
-          <strong className="text-xs font-semibold text-blue-200">
+          <strong className="text-xs font-semibold text-[var(--color-info)]">
             {t("copilot.localDisclosure")}
           </strong>
-          <p className="text-[11px] text-slate-300">
+          <p className="text-[11px] text-[var(--color-text-secondary)]">
             {t("copilot.localDescription")}
           </p>
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300">
-          <Flame className="h-4 w-4 text-orange-400" aria-hidden="true" />
+        <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+          <Flame className="h-4 w-4 text-[var(--color-warning)]" aria-hidden="true" />
           Parâmetros térmicos e dicas locais ({profile.name})
         </h3>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -66,7 +66,7 @@ export function LocalRecommendationsPanel({
           <RecommendationValue
             label="Preenchimento"
             value={profile.infillOptimal}
-            valueClassName="text-emerald-400"
+            valueClassName="text-[var(--color-success)]"
           />
           <RecommendationValue
             label="Risco de warping"
@@ -74,11 +74,11 @@ export function LocalRecommendationsPanel({
             valueClassName={profile.warpingColor}
           />
         </div>
-        <div className="space-y-1 rounded-xl border border-[#1e293b] bg-[#080d19] p-3.5">
-          <strong className="block text-[11px] font-semibold text-slate-300">
+        <div className="space-y-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3.5">
+          <strong className="block text-[11px] font-semibold text-[var(--color-text-secondary)]">
             Dica de processo:
           </strong>
-          <p className="text-xs text-slate-300">{profile.tips}</p>
+          <p className="text-xs text-[var(--color-text-secondary)]">{profile.tips}</p>
         </div>
       </div>
     </div>
@@ -94,11 +94,11 @@ interface RecommendationValueProps {
 function RecommendationValue({
   label,
   value,
-  valueClassName = "text-white",
+  valueClassName = "text-[var(--color-text-primary)]",
 }: RecommendationValueProps) {
   return (
-    <div className="rounded-xl border border-[#1e293b] bg-[#080d19] p-3">
-      <span className="block font-mono text-[10px] uppercase text-slate-400">
+    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3">
+      <span className="block font-mono text-[10px] uppercase text-[var(--color-text-muted)]">
         {label}
       </span>
       <strong className={`text-xs font-bold ${valueClassName}`}>{value}</strong>
@@ -130,20 +130,20 @@ export function SalesPitchPanel({
       className="space-y-4"
     >
       <div className="space-y-1.5">
-        <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-300">
+        <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
           <MessageCircle
-            className="h-4 w-4 text-emerald-400"
+            className="h-4 w-4 text-[var(--color-success)]"
             aria-hidden="true"
           />
           Proposta pronta para WhatsApp e negociação
         </h3>
-        <p className="text-[11px] text-slate-300">
+        <p className="text-[11px] text-[var(--color-text-secondary)]">
           Texto de modelo montado localmente com os valores desta calculadora:
         </p>
       </div>
 
       <div className="relative">
-        <div className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-800 bg-[#080d19] p-4 font-mono text-xs leading-relaxed text-emerald-300">
+        <div className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 font-mono text-xs leading-relaxed text-[var(--color-success)]">
           {pitch}
         </div>
         <button
@@ -152,11 +152,11 @@ export function SalesPitchPanel({
           aria-label={
             copied ? t("copilot.copiedPitch") : t("copilot.copyPitch")
           }
-          className="absolute right-3 top-3 flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-100 shadow hover:bg-slate-700"
+          className="absolute right-3 top-3 flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-primary)] shadow hover:bg-[var(--color-bg-hover)]"
         >
           {copied ? (
             <Check
-              className="h-3.5 w-3.5 text-emerald-400"
+              className="h-3.5 w-3.5 text-[var(--color-success)]"
               aria-hidden="true"
             />
           ) : (
@@ -167,8 +167,8 @@ export function SalesPitchPanel({
       </div>
 
       <div className="flex items-center justify-between gap-3 pt-1">
-        <span className="text-[11px] text-slate-300">
-          Valor orçado: <strong className="text-white">{price}</strong>
+        <span className="text-[11px] text-[var(--color-text-secondary)]">
+          Valor orçado: <strong className="text-[var(--color-text-primary)]">{price}</strong>
         </span>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(pitch)}`}
@@ -178,7 +178,7 @@ export function SalesPitchPanel({
             if (guardExport()) event.preventDefault();
           }}
           aria-label={t("copilot.openWhatsApp")}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:bg-emerald-800 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-positive-fill)] px-4 py-2 text-xs font-bold text-[var(--color-positive-fill-fg)] shadow-md transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
         >
           <BrandIcon brand="whatsapp" className="h-4 w-4" aria-hidden="true" />
           {t("copilot.openWhatsApp")}
@@ -213,41 +213,41 @@ export function MarginPanel({
       tabIndex={0}
       className="space-y-4"
     >
-      <div className="space-y-1 rounded-xl border border-blue-900/40 bg-blue-950/20 p-3.5">
-        <strong className="flex items-center gap-1 text-xs font-semibold text-blue-200">
+      <div className="space-y-1 rounded-xl border border-[var(--color-info)]/30 bg-[var(--color-info-muted)] p-3.5">
+        <strong className="flex items-center gap-1 text-xs font-semibold text-[var(--color-info)]">
           <Activity className="h-4 w-4" aria-hidden="true" />
           Diagnóstico de viabilidade econômica local
         </strong>
-        <p className="text-xs text-slate-200">
+        <p className="text-xs text-[var(--color-text-secondary)]">
           Para cobrir o custo de produção de{" "}
-          <strong className="text-white">{cost}</strong> com margem de{" "}
-          <strong className="text-emerald-300">{margin}%</strong>, o preço
-          sugerido é <strong className="text-white">{price}</strong>.
+          <strong className="text-[var(--color-text-primary)]">{cost}</strong> com margem de{" "}
+          <strong className="text-[var(--color-success)]">{margin}%</strong>, o preço
+          sugerido é <strong className="text-[var(--color-text-primary)]">{price}</strong>.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="space-y-1 rounded-xl border border-[#1e293b] bg-[#080d19] p-3.5">
-          <span className="text-[11px] text-slate-300">
+        <div className="space-y-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3.5">
+          <span className="text-[11px] text-[var(--color-text-secondary)]">
             Retorno por hora de máquina:
           </span>
-          <div className="text-lg font-bold text-emerald-300">
+          <div className="text-lg font-bold text-[var(--color-success)]">
             {format(hourlyProfit)}/h
           </div>
-          <p className="text-[10px] text-slate-300">
+          <p className="text-[10px] text-[var(--color-text-muted)]">
             {hourlyProfit >= 15
               ? "Margem horária acima da referência de R$ 15/h."
               : "Atenção: margem horária apertada para peças longas."}
           </p>
         </div>
-        <div className="space-y-1 rounded-xl border border-[#1e293b] bg-[#080d19] p-3.5">
-          <span className="text-[11px] text-slate-300">
+        <div className="space-y-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3.5">
+          <span className="text-[11px] text-[var(--color-text-secondary)]">
             Ponto de equilíbrio da impressora:
           </span>
-          <div className="text-lg font-bold text-blue-300">
+          <div className="text-lg font-bold text-[var(--color-info)]">
             {breakEvenUnits > 0 ? `${breakEvenUnits} peças` : "N/A"}
           </div>
-          <p className="text-[10px] text-slate-300">
+          <p className="text-[10px] text-[var(--color-text-muted)]">
             Quantidade deste projeto para cobrir o valor de aquisição da
             máquina.
           </p>

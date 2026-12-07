@@ -14,6 +14,7 @@ import {
   Grid3x3,
   BookOpen,
   ShieldCheck,
+  Factory,
   Layers,
   LayoutGrid,
   ListOrdered,
@@ -338,6 +339,18 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
         icon: <ListOrdered className="w-4 h-4 text-accent" />,
         isActive: activeTab === "calculator" && layoutMode === "guided",
         onSelect: () => switchMode("guided"),
+      },
+      {
+        id: "mode-farm",
+        group: "calc",
+        label: isEn ? "Calculator Mode: Farm" : "Modo da Calculadora: Farm",
+        hint: isEn
+          ? "Fleet capacity, parallel plates & lead time"
+          : "Capacidade da frota, bandejas em paralelo e prazo",
+        keywords: "modo farm frota impressoras lote prazo fleet",
+        icon: <Factory className="w-4 h-4 text-accent" />,
+        isActive: activeTab === "calculator" && layoutMode === "farm",
+        onSelect: () => switchMode("farm"),
       },
       {
         id: "tech-fdm",

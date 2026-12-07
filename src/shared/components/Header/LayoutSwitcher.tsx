@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import {
+  Factory,
   Grid3x3,
   LayoutGrid,
   ListChecks,
@@ -17,6 +18,7 @@ const LAYOUT_OPTIONS: readonly LayoutOption[] = [
   { mode: "classic", labelKey: "layoutSwitcher.classic", icon: LayoutGrid },
   { mode: "guided", labelKey: "layoutSwitcher.guided", icon: ListChecks },
   { mode: "bento", labelKey: "layoutSwitcher.bento", icon: Grid3x3 },
+  { mode: "farm", labelKey: "layoutSwitcher.farm", icon: Factory },
 ];
 
 export interface LayoutSwitcherProps {

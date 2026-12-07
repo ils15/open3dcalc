@@ -55,7 +55,7 @@ export function DataSyncModal({ open, onRequestClose }: DataSyncModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)] backdrop-blur-sm p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -532,7 +532,7 @@ function ImportTab({
             <button
               type="button"
               onClick={onConfirmReplace}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-danger)] text-white hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             >
               {t("common.confirm")}
             </button>

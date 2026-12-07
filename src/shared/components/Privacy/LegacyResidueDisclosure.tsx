@@ -134,7 +134,7 @@ export function LegacyResidueDisclosure({
       {/* (a) plaintext residue — key NAMES + counts only */}
       <div className="space-y-1">
         <p className="text-xs font-semibold text-[var(--color-text-primary)] flex items-center gap-2">
-          <Database className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+          <Database className="w-3.5 h-3.5 text-[var(--color-warning)]" aria-hidden="true" />
           {t("privacy.residue.residueHeading")}
         </p>
         {presentKeys.length === 0 ? (
