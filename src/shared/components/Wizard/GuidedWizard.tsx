@@ -87,11 +87,7 @@ export function GuidedWizard({
 
   const workspaceWidth = useLayoutStore((s) => s.workspaceWidth ?? "standard");
   const containerWidthClass =
-    workspaceWidth === "focused"
-      ? "max-w-7xl"
-      : workspaceWidth === "wide"
-        ? "max-w-none"
-        : "max-w-[100rem]";
+    workspaceWidth === "focused" ? "max-w-7xl" : "max-w-none";
 
   return (
     <section

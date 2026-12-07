@@ -50,7 +50,6 @@ describe("Studio sector grid — centered like the Example", () => {
       } else {
         const helper = read("platform/web/components/studio/workspaceWidth.ts");
         expect(helper).toMatch(/max-w-7xl mx-auto/);
-        expect(helper).toMatch(/max-w-\[100rem\] mx-auto/);
         expect(helper).toMatch(/max-w-none mx-auto/);
       }
     },

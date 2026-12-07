@@ -27,6 +27,7 @@ import { Tab } from "@/shared/components/AppShell/tabs";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 import { DemoModeButton } from "@/shared/components/DemoMode/DemoModeButton";
 import { DataSyncButton } from "@/shared/components/ui/DataSyncButton";
+import { useWorkspaceContainerClass } from "./workspaceWidth";
 import {
   useCurrencyPreference,
   useSetCurrency,
@@ -112,8 +113,12 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
         : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
     }`;
 
+  const containerClass = useWorkspaceContainerClass();
+
   return (
-    <div className="mx-auto max-w-4xl flex flex-col gap-5 pb-16 text-[var(--color-text-primary)]">
+    <div
+      className={`${containerClass} w-full min-w-0 flex flex-col gap-5 pb-16 text-[var(--color-text-primary)]`}
+    >
       {/* Page Title */}
       <div className="flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
@@ -133,6 +138,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
         </div>
       </div>
 
+      <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-5 items-start">
       {/* Section 1: Calculadora & Visualização */}
       <section
         aria-labelledby="settings-section-calc"
@@ -681,6 +687,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };

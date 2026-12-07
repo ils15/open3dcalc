@@ -37,3 +37,15 @@
     margin-inline-start: 0;
   }
 }
+
+@media (min-width: 120rem) {
+  .calculator-layout--three-region {
+    grid-template-columns: 11rem minmax(36rem, 1fr) minmax(20rem, 24rem);
+    column-gap: 2rem;
+  }
+
+  [data-workspace-width="wide"] .calculator-layout--three-region {
+    grid-template-columns: 11.5rem minmax(40rem, 1fr) minmax(22rem, 27rem);
+    column-gap: 2.25rem;
+  }
+}

@@ -122,11 +122,7 @@ export function BentoSurface(): React.ReactElement {
 
   const workspaceWidth = useLayoutStore((s) => s.workspaceWidth ?? "standard");
   const containerWidthClass =
-    workspaceWidth === "focused"
-      ? "max-w-7xl"
-      : workspaceWidth === "wide"
-        ? "max-w-none"
-        : "max-w-[100rem]";
+    workspaceWidth === "focused" ? "max-w-7xl" : "max-w-none";
 
   if (!results) {
     return (
@@ -172,7 +168,7 @@ export function BentoSurface(): React.ReactElement {
           />
         </section>
 
-        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           <BentoMaterialCard
             materialType={materialType}
             unitWeight={result.unitWeight}
