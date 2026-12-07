@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.1.3
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.2...v2.1.3)
+
+### 🩹 Fixes
+
+- **layout:** Fix full-width occupancy, scroll container, and sticky drift ([#381](https://github.com/ils15/open3dcalc/pull/381))
+
+### 📖 Documentation
+
+- Add DESIGN_SYSTEM.md for Clean Technical design system ([#371](https://github.com/ils15/open3dcalc/pull/371), [#380](https://github.com/ils15/open3dcalc/pull/380))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v2.1.2
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.1...v2.1.2)

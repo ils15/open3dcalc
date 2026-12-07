@@ -1727,8 +1727,32 @@
     },
     "versions": [
       {
-        "version": "2.1.2",
+        "version": "2.1.3",
         "date": "",
+        "sections": [
+          {
+            "title": "🐛 Fixes",
+            "items": [
+              "**layout:** Fix full-width occupancy, scroll container, and sticky drift (#381)"
+            ]
+          },
+          {
+            "title": "📖 Documentation",
+            "items": [
+              "Add DESIGN_SYSTEM.md for Clean Technical design system (#371, #380)"
+            ]
+          },
+          {
+            "title": "❤️ Contributors",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "2.1.2",
+        "date": "2026-12-07",
         "sections": [
           {
             "title": "🚀 Features",
