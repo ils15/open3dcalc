@@ -1727,8 +1727,26 @@
     },
     "versions": [
       {
-        "version": "2.1.1",
+        "version": "2.1.2",
         "date": "",
+        "sections": [
+          {
+            "title": "🚀 Features",
+            "items": [
+              "**ui:** Apply impressao3dbr.com.br Teal/Slate palette and tactile button styles (#378)"
+            ]
+          },
+          {
+            "title": "❤️ Contributors",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "2.1.1",
+        "date": "2026-12-07",
         "sections": [
           {
             "title": "🐛 Fixes",
