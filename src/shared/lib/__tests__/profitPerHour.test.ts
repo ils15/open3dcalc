@@ -147,8 +147,8 @@ describe("profitPerHour (Fase 2 #70)", () => {
   it("1. FDM 2h impressao + 0.5h pos => lucro 25 / 2.5h = 10 R$/h", () => {
     expect(computeProfitPerHour(25, 120, 30, 0)).toBe(10);
     expect(computeTotalHoursForProfit(120, 30, 0)).toBe(2.5);
-    // rounding helper (currency.ts, 2 casas) + precise estimator hours
-    expect(roundCurrency(10 / 3)).toBe(3.33);
+    // rounding helper (currency.ts, 2 casas, fail-high) + precise estimator hours
+    expect(roundCurrency(10 / 3)).toBe(3.34);
     expect(Number.isNaN(roundCurrency(Number.NaN))).toBe(true);
     expect(roundCurrency(Number.POSITIVE_INFINITY)).toBe(
       Number.POSITIVE_INFINITY,

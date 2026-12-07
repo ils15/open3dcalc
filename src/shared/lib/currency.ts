@@ -30,13 +30,18 @@ export function formatCurrency(val: number, currency: CurrencyCode): string {
 }
 
 /**
- * Rounds a monetary value to 2 decimal places (centavos).
- * Central helper for Fase 2 #70 profit/hr so every surface
- * (store, panels, PDF docs) shares the same rounding.
+ * Rounds a monetary value to 2 decimal places (centavos) using fail-high
+ * (ceiling) policy so prices and costs never underestimate (Phase 7m).
+ *
+ * Subtracts a tiny IEEE-754 epsilon before `Math.ceil` so exact centavo
+ * representations like `0.14 * 100 === 14.000000000000002` do not spuriously
+ * bump up a cent, while genuine sub-centavo fractions like `10.004` or
+ * `10 / 3` round up to `10.01` / `3.34`.
  */
 export function roundCurrency(val: number): number {
   if (!Number.isFinite(val)) return val;
-  return Math.round(val * 100) / 100;
+  const rounded = Math.ceil(val * 100 - 1e-9) / 100;
+  return rounded === 0 ? 0 : rounded;
 }
 
 export function resolveCurrency(

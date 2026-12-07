@@ -28,7 +28,7 @@ import { guardedStorage } from "@/shared/lib/manifestStorage";
  */
 export const LAYOUT_STORAGE_KEY = "open3dcalc_layout_v1";
 
-export type LayoutMode = "classic" | "guided" | "bento";
+export type LayoutMode = "classic" | "guided" | "bento" | "farm";
 export type SidebarMode = "compact" | "tabs" | "dock" | "expanded";
 export type CompactView = "chart" | "bars";
 export type StockView = "shelf" | "manager";
@@ -42,6 +42,7 @@ const VALID_LAYOUT_MODES: readonly LayoutMode[] = [
   "classic",
   "guided",
   "bento",
+  "farm",
 ];
 const VALID_SIDEBAR_MODES: readonly SidebarMode[] = [
   "compact",

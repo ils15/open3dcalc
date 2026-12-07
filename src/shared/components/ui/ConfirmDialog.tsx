@@ -140,7 +140,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/60 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)] transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
       onClick={onCancel}
       role="dialog"
       aria-modal="true"

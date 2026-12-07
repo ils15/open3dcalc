@@ -118,7 +118,7 @@ function CustomerFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -255,7 +255,7 @@ function CustomerFormModal({
           </button>
           <button
             onClick={handleSubmit}
-            className="px-4 py-2 text-sm rounded-xl bg-[var(--accent-fill)] text-white hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 text-sm rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             {t("common.save")}
           </button>
@@ -374,7 +374,7 @@ export function CustomerTab() {
             setEditingCustomer(null);
             setFormOpen(true);
           }}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent-fill)] text-white text-sm font-medium hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
         >
           <Plus className="w-4 h-4" />
           {t("customers.newCustomer")}
@@ -440,10 +440,9 @@ export function CustomerTab() {
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
-                {/* contrast-site: customer-tab-delete-button */}
                 <button
                   onClick={() => setConfirmDeleteId(customer.id)}
-                  className="p-1.5 text-xs rounded-lg bg-red-600/20 text-[var(--color-danger)] hover:bg-red-600 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none"
+                  className="p-1.5 text-xs rounded-lg bg-[var(--color-danger-muted)] text-[var(--color-danger)] hover:bg-[var(--color-danger-fill)] hover:text-[var(--color-danger-fill-fg)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-danger)] focus-visible:outline-none"
                   aria-label={t("customers.remove")}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -479,7 +478,7 @@ export function CustomerTab() {
       />
 
       {importResult && (
-        <div className="mt-2 text-xs text-center text-emerald-400 animate-fade-in">
+        <div className="mt-2 text-xs text-center text-[var(--color-success)] animate-fade-in">
           {importResult}
         </div>
       )}

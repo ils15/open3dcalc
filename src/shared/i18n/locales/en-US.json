@@ -1265,7 +1265,8 @@
     "ariaLabel": "Choose calculator layout",
     "classic": "Classic",
     "guided": "Guided Flow",
-    "bento": "Bento Grid"
+    "bento": "Bento Grid",
+    "farm": "Farm Mode"
   },
   "bento": {
     "title": "Bento Grid Calculator",

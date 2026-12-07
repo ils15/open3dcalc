@@ -158,7 +158,7 @@ export function ManageVisibilityButton({
             data-testid="visibility-backdrop"
             onClick={close}
             aria-hidden="true"
-            className="fixed inset-0 z-[70] bg-black/50"
+            className="fixed inset-0 z-[70] bg-[var(--color-overlay-scrim)]"
           />
           <div
             ref={dialogRef}

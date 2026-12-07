@@ -52,7 +52,7 @@ export function PrivacyPolicy({ open, onClose }: PrivacyPolicyProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)] p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -76,7 +76,7 @@ export function PrivacyPolicy({ open, onClose }: PrivacyPolicyProps) {
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="shrink-0 p-1.5 rounded-lg text-[var(--color-text-muted)] hover:text-white hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="shrink-0 p-1.5 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             aria-label={t("common.close")}
           >
             <X className="w-5 h-5" />

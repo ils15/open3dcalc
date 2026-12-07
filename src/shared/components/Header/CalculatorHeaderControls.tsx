@@ -1,6 +1,6 @@
-import { Layers, LayoutGrid, ListOrdered } from "lucide-react";
+import { Factory, Layers, LayoutGrid, ListOrdered } from "lucide-react";
 
-type CalculatorLayout = "classic" | "bento" | "guided";
+type CalculatorLayout = "classic" | "bento" | "guided" | "farm";
 
 interface CalculatorModeControlProps {
   layoutMode: CalculatorLayout;
@@ -60,6 +60,18 @@ export function CalculatorModeControl({
       >
         <ListOrdered className="h-3.5 w-3.5" aria-hidden="true" />
         Guiado
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange("farm")}
+        className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+          layoutMode === "farm"
+            ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] shadow-sm"
+            : "text-[var(--text-muted)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
+        }`}
+      >
+        <Factory className="h-3.5 w-3.5" aria-hidden="true" />
+        Farm
       </button>
     </div>
   );

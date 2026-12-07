@@ -622,7 +622,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             cx="32"
                             cy="43"
                             r="3.5"
-                            fill="rgba(255,255,255,0.4)"
+                            fill="var(--color-focus-ring-light)"
+                            fillOpacity="0.4"
                           />
                         </svg>
                       ) : (
@@ -665,7 +666,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             cy="32"
                             r="19"
                             fill="none"
-                            stroke="rgba(255,255,255,0.25)"
+                            stroke="var(--color-focus-ring-light)"
+                            strokeOpacity="0.25"
                             strokeWidth="1"
                             strokeDasharray="3 2"
                           />
@@ -674,7 +676,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             cy="32"
                             r="16"
                             fill="none"
-                            stroke="rgba(0,0,0,0.3)"
+                            stroke="var(--color-focus-ring-dark)"
+                            strokeOpacity="0.3"
                             strokeWidth="1.5"
                           />
                           <circle
@@ -682,7 +685,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             cy="32"
                             r="13"
                             fill="none"
-                            stroke="rgba(255,255,255,0.2)"
+                            stroke="var(--color-focus-ring-light)"
+                            strokeOpacity="0.2"
                             strokeWidth="1"
                           />
 

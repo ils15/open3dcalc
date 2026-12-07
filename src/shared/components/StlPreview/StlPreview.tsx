@@ -129,7 +129,7 @@ function Model({
     <Center>
       <mesh geometry={geo} scale={0.01}>
         <meshStandardMaterial
-          color="#8b5cf6"
+          color={0x8b5cf6}
           metalness={0.3}
           roughness={0.6}
           wireframe={false}
@@ -138,7 +138,7 @@ function Model({
       </mesh>
       <mesh geometry={geo} scale={0.01}>
         <meshBasicMaterial
-          color="#a78bfa"
+          color={0xa78bfa}
           wireframe
           opacity={0.15}
           transparent
@@ -898,10 +898,10 @@ export function StlPreview({
       {error && (
         /* contrast-site: stl-preview-error-banner */
         <div
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm bg-[var(--color-danger)]/90 text-[var(--color-text-primary)] border border-red-500/30 shadow-lg"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] border border-[var(--color-danger-fill-fg)]/20 shadow-lg"
           role="alert"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-[var(--color-danger-fill-fg)]" />
           <span>{error}</span>
         </div>
       )}
@@ -932,7 +932,7 @@ export function StlPreview({
             // stage-4 guarantee precisely because this component is reachable
             // inside the mode. See the scale in tokens.css.
             style={{ zIndex: "var(--z-viewer)" }}
-            className="fixed inset-0 bg-black/90 p-3 sm:p-6"
+            className="fixed inset-0 bg-[var(--color-overlay-scrim)] p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={t("stl.fullscreen")}
@@ -956,7 +956,7 @@ export function StlPreview({
         createPortal(
           <div
             style={{ zIndex: "var(--z-viewer)" }}
-            className="fixed inset-0 bg-black/90 p-3 sm:p-6"
+            className="fixed inset-0 bg-[var(--color-overlay-scrim)] p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={t("gcodePreview.containerLabel")}
@@ -1019,7 +1019,7 @@ export function StlPreview({
                 <p className="text-[var(--color-text-muted)] mb-0.5">
                   {t("stl.volume")}
                 </p>
-                <p className="font-semibold text-purple-400">
+                <p className="font-semibold text-[var(--color-accent)]">
                   {modelInfo.volumeCm3.toFixed(1)} cm³
                 </p>
               </div>
@@ -1074,7 +1074,7 @@ export function StlPreview({
                 {t("stl.printTime")}
               </p>
               <p
-                className="font-semibold text-emerald-400"
+                className="font-semibold text-[var(--color-success)]"
                 title={t("stl.printTimeProfitHint")}
                 aria-label={`${t("stl.printTime")}: ${
                   (displayEstimate?.hours ?? modelInfo.printTimeHours) > 0
@@ -1153,9 +1153,9 @@ export function StlPreview({
             <span
               className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
                 techRecommendation.confidence === "high"
-                  ? "border-emerald-500/40 text-emerald-400"
+                  ? "border-[var(--color-success)]/40 text-[var(--color-success)]"
                   : techRecommendation.confidence === "medium"
-                    ? "border-amber-500/40 text-amber-400"
+                    ? "border-[var(--color-warning)]/40 text-[var(--color-warning)]"
                     : "border-[var(--color-border)] text-[var(--color-text-muted)]"
               }`}
             >
@@ -1171,7 +1171,7 @@ export function StlPreview({
             <button
               type="button"
               onClick={() => store.setActiveTab(techRecommendation.recommended)}
-              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--accent-fill)] text-white hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             >
               {t(
                 techRecommendation.recommended === "resin"
@@ -1248,7 +1248,7 @@ export function StlPreview({
                       <td
                         className={`pr-2 py-1 ${
                           entry.weight === heaviest
-                            ? "text-amber-400 font-semibold"
+                            ? "text-[var(--color-warning)] font-semibold"
                             : ""
                         }`}
                       >
@@ -1267,7 +1267,7 @@ export function StlPreview({
                           type="button"
                           onClick={() => removeComparison(entry.id)}
                           aria-label={t("stl.compare.remove")}
-                          className="text-[var(--color-text-muted)] hover:text-red-400 min-h-[36px] min-w-[36px]"
+                          className="text-[var(--color-text-muted)] hover:text-[var(--color-danger)] min-h-[36px] min-w-[36px]"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>

@@ -1,15 +1,14 @@
 import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { BentoSurface } from "./BentoSurface";
 import { ClassicSurface } from "./ClassicSurface";
+import { FarmSurface } from "./FarmSurface";
 import { GuidedSurface } from "./GuidedSurface";
 
 /**
- * The single switch point between calculator layout surfaces (V2.0 Wave 1).
+ * The single switch point between calculator layout surfaces (V2.0 Wave 1 + Phase 7e).
  *
  * Reads `layoutMode` from the layout store and renders the matching surface.
- * Classic and guided retain their dedicated surfaces; bento renders the compact
- * five-card grid. The classic mode must keep rendering ClassicSurface verbatim
- * (behavior parity is locked by tabsParity/TabletOptimization tests).
+ * Classic, guided, bento, and farm each map to their dedicated surface.
  */
 export interface CalculatorSurfaceProps {
   onManagePrinters?: () => void;
@@ -25,6 +24,8 @@ export function CalculatorSurface({
       return <GuidedSurface onManagePrinters={onManagePrinters} />;
     case "bento":
       return <BentoSurface />;
+    case "farm":
+      return <FarmSurface onManagePrinters={onManagePrinters} />;
     case "classic":
     default:
       return <ClassicSurface />;

@@ -111,7 +111,7 @@ function SpotlightOverlay({
         // finishes the tour — so while it is up the exit yields, and one Escape
         // (or one click here) brings the exit straight back.
         zIndex: "var(--z-tour)",
-        background: "rgba(0, 0, 0, 0.6)",
+        background: "var(--color-overlay-scrim)",
         clipPath,
       }}
       onClick={onClick}
@@ -205,8 +205,8 @@ function TooltipCard({
       width: 12,
       height: 12,
       transform: "rotate(45deg)",
-      background: "rgba(15, 23, 42, 0.9)",
-      border: "1px solid rgba(255, 255, 255, 0.09)",
+      background: "var(--color-bg-elevated)",
+      border: "1px solid var(--color-border)",
     };
     if (placement === "right") return { ...base, left: -6, top: 24 };
     if (placement === "left") return { ...base, right: -6, top: 24 };

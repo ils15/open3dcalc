@@ -8,6 +8,7 @@ const { labels } = vi.hoisted(() => ({
     "layoutSwitcher.classic": "Clássico",
     "layoutSwitcher.guided": "Fluxo Guiado",
     "layoutSwitcher.bento": "Bento Grid",
+    "layoutSwitcher.farm": "Modo Farm",
   } as Record<string, string>,
 }));
 
@@ -38,7 +39,7 @@ describe("LayoutSwitcher", () => {
   it("renders one accessible button for every layout mode", () => {
     render(<LayoutSwitcher />);
 
-    expect(screen.getAllByRole("button")).toHaveLength(3);
+    expect(screen.getAllByRole("button")).toHaveLength(4);
     expect(
       screen.getByRole("button", { name: "Clássico" }),
     ).toBeInTheDocument();
@@ -47,6 +48,9 @@ describe("LayoutSwitcher", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Bento Grid" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Modo Farm" }),
     ).toBeInTheDocument();
   });
 

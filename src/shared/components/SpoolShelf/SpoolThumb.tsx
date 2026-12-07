@@ -49,7 +49,7 @@ function SpoolIcon({ color, size }: { color: string; size: number }) {
         fill={color}
         opacity="0.55"
       />
-      <circle cx="22" cy="22" r="3.5" fill="rgba(0,0,0,0.35)" />
+      <circle cx="22" cy="22" r="3.5" fill="var(--color-surface-canvas)" />
     </svg>
   );
 }

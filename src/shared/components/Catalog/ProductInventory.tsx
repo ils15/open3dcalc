@@ -107,7 +107,7 @@ function ProductFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay-scrim)]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -218,7 +218,7 @@ function ProductFormModal({
           {belowCost && (
             <p
               role="alert"
-              className="flex items-center gap-1.5 text-xs font-medium text-amber-400"
+              className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-warning)]"
             >
               <AlertTriangle
                 className="h-3.5 w-3.5 shrink-0"
@@ -238,7 +238,7 @@ function ProductFormModal({
           <button
             onClick={handleSubmit}
             disabled={!canSave}
-            className="px-4 py-2 rounded-xl bg-[var(--accent-fill)] text-white text-sm font-medium hover:bg-[var(--accent-fill-hover)] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             {t("common.save")}
           </button>
@@ -325,7 +325,7 @@ export function ProductInventory() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent-fill)] text-white text-sm font-medium hover:bg-[var(--accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             <Plus className="w-4 h-4" />
             {t("products.newProduct")}
@@ -392,7 +392,7 @@ export function ProductInventory() {
                     {isBelowCost(p) && (
                       <span
                         title={t("products.belowCostWarn")}
-                        className="ml-2 text-amber-400"
+                        className="ml-2 text-[var(--color-warning)]"
                         aria-label={t("products.belowCostWarn")}
                       >
                         <AlertTriangle
@@ -437,7 +437,7 @@ export function ProductInventory() {
                     <button
                       onClick={() => setConfirmDeleteId(p.id)}
                       aria-label={`${t("common.delete")}: ${p.name}`}
-                      className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:text-red-400 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                      className="p-1.5 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
