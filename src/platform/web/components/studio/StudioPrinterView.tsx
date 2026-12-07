@@ -174,7 +174,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
       </div>
 
       {/* Grid of Printer Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
         {filteredPrinters.map((printer) => {
           const pct = Math.min(
             100,

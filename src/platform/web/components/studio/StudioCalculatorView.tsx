@@ -1706,7 +1706,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
           points back to Section 4 for scenarios. This anchor did not move. */}
       <div
         data-tutorial="results"
-        className="w-full lg:w-80 shrink-0 bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col gap-4 sticky top-28 shadow-xl"
+        className="w-full lg:w-80 xl:w-[22rem] 2xl:w-[25rem] shrink-0 bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col gap-4 lg:sticky lg:top-[var(--calc-sticky-top,4.5rem)] lg:max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] lg:overflow-y-auto shadow-xl"
       >
         {/* Suggested Price Header */}
         <div className="text-center py-2 border-b border-border-subtle">
