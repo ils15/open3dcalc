@@ -295,9 +295,19 @@ export const StudioLayout: React.FC = () => {
         {/* Main Content Area */}
         <main
           ref={mainRef}
-          className={`flex-1 min-w-0 ${mainPaddingClass} ${
-            isBetaChannel ? "" : "min-h-0 overflow-y-auto overscroll-y-contain"
-          } ${containerWidthClass}`}
+          style={
+            !isBetaChannel
+              ? ({
+                  "--calc-sticky-top": "1rem",
+                  "--calc-sticky-max-h": "calc(100dvh - 6.5rem)",
+                } as React.CSSProperties)
+              : undefined
+          }
+          className={`flex-1 min-w-0 w-full ${mainPaddingClass} ${
+            isBetaChannel
+              ? "overflow-x-clip"
+              : "min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain"
+          } ${focusMode ? containerWidthClass : ""}`}
         >
           {/* Focus mode exit banner. */}
           {focusMode && (
@@ -324,6 +334,7 @@ export const StudioLayout: React.FC = () => {
                 duration: prefersReduced ? 0 : 0.16,
                 ease: "easeOut",
               }}
+              className={focusMode ? undefined : containerWidthClass}
             >
               {activeTab === "dashboard" && (
                 <StudioDashboardView onTabChange={setActiveTab} />
