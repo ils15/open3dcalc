@@ -1727,6 +1727,40 @@
     },
     "versions": [
       {
+        "version": "2.1.0",
+        "date": "",
+        "sections": [
+          {
+            "title": "🚀 Novidades",
+            "items": [
+              "**v2.1.0:** Multi-color AMS/CFS purge dilution simulator & maker toolbox (#365)",
+              "**privacy:** Integrate privacy 2.0 and prepare v2.1.0-beta.2 (#369)",
+              "**ui:** Declutter studio shell, add settings view, and prepare v2.1.0-beta.3 (#370)",
+              "**ui:** Apply Clean Technical design system (#371, #372)",
+              "Resolve VIS-005 token debt, post-v2.0.1 UX & Farm mode, and coverage/ROADMAP (#357, #358, #359) (#373, #357, #358, #359)"
+            ]
+          },
+          {
+            "title": "🧹 Outros",
+            "items": [
+              "**release:** Prepare v2.1.0-beta.1 (#366)",
+              "**ci:** Bump anomalyco/opencode/github in /.github/workflows (#368)",
+              "**deps-dev:** Bump electron from 43.4.1 to 45.3.2 (#312)",
+              "**deps-dev:** Bump vitest from 5.0.0 to 5.1.0 (#311)",
+              "**deps-dev:** Bump @electron/rebuild from 4.2.0 to 4.2.1 (#308)",
+              "**deps-dev:** Bump prettier from 3.9.6 to 3.10.1 (#307)",
+              "**ci:** Install pinned gitleaks in release preparation workflow (#374)"
+            ]
+          },
+          {
+            "title": "❤️ Contribuidores",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
         "version": "2.0.2",
         "date": "2026-11-18",
         "sections": [
@@ -1895,7 +1929,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -1950,7 +1986,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2003,7 +2041,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2065,7 +2105,10 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)", "Lupolima"]
+            "items": [
+              "Ils15 (@ils15)",
+              "Lupolima"
+            ]
           }
         ]
       },
@@ -2090,7 +2133,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2126,7 +2171,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2168,7 +2215,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2252,7 +2301,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2268,11 +2319,15 @@
           },
           {
             "title": "🧹 Outros",
-            "items": ["**release:** V1.8.1 [skip ci] (079945e)"]
+            "items": [
+              "**release:** V1.8.1 [skip ci] (079945e)"
+            ]
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2304,7 +2359,10 @@
           },
           {
             "title": "✅ Tests",
-            "items": ["417 testes, 36/36 arquivos passando", "Cobertura >80%"]
+            "items": [
+              "417 testes, 36/36 arquivos passando",
+              "Cobertura >80%"
+            ]
           }
         ]
       },
