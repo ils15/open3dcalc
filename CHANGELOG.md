@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1.2
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.1...v2.1.2)
+
+### 🚀 Enhancements
+
+- **ui:** Apply impressao3dbr.com.br Teal/Slate palette and tactile button styles ([#378](https://github.com/ils15/open3dcalc/pull/378))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v2.1.1
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.0...v2.1.1)
