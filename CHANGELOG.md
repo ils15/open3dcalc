@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1.4
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.3...v2.1.4)
+
+### 🩹 Fixes
+
+- **layout:** Remove sidebar scrollbar, use full-width workspace, and fix mvsPlaceholder i18n ([#390](https://github.com/ils15/open3dcalc/pull/390))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v2.1.3
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.2...v2.1.3)
