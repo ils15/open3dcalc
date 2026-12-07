@@ -1727,8 +1727,26 @@
     },
     "versions": [
       {
-        "version": "2.1.0",
+        "version": "2.1.1",
         "date": "",
+        "sections": [
+          {
+            "title": "🐛 Fixes",
+            "items": [
+              "**build:** Pin electron to 43.4.1 for node-abi compatibility (#376)"
+            ]
+          },
+          {
+            "title": "❤️ Contributors",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "2.1.0",
+        "date": "2026-12-07",
         "sections": [
           {
             "title": "🚀 Features",
