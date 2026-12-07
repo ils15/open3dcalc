@@ -322,7 +322,7 @@ function TabButton({ id, active, label, onSelect }: TabButtonProps) {
       onClick={() => onSelect(id)}
       className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
         active
-          ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
+          ? "bg-[var(--color-accent-wash)] text-[var(--color-text-primary)]"
           : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)]"
       }`}
     >

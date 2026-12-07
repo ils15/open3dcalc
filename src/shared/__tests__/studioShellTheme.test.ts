@@ -242,11 +242,11 @@ describe("light mode has a CSS anchor, not just an implicit :root fallback", () 
 
   it("still declares the light palette on :root for pre-initTheme renders", () => {
     expect(tokensCss).toMatch(/:root\s*\{\s*\/\* Surfaces \*\//);
-    expect(tokensCss).toMatch(/:root\s*\{[^}]*--surface-canvas:\s*#f6f7fb;/i);
+    expect(tokensCss).toMatch(/:root\s*\{[^}]*--surface-canvas:\s*#f8fafc;/i);
   });
 
   it("keeps the dark palette on .dark", () => {
-    expect(tokensCss).toMatch(/\.dark\s*\{[^}]*--surface-canvas:\s*#0a0b10;/i);
+    expect(tokensCss).toMatch(/\.dark\s*\{[^}]*--surface-canvas:\s*#0b0f14;/i);
   });
 
   it("writes both classes from applyTheme, so neither is orphaned", () => {

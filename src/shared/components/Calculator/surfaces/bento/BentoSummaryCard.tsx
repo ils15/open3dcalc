@@ -96,7 +96,7 @@ export function BentoSummaryCard({
         type="button"
         disabled={!hasResult}
         onClick={onSave}
-        className={`mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--text-inverse)] outline-none hover:bg-[var(--accent-hover)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] disabled:cursor-not-allowed disabled:opacity-60 ${motionClass}`}
+        className={`mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-fill)] px-4 py-2 text-sm font-bold text-[var(--accent-fill-fg)] outline-none hover:bg-[var(--accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] disabled:cursor-not-allowed disabled:opacity-60 ${motionClass}`}
       >
         <FolderOpen aria-hidden="true" className="size-4" />
         {t("bento.saveHistory")}

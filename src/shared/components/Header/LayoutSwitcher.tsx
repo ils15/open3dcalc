@@ -63,7 +63,7 @@ export function LayoutSwitcher({
             onClick={() => setLayoutMode(mode)}
             className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
               isActive
-                ? "bg-[var(--accent)] text-[var(--text-inverse)] shadow-sm"
+                ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] shadow-sm"
                 : "text-[var(--text-secondary)] hover:bg-[var(--surface-sunken)] hover:text-[var(--text-primary)]"
             }`}
           >

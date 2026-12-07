@@ -157,7 +157,7 @@ describe("--accent-fill solid-background invariant", () => {
     [".dark", "dark"],
   ])("keeps --accent-fill a literal in %s, not a themed alias", (block) => {
     const fill = tokenInBlock(tokensCss, block, "accent-fill");
-    expect(fill).toBe("#4f46e5");
+    expect(fill).toBe("#0f766e");
   });
 
   /**
@@ -611,7 +611,7 @@ describe("tinted fills are token-backed, not inlined rgba()", () => {
     [".dark", "dark"],
   ])("pins the %s wash hues to the original 600-step values", (block) => {
     for (const [token, expected] of [
-      ["accent-wash-hue", "#4f46e5"], //  indigo-600, was rgba(79, 70, 229, …)
+      ["accent-wash-hue", "#0d9488"], //  teal-600
       ["info-wash-hue", "#2563eb"], //   blue-600,  was rgba(37, 99, 235, …)
       ["positive-wash-hue", "#059669"], // emerald-600, was rgba(5, 150, 105, …)
       ["warning-wash-hue", "#d97706"], //  amber-600,  was rgba(217, 119, 6, …)

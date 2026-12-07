@@ -22,15 +22,15 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-hover)] shadow-[0_2px_0_0_var(--accent-fill-hover)] hover:bg-[var(--accent-fill-hover)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-hover)] shadow-[0_1px_0_0_var(--accent-lip)] hover:bg-[var(--accent-fill-hover)] active:translate-y-[1px] active:shadow-none",
   secondary:
-    "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_2px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-strong)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
   outline:
-    "bg-transparent text-[var(--text)] border border-[var(--border)] shadow-[0_2px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-strong)] active:translate-y-[1px] active:shadow-none",
+    "bg-transparent text-[var(--text)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
   ghost:
     "bg-transparent text-[var(--text-muted)] border border-transparent hover:bg-[var(--surface-muted)] hover:text-[var(--text)] active:translate-y-[1px]",
   danger:
-    "bg-[var(--danger-fill)] text-[var(--danger-fill-fg)] border border-[var(--danger-fill-hover)] shadow-[0_2px_0_0_var(--danger-fill-hover)] hover:bg-[var(--danger-fill-hover)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--danger-fill)] text-[var(--danger-fill-fg)] border border-[var(--danger-fill-hover)] shadow-[0_1px_0_0_var(--danger-fill-hover)] hover:bg-[var(--danger-fill-hover)] active:translate-y-[1px] active:shadow-none",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

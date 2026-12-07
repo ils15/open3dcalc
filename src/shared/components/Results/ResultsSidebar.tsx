@@ -25,7 +25,7 @@ const TAB_OPTIONS: readonly SidebarTabOption[] = [
 function controlClass(active: boolean): string {
   return `inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-all active:translate-y-[1px] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
     active
-      ? "bg-[var(--accent)] text-[var(--text-inverse)] shadow-[0_1px_0_0_var(--border)]"
+      ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
       : "text-[var(--text-secondary)] hover:bg-[var(--surface-sunken)] hover:text-[var(--text-primary)]"
   }`;
 }

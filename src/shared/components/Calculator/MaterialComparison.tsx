@@ -245,7 +245,7 @@ export function MaterialComparison() {
                                 {isCurrent && (
                                   <span
                                     data-testid="material-comparison-current-badge"
-                                    className="inline-flex items-center rounded px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide bg-[var(--color-primary)] text-[var(--color-accent-text)]"
+                                    className="inline-flex items-center rounded px-1 py-0.5 text-[10px] font-medium uppercase tracking-wide bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                                     aria-label={t("comparison.currentMaterial")}
                                   >
                                     {t("comparison.currentBadge")}

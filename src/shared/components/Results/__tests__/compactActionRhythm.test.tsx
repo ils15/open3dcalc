@@ -94,7 +94,9 @@ beforeEach(() => {
 
 /** A filled accent/positive background marks the highlighted action. */
 const isPrimary = (cls: string): boolean =>
-  cls.includes("bg-[var(--accent)]") || cls.includes("bg-[var(--positive)]");
+  cls.includes("bg-[var(--accent-fill)]") ||
+  cls.includes("bg-[var(--accent)]") ||
+  cls.includes("bg-[var(--positive)]");
 
 const label = (el: Element): string =>
   (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40) ||
