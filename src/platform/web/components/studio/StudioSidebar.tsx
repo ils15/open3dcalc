@@ -569,7 +569,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
       <aside
         className={
           isBetaChannel
-            ? `bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 sticky top-0 h-[calc(100vh-64px)] ${railWidth}`
+            ? `bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 sticky top-16 h-[calc(100vh-64px)] ${railWidth}`
             : `bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden ${railWidth}`
         }
       >

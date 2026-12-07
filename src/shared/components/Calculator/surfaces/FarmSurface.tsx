@@ -507,7 +507,7 @@ export function FarmSurface({
       </div>
 
       {/* Right: Shared Financial Results Panel */}
-      <div className="space-y-4 xl:col-span-4">
+      <div className="space-y-4 xl:col-span-4 xl:sticky xl:top-[var(--calc-sticky-top,4.5rem)] xl:self-start">
         <CalculationErrorState
           issues={calculationIssues}
           hasResult={results !== null}

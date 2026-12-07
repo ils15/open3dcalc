@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Plus, Search, Edit2, Trash2, Printer, Check } from "lucide-react";
 import { StudioPrinter, INITIAL_PRINTERS } from "./studioData";
 import { Tab } from "@/shared/components/AppShell/tabs";
+import { useWorkspaceContainerClass } from "./workspaceWidth";
 
 interface StudioPrinterViewProps {
   onSelectPrinterForCalc?: (printer: StudioPrinter) => void;
@@ -12,6 +13,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
   onSelectPrinterForCalc,
   onTabChange,
 }) => {
+  const containerWidthClass = useWorkspaceContainerClass();
   const [printers, setPrinters] = useState<StudioPrinter[]>(INITIAL_PRINTERS);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTech, setSelectedTech] = useState<"Todas" | "FDM" | "Resina">(
@@ -54,7 +56,9 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 text-text-primary mx-auto w-full max-w-7xl pb-16">
+    <div
+      className={`flex flex-col gap-6 text-text-primary pb-16 ${containerWidthClass}`}
+    >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

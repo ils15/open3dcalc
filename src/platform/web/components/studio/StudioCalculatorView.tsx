@@ -30,6 +30,7 @@ import { useSpoolStore, FilamentSpool } from "@/shared/stores/spoolStore";
 import { marketplaces, Marketplace } from "@/shared/lib/marketplace";
 import { generateQuotePdf } from "./exportQuotePdf";
 import { guardExport } from "@/shared/lib/demoExportGuard";
+import { useWorkspaceContainerClass } from "./workspaceWidth";
 
 export interface StudioCalculatorViewProps {
   onOpenQuoteModal: () => void;
@@ -497,8 +498,12 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
     }
   };
 
+  const containerWidthClass = useWorkspaceContainerClass();
+
   return (
-    <div className="flex flex-col lg:flex-row gap-6 text-text-primary mx-auto w-full max-w-7xl pb-20 items-start">
+    <div
+      className={`flex flex-col lg:flex-row gap-6 text-text-primary pb-20 items-start ${containerWidthClass}`}
+    >
       {/* Left Sub-nav & Main Form */}
       <div className="flex-1 min-w-0 flex flex-col md:flex-row gap-4 w-full">
         {/* Sub-Nav menu.
@@ -521,7 +526,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             sub-nav would compete with it, so it is withheld there. All
             sections stay rendered below, so nothing is orphaned. */}
         {!isBetaChannel && (
-          <div className="w-full md:w-36 shrink-0 overflow-x-auto bg-surface-raised border border-border-subtle rounded-xl p-2.5 flex flex-row md:flex-col gap-1 select-none">
+          <div className="w-full md:w-36 shrink-0 overflow-x-auto md:sticky md:top-[var(--calc-sticky-top,4.5rem)] md:max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] md:overflow-y-auto bg-surface-raised border border-border-subtle rounded-xl p-2.5 flex flex-row md:flex-col gap-1 select-none">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted px-2 py-1 hidden md:block">
               FORMULÁRIO
             </span>
@@ -565,7 +570,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
         )}
 
         {/* Form Body */}
-        <div className="calculator-controls studio-calculator-controls flex-1 flex flex-col gap-4">
+        <div className="calculator-controls studio-calculator-controls flex-1 min-w-0 w-full flex flex-col gap-4">
           {/* Demo Mode Notice */}
           {isDemoMode && (
             <div className="bg-surface-raised border border-accent/40 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">

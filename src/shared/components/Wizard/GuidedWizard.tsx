@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
+import { useLayoutStore } from "@/shared/stores/layoutStore";
 import {
   WIZARD_TOTAL_STEPS,
   useWizardStore,
@@ -84,12 +85,20 @@ export function GuidedWizard({
     }
   };
 
+  const workspaceWidth = useLayoutStore((s) => s.workspaceWidth ?? "standard");
+  const containerWidthClass =
+    workspaceWidth === "focused"
+      ? "max-w-7xl"
+      : workspaceWidth === "wide"
+        ? "max-w-none"
+        : "max-w-[100rem]";
+
   return (
     <section
       role="region"
       aria-label={t("wizard.regionLabel")}
       onKeyDown={handleKeyDown}
-      className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8"
+      className={`mx-auto w-full min-w-0 ${containerWidthClass} px-4 py-6 sm:px-6 lg:px-8`}
     >
       <header className="mb-6 flex items-start justify-between gap-4">
         <div>

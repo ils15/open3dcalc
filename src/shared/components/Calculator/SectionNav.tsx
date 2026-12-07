@@ -39,7 +39,7 @@ export function SectionNav({
   return (
     <>
       {/* Tablet section nav — icons only */}
-      <nav className="hidden md:flex lg:hidden flex-col gap-1 w-14 shrink-0 sticky top-4 h-fit px-1 py-2">
+      <nav className="hidden md:flex lg:hidden flex-col gap-1 w-14 shrink-0 sticky top-[var(--calc-sticky-top,4.5rem)] max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] overflow-y-auto h-fit px-1 py-2">
         {visibleSections.map((s) => {
           const keys = SECTION_ENABLES[s.id] || [];
           const anyEnabled =
@@ -76,7 +76,7 @@ export function SectionNav({
       </nav>
 
       {/* Desktop sidebar — icon + label + cost toggle dot */}
-      <nav className="hidden lg:flex flex-col gap-1 w-[156px] xl:w-[164px] shrink-0 sticky top-4 h-fit px-1 py-1">
+      <nav className="hidden lg:flex flex-col gap-1 w-[156px] xl:w-[164px] shrink-0 sticky top-[var(--calc-sticky-top,4.5rem)] max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] overflow-y-auto h-fit px-1 py-1">
         <div className="text-[9px] font-mono font-bold uppercase tracking-widest text-[var(--color-text-muted)] mb-1 ml-2">
           {t("sections.title")}
         </div>
