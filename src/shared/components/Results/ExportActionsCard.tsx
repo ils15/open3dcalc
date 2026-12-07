@@ -171,7 +171,7 @@ export function ExportActionsCard({
             className={`w-full min-h-[44px] py-2 rounded text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1 truncate ${
               saveStatus === "saved"
                 ? "bg-[var(--positive)] text-[var(--text-inverse)]"
-                : "bg-[var(--accent)] text-[var(--text-inverse)] hover:bg-[var(--accent-hover)]"
+                : "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
             }`}
           >
             {saveStatus === "saved" ? (

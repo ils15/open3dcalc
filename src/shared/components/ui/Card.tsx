@@ -12,13 +12,13 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
   default:
-    "bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-[0_1px_0_0_var(--border)]",
+    "bg-[var(--surface)] border border-[var(--border)] rounded-lg shadow-[0_1px_0_0_var(--border)]",
   muted:
-    "bg-[var(--surface-muted)] border border-[var(--border)] rounded-xl",
+    "bg-[var(--surface-muted)] border border-[var(--border)] rounded-lg",
   elevated:
-    "bg-[var(--surface)] border border-[var(--border-strong)] rounded-xl shadow-[0_2px_0_0_var(--border)]",
+    "bg-[var(--surface)] border border-[var(--border-default)] rounded-lg shadow-[0_1px_0_0_var(--border)]",
   interactive:
-    "bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-[0_2px_0_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--surface)] border border-[var(--border)] rounded-lg shadow-[0_1px_0_0_var(--border)] transition-all duration-150 hover:border-[var(--accent)] active:translate-y-[1px] active:shadow-none",
 };
 
 const PADDING_CLASSES: Record<CardPadding, string> = {

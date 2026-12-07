@@ -23,7 +23,7 @@ export function SaveSettingsAction(): React.ReactElement {
       className={`min-h-[44px] w-full rounded py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
         status === "saved"
           ? "bg-[var(--positive)] text-[var(--text-inverse)]"
-          : "bg-[var(--accent)] text-[var(--text-inverse)] hover:bg-[var(--accent-hover)]"
+          : "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
       }`}
     >
       {status === "saved" ? (

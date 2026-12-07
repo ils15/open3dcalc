@@ -752,8 +752,8 @@ describe("MaterialEfficiencyHeatmap — superfície e contraste", () => {
       empty: {
         bg: "--surface-sunken",
         ink: "--color-text-muted",
-        light: 5.17,
-        dark: 7.85,
+        light: 6.92,
+        dark: 6.39,
       },
       weak: {
         bg: "--color-warning-muted",
@@ -771,7 +771,7 @@ describe("MaterialEfficiencyHeatmap — superfície e contraste", () => {
         bg: "--color-success",
         ink: "--color-text-inverse",
         light: 5.48,
-        dark: 10.23,
+        dark: 10.0,
       },
     };
 

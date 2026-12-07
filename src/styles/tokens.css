@@ -61,10 +61,10 @@
  */
 :root {
   /* Surfaces */
-  --surface-canvas: #f6f7fb;
+  --surface-canvas: #f8fafc;
   --surface-raised: #ffffff;
-  --surface-overlay: #fcfcff;
-  --surface-sunken: #edf0f7;
+  --surface-overlay: #ffffff;
+  --surface-sunken: #f1f5f9;
   --surface-input: #ffffff;
   /* Modal scrim stays dark in both themes; components consume the semantic alias. */
   --overlay-scrim: rgb(0 0 0 / 75%);
@@ -73,35 +73,30 @@
   --border-subtle: #e2e8f0;
   --border-default: #cbd5e1;
   --border-strong: #64748b;
-  --border-accent: #4f46e5;
+  --border-accent: #0d9488;
 
   /* Text */
-  --text-primary: #111827;
+  --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #596579;
+  --text-muted: #475569;
   --text-disabled: #94a3b8;
   --text-inverse: #ffffff;
 
   /* State and accent */
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-subtle: #eef2ff;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-subtle: #f0fdfa;
+  --accent-lip: rgba(13, 148, 136, 0.6);
   /* Solid accent BACKGROUND (primary buttons, filled active segments).
      Kept separate from --accent because --accent is a FOREGROUND/border
      colour and would not survive as a fill.
-     #4F46E5: #ffffff 6.29:1 text (WCAG AA normal text) and 5.87:1 vs the light
-     canvas (WCAG 1.4.11 non-text). */
-  --accent-fill: #4f46e5;
-  /* Foreground ON TOP of --accent-fill. This is NOT --text-inverse: that token
-     flips per theme, so reusing it put .dark's near-black ink (#0a0b10) on this
-     dark fill — 3.13:1, a WCAG AA failure. An explicit token that does not flip
-     is what makes the invariant testable. The prototype's solid buttons are a
-     dark blue with white text in BOTH themes. */
+     #0F766E (Teal 700): #ffffff 5.44:1 text (WCAG AA normal text) and 5.18:1 vs
+     the light canvas (WCAG 1.4.11 non-text). */
+  --accent-fill: #0f766e;
+  /* Foreground ON TOP of --accent-fill. Explicit non-flipping token. */
   --accent-fill-fg: #ffffff;
-  /* Hover/active companion. Its own token, not --accent-hover: #a5b4fc in .dark
-     is a foreground-weight colour and would wash the fill out.
-     #4338CA: #ffffff 7.90:1 text. */
-  --accent-fill-hover: #4338ca;
+  /* Hover/active companion (Teal 800). Deliberately NOT --accent-hover. */
+  --accent-fill-hover: #115e59;
   --positive: #047857;
   --positive-subtle: #ecfdf5;
   --warning: #92400e;
@@ -205,7 +200,7 @@
      original output while keeping the wash derivation. Same four values in
      :root and .dark because the hardcoded rgba() they replace was
      theme-independent. -wash = 12% surface tint, -wash-strong = 30% border. */
-  --accent-wash-hue: #4f46e5;
+  --accent-wash-hue: #0d9488;
   --info-wash-hue: #2563eb;
   --positive-wash-hue: #059669;
   --warning-wash-hue: #d97706;
@@ -424,55 +419,55 @@
   --radius-2xl: 10px;
 
   /* Clean Technical semantic tokens (Light mode) */
-  --bg: #f6f7fb;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-muted: #edf0f7;
+  --surface-muted: #f1f5f9;
   --border: #e2e8f0;
-  --text: #111827;
+  --text: #0f172a;
   --accent-fg: #ffffff;
-  --focus-ring: #4f46e5;
+  --focus-ring: #0d9488;
 }
 
 .dark {
   /* Clean Technical semantic tokens (Dark mode) */
-  --bg: #0a0b10;
-  --surface: #11131c;
-  --surface-muted: #06070b;
-  --border: #272b3b;
-  --text: #f1f5f9;
-  --accent-fg: #ffffff;
-  --focus-ring: #818cf8;
+  --bg: #0b0f14;
+  --surface: #12171f;
+  --surface-muted: #18202c;
+  --border: #1f2937;
+  --text: #f8fafc;
+  --accent-fg: #042f2e;
+  --focus-ring: #14b8a6;
 
-  --surface-canvas: #0a0b10;
-  --surface-raised: #11131c;
-  --surface-overlay: #181b27;
-  --surface-sunken: #06070b;
-  --surface-input: #0e1018;
+  --surface-canvas: #0b0f14;
+  --surface-raised: #12171f;
+  --surface-overlay: #18202c;
+  --surface-sunken: #18202c;
+  --surface-input: #12171f;
 
-  --border-subtle: #272b3b;
-  --border-default: #394057;
+  --border-subtle: #1f2937;
+  --border-default: #334155;
   --border-strong: #94a3b8;
-  --border-accent: #818cf8;
+  --border-accent: #14b8a6;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #b7c2d2;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
   --text-muted: #94a3b8;
   --text-disabled: #526179;
-  --text-inverse: #0a0b10;
+  --text-inverse: #0b0f14;
 
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-subtle: #242746;
-  /* Solid accent BACKGROUND. --accent (#818CF8) is a foreground/border colour
-     on dark and only reaches 2.98:1 with white, so the fill needs its own
-     value and its own foreground: --accent-fill-fg, not --text-inverse
-     (which is #0a0b10 here and would land 3.13:1 on this fill).
-     #4F46E5: #ffffff 6.29:1 text (AA normal) and 3.13:1 vs the dark canvas
-     (WCAG 1.4.11 non-text). */
-  --accent-fill: #4f46e5;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-subtle: #042f2e;
+  --accent-lip: rgba(13, 148, 136, 0.6);
+  /* Solid accent BACKGROUND. --accent (#14B8A6) is a foreground/border colour
+     on dark, so the fill needs its own value and its own foreground:
+     --accent-fill-fg, not --text-inverse.
+     #0F766E (Teal 700): #ffffff 5.44:1 text (AA normal) and 3.45:1 vs the dark
+     canvas (WCAG 1.4.11 non-text). */
+  --accent-fill: #0f766e;
   --accent-fill-fg: #ffffff;
-  /* #4338CA: #ffffff 7.90:1 text. Deliberately NOT --accent-hover. */
-  --accent-fill-hover: #4338ca;
+  /* #115E59 (Teal 800): #ffffff 7.6+ text. Deliberately NOT --accent-hover. */
+  --accent-fill-hover: #115e59;
   --positive: #34d399;
   --positive-subtle: #102b25;
   --warning: #fbbf24;
@@ -518,7 +513,7 @@
      replace was theme-independent, so the washes must be too. Re-declared here
      explicitly (rather than inherited) so both themes are individually auditable
      and a future one-theme edit is a visible test failure. */
-  --accent-wash-hue: #4f46e5;
+  --accent-wash-hue: #0d9488;
   --info-wash-hue: #2563eb;
   --positive-wash-hue: #059669;
   --warning-wash-hue: #d97706;

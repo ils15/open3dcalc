@@ -143,12 +143,12 @@ export function TabsTrigger({
           : "min-h-[40px] px-3.5 py-1.5 text-xs gap-2 rounded-lg",
         variant === "keycap" &&
           (active
-            ? "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_2px_0_0_var(--border)]"
+            ? "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)]"
             : "text-[var(--text-muted)] border border-transparent hover:text-[var(--text)] hover:bg-[var(--surface)]/50"),
         variant === "pills" &&
           (active
-            ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-hover)] shadow-[0_2px_0_0_var(--accent-fill-hover)]"
-            : "bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--border-strong)]"),
+            ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-hover)] shadow-[0_1px_0_0_var(--accent-lip)]"
+            : "bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] hover:text-[var(--text)] hover:border-[var(--border-default)]"),
         variant === "underline" &&
           (active
             ? "text-[var(--accent)] border-b-2 border-[var(--accent)] rounded-none -mb-px"

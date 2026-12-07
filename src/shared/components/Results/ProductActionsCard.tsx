@@ -159,7 +159,7 @@ export function ProductActionsCard({
       <button
         type="button"
         onClick={handleRegisterProduct}
-        className="w-full min-h-[44px] py-2 rounded text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--accent)] text-[var(--text-inverse)] hover:bg-[var(--accent-hover)]"
+        className="w-full min-h-[44px] py-2 rounded text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
       >
         <PackagePlus className="w-4 h-4" />
         {t("results.registerProduct")}

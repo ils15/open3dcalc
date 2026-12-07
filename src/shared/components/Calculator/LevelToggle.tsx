@@ -50,7 +50,7 @@ export function LevelToggle({
               wrapOnNarrow ? "flex-1 px-2 sm:flex-none sm:px-3.5" : "px-3.5"
             } ${
               isActive
-                ? "bg-[var(--accent)] text-[var(--text-inverse)] shadow-[var(--shadow-sm)]"
+                ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] shadow-[var(--shadow-sm)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
             }`}
           >

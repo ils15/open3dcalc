@@ -170,7 +170,7 @@ export function QuickActionsSpeedDial(): React.ReactElement {
           aria-controls={menuId}
           aria-label={t(open ? "quickActions.close" : "quickActions.open")}
           title={t(open ? "quickActions.close" : "quickActions.open")}
-          className="flex items-center gap-2 min-h-[44px] px-3.5 py-2.5 rounded-full font-semibold text-xs tracking-tight shadow-2xl transition-all duration-200 bg-[var(--color-accent)] text-[var(--color-text-inverse)] hover:bg-[var(--color-accent-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="flex items-center gap-2 min-h-[44px] px-3.5 py-2.5 rounded-full font-semibold text-xs tracking-tight shadow-2xl transition-all duration-200 bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
         >
           <Plus
             className={`w-[17px] h-[17px] transition-transform duration-200 ${

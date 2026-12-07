@@ -223,7 +223,7 @@ export function Header() {
               type="button"
               data-testid="copilot-btn"
               onClick={() => setShowCopilotModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-subtle)] hover:bg-[var(--accent)]/10 text-[var(--accent)] text-xs font-semibold transition-colors min-h-[36px]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-wash)] hover:bg-[var(--accent-wash-strong)] text-[var(--text-primary)] text-xs font-semibold transition-colors min-h-[36px]"
               title={t("copilot.openLocalTitle")}
             >
               <Lightbulb

@@ -105,7 +105,8 @@ pre,
 .card {
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 0 var(--color-border);
   padding: 16px;
 }
 
@@ -150,28 +151,23 @@ pre,
    BUTTONS
    =================================================================== */
 /* --accent-fill / -fg / -hover rather than --color-accent / -accent-text:
-   --accent is a foreground/border colour (it inverts to #818cf8 in .dark) and
+   --accent is a foreground/border colour (it inverts to #14b8a6 in .dark) and
    --accent-text aliases --text-inverse, which also inverts. Pairing the two
-   gave dark mode a light fill with near-black ink, and left --accent-fill
-   unreferenced. The prototype's solid buttons are a dark blue with white text
-   in both themes; these three tokens make that the rendered contract. */
+   would give dark mode a light fill with dark ink. These three tokens keep
+   solid primary buttons consistent across both themes. */
 .btn-primary {
   background: var(--accent-fill);
   color: var(--accent-fill-fg);
-  border: 1px solid transparent;
-  /* --radius-sm (4px): the prototype's action buttons carry a 4px radius and
-   * this rule is the app's stand-in for them. */
-  border-radius: var(--radius-sm);
-  /* The prototype's primary is `py-2`, which at the compact type scale is
-   * ~42px — under the 44px target. min-height is the guard that keeps this a
-   * WCAG 2.5.8-compliant target after the density change; the padding alone
-   * is not. Primary actions are the one tier that may not compress. */
+  border: 1px solid var(--accent-fill-hover);
+  border-radius: 8px;
+  box-shadow: 0 1px 0 0 var(--accent-lip);
   min-height: 44px;
   padding: 8px 16px;
   font-weight: 600;
   font-size: 0.75rem;
   transition:
     background 0.15s ease,
+    box-shadow 0.15s ease,
     transform 0.1s ease;
   cursor: pointer;
   display: inline-flex;
@@ -183,7 +179,8 @@ pre,
   background: var(--accent-fill-hover);
 }
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 /* ===================================================================
