@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import pkg from "electron-updater";
 import type {
   ProgressInfo,
@@ -11,6 +12,8 @@ const { autoUpdater } = pkg;
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
 /* ------------------------------------------------------------------ */
+
+export type AutoUpdateMode = "auto" | "notify" | "manual";
 
 interface UpdateServiceStatus {
   status:
@@ -32,6 +35,11 @@ type DbHandle = {
   $client: any;
 };
 
+export interface UpdateServiceOptions {
+  /** Returns true when an LGPD erasure lock or invalid journal blocks restart. */
+  isErasureLocked?: () => boolean;
+}
+
 /* ------------------------------------------------------------------ */
 /*  State                                                              */
 /* ------------------------------------------------------------------ */
@@ -40,6 +48,14 @@ let mainWindow: BrowserWindow | null = null;
 let db: DbHandle | null = null;
 let currentStatus: UpdateServiceStatus = { status: "idle" };
 let updateCheckResult: UpdateCheckResult | null = null;
+let currentMode: AutoUpdateMode = "auto";
+let lastCheckAt = 0;
+let periodicCheckTimer: ReturnType<typeof setInterval> | null = null;
+let erasureLockCheck: (() => boolean) | null = null;
+
+export const AUTO_UPDATE_MODE_STORAGE_KEY =
+  "open3dcalc_desktop_auto_update_mode";
+const CHECK_THROTTLE_MS = 6 * 60 * 60 * 1000;
 
 /* ------------------------------------------------------------------ */
 /*  Configuration                                                      */
@@ -55,14 +71,56 @@ autoUpdater.autoInstallOnAppQuit = false;
 const RELEASES_URL = "https://github.com/ils15/open3dcalc/releases";
 
 /**
- * macOS builds are ad-hoc signed (`identity: "-"`) and not notarized.
- * Squirrel.Mac refuses to apply an update whose code signature does not
- * match a Developer ID, so download/install would always fail there. Until
- * the app is signed, macOS still *checks* for updates but hands the user the
- * release page to download the new DMG manually.
+ * macOS builds are ad-hoc signed (`identity: "-"`) and not notarized, so
+ * Squirrel.Mac refuses in-place updates. On Linux, only writable AppImages
+ * can self-update; deb/rpm/tarball or read-only AppImages fall back to the
+ * release page.
  */
 export function isManualUpdate(): boolean {
-  return process.platform === "darwin";
+  if (process.platform === "darwin") return true;
+  if (process.platform === "linux") {
+    const appImagePath = process.env.APPIMAGE;
+    if (!appImagePath) return true;
+    try {
+      fs.accessSync(appImagePath, fs.constants.W_OK);
+      return false;
+    } catch {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isValidAutoUpdateMode(value: unknown): value is AutoUpdateMode {
+  return value === "auto" || value === "notify" || value === "manual";
+}
+
+function syncAutoUpdaterConfig(mode: AutoUpdateMode): void {
+  const canAuto = mode === "auto" && !isManualUpdate();
+  autoUpdater.autoDownload = canAuto;
+  autoUpdater.autoInstallOnAppQuit = canAuto;
+}
+
+function isErasureLocked(): boolean {
+  try {
+    return erasureLockCheck ? erasureLockCheck() : false;
+  } catch {
+    return true;
+  }
+}
+
+function checkpointAndCloseDb(): void {
+  if (!db?.$client) return;
+  try {
+    db.$client.pragma?.("wal_checkpoint(TRUNCATE)");
+  } catch (error) {
+    console.warn("[update] Failed to checkpoint DB before install:", error);
+  }
+  try {
+    db.$client.close?.();
+  } catch (error) {
+    console.warn("[update] Failed to close DB before install:", error);
+  }
 }
 
 /**
@@ -151,6 +209,21 @@ function setupEventListeners(): void {
     currentStatus = { status: "error", errorMessage: message };
     mainWindow?.webContents.send("update:error", { message });
   });
+
+  // electron-updater emits "before-quit-for-update" before autoInstallOnAppQuit
+  (autoUpdater as unknown as NodeJS.EventEmitter).on(
+    "before-quit-for-update",
+    () => {
+      if (isErasureLocked()) {
+        autoUpdater.autoInstallOnAppQuit = false;
+        console.warn(
+          "[update] Blocking auto-install on quit while LGPD erasure is active.",
+        );
+        return;
+      }
+      checkpointAndCloseDb();
+    },
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -213,6 +286,62 @@ function getSkippedVersion(): string | null {
   }
 }
 
+export function getAutoUpdateMode(): AutoUpdateMode {
+  try {
+    if (db?.$client) {
+      const stmt = db.$client.prepare(
+        "SELECT value FROM storage WHERE key = ?",
+      );
+      const row = stmt.get(AUTO_UPDATE_MODE_STORAGE_KEY) as
+        { value: string } | undefined;
+      if (row && isValidAutoUpdateMode(row.value)) {
+        currentMode = row.value;
+        return row.value;
+      }
+      return "auto";
+    }
+  } catch {
+    // Fall back to in-memory mode / default when DB is unavailable
+  }
+  return currentMode;
+}
+
+export function setAutoUpdateMode(mode: AutoUpdateMode): void {
+  if (!isValidAutoUpdateMode(mode)) {
+    throw new Error(
+      'Invalid autoUpdateMode: expected "auto", "notify", or "manual"',
+    );
+  }
+  currentMode = mode;
+  syncAutoUpdaterConfig(mode);
+  try {
+    if (!db?.$client) return;
+    const stmt = db.$client.prepare(
+      `INSERT INTO storage (key, value, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+    );
+    stmt.run(AUTO_UPDATE_MODE_STORAGE_KEY, mode, Date.now());
+  } catch (error) {
+    console.error("[update] Failed to persist autoUpdateMode:", error);
+  }
+}
+
+function clearPeriodicCheckTimer(): void {
+  if (periodicCheckTimer !== null) {
+    clearInterval(periodicCheckTimer);
+    periodicCheckTimer = null;
+  }
+}
+
+function maybeTriggerBackgroundCheck(): void {
+  if (getAutoUpdateMode() === "manual") return;
+  if (Date.now() - lastCheckAt < CHECK_THROTTLE_MS) return;
+  void checkForUpdates().catch((error) => {
+    console.error("[update] Background check failed:", error);
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /*  Public API                                                         */
 /* ------------------------------------------------------------------ */
@@ -220,10 +349,36 @@ function getSkippedVersion(): string | null {
 export function initUpdateService(
   window: BrowserWindow,
   database: DbHandle,
+  options?: UpdateServiceOptions,
 ): void {
+  clearPeriodicCheckTimer();
   mainWindow = window;
   db = database;
+  erasureLockCheck = options?.isErasureLocked ?? null;
+  currentMode = getAutoUpdateMode();
+  syncAutoUpdaterConfig(currentMode);
   setupEventListeners();
+
+  if (typeof window.on === "function") {
+    window.on("focus", maybeTriggerBackgroundCheck);
+    window.on("closed", () => {
+      clearPeriodicCheckTimer();
+      if (mainWindow === window) {
+        mainWindow = null;
+      }
+    });
+  }
+
+  periodicCheckTimer = setInterval(
+    maybeTriggerBackgroundCheck,
+    CHECK_THROTTLE_MS,
+  );
+  periodicCheckTimer.unref?.();
+}
+
+export function stopUpdateService(): void {
+  clearPeriodicCheckTimer();
+  mainWindow = null;
 }
 
 /**
@@ -238,6 +393,8 @@ export function initUpdateService(
  */
 export function setDatabase(database: DbHandle): void {
   db = database;
+  currentMode = getAutoUpdateMode();
+  syncAutoUpdaterConfig(currentMode);
 }
 
 export async function checkForUpdates(): Promise<{
@@ -247,6 +404,8 @@ export async function checkForUpdates(): Promise<{
   manual?: boolean;
   error?: string;
 }> {
+  lastCheckAt = Date.now();
+  syncAutoUpdaterConfig(getAutoUpdateMode());
   let lastError: unknown = null;
   for (let attempt = 1; attempt <= MAX_CHECK_ATTEMPTS; attempt++) {
     try {
@@ -308,6 +467,10 @@ export function installUpdate(): void {
   if (isManualUpdate()) {
     throw new Error("In-place install is not supported on this platform.");
   }
+  if (isErasureLocked()) {
+    throw new Error("Cannot install update while data erasure is active.");
+  }
+  checkpointAndCloseDb();
   autoUpdater.quitAndInstall(true, true);
 }
 

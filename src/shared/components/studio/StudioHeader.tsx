@@ -18,9 +18,12 @@ import {
   Search,
   Settings,
   Menu,
+  RefreshCw,
+  Download,
 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { isWorkshopRoute, Tab } from "@/shared/components/AppShell/tabs";
+import { useUpdaterStore } from "@/platform/desktop/components/UpdateNotification/UpdaterStore";
 import { cn } from "@/shared/lib/cn";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 import { StudioSubHeader } from "./StudioSubHeader";
@@ -49,8 +52,28 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   const { t, i18n } = useTranslation();
   const isEn = Boolean(i18n?.language?.startsWith("en"));
 
+  const hasDesktopUpdater =
+    typeof window !== "undefined" && Boolean(window.electronAPI?.updater);
+  const updaterStatus = useUpdaterStore((s) => s.status);
+  const updaterVersion = useUpdaterStore((s) => s.version);
+  const updaterProgress = useUpdaterStore((s) => s.progress);
+  const checkForUpdates = useUpdaterStore((s) => s.checkForUpdates);
+  const startDownload = useUpdaterStore((s) => s.startDownload);
+  const installUpdate = useUpdaterStore((s) => s.installUpdate);
+
   const tr = (key: string, ptFallback: string, enFallback: string): string => {
     const resolved = t(key);
+    if (resolved && resolved !== key) return resolved;
+    return isEn ? enFallback : ptFallback;
+  };
+
+  const trWith = (
+    key: string,
+    params: Record<string, string | number>,
+    ptFallback: string,
+    enFallback: string,
+  ): string => {
+    const resolved = t(key, params);
     if (resolved && resolved !== key) return resolved;
     return isEn ? enFallback : ptFallback;
   };
@@ -429,6 +452,132 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Proposta WhatsApp</span>
         </button>
+
+        {/* Desktop Updater Pill (Desktop only — hidden on Web) */}
+        {hasDesktopUpdater &&
+          (() => {
+            if (updaterStatus === "downloaded") {
+              const readyText = trWith(
+                "update.pillReady",
+                { version: updaterVersion ?? "" },
+                `v${updaterVersion ?? ""} pronta`,
+                `v${updaterVersion ?? ""} ready`,
+              );
+              const installLabel = tr(
+                "update.restartInstall",
+                "Reiniciar e Instalar",
+                "Restart & Install",
+              );
+              return (
+                <button
+                  type="button"
+                  onClick={() => void installUpdate()}
+                  aria-label={`${readyText} — ${installLabel}`}
+                  title={installLabel}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-accent)] shadow-[0_1px_0_0_var(--border)] transition-all hover:brightness-110 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                >
+                  <Download
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">{readyText}</span>
+                </button>
+              );
+            }
+
+            if (updaterStatus === "downloading") {
+              const pct = Math.round(updaterProgress);
+              const dlText = trWith(
+                "update.pillDownloading",
+                { percent: pct },
+                `Baixando ${pct}%`,
+                `Downloading ${pct}%`,
+              );
+              return (
+                <button
+                  type="button"
+                  disabled
+                  aria-busy="true"
+                  aria-label={dlText}
+                  title={dlText}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] shadow-[0_1px_0_0_var(--border)] cursor-not-allowed"
+                >
+                  <RefreshCw
+                    className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--color-accent)]"
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">{dlText}</span>
+                </button>
+              );
+            }
+
+            if (updaterStatus === "available") {
+              const availText = trWith(
+                "update.pillAvailable",
+                { version: updaterVersion ?? "" },
+                `Baixar v${updaterVersion ?? ""}`,
+                `Download v${updaterVersion ?? ""}`,
+              );
+              return (
+                <button
+                  type="button"
+                  onClick={() => void startDownload()}
+                  aria-label={availText}
+                  title={availText}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-accent)] shadow-[0_1px_0_0_var(--border)] transition-all hover:brightness-110 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                >
+                  <Download
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">{availText}</span>
+                </button>
+              );
+            }
+
+            const isChecking = updaterStatus === "checking";
+            const checkLabel = isChecking
+              ? tr(
+                  "update.checking",
+                  "Verificando atualizações…",
+                  "Checking for updates…",
+                )
+              : tr(
+                  "update.checkForUpdates",
+                  "Verificar Atualizações",
+                  "Check for Updates",
+                );
+
+            return (
+              <button
+                type="button"
+                disabled={isChecking}
+                aria-busy={isChecking || undefined}
+                onClick={() => void checkForUpdates()}
+                aria-label={checkLabel}
+                title={checkLabel}
+                className={cn(
+                  "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--surface)] px-2.5 text-xs font-medium shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
+                  isChecking
+                    ? "text-[var(--color-text-muted)] cursor-not-allowed"
+                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
+                )}
+              >
+                <RefreshCw
+                  className={cn(
+                    "h-3.5 w-3.5 shrink-0",
+                    isChecking && "animate-spin text-[var(--color-accent)]",
+                  )}
+                  aria-hidden="true"
+                />
+                <span className="hidden xl:inline whitespace-nowrap">
+                  {isChecking
+                    ? tr("update.checkingShort", "Verificando…", "Checking…")
+                    : tr("update.pillUpdates", "Atualizações", "Updates")}
+                </span>
+              </button>
+            );
+          })()}
 
         {/* Settings button */}
         <button

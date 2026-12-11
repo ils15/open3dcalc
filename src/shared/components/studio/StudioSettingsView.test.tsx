@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/shared/i18n/i18n";
 import { PreferenceProvider } from "@/shared/contexts/PreferenceProvider";
@@ -13,6 +19,8 @@ import {
 import { StudioHeader } from "./StudioHeader";
 import { StudioSettingsView } from "./StudioSettingsView";
 import { StudioSidebar } from "./StudioSidebar";
+import { APP_VERSION } from "@/shared/version";
+import { useUpdaterStore } from "@/platform/desktop/components/UpdateNotification/UpdaterStore";
 
 describe("StudioSettingsView", () => {
   beforeEach(async () => {
@@ -178,5 +186,91 @@ describe("Mobile navigation drawer & StudioHeader menu trigger", () => {
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(onCloseMobile).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("StudioSettingsView Desktop & Atualizações section", () => {
+  const originalElectronAPI = window.electronAPI;
+
+  afterEach(() => {
+    window.electronAPI = originalElectronAPI;
+    useUpdaterStore.setState({
+      status: "idle",
+      version: null,
+      progress: 0,
+      errorMessage: null,
+    });
+    vi.restoreAllMocks();
+  });
+
+  it("does not render Desktop & Atualizações when window.electronAPI.updater is absent", () => {
+    window.electronAPI = undefined;
+    render(
+      <PreferenceProvider>
+        <StudioSettingsView onTabChange={vi.fn()} />
+      </PreferenceProvider>,
+    );
+    expect(
+      screen.queryByRole("heading", { name: /Desktop & Atualizações/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders version, check button, and mode selector when updater is present", async () => {
+    const checkSpy = vi.fn().mockResolvedValue(undefined);
+    const setModeSpy = vi.fn().mockResolvedValue(undefined);
+    const getModeSpy = vi.fn().mockResolvedValue("notify");
+
+    window.electronAPI = {
+      updater: {
+        check: vi.fn().mockResolvedValue({ available: false }),
+        download: vi.fn(),
+        install: vi.fn(),
+        skip: vi.fn(),
+        getStatus: vi.fn(),
+        onProgress: vi.fn(() => () => {}),
+        onAvailable: vi.fn(() => () => {}),
+        onDownloaded: vi.fn(() => () => {}),
+        onError: vi.fn(() => () => {}),
+        onNotAvailable: vi.fn(() => () => {}),
+        onChecking: vi.fn(() => () => {}),
+        getMode: getModeSpy,
+        setMode: setModeSpy,
+      },
+    } as unknown as Window["electronAPI"];
+
+    useUpdaterStore.setState({
+      status: "idle",
+      version: null,
+      progress: 0,
+      checkForUpdates: checkSpy,
+    });
+
+    render(
+      <PreferenceProvider>
+        <StudioSettingsView onTabChange={vi.fn()} />
+      </PreferenceProvider>,
+    );
+
+    expect(
+      screen.getByRole("heading", { name: /Desktop & Atualizações/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(`v${APP_VERSION}`)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Verificar Atualizações/i }),
+    );
+    expect(checkSpy).toHaveBeenCalledTimes(1);
+
+    const modeGroup = screen.getByRole("group", {
+      name: /Modo de atualização/i,
+    });
+    await waitFor(() => {
+      expect(
+        within(modeGroup).getByRole("button", { name: /Apenas notificar/i }),
+      ).toHaveAttribute("aria-pressed", "true");
+    });
+
+    fireEvent.click(within(modeGroup).getByRole("button", { name: /Manual/i }));
+    expect(setModeSpy).toHaveBeenCalledWith("manual");
   });
 });

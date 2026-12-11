@@ -11,6 +11,8 @@ export type UpdateStatus =
   | "error"
   | "not-available";
 
+export type AutoUpdateMode = "auto" | "notify" | "manual";
+
 export interface UpdaterState {
   status: UpdateStatus;
   version: string | null;
@@ -21,14 +23,24 @@ export interface UpdaterState {
   totalBytes: number;
   errorMessage: string | null;
   skippedVersion: string | null;
+  autoUpdateMode: AutoUpdateMode;
   /**
-   * The update cannot be installed in place (unsigned macOS build): the
-   * download action opens the release page instead.
+   * The update cannot be installed in place (unsigned macOS or non-AppImage
+   * Linux build): the download action opens the release page instead.
    */
   manual: boolean;
 }
 
 export interface UpdaterActions {
+  /** Load the persisted auto-update mode from main process */
+  loadMode: () => Promise<void>;
+
+  /** Persist and apply a new auto-update mode */
+  setMode: (mode: AutoUpdateMode) => Promise<void>;
+
+  /** Subscribe to passive background updater events from main process */
+  initUpdateListeners: () => () => void;
+
   /** Check for updates via electronAPI.updater.check() */
   checkForUpdates: () => Promise<void>;
 
@@ -125,9 +137,92 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
   totalBytes: 0,
   errorMessage: null,
   skippedVersion: null,
+  autoUpdateMode: "auto",
   manual: false,
 
   // ── Actions ──
+
+  loadMode: async () => {
+    const updater = getUpdater();
+    if (!updater?.getMode) return;
+    try {
+      const mode = await updater.getMode();
+      if (mode === "auto" || mode === "notify" || mode === "manual") {
+        set({ autoUpdateMode: mode });
+      }
+    } catch {
+      // Keep default/current mode if IPC is unavailable
+    }
+  },
+
+  setMode: async (mode: AutoUpdateMode) => {
+    set({ autoUpdateMode: mode });
+    const updater = getUpdater();
+    if (!updater?.setMode) return;
+    try {
+      await updater.setMode(mode);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to set update mode";
+      set({ errorMessage: message });
+    }
+  },
+
+  initUpdateListeners: () => {
+    const updater = getUpdater();
+    if (!updater) return noopUnsubscribe();
+
+    void get().loadMode();
+    subscribeDownloadListeners(updater, set);
+
+    const unsubChecking = updater.onChecking
+      ? updater.onChecking(() => {
+          // Keep background checks silent in "auto" mode
+          if (get().autoUpdateMode !== "auto") {
+            set({ status: "checking" });
+          }
+        })
+      : noopUnsubscribe();
+
+    const unsubAvailable = updater.onAvailable
+      ? updater.onAvailable((data) => {
+          // In "auto" mode (non-manual), download proceeds silently until ready
+          if (get().autoUpdateMode === "auto" && data.manual !== true) {
+            set({
+              version: data.version,
+              releaseNotes: data.releaseNotes ?? null,
+              manual: false,
+            });
+            return;
+          }
+          set({
+            status: "available",
+            version: data.version,
+            releaseNotes: data.releaseNotes ?? null,
+            manual: data.manual === true,
+          });
+        })
+      : noopUnsubscribe();
+
+    const unsubNotAvailable = updater.onNotAvailable
+      ? updater.onNotAvailable(() => {
+          if (get().status === "checking") {
+            set({
+              status: "not-available",
+              version: null,
+              releaseNotes: null,
+            });
+          }
+        })
+      : noopUnsubscribe();
+
+    return () => {
+      unsubChecking();
+      unsubAvailable();
+      unsubNotAvailable();
+      cleanupDownloadListeners();
+    };
+  },
 
   checkForUpdates: async () => {
     const updater = getUpdater();
@@ -136,6 +231,7 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
       return;
     }
 
+    void get().loadMode();
     set({ status: "checking", errorMessage: null });
 
     // Wire up real-time event listeners
@@ -188,11 +284,12 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
       }
 
       // Clean up check-only listeners; keep progress/downloaded/error active
-      // when an update is available for the subsequent download phase.
+      // when an update is available or already downloading in background.
       unsubChecking();
       unsubAvailable();
       unsubNotAvailable();
-      if (get().status !== "available") {
+      const st = get().status;
+      if (st !== "available" && st !== "downloading") {
         cleanupDownloadListeners();
       }
     } catch (err) {

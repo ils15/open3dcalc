@@ -158,6 +158,8 @@ vi.mock("../update.js", () => ({
   installUpdate: vi.fn(),
   skipVersion: vi.fn(),
   getUpdateStatus: vi.fn(() => ({ status: "idle" })),
+  getAutoUpdateMode: vi.fn(() => "auto"),
+  setAutoUpdateMode: vi.fn(),
 }));
 
 vi.mock("../databaseIpc.js", () => ({
@@ -547,6 +549,14 @@ describe("electron main process wiring", () => {
     await expect(invoke("update:get-status", TRUSTED)).resolves.toEqual({
       status: "idle",
     });
+    await expect(invoke("update:get-mode", TRUSTED)).resolves.toBe("auto");
+    await expect(
+      invoke("update:set-mode", TRUSTED, "notify"),
+    ).resolves.toBeUndefined();
+    expect(update.setAutoUpdateMode).toHaveBeenCalledWith("notify");
+    await expect(invoke("update:set-mode", TRUSTED, "invalid")).rejects.toThrow(
+      /Invalid autoUpdateMode/,
+    );
 
     for (const channel of [
       "update:check",
@@ -554,6 +564,8 @@ describe("electron main process wiring", () => {
       "update:install",
       "update:get-status",
       "update:skip",
+      "update:get-mode",
+      "update:set-mode",
     ]) {
       await expect(invoke(channel, UNTRUSTED, "2.0.0")).rejects.toThrow(
         /Untrusted IPC sender/,

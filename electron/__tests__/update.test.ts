@@ -12,6 +12,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import Database from "better-sqlite3";
 import type { BrowserWindow } from "electron";
 import {
@@ -601,6 +604,7 @@ describe("update coverage — download/install/skip", () => {
   });
 
   it("downloadUpdate após check delega ao autoUpdater (linha 262)", async () => {
+    setPlatform("win32");
     vi.resetModules();
     const auto = await getAutoUpdaterMocks();
     auto.downloadUpdate.mockClear();
@@ -619,6 +623,7 @@ describe("update coverage — download/install/skip", () => {
   });
 
   it("installUpdate chama quitAndInstall (linha 266)", async () => {
+    setPlatform("win32");
     const auto = await getAutoUpdaterMocks();
     auto.quitAndInstall.mockClear();
     const mod = await import("../update.js");
@@ -663,14 +668,38 @@ describe("update service — manual update on macOS (unsigned build)", () => {
     setDatabase({ $client: makeClient() });
   });
 
-  it("isManualUpdate() is true only on darwin", async () => {
+  it("isManualUpdate() is true on darwin, and on linux without writable APPIMAGE", async () => {
     const mod = await import("../update.js");
-    setPlatform("darwin");
-    expect(mod.isManualUpdate()).toBe(true);
-    setPlatform("win32");
-    expect(mod.isManualUpdate()).toBe(false);
-    setPlatform("linux");
-    expect(mod.isManualUpdate()).toBe(false);
+    const prevAppImage = process.env.APPIMAGE;
+    try {
+      setPlatform("darwin");
+      expect(mod.isManualUpdate()).toBe(true);
+      setPlatform("win32");
+      expect(mod.isManualUpdate()).toBe(false);
+
+      setPlatform("linux");
+      delete process.env.APPIMAGE;
+      expect(mod.isManualUpdate()).toBe(true);
+
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "o3dc-appimage-"));
+      const appImageFile = path.join(tmpDir, "Open3DCalc.AppImage");
+      fs.writeFileSync(appImageFile, "stub");
+      process.env.APPIMAGE = appImageFile;
+      expect(mod.isManualUpdate()).toBe(false);
+
+      fs.chmodSync(appImageFile, 0o444);
+      // Root in containers can still write 0o444, so only assert non-writable when uid !== 0
+      if (typeof process.getuid === "function" && process.getuid() !== 0) {
+        expect(mod.isManualUpdate()).toBe(true);
+      }
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    } finally {
+      if (prevAppImage === undefined) {
+        delete process.env.APPIMAGE;
+      } else {
+        process.env.APPIMAGE = prevAppImage;
+      }
+    }
   });
 
   it("getReleaseUrl() links the version tag and rejects non-semver input", async () => {
@@ -701,7 +730,8 @@ describe("update service — manual update on macOS (unsigned build)", () => {
     });
   });
 
-  it("checkForUpdates() is not manual on other platforms", async () => {
+  it("checkForUpdates() is not manual on win32", async () => {
+    setPlatform("win32");
     mockCheckForUpdates.mockResolvedValue({
       updateInfo: { version: "2.5.0" },
     });
@@ -748,5 +778,125 @@ describe("update service — manual update on macOS (unsigned build)", () => {
       releaseNotes: undefined,
       manual: true,
     });
+  });
+});
+
+describe("update service — autoUpdateMode, 6h throttle, and erasure/DB safety", () => {
+  beforeEach(() => {
+    setPlatform("win32");
+    mockOn.mockClear();
+    mockCheckForUpdates.mockReset();
+    mockCheckForUpdates.mockResolvedValue(null);
+    vi.useRealTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("persists autoUpdateMode in storage defaulting to 'auto' and syncs autoUpdater flags", async () => {
+    vi.resetModules();
+    const auto = await getAutoUpdaterMocks();
+    const mod = await import("../update.js");
+    const client = makeClient();
+
+    mod.initUpdateService(makeWindow(), { $client: client });
+    expect(mod.getAutoUpdateMode()).toBe("auto");
+    expect(auto.autoDownload).toBe(true);
+    expect(auto.autoInstallOnAppQuit).toBe(true);
+
+    mod.setAutoUpdateMode("notify");
+    expect(mod.getAutoUpdateMode()).toBe("notify");
+    expect(auto.autoDownload).toBe(false);
+    expect(auto.autoInstallOnAppQuit).toBe(false);
+
+    // Re-init with same DB reads persisted mode
+    mod.initUpdateService(makeWindow(), { $client: client });
+    expect(mod.getAutoUpdateMode()).toBe("notify");
+
+    mod.setAutoUpdateMode("manual");
+    expect(mod.getAutoUpdateMode()).toBe("manual");
+    expect(auto.autoDownload).toBe(false);
+    expect(auto.autoInstallOnAppQuit).toBe(false);
+  });
+
+  it("rejects invalid autoUpdateMode values", async () => {
+    const mod = await import("../update.js");
+    expect(() => mod.setAutoUpdateMode("invalid" as never)).toThrow(
+      /Invalid autoUpdateMode/,
+    );
+  });
+
+  it("triggers checkForUpdates on focus throttled to 6h and on 6h interval, cleared on closed", async () => {
+    vi.useFakeTimers();
+    vi.resetModules();
+    const auto = await getAutoUpdaterMocks();
+    auto.checkForUpdates.mockResolvedValue(null);
+    const mod = await import("../update.js");
+
+    const winHandlers = new Map<string, () => void>();
+    const win = {
+      webContents: { send: vi.fn() },
+      on: vi.fn((event: string, cb: () => void) => {
+        winHandlers.set(event, cb);
+      }),
+    } as unknown as BrowserWindow;
+
+    mod.initUpdateService(win, { $client: makeClient() });
+    mod.setAutoUpdateMode("auto");
+
+    // First focus after >6h (lastCheckAt=0) triggers check
+    winHandlers.get("focus")?.();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(auto.checkForUpdates).toHaveBeenCalledTimes(1);
+
+    // Immediate second focus within 6h is throttled
+    winHandlers.get("focus")?.();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(auto.checkForUpdates).toHaveBeenCalledTimes(1);
+
+    // Advancing 6h triggers the periodic interval
+    await vi.advanceTimersByTimeAsync(6 * 60 * 60 * 1000);
+    expect(auto.checkForUpdates).toHaveBeenCalledTimes(2);
+
+    // Closing the window clears the interval
+    winHandlers.get("closed")?.();
+    await vi.advanceTimersByTimeAsync(6 * 60 * 60 * 1000);
+    expect(auto.checkForUpdates).toHaveBeenCalledTimes(2);
+  });
+
+  it("blocks installUpdate and before-quit-for-update when LGPD erasure is active, and checkpoints/closes DB when safe", async () => {
+    vi.resetModules();
+    const auto = await getAutoUpdaterMocks();
+    auto.quitAndInstall.mockClear();
+    const mod = await import("../update.js");
+
+    let locked = true;
+    const pragma = vi.fn();
+    const close = vi.fn();
+    mod.initUpdateService(
+      makeWindow(),
+      { $client: { prepare: vi.fn(() => ({ get: vi.fn() })), pragma, close } },
+      { isErasureLocked: () => locked },
+    );
+
+    expect(() => mod.installUpdate()).toThrow(/erasure is active/i);
+    expect(auto.quitAndInstall).not.toHaveBeenCalled();
+
+    const beforeQuitForUpdate = mockOn.mock.calls.find(
+      ([event]) => event === "before-quit-for-update",
+    )?.[1] as (() => void) | undefined;
+    expect(beforeQuitForUpdate).toBeTypeOf("function");
+
+    auto.autoInstallOnAppQuit = true;
+    beforeQuitForUpdate?.();
+    expect(auto.autoInstallOnAppQuit).toBe(false);
+    expect(close).not.toHaveBeenCalled();
+
+    locked = false;
+    mod.installUpdate();
+    expect(pragma).toHaveBeenCalledWith("wal_checkpoint(TRUNCATE)");
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(auto.quitAndInstall).toHaveBeenCalledWith(true, true);
   });
 });

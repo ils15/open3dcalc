@@ -45,6 +45,7 @@ import { PrivacyScreen } from "@/shared/components/Privacy/PrivacyScreen";
 import { CalculatorSurface } from "@/shared/components/Calculator/surfaces/CalculatorSurface";
 import { DemoModeIndicator } from "@/shared/components/DemoMode/DemoModeIndicator";
 import { DemoExportBlockedToast } from "@/shared/components/DemoMode/DemoExportBlockedToast";
+import { WhatsNewBanner } from "@/shared/components/ui/WhatsNewBanner";
 import { useAppInit } from "@/shared/hooks/useAppInit";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { isBetaChannel } from "@/shared/config/betaChannel";
@@ -275,6 +276,7 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
             currentProjectName={currentProjectName}
           />
           <DemoModeIndicator />
+          <WhatsNewBanner onViewChangelog={() => setActiveTab("changelog")} />
         </>
       )}
 

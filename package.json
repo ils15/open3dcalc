@@ -167,13 +167,22 @@
           ]
         }
       ],
+      "icon": "build/icon.ico",
       "artifactName": "${productName}-${version}-setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/installerIcon.ico",
+      "uninstallerIcon": "build/uninstallerIcon.ico",
+      "installerHeaderIcon": "build/installerIcon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
     },
     "mac": {
       "target": [
@@ -221,8 +230,35 @@
           ]
         }
       ],
+      "icon": "build/icon.png",
       "category": "Utility",
       "artifactName": "${productName}-${version}-${arch}.${ext}"
-    }
+    },
+    "fileAssociations": [
+      {
+        "ext": "stl",
+        "name": "STL 3D Model",
+        "description": "STL 3D Model",
+        "mimeType": "model/stl",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "gcode",
+        "name": "G-code Toolpath",
+        "description": "G-code Toolpath",
+        "mimeType": "text/x-gcode",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "3mf",
+        "name": "3MF 3D Manufacturing Format",
+        "description": "3MF 3D Manufacturing Format",
+        "mimeType": "model/3mf",
+        "role": "Viewer",
+        "icon": "build/icon.ico"
+      }
+    ]
   }
 }

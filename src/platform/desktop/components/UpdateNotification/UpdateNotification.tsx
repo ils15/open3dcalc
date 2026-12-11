@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Download,
@@ -93,15 +93,7 @@ function AvailableBanner({
   onDismiss,
 }: AvailableBannerProps) {
   const { t } = useTranslation();
-  const bannerRef = useRef<HTMLDivElement>(null);
   const isDownloading = status === "downloading";
-
-  // Focus management: move focus to the banner when it appears
-  useEffect(() => {
-    if (bannerRef.current) {
-      bannerRef.current.focus();
-    }
-  }, []);
 
   // Close on Escape
   useEffect(() => {
@@ -124,11 +116,9 @@ function AvailableBanner({
 
   return (
     <div
-      ref={bannerRef}
       className="surface rounded-xl p-5 border border-[var(--color-border)] shadow-xl animate-fade-in"
       role="alert"
       aria-live="polite"
-      tabIndex={-1}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3 mb-4">

@@ -271,6 +271,12 @@ declare global {
       version?: string;
     }>;
 
+    /** Get the persisted auto-update mode. */
+    getMode?: () => Promise<"auto" | "notify" | "manual">;
+
+    /** Persist the auto-update mode. */
+    setMode?: (mode: "auto" | "notify" | "manual") => Promise<void>;
+
     /** Listen for download progress events. Returns an unsubscribe function. */
     onProgress: (
       callback: (data: {

@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useUpdaterStore } from "@/platform/desktop/components/UpdateNotification/UpdaterStore";
 import { StudioHeader } from "./StudioHeader";
 
 vi.mock("react-i18next", () => ({
@@ -56,4 +57,107 @@ describe("StudioHeader theme surfaces", () => {
       );
     },
   );
+});
+
+describe("StudioHeader desktop updater pill", () => {
+  const originalElectronAPI = window.electronAPI;
+
+  afterEach(() => {
+    window.electronAPI = originalElectronAPI;
+    useUpdaterStore.setState({
+      status: "idle",
+      version: null,
+      progress: 0,
+    });
+    vi.restoreAllMocks();
+  });
+
+  it("renders nothing for updates when window.electronAPI.updater is absent (Web)", () => {
+    window.electronAPI = undefined;
+    render(
+      <StudioHeader
+        activeTab="calculator"
+        onTabChange={vi.fn()}
+        activeTechnology="fdm"
+        onOpenQuoteModal={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: /Atualizações|Verificar Atualizações|pronta|Baixando/i,
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders update pill states and triggers check/install on Desktop", () => {
+    const checkSpy = vi.fn().mockResolvedValue(undefined);
+    const installSpy = vi.fn().mockResolvedValue(undefined);
+    window.electronAPI = {
+      updater: {
+        check: vi.fn().mockResolvedValue({ available: false }),
+        download: vi.fn(),
+        install: vi.fn(),
+        skip: vi.fn(),
+        getStatus: vi.fn(),
+        onProgress: vi.fn(() => () => {}),
+        onAvailable: vi.fn(() => () => {}),
+        onDownloaded: vi.fn(() => () => {}),
+        onError: vi.fn(() => () => {}),
+        onNotAvailable: vi.fn(() => () => {}),
+        onChecking: vi.fn(() => () => {}),
+      },
+    } as unknown as Window["electronAPI"];
+
+    useUpdaterStore.setState({
+      status: "idle",
+      version: null,
+      progress: 0,
+      checkForUpdates: checkSpy,
+      installUpdate: installSpy,
+    });
+
+    const { rerender } = render(
+      <StudioHeader
+        activeTab="calculator"
+        onTabChange={vi.fn()}
+        activeTechnology="fdm"
+        onOpenQuoteModal={vi.fn()}
+      />,
+    );
+
+    const checkBtn = screen.getByRole("button", {
+      name: /Verificar Atualizações/i,
+    });
+    fireEvent.click(checkBtn);
+    expect(checkSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      useUpdaterStore.setState({ status: "downloading", progress: 42 });
+    });
+    rerender(
+      <StudioHeader
+        activeTab="calculator"
+        onTabChange={vi.fn()}
+        activeTechnology="fdm"
+        onOpenQuoteModal={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Baixando 42%")).toBeInTheDocument();
+
+    act(() => {
+      useUpdaterStore.setState({ status: "downloaded", version: "2.1.6" });
+    });
+    rerender(
+      <StudioHeader
+        activeTab="calculator"
+        onTabChange={vi.fn()}
+        activeTechnology="fdm"
+        onOpenQuoteModal={vi.fn()}
+      />,
+    );
+    const readyBtn = screen.getByRole("button", { name: /v2\.1\.6 pronta/i });
+    fireEvent.click(readyBtn);
+    expect(installSpy).toHaveBeenCalledTimes(1);
+  });
 });

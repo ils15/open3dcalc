@@ -127,6 +127,14 @@ const electronAPI = {
       version?: string;
     }> => ipcRenderer.invoke("update:get-status"),
 
+    /** Get the persisted auto-update mode. */
+    getMode: (): Promise<"auto" | "notify" | "manual"> =>
+      ipcRenderer.invoke("update:get-mode"),
+
+    /** Persist the auto-update mode. */
+    setMode: (mode: "auto" | "notify" | "manual"): Promise<void> =>
+      ipcRenderer.invoke("update:set-mode", mode),
+
     /** Listen for download progress events. */
     onProgress: (
       callback: (data: {

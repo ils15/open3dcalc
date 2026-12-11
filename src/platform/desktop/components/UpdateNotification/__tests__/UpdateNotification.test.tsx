@@ -57,6 +57,8 @@ function createMockUpdater(
     install: vi.fn().mockResolvedValue(undefined),
     skip: vi.fn().mockResolvedValue(undefined),
     getStatus: vi.fn().mockResolvedValue({ status: "idle" }),
+    getMode: vi.fn().mockResolvedValue("auto"),
+    setMode: vi.fn().mockResolvedValue(undefined),
     onProgress: vi.fn().mockReturnValue(vi.fn()),
     onAvailable: vi.fn().mockReturnValue(vi.fn()),
     onDownloaded: vi.fn().mockReturnValue(vi.fn()),
@@ -79,6 +81,7 @@ beforeEach(() => {
     totalBytes: 0,
     errorMessage: null,
     skippedVersion: null,
+    autoUpdateMode: "auto",
     manual: false,
   });
 });
@@ -556,6 +559,72 @@ describe("UpdateNotification", () => {
       expect(useUpdaterStore.getState().status).toBe("error");
       expect(useUpdaterStore.getState().errorMessage).toBe("Checksum mismatch");
       expect(unsubError).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("autoUpdateMode & non-intrusive background behavior", () => {
+    it("loads and sets autoUpdateMode via electronAPI.updater", async () => {
+      const getMode = vi.fn().mockResolvedValue("notify");
+      const setMode = vi.fn().mockResolvedValue(undefined);
+      mockElectronAPI(createMockUpdater({ getMode, setMode }));
+
+      await act(async () => {
+        await useUpdaterStore.getState().loadMode();
+      });
+      expect(useUpdaterStore.getState().autoUpdateMode).toBe("notify");
+
+      await act(async () => {
+        await useUpdaterStore.getState().setMode("manual");
+      });
+      expect(useUpdaterStore.getState().autoUpdateMode).toBe("manual");
+      expect(setMode).toHaveBeenCalledWith("manual");
+    });
+
+    it("does not steal focus from active input when AvailableBanner mounts", () => {
+      const input = document.createElement("input");
+      document.body.appendChild(input);
+      input.focus();
+      expect(document.activeElement).toBe(input);
+
+      useUpdaterStore.setState({
+        status: "available",
+        version: "2.0.0",
+      });
+      render(<UpdateNotification />);
+      expect(document.activeElement).toBe(input);
+      document.body.removeChild(input);
+    });
+
+    it("initUpdateListeners keeps auto-mode background check/available silent until downloaded", async () => {
+      let availableCb:
+        ((d: { version: string; manual?: boolean }) => void) | null = null;
+      let downloadedCb: ((d: { version: string }) => void) | null = null;
+      const mockUpdater = createMockUpdater({
+        getMode: vi.fn().mockResolvedValue("auto"),
+        onAvailable: vi.fn((cb) => {
+          availableCb = cb;
+          return vi.fn();
+        }),
+        onDownloaded: vi.fn((cb) => {
+          downloadedCb = cb;
+          return vi.fn();
+        }),
+      });
+      mockElectronAPI(mockUpdater);
+
+      const unsub = useUpdaterStore.getState().initUpdateListeners();
+      act(() => {
+        availableCb?.({ version: "2.1.6", manual: false });
+      });
+      // Stays idle (non-intrusive) until downloaded
+      expect(useUpdaterStore.getState().status).toBe("idle");
+
+      act(() => {
+        downloadedCb?.({ version: "2.1.6" });
+      });
+      expect(useUpdaterStore.getState().status).toBe("downloaded");
+      expect(useUpdaterStore.getState().version).toBe("2.1.6");
+      unsub();
     });
   });
 });

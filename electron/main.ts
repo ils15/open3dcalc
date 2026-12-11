@@ -14,6 +14,9 @@ import {
   installUpdate,
   skipVersion,
   getUpdateStatus,
+  getAutoUpdateMode,
+  setAutoUpdateMode,
+  type AutoUpdateMode,
 } from "./update.js";
 
 // ESM compatibility: __dirname is not available in ES modules
@@ -556,6 +559,26 @@ function setupIpcHandlers(): void {
     },
   );
 
+  // ── update:get-mode ─────────────────────────────────────────────────
+  ipcMain.handle("update:get-mode", async (event): Promise<AutoUpdateMode> => {
+    assertTrustedSender(event);
+    return getAutoUpdateMode();
+  });
+
+  // ── update:set-mode ─────────────────────────────────────────────────
+  ipcMain.handle(
+    "update:set-mode",
+    async (event, mode: unknown): Promise<void> => {
+      assertTrustedSender(event);
+      if (mode !== "auto" && mode !== "notify" && mode !== "manual") {
+        throw new Error(
+          'Invalid autoUpdateMode: expected "auto", "notify", or "manual"',
+        );
+      }
+      setAutoUpdateMode(mode);
+    },
+  );
+
   // The old importer replaced the whole SQLite file and could introduce
   // unclassified legacy PII. Keep the preload contract but fail closed before
   // opening a dialog, reading the candidate, or touching the live database.
@@ -600,7 +623,20 @@ app.whenReady().then(async () => {
     setupIpcHandlers();
     await createWindow();
     if (mainWindow) {
-      initUpdateService(mainWindow, db);
+      const userDataDir = app.getPath("userData");
+      const profileBinding = createNewPiiErasureProfileBinding(
+        userDataDir,
+        app.getName(),
+      );
+      initUpdateService(mainWindow, db, {
+        isErasureLocked: () => {
+          const deletionState = erasureStatus();
+          if (deletionState.active || deletionState.state === "invalid") {
+            return true;
+          }
+          return newPiiErasureLocksPii(userDataDir, profileBinding);
+        },
+      });
     }
   } catch (error: unknown) {
     console.error("[main] Startup error:", error);
