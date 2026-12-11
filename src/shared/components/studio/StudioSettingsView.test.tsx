@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -272,5 +273,37 @@ describe("StudioSettingsView Desktop & Atualizações section", () => {
 
     fireEvent.click(within(modeGroup).getByRole("button", { name: /Manual/i }));
     expect(setModeSpy).toHaveBeenCalledWith("manual");
+
+    const downloadSpy = vi.fn().mockResolvedValue(undefined);
+    const installSpy = vi.fn().mockResolvedValue(undefined);
+    act(() => {
+      useUpdaterStore.setState({
+        status: "available",
+        version: "2.2.0",
+        startDownload: downloadSpy,
+      });
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Baixar/i }));
+    expect(downloadSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      useUpdaterStore.setState({
+        status: "downloaded",
+        version: "2.2.0",
+        installUpdate: installSpy,
+      });
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Reiniciar e Instalar/i }),
+    );
+    expect(installSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      useUpdaterStore.setState({
+        status: "error",
+        errorMessage: "Update error",
+      });
+    });
+    expect(screen.getByText(/Update error/i)).toBeInTheDocument();
   });
 });

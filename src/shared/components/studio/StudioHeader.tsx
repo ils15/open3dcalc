@@ -57,7 +57,6 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   const updaterStatus = useUpdaterStore((s) => s.status);
   const updaterVersion = useUpdaterStore((s) => s.version);
   const updaterProgress = useUpdaterStore((s) => s.progress);
-  const checkForUpdates = useUpdaterStore((s) => s.checkForUpdates);
   const startDownload = useUpdaterStore((s) => s.startDownload);
   const installUpdate = useUpdaterStore((s) => s.installUpdate);
 
@@ -535,48 +534,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               );
             }
 
-            const isChecking = updaterStatus === "checking";
-            const checkLabel = isChecking
-              ? tr(
-                  "update.checking",
-                  "Verificando atualizações…",
-                  "Checking for updates…",
-                )
-              : tr(
-                  "update.checkForUpdates",
-                  "Verificar Atualizações",
-                  "Check for Updates",
-                );
-
-            return (
-              <button
-                type="button"
-                disabled={isChecking}
-                aria-busy={isChecking || undefined}
-                onClick={() => void checkForUpdates()}
-                aria-label={checkLabel}
-                title={checkLabel}
-                className={cn(
-                  "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--surface)] px-2.5 text-xs font-medium shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
-                  isChecking
-                    ? "text-[var(--color-text-muted)] cursor-not-allowed"
-                    : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
-                )}
-              >
-                <RefreshCw
-                  className={cn(
-                    "h-3.5 w-3.5 shrink-0",
-                    isChecking && "animate-spin text-[var(--color-accent)]",
-                  )}
-                  aria-hidden="true"
-                />
-                <span className="hidden xl:inline whitespace-nowrap">
-                  {isChecking
-                    ? tr("update.checkingShort", "Verificando…", "Checking…")
-                    : tr("update.pillUpdates", "Atualizações", "Updates")}
-                </span>
-              </button>
-            );
+            return null;
           })()}
 
         {/* Settings button */}

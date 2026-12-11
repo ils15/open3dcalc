@@ -6,7 +6,9 @@
 
 ### 🚀 Enhancements
 
-- **desktop:** Add on-the-fly updates, WhatsNewBanner, and installer branding ([ee96d10](https://github.com/ils15/open3dcalc/commit/ee96d10))
+- **desktop:** Align Desktop app with Studio Layout for full parity with Web/Pages ([01599c0](https://github.com/ils15/open3dcalc/commit/01599c0))
+- **installer:** Update Windows NSIS & Linux AppImage installers with official Open3DCalc logos, `.stl`/`.gcode`/`.3mf` file associations, and separate `x64`/`arm64` Linux builds ([ee96d10](https://github.com/ils15/open3dcalc/commit/ee96d10))
+- **updater:** Add on-the-fly background differential updates, Settings update controls, formatted release notes, and post-update What's New banner ([ee96d10](https://github.com/ils15/open3dcalc/commit/ee96d10))
 
 ### ❤️ Contributors
 

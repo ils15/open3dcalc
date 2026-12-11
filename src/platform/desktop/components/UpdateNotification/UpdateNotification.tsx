@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Download,
@@ -60,6 +60,121 @@ function CheckingBanner() {
           {t("update.checkingDesc")}
         </p>
       </div>
+    </div>
+  );
+}
+
+function renderReleaseNode(node: ChildNode, key: string): ReactNode {
+  if (node.nodeType === Node.TEXT_NODE) {
+    return node.textContent;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) {
+    return null;
+  }
+  const el = node as HTMLElement;
+  const tag = el.tagName.toLowerCase();
+  const children = Array.from(el.childNodes).map((child, index) =>
+    renderReleaseNode(child, `${key}-${index}`),
+  );
+
+  switch (tag) {
+    case "h1":
+    case "h2":
+      return (
+        <h4
+          key={key}
+          className="text-xs font-bold text-[var(--color-text-primary)] mt-2 first:mt-0 mb-1"
+        >
+          {children}
+        </h4>
+      );
+    case "h3":
+    case "h4":
+      return (
+        <h5
+          key={key}
+          className="text-xs font-semibold text-[var(--color-text-primary)] mt-1.5 first:mt-0 mb-0.5"
+        >
+          {children}
+        </h5>
+      );
+    case "ul":
+      return (
+        <ul key={key} className="list-disc pl-4 space-y-0.5 my-1">
+          {children}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol key={key} className="list-decimal pl-4 space-y-0.5 my-1">
+          {children}
+        </ol>
+      );
+    case "li":
+      return (
+        <li key={key} className="leading-relaxed">
+          {children}
+        </li>
+      );
+    case "p":
+      return (
+        <p key={key} className="my-1 first:mt-0 last:mb-0">
+          {children}
+        </p>
+      );
+    case "br":
+      return <br key={key} />;
+    case "strong":
+    case "b":
+      return (
+        <strong
+          key={key}
+          className="font-semibold text-[var(--color-text-primary)]"
+        >
+          {children}
+        </strong>
+      );
+    case "em":
+    case "i":
+      return <em key={key}>{children}</em>;
+    case "code":
+    case "tt":
+      return (
+        <code
+          key={key}
+          className="px-1 py-0.5 rounded bg-[var(--color-bg-hover)] font-mono text-[11px]"
+        >
+          {children}
+        </code>
+      );
+    case "a":
+      return (
+        <span key={key} className="text-[var(--color-accent)]">
+          {children}
+        </span>
+      );
+    default:
+      return <span key={key}>{children}</span>;
+  }
+}
+
+function ReleaseNotesContent({ notes }: { notes: string }) {
+  const rendered = useMemo(() => {
+    const trimmed = notes.trim();
+    if (!trimmed) return null;
+    if (typeof DOMParser !== "undefined" && /<[a-z][\s\S]*>/i.test(trimmed)) {
+      const doc = new DOMParser().parseFromString(trimmed, "text/html");
+      const nodes = Array.from(doc.body.childNodes).map((child, index) =>
+        renderReleaseNode(child, `rn-${index}`),
+      );
+      if (nodes.length > 0) return nodes;
+    }
+    return <span className="whitespace-pre-wrap">{trimmed}</span>;
+  }, [notes]);
+
+  return (
+    <div className="mt-2 text-xs text-[var(--color-text-secondary)] leading-relaxed max-h-36 overflow-y-auto bg-[var(--color-bg-elevated)] rounded-lg p-3">
+      {rendered}
     </div>
   );
 }
@@ -192,9 +307,7 @@ function AvailableBanner({
           <summary className="text-xs font-semibold text-[var(--color-accent)] cursor-pointer hover:text-[var(--color-accent-light)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none rounded">
             {t("update.whatsNew")}
           </summary>
-          <div className="mt-2 text-xs text-[var(--color-text-secondary)] leading-relaxed whitespace-pre-wrap max-h-32 overflow-y-auto bg-[var(--color-bg-elevated)] rounded-lg p-3">
-            {releaseNotes}
-          </div>
+          <ReleaseNotesContent notes={releaseNotes} />
         </details>
       )}
 

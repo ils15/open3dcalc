@@ -1737,19 +1737,19 @@
     "versions": [
       {
         "version": "2.2.0",
-        "date": "",
+        "date": "2026-12-11",
         "sections": [
           {
             "title": "🚀 Features",
             "items": [
-              "**desktop:** Add on-the-fly updates, WhatsNewBanner, and installer branding (ee96d10)"
+              "**Desktop & Layout:** Desktop app aligned with the new Studio Layout, matching the Web/Pages interface, responsiveness, and legibility.",
+              "**New Installer:** Updated Windows (NSIS) and Linux (AppImage) installers with official Open3DCalc logos, file associations (.stl, .gcode, .3mf), and separate x64/arm64 Linux builds.",
+              "**Updates & What's New:** On-the-fly background differential updates, update controls in Settings, formatted release notes, and a post-update What's New banner."
             ]
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -1765,9 +1765,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Igor Leite Da Silva"
-            ]
+            "items": ["Igor Leite Da Silva"]
           }
         ]
       },
@@ -1789,9 +1787,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Igor Leite Da Silva"
-            ]
+            "items": ["Igor Leite Da Silva"]
           }
         ]
       },
@@ -1807,9 +1803,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Igor Leite Da Silva"
-            ]
+            "items": ["Igor Leite Da Silva"]
           }
         ]
       },
@@ -1825,9 +1819,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Igor Leite Da Silva"
-            ]
+            "items": ["Igor Leite Da Silva"]
           }
         ]
       },
@@ -1859,9 +1851,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Igor Leite Da Silva"
-            ]
+            "items": ["Igor Leite Da Silva"]
           }
         ]
       },
@@ -2034,9 +2024,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2091,9 +2079,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2146,9 +2132,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2210,10 +2194,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)",
-              "Lupolima"
-            ]
+            "items": ["Ils15 (@ils15)", "Lupolima"]
           }
         ]
       },
@@ -2238,9 +2219,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2276,9 +2255,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2320,9 +2297,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2406,9 +2381,7 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2424,15 +2397,11 @@
           },
           {
             "title": "🧹 Other",
-            "items": [
-              "**release:** V1.8.1 [skip ci] (079945e)"
-            ]
+            "items": ["**release:** V1.8.1 [skip ci] (079945e)"]
           },
           {
             "title": "❤️ Contributors",
-            "items": [
-              "Ils15 (@ils15)"
-            ]
+            "items": ["Ils15 (@ils15)"]
           }
         ]
       },
@@ -2464,10 +2433,7 @@
           },
           {
             "title": "✅ Tests",
-            "items": [
-              "417 tests, 36/36 files passing",
-              "Coverage >80%"
-            ]
+            "items": ["417 tests, 36/36 files passing", "Coverage >80%"]
           }
         ]
       },

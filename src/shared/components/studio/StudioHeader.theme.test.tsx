@@ -90,9 +90,9 @@ describe("StudioHeader desktop updater pill", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("renders update pill states and triggers check/install on Desktop", () => {
-    const checkSpy = vi.fn().mockResolvedValue(undefined);
+  it("hides idle update pill in header and only shows actionable update states on Desktop", () => {
     const installSpy = vi.fn().mockResolvedValue(undefined);
+    const downloadSpy = vi.fn().mockResolvedValue(undefined);
     window.electronAPI = {
       updater: {
         check: vi.fn().mockResolvedValue({ available: false }),
@@ -113,7 +113,7 @@ describe("StudioHeader desktop updater pill", () => {
       status: "idle",
       version: null,
       progress: 0,
-      checkForUpdates: checkSpy,
+      startDownload: downloadSpy,
       installUpdate: installSpy,
     });
 
@@ -126,11 +126,9 @@ describe("StudioHeader desktop updater pill", () => {
       />,
     );
 
-    const checkBtn = screen.getByRole("button", {
-      name: /Verificar Atualizações/i,
-    });
-    fireEvent.click(checkBtn);
-    expect(checkSpy).toHaveBeenCalledTimes(1);
+    expect(
+      screen.queryByRole("button", { name: /Verificar Atualizações/i }),
+    ).not.toBeInTheDocument();
 
     act(() => {
       useUpdaterStore.setState({ status: "downloading", progress: 42 });
@@ -146,7 +144,7 @@ describe("StudioHeader desktop updater pill", () => {
     expect(screen.getByText("Baixando 42%")).toBeInTheDocument();
 
     act(() => {
-      useUpdaterStore.setState({ status: "downloaded", version: "2.1.6" });
+      useUpdaterStore.setState({ status: "downloaded", version: "2.2.0" });
     });
     rerender(
       <StudioHeader
@@ -156,8 +154,27 @@ describe("StudioHeader desktop updater pill", () => {
         onOpenQuoteModal={vi.fn()}
       />,
     );
-    const readyBtn = screen.getByRole("button", { name: /v2\.1\.6 pronta/i });
+    const readyBtn = screen.getByRole("button", { name: /v2\.2\.0 pronta/i });
     fireEvent.click(readyBtn);
     expect(installSpy).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      useUpdaterStore.setState({
+        status: "available",
+        version: "2.2.0",
+        startDownload: downloadSpy,
+      });
+    });
+    rerender(
+      <StudioHeader
+        activeTab="calculator"
+        onTabChange={vi.fn()}
+        activeTechnology="fdm"
+        onOpenQuoteModal={vi.fn()}
+      />,
+    );
+    const availBtn = screen.getByRole("button", { name: /Baixar v2\.2\.0/i });
+    fireEvent.click(availBtn);
+    expect(downloadSpy).toHaveBeenCalledTimes(1);
   });
 });

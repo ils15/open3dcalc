@@ -626,5 +626,80 @@ describe("UpdateNotification", () => {
       expect(useUpdaterStore.getState().version).toBe("2.1.6");
       unsub();
     });
+
+    it("renders HTML release notes cleanly without raw tags", () => {
+      useUpdaterStore.setState({
+        status: "available",
+        version: "2.2.0",
+        releaseNotes:
+          '<h2>What\'s Changed</h2><h3>Features</h3><ul><li>feat: <strong>bold</strong> and <em>italic</em> <a href="https://example.com"><tt>ee96d10</tt></a></li></ul><ol><li>Step 1</li></ol><p>Paragraph<br/>line</p>',
+      });
+      render(<UpdateNotification />);
+      expect(screen.getByText("What's Changed")).toBeInTheDocument();
+      expect(screen.getByText("Features")).toBeInTheDocument();
+      expect(screen.getByText("bold")).toBeInTheDocument();
+      expect(screen.getByText("italic")).toBeInTheDocument();
+      expect(screen.getByText("ee96d10")).toBeInTheDocument();
+      expect(screen.getByText("Step 1")).toBeInTheDocument();
+      expect(screen.queryByText(/<h2>/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/<a class=/i)).not.toBeInTheDocument();
+    });
+
+    it("loadMode and setMode sync autoUpdateMode with electronAPI.updater", async () => {
+      const mockUpdater = createMockUpdater({
+        getMode: vi.fn().mockResolvedValue("notify"),
+        setMode: vi.fn().mockResolvedValue("manual"),
+      });
+      mockElectronAPI(mockUpdater);
+
+      await useUpdaterStore.getState().loadMode();
+      expect(useUpdaterStore.getState().autoUpdateMode).toBe("notify");
+
+      await useUpdaterStore.getState().setMode("manual");
+      expect(useUpdaterStore.getState().autoUpdateMode).toBe("manual");
+      expect(mockUpdater.setMode).toHaveBeenCalledWith("manual");
+    });
+
+    it("initUpdateListeners handles progress and error events in auto mode", () => {
+      let progressCb:
+        | ((d: {
+            percent: number;
+            bytesPerSecond: number;
+            total: number;
+            transferred: number;
+          }) => void)
+        | null = null;
+      let errorCb: ((d: { message: string }) => void) | null = null;
+      const mockUpdater = createMockUpdater({
+        getMode: vi.fn().mockResolvedValue("auto"),
+        onProgress: vi.fn((cb) => {
+          progressCb = cb;
+          return vi.fn();
+        }),
+        onError: vi.fn((cb) => {
+          errorCb = cb;
+          return vi.fn();
+        }),
+      });
+      mockElectronAPI(mockUpdater);
+
+      const unsub = useUpdaterStore.getState().initUpdateListeners();
+      act(() => {
+        progressCb?.({
+          percent: 42,
+          bytesPerSecond: 1024,
+          total: 2048,
+          transferred: 860,
+        });
+      });
+      expect(useUpdaterStore.getState().progress).toBe(42);
+
+      act(() => {
+        errorCb?.({ message: "Network failed" });
+      });
+      expect(useUpdaterStore.getState().status).toBe("error");
+      expect(useUpdaterStore.getState().errorMessage).toBe("Network failed");
+      unsub();
+    });
   });
 });

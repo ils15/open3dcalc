@@ -141,10 +141,16 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
               </span>
             </div>
             {highlights.length > 0 ? (
-              <ul className="mt-1 space-y-0.5 text-xs text-[var(--color-text-secondary)]">
+              <ul className="mt-1.5 space-y-1 text-xs text-[var(--color-text-secondary)] leading-relaxed">
                 {highlights.map((item, idx) => (
-                  <li key={idx} className="truncate">
-                    • {renderInlineMarkdown(item)}
+                  <li key={idx} className="flex items-start gap-1.5">
+                    <span
+                      className="text-[var(--color-accent)] shrink-0"
+                      aria-hidden="true"
+                    >
+                      •
+                    </span>
+                    <span>{renderInlineMarkdown(item)}</span>
                   </li>
                 ))}
               </ul>
