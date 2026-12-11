@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.2.0
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.5...v2.2.0)
+
+### 🚀 Enhancements
+
+- **desktop:** Add on-the-fly updates, WhatsNewBanner, and installer branding ([ee96d10](https://github.com/ils15/open3dcalc/commit/ee96d10))
+
+### ❤️ Contributors
+
+- Ils15 ([@ils15](https://github.com/ils15))
+
 ## v2.1.4
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.3...v2.1.4)
