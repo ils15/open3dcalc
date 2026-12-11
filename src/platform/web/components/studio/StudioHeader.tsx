@@ -298,7 +298,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             {activeTab === "calculator" && trimmedProject && (
               <span
                 title={trimmedProject}
-                className="hidden xl:inline-flex max-w-[11rem] truncate rounded-md border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-text-secondary)]"
+                className="hidden xl:inline-flex max-w-[11rem] truncate rounded-md border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2 py-0.5 text-xs font-medium text-[var(--color-text-secondary)]"
               >
                 {trimmedProject}
               </span>
@@ -349,7 +349,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
                       onClick={() => onTabChange(item.id)}
                       aria-pressed={isSubActive}
                       className={cn(
-                        "rounded-md px-2 py-1 text-[11px] font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
+                        "rounded-md px-2 py-1 text-xs font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
                         isSubActive
                           ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
                           : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
@@ -362,7 +362,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               </div>
             )}
           </div>
-          <p className="hidden truncate text-[11px] leading-tight text-[var(--color-text-secondary)] xl:block">
+          <p className="hidden truncate text-xs leading-snug text-[var(--color-text-secondary)] xl:block">
             {breadcrumb.subtitle}
           </p>
         </div>
@@ -406,7 +406,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
                 ? "Tecnologia ativa: Resina (MSLA)"
                 : "Tecnologia ativa: Filamento (FDM)"
             }
-            className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 font-mono text-[11px] font-semibold text-[var(--color-text-secondary)]"
+            className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-2.5 font-mono text-xs font-semibold text-[var(--color-text-secondary)]"
           >
             <span
               aria-hidden="true"
@@ -422,7 +422,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-2 py-1.5 font-semibold text-[var(--color-positive-fill-fg)] shadow-[0_1px_0_0_var(--border)] transition-all hover:brightness-110 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
+          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] px-2 py-1.5 text-[13px] font-semibold text-[var(--color-positive-fill-fg)] shadow-[0_1px_0_0_var(--border)] transition-all hover:brightness-110 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3"
           title="Gerar proposta rápida para WhatsApp"
           aria-label="Proposta WhatsApp"
         >

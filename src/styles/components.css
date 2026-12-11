@@ -164,7 +164,7 @@ pre,
   min-height: 44px;
   padding: 8px 16px;
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: var(--type-compact-size);
   transition:
     background 0.15s ease,
     box-shadow 0.15s ease,

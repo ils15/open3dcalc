@@ -285,6 +285,17 @@ jobs:
           publish_dir: dist-web
           keep_files: true
 
+      # Sempre que a versão estável avança, /beta/ avança junto para se manter
+      # igual à versão estável (até a próxima tag -beta.N publicar lá).
+      - name: Sync gh-pages /beta/ with stable
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          destination_dir: beta
+          publish_dir: dist-web
+          keep_files: true
+
   build-desktop:
     needs: [test]
     # Fork guard (same as the quality job): for PR workflows github.ref is

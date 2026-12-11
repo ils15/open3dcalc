@@ -175,7 +175,7 @@ const PINNED_SHARED_LAYER: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     ".btn-primary",
-    "background: var(--accent-fill); color: var(--accent-fill-fg); border: 1px solid var(--accent-fill-hover); border-radius: 8px; box-shadow: 0 1px 0 0 var(--accent-lip); min-height: 44px; padding: 8px 16px; font-weight: 600; font-size: 0.75rem; transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px",
+    "background: var(--accent-fill); color: var(--accent-fill-fg); border: 1px solid var(--accent-fill-hover); border-radius: 8px; box-shadow: 0 1px 0 0 var(--accent-lip); min-height: 44px; padding: 8px 16px; font-weight: 600; font-size: var(--type-compact-size); transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px",
   ],
   [".btn-primary:hover", "background: var(--accent-fill-hover)"],
   [".btn-primary:active", "transform: translateY(1px); box-shadow: none"],
