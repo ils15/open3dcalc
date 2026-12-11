@@ -49,7 +49,12 @@ import { useAppInit } from "@/shared/hooks/useAppInit";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 
-export const StudioLayout: React.FC = () => {
+export interface StudioLayoutProps {
+  /** Optional platform-specific banners/notices rendered above the workspace (survives Focus Mode). */
+  topBanners?: React.ReactNode;
+}
+
+export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<Tab>("calculator");
   const mainRef = useRef<HTMLElement>(null);
@@ -272,6 +277,8 @@ export const StudioLayout: React.FC = () => {
           <DemoModeIndicator />
         </>
       )}
+
+      {topBanners}
 
       {/* Main Workspace with Sidebar */}
       <div

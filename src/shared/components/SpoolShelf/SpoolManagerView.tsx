@@ -30,7 +30,7 @@ import { filamentBrands } from "@/shared/lib/filamentBrands";
 import { useIsDemoMode } from "@/shared/hooks/useDemoMode";
 import { useDemoModeStore } from "@/shared/stores/demoModeStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
-import { useWorkspaceContainerClass } from "@/platform/web/components/studio/workspaceWidth";
+import { useWorkspaceContainerClass } from "@/shared/components/studio/workspaceWidth";
 import { LOW_STOCK_GRAMS, LOW_STOCK_FILTER_GRAMS } from "./SpoolCard";
 
 interface SpoolManagerViewProps {

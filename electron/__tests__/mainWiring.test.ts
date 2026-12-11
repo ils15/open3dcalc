@@ -538,15 +538,27 @@ describe("electron main process wiring", () => {
     ]) {
       expect(h.handlers.has(channel)).toBe(false);
     }
-    await expect(invoke("update:check")).resolves.toEqual({
+    await expect(invoke("update:check", TRUSTED)).resolves.toEqual({
       available: false,
     });
-    await expect(invoke("update:download")).resolves.toBeUndefined();
-    await invoke("update:install");
+    await expect(invoke("update:download", TRUSTED)).resolves.toBeUndefined();
+    await invoke("update:install", TRUSTED);
     expect(update.installUpdate).toHaveBeenCalled();
-    await expect(invoke("update:get-status")).resolves.toEqual({
+    await expect(invoke("update:get-status", TRUSTED)).resolves.toEqual({
       status: "idle",
     });
+
+    for (const channel of [
+      "update:check",
+      "update:download",
+      "update:install",
+      "update:get-status",
+      "update:skip",
+    ]) {
+      await expect(invoke(channel, UNTRUSTED, "2.0.0")).rejects.toThrow(
+        /Untrusted IPC sender/,
+      );
+    }
   });
 
   it("has no passphrase lifecycle hook and still handles app lifecycle events", async () => {

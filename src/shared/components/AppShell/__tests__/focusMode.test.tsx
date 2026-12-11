@@ -45,13 +45,13 @@ vi.mock("@/shared/components/Calculator/InfillCalculator", () => ({
 // mocked here are the Studio views rather than the shared QuoteSection /
 // ProductInventory they replaced. The test ids are unchanged: this file asserts
 // WHICH surface focus mode returns to, not how that surface is built.
-vi.mock("@/platform/web/components/studio/StudioQuotesView", () => ({
+vi.mock("@/shared/components/studio/StudioQuotesView", () => ({
   StudioQuotesView: () => <div data-testid="surface-quotes" />,
 }));
 vi.mock("@/shared/components/Catalog/CustomerTab", () => ({
   CustomerTab: () => <div data-testid="surface-customers" />,
 }));
-vi.mock("@/platform/web/components/studio/StudioProductsView", () => ({
+vi.mock("@/shared/components/studio/StudioProductsView", () => ({
   StudioProductsView: () => <div data-testid="surface-products" />,
 }));
 vi.mock("@/shared/components/Privacy/PrivacyScreen", () => ({

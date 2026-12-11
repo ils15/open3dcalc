@@ -195,12 +195,11 @@ describe("update service boot + progresso na UI", () => {
     vi.useRealTimers();
   });
 
-  it("initUpdateService() verifica atualizações automaticamente no boot", async () => {
+  it("initUpdateService() não dispara auto-check duplicado no boot (renderer controla)", async () => {
     vi.useFakeTimers();
     initUpdateService(makeWindow(), { $client: makeClient() });
+    await vi.advanceTimersByTimeAsync(10000);
     expect(mockCheckForUpdates).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(5000);
-    expect(mockCheckForUpdates).toHaveBeenCalledTimes(1);
   });
 
   it("encaminha o progresso do download (%) para a UI", () => {
@@ -415,6 +414,39 @@ describe("update coverage — handlers checking/available/not-available/error", 
       expect.objectContaining({ message: "boom update" }),
     );
   });
+
+  it("update-available suprime update:available quando a versão foi pulada", () => {
+    const win = makeWindow();
+    const client = makeClient();
+    seedSkipped(client, "3.2.0");
+    initUpdateService(win, { $client: client });
+    lastHandler("update-available")({
+      version: "3.2.0",
+      releaseNotes: "skipped release",
+    } as never);
+    expect(sendOf(win)).not.toHaveBeenCalledWith(
+      "update:available",
+      expect.anything(),
+    );
+    expect(getUpdateStatus()).toMatchObject({ status: "not-available" });
+  });
+
+  it("checkForUpdates() respeita result.isUpdateAvailable quando booleano", async () => {
+    setDatabase({ $client: makeClient() });
+    mockCheckForUpdates.mockResolvedValue({
+      isUpdateAvailable: false,
+      updateInfo: { version: "9.9.9" },
+    });
+    const notAvail = await checkForUpdates();
+    expect(notAvail.available).toBe(false);
+
+    mockCheckForUpdates.mockResolvedValue({
+      isUpdateAvailable: true,
+      updateInfo: { version: "1.0.0" },
+    });
+    const avail = await checkForUpdates();
+    expect(avail.available).toBe(true);
+  });
 });
 
 describe("update coverage — toFriendly network/404/genérico", () => {
@@ -550,33 +582,6 @@ describe("update coverage — skipped-version guards", () => {
     const result = await checkForUpdates();
     expect(result.available).toBe(true);
     setDatabase({ $client: makeClient() });
-  });
-
-  it("auto-check inicial com falha de IPC cai no catch (linha 195)", async () => {
-    vi.useFakeTimers();
-    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    try {
-      const boomWin = {
-        webContents: {
-          send: () => {
-            throw new Error("ipc boom");
-          },
-        },
-      } as unknown as BrowserWindow;
-      mockCheckForUpdates.mockRejectedValue(
-        new Error("ENOTFOUND getaddrinfo updates.example.com"),
-      );
-      initUpdateService(boomWin, { $client: makeClient() });
-      await vi.advanceTimersByTimeAsync(5000 + RETRY_BACKOFF_MS);
-      expect(errSpy).toHaveBeenCalledWith(
-        "[update] Initial auto-check failed:",
-        expect.anything(),
-      );
-    } finally {
-      errSpy.mockRestore();
-      vi.useRealTimers();
-      initUpdateService(makeWindow(), { $client: makeClient() });
-    }
   });
 });
 

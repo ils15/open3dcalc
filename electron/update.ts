@@ -105,6 +105,14 @@ function setupEventListeners(): void {
   });
 
   autoUpdater.on("update-available", (info: UpdateInfo) => {
+    const skippedVersion = getSkippedVersion();
+    if (skippedVersion && info.version === skippedVersion) {
+      console.log(
+        `[update] Version ${skippedVersion} was skipped — suppressing update:available event.`,
+      );
+      currentStatus = { status: "not-available" };
+      return;
+    }
     currentStatus = { status: "available", version: info.version };
     mainWindow?.webContents.send("update:available", {
       version: info.version,
@@ -216,15 +224,6 @@ export function initUpdateService(
   mainWindow = window;
   db = database;
   setupEventListeners();
-
-  // 5-second delay before first auto-check — non-blocking
-  setTimeout(async () => {
-    try {
-      await checkForUpdates();
-    } catch (err) {
-      console.error("[update] Initial auto-check failed:", err);
-    }
-  }, 5000);
 }
 
 /**
@@ -263,9 +262,13 @@ export async function checkForUpdates(): Promise<{
         return { available: false };
       }
 
+      const available =
+        typeof result.isUpdateAvailable === "boolean"
+          ? result.isUpdateAvailable
+          : result.updateInfo.version !== autoUpdater.currentVersion.format();
+
       return {
-        available:
-          result.updateInfo.version !== autoUpdater.currentVersion.format(),
+        available,
         version: result.updateInfo.version,
         releaseNotes: extractReleaseNotes(result.updateInfo.releaseNotes),
         manual: isManualUpdate(),

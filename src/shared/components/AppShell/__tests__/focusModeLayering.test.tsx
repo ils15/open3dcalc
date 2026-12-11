@@ -867,13 +867,13 @@ describe("focus mode — a passive surface never buries the exit", () => {
       // The Studio's dimming backdrops. Each is re-checked against the
       // backdrop+panel rule by the occurrence loop below, so a Studio overlay
       // that stops being a scrim fails here rather than going quietly.
-      "src/platform/web/components/studio/StudioCustomerView.tsx",
-      "src/platform/web/components/studio/StudioMiniDashOverlay.tsx",
-      "src/platform/web/components/studio/StudioProductsView.tsx",
-      "src/platform/web/components/studio/StudioQuoteModal.tsx",
-      "src/platform/web/components/studio/StudioQuotesView.tsx",
-      "src/platform/web/components/studio/StudioShortcutsModal.tsx",
-      "src/platform/web/components/studio/StudioWhatsAppModal.tsx",
+      "src/shared/components/studio/StudioCustomerView.tsx",
+      "src/shared/components/studio/StudioMiniDashOverlay.tsx",
+      "src/shared/components/studio/StudioProductsView.tsx",
+      "src/shared/components/studio/StudioQuoteModal.tsx",
+      "src/shared/components/studio/StudioQuotesView.tsx",
+      "src/shared/components/studio/StudioShortcutsModal.tsx",
+      "src/shared/components/studio/StudioWhatsAppModal.tsx",
       "src/shared/components/SpoolShelf/SpoolManagerView.tsx",
     ].sort();
     expect(

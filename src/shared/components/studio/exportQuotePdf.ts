@@ -603,9 +603,7 @@ export function exportCommercialQuotePdf(
       { align: "right" },
     );
     const itemTot =
-      item.quantity *
-      item.unitPrice *
-      (1 - (item.discountPercent || 0) / 100);
+      item.quantity * item.unitPrice * (1 - (item.discountPercent || 0) / 100);
     doc.setFont("helvetica", "bold");
     doc.text(
       `R$ ${itemTot.toFixed(2).replace(".", ",")}`,
@@ -727,4 +725,3 @@ export function exportCommercialQuotePdf(
     `Orcamento_${String(quote.number).padStart(3, "0")}_${(quote.title || "Proposta").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`,
   );
 }
-

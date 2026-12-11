@@ -27,7 +27,9 @@ describe("StudioWhatsAppModal", () => {
       screen.getByText("Mensagens & Propostas para WhatsApp"),
     ).toBeInTheDocument();
     expect(screen.getByText("Proposta Rápida")).toBeInTheDocument();
-    expect(screen.getByText("Orçamento Comercial Completo")).toBeInTheDocument();
+    expect(
+      screen.getByText("Orçamento Comercial Completo"),
+    ).toBeInTheDocument();
     expect(
       screen.getByText("Peça Pronta para Retirada / Envio"),
     ).toBeInTheDocument();
@@ -49,7 +51,9 @@ describe("StudioWhatsAppModal", () => {
 
     // Live preview contains the customer name and project
     expect(screen.getAllByText(/João Silva/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Engrenagem Helicoidal/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/Engrenagem Helicoidal/i).length,
+    ).toBeGreaterThan(0);
     expect(screen.getAllByText(/85,50/i).length).toBeGreaterThan(0);
   });
 
@@ -74,7 +78,9 @@ describe("StudioWhatsAppModal", () => {
   });
 
   it("triggers window.open with sanitized phone number on send", () => {
-    const windowOpenSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    const windowOpenSpy = vi
+      .spyOn(window, "open")
+      .mockImplementation(() => null);
 
     render(
       <StudioWhatsAppModal

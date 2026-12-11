@@ -30,31 +30,31 @@ vi.mock("@/shared/hooks/useReducedMotion", () => ({
   useReducedMotion: () => true,
 }));
 
-vi.mock("./components/studio/StudioDashboardView", () => ({
+vi.mock("@/shared/components/studio/StudioDashboardView", () => ({
   StudioDashboardView: () => <div data-testid="view-dashboard" />,
 }));
-vi.mock("./components/studio/StudioSpoolView", () => ({
+vi.mock("@/shared/components/studio/StudioSpoolView", () => ({
   StudioSpoolView: () => <div data-testid="view-inventory" />,
 }));
-vi.mock("./components/studio/StudioHistoryView", () => ({
+vi.mock("@/shared/components/studio/StudioHistoryView", () => ({
   StudioHistoryView: () => <div data-testid="view-history" />,
 }));
-vi.mock("./components/studio/StudioCustomerView", () => ({
+vi.mock("@/shared/components/studio/StudioCustomerView", () => ({
   StudioCustomerView: () => <div data-testid="view-customers" />,
 }));
-vi.mock("./components/studio/StudioQuotesView", () => ({
+vi.mock("@/shared/components/studio/StudioQuotesView", () => ({
   StudioQuotesView: () => <div data-testid="view-quotes" />,
 }));
-vi.mock("./components/studio/StudioProductsView", () => ({
+vi.mock("@/shared/components/studio/StudioProductsView", () => ({
   StudioProductsView: () => <div data-testid="view-products" />,
 }));
-vi.mock("./components/studio/StudioMiniDashOverlay", () => ({
+vi.mock("@/shared/components/studio/StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./components/studio/StudioShortcutsModal", () => ({
+vi.mock("@/shared/components/studio/StudioShortcutsModal", () => ({
   StudioShortcutsModal: () => null,
 }));
-vi.mock("./components/studio/StudioQuoteModal", () => ({
+vi.mock("@/shared/components/studio/StudioQuoteModal", () => ({
   StudioQuoteModal: () => null,
 }));
 // Infill, Catalog, Wiki, Changelog, Privacy, Bento and Guided are reachable

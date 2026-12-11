@@ -52,31 +52,31 @@ vi.mock("@/shared/hooks/useReducedMotion", () => ({
 // not mount a whole screen. The destinations reachable only by navigation are
 // deliberately left real and unmocked: with the workspace opening on the
 // calculator they never render, so they cost nothing here.
-vi.mock("./components/studio/StudioDashboardView", () => ({
+vi.mock("@/shared/components/studio/StudioDashboardView", () => ({
   StudioDashboardView: () => null,
 }));
-vi.mock("./components/studio/StudioSpoolView", () => ({
+vi.mock("@/shared/components/studio/StudioSpoolView", () => ({
   StudioSpoolView: () => null,
 }));
-vi.mock("./components/studio/StudioHistoryView", () => ({
+vi.mock("@/shared/components/studio/StudioHistoryView", () => ({
   StudioHistoryView: () => null,
 }));
-vi.mock("./components/studio/StudioCustomerView", () => ({
+vi.mock("@/shared/components/studio/StudioCustomerView", () => ({
   StudioCustomerView: () => null,
 }));
-vi.mock("./components/studio/StudioQuotesView", () => ({
+vi.mock("@/shared/components/studio/StudioQuotesView", () => ({
   StudioQuotesView: () => null,
 }));
-vi.mock("./components/studio/StudioProductsView", () => ({
+vi.mock("@/shared/components/studio/StudioProductsView", () => ({
   StudioProductsView: () => null,
 }));
-vi.mock("./components/studio/StudioMiniDashOverlay", () => ({
+vi.mock("@/shared/components/studio/StudioMiniDashOverlay", () => ({
   StudioMiniDashOverlay: () => null,
 }));
-vi.mock("./components/studio/StudioShortcutsModal", () => ({
+vi.mock("@/shared/components/studio/StudioShortcutsModal", () => ({
   StudioShortcutsModal: () => null,
 }));
-vi.mock("./components/studio/StudioQuoteModal", () => ({
+vi.mock("@/shared/components/studio/StudioQuoteModal", () => ({
   StudioQuoteModal: () => null,
 }));
 

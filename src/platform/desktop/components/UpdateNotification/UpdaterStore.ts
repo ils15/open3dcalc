@@ -63,6 +63,55 @@ function noopUnsubscribe(): () => void {
   };
 }
 
+let downloadUnsubs: (() => void)[] = [];
+
+function cleanupDownloadListeners(): void {
+  downloadUnsubs.forEach((fn) => fn());
+  downloadUnsubs = [];
+}
+
+function subscribeDownloadListeners(
+  updater: ElectronUpdaterApi,
+  set: (partial: Partial<UpdaterState>) => void,
+): void {
+  cleanupDownloadListeners();
+
+  const unsubError = updater.onError
+    ? updater.onError((data) => {
+        set({
+          status: "error",
+          errorMessage: data.message,
+        });
+        cleanupDownloadListeners();
+      })
+    : noopUnsubscribe();
+
+  const unsubProgress = updater.onProgress
+    ? updater.onProgress((data) => {
+        set({
+          status: "downloading",
+          progress: data.percent,
+          downloadSpeed: data.bytesPerSecond,
+          downloadedBytes: data.transferred,
+          totalBytes: data.total,
+        });
+      })
+    : noopUnsubscribe();
+
+  const unsubDownloaded = updater.onDownloaded
+    ? updater.onDownloaded((data) => {
+        set({
+          status: "downloaded",
+          version: data.version,
+          progress: 100,
+        });
+        cleanupDownloadListeners();
+      })
+    : noopUnsubscribe();
+
+  downloadUnsubs = [unsubError, unsubProgress, unsubDownloaded];
+}
+
 // ── Store ──────────────────────────────────────────────────────────
 
 export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
@@ -90,14 +139,13 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
     set({ status: "checking", errorMessage: null });
 
     // Wire up real-time event listeners
-    const unsubscribes: (() => void)[] = [];
+    subscribeDownloadListeners(updater, set);
 
     const unsubChecking = updater.onChecking
       ? updater.onChecking(() => {
           set({ status: "checking" });
         })
       : noopUnsubscribe();
-    unsubscribes.push(unsubChecking);
 
     const unsubAvailable = updater.onAvailable
       ? updater.onAvailable((data) => {
@@ -109,7 +157,6 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
           });
         })
       : noopUnsubscribe();
-    unsubscribes.push(unsubAvailable);
 
     const unsubNotAvailable = updater.onNotAvailable
       ? updater.onNotAvailable(() => {
@@ -120,41 +167,6 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
           });
         })
       : noopUnsubscribe();
-    unsubscribes.push(unsubNotAvailable);
-
-    const unsubError = updater.onError
-      ? updater.onError((data) => {
-          set({
-            status: "error",
-            errorMessage: data.message,
-          });
-        })
-      : noopUnsubscribe();
-    unsubscribes.push(unsubError);
-
-    const unsubProgress = updater.onProgress
-      ? updater.onProgress((data) => {
-          set({
-            status: "downloading",
-            progress: data.percent,
-            downloadSpeed: data.bytesPerSecond,
-            downloadedBytes: data.transferred,
-            totalBytes: data.total,
-          });
-        })
-      : noopUnsubscribe();
-    unsubscribes.push(unsubProgress);
-
-    const unsubDownloaded = updater.onDownloaded
-      ? updater.onDownloaded((data) => {
-          set({
-            status: "downloaded",
-            version: data.version,
-            progress: 100,
-          });
-        })
-      : noopUnsubscribe();
-    unsubscribes.push(unsubDownloaded);
 
     // Start the check
     try {
@@ -175,18 +187,23 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
         }
       }
 
-      // Clean up listeners after a successful check cycle
-      // (leave progress/downloaded for subsequent download phase)
+      // Clean up check-only listeners; keep progress/downloaded/error active
+      // when an update is available for the subsequent download phase.
       unsubChecking();
       unsubAvailable();
       unsubNotAvailable();
-      unsubError();
+      if (get().status !== "available") {
+        cleanupDownloadListeners();
+      }
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Failed to check for updates";
       set({ status: "error", errorMessage: message });
       // Clean up on error
-      unsubscribes.forEach((fn) => fn());
+      unsubChecking();
+      unsubAvailable();
+      unsubNotAvailable();
+      cleanupDownloadListeners();
     }
   },
 
@@ -218,6 +235,12 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
       errorMessage: null,
     });
 
+    // Ensure download-phase listeners (progress, downloaded, error) are active
+    // even if startDownload() was called without a preceding checkForUpdates().
+    if (downloadUnsubs.length === 0) {
+      subscribeDownloadListeners(updater, set);
+    }
+
     try {
       await updater.download();
       // The onProgress and onDownloaded events will update state
@@ -225,6 +248,7 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
       const message =
         err instanceof Error ? err.message : "Failed to download update";
       set({ status: "error", errorMessage: message });
+      cleanupDownloadListeners();
     }
   },
 
@@ -258,6 +282,7 @@ export const useUpdaterStore = create<UpdaterStore>()((set, get) => ({
   },
 
   dismiss: () => {
+    cleanupDownloadListeners();
     set({
       status: "idle",
       version: null,

@@ -5,9 +5,9 @@ vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: true }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
-import { StudioSubHeader } from "@/platform/web/components/studio/StudioSubHeader";
-import { StudioSidebar } from "@/platform/web/components/studio/StudioSidebar";
-import { StudioCockpitDock } from "@/platform/web/components/studio/StudioCockpitDock";
+import { StudioSubHeader } from "@/shared/components/studio/StudioSubHeader";
+import { StudioSidebar } from "@/shared/components/studio/StudioSidebar";
+import { StudioCockpitDock } from "@/shared/components/studio/StudioCockpitDock";
 import type { Tab } from "@/shared/components/AppShell/tabs";
 
 function renderSubHeader() {

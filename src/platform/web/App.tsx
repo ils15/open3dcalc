@@ -4,7 +4,7 @@ import { PreferenceProvider } from "@/shared/contexts/PreferenceProvider";
 import { Tutorial } from "@/shared/components/ui/Tutorial";
 import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { useTutorialStore } from "@/shared/stores/tutorialStore";
-import { StudioLayout } from "./components/studio/StudioLayout";
+import { StudioLayout } from "@/shared/components/studio/StudioLayout";
 import { ConsentAccessGate } from "@/shared/components/Privacy/ConsentAccessGate";
 
 // The TABS contract is re-exported here for compatibility

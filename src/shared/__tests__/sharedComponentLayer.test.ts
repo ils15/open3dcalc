@@ -511,9 +511,9 @@ describe("shared component class layer", () => {
 /* -------------------------------------------------------------------------- */
 
 describe("platform-specific rules stay in their platform", () => {
-  it("keeps the skip link on web only", () => {
+  it("shares .skip-link across both platforms", () => {
     expect(webRules.get(".skip-link")).toHaveLength(1);
-    expect(desktopRules.get(".skip-link")).toBeUndefined();
+    expect(desktopRules.get(".skip-link")).toEqual(webRules.get(".skip-link"));
   });
 
   it("keeps .surface-secondary on desktop only", () => {

@@ -517,4 +517,45 @@ describe("UpdateNotification", () => {
       expect(screen.getByLabelText("Check for Updates")).toBeInTheDocument();
     });
   });
+
+  describe("UpdaterStore download error listener", () => {
+    it("keeps onError subscribed after checkForUpdates() so download errors update state", async () => {
+      let errorCallback: ((data: { message: string }) => void) | null = null;
+      const unsubError = vi.fn();
+
+      const mockUpdater = createMockUpdater({
+        check: vi.fn().mockResolvedValue({
+          available: true,
+          version: "2.1.6",
+          manual: false,
+        }),
+        download: vi.fn().mockResolvedValue(undefined),
+        onError: vi.fn((cb) => {
+          errorCallback = cb;
+          return unsubError;
+        }),
+      });
+      mockElectronAPI(mockUpdater);
+
+      await act(async () => {
+        await useUpdaterStore.getState().checkForUpdates();
+      });
+
+      expect(useUpdaterStore.getState().status).toBe("available");
+      expect(unsubError).not.toHaveBeenCalled();
+
+      await act(async () => {
+        await useUpdaterStore.getState().startDownload();
+      });
+
+      expect(errorCallback).not.toBeNull();
+      act(() => {
+        errorCallback?.({ message: "Checksum mismatch" });
+      });
+
+      expect(useUpdaterStore.getState().status).toBe("error");
+      expect(useUpdaterStore.getState().errorMessage).toBe("Checksum mismatch");
+      expect(unsubError).toHaveBeenCalledTimes(1);
+    });
+  });
 });

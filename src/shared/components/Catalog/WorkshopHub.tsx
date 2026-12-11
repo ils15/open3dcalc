@@ -22,7 +22,7 @@ import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useFilamentInventory } from "@/shared/stores/filamentInventory";
 import { isLowStockSpool } from "@/shared/stores/spoolStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
-import { useWorkspaceContainerClass } from "@/platform/web/components/studio/workspaceWidth";
+import { useWorkspaceContainerClass } from "@/shared/components/studio/workspaceWidth";
 import type { Tab } from "@/shared/components/AppShell/tabs";
 
 type WorkshopSection = CatalogSection | "stock" | "business" | "toolbox";

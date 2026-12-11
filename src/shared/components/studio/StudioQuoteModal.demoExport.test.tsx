@@ -40,7 +40,9 @@ describe("StudioQuoteModal demo export policy", () => {
     await user.click(
       screen.getByRole("button", { name: "Imprimir / Salvar PDF" }),
     );
-    await user.click(screen.getByRole("button", { name: "Enviar no WhatsApp" }));
+    await user.click(
+      screen.getByRole("button", { name: "Enviar no WhatsApp" }),
+    );
     await user.click(screen.getByRole("button", { name: "Exportar CSV" }));
 
     expect(writeText).not.toHaveBeenCalled();

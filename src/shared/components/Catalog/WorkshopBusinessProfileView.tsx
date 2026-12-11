@@ -18,7 +18,7 @@ import {
   useWorkshopProfileStore,
   type WhatsAppTemplate,
 } from "@/shared/stores/workshopProfileStore";
-import { StudioWhatsAppModal } from "@/platform/web/components/studio/StudioWhatsAppModal";
+import { StudioWhatsAppModal } from "@/shared/components/studio/StudioWhatsAppModal";
 
 const THEME_COLORS = [
   { name: "Azul Studio", hex: "#2563eb" },
@@ -44,7 +44,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isTestWhatsAppOpen, setIsTestWhatsAppOpen] = useState(false);
-  const [editingTemplateId, setEditingTemplateId] = useState<string | null>(null);
+  const [editingTemplateId, setEditingTemplateId] = useState<string | null>(
+    null,
+  );
   const [templateEditName, setTemplateEditName] = useState("");
   const [templateEditContent, setTemplateEditContent] = useState("");
   const [isCreatingTemplate, setIsCreatingTemplate] = useState(false);
@@ -115,7 +117,8 @@ export const WorkshopBusinessProfileView: React.FC = () => {
               Identidade Comercial & Integração WhatsApp
             </h3>
             <p className="text-xs text-text-secondary">
-              Personalize o nome da sua oficina, logotipo em PDF, chave PIX e modelos de mensagens.
+              Personalize o nome da sua oficina, logotipo em PDF, chave PIX e
+              modelos de mensagens.
             </p>
           </div>
         </div>
@@ -137,7 +140,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
           <div className="p-5 rounded-2xl bg-surface-raised border border-border-subtle flex flex-col gap-4 shadow-sm">
             <div className="flex items-center gap-2 border-b border-border-subtle pb-3">
               <ImageIcon className="w-4 h-4 text-accent" />
-              <h4 className="font-bold text-sm text-text-primary">Identidade Visual & Logotipo</h4>
+              <h4 className="font-bold text-sm text-text-primary">
+                Identidade Visual & Logotipo
+              </h4>
             </div>
 
             <div className="flex items-center gap-4">
@@ -166,10 +171,13 @@ export const WorkshopBusinessProfileView: React.FC = () => {
 
               <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                 <span className="text-xs font-bold text-text-primary">
-                  {profile.logoUrl ? "Logotipo Carregado" : "Nenhum Logotipo Enviado"}
+                  {profile.logoUrl
+                    ? "Logotipo Carregado"
+                    : "Nenhum Logotipo Enviado"}
                 </span>
                 <p className="text-[11px] text-text-secondary">
-                  Esta imagem é inserida no cabeçalho das propostas em PDF e relatórios técnicos.
+                  Esta imagem é inserida no cabeçalho das propostas em PDF e
+                  relatórios técnicos.
                 </p>
                 <div className="flex items-center gap-2 mt-1">
                   <input
@@ -209,7 +217,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   type="text"
                   placeholder="Ex: PrintCraft 3D Studio"
                   value={profile.workshopName}
-                  onChange={(e) => updateProfile({ workshopName: e.target.value })}
+                  onChange={(e) =>
+                    updateProfile({ workshopName: e.target.value })
+                  }
                   className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
@@ -301,7 +311,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                     <button
                       key={clr.hex}
                       type="button"
-                      onClick={() => updateProfile({ reportPrimaryColor: clr.hex })}
+                      onClick={() =>
+                        updateProfile({ reportPrimaryColor: clr.hex })
+                      }
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                         isSelected
                           ? "border-accent bg-accent-subtle text-accent shadow-sm"
@@ -324,7 +336,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
           <div className="p-5 rounded-2xl bg-surface-raised border border-border-subtle flex flex-col gap-4 shadow-sm">
             <div className="flex items-center gap-2 border-b border-border-subtle pb-3">
               <QrCode className="w-4 h-4 text-positive" />
-              <h4 className="font-bold text-sm text-text-primary">Chave PIX & Condições Comerciais</h4>
+              <h4 className="font-bold text-sm text-text-primary">
+                Chave PIX & Condições Comerciais
+              </h4>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -336,7 +350,8 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   value={profile.pixType}
                   onChange={(e) =>
                     updateProfile({
-                      pixType: e.target.value as "cnpj" | "cpf" | "email" | "phone" | "random",
+                      pixType: e.target.value as
+                        "cnpj" | "cpf" | "email" | "phone" | "random",
                     })
                   }
                   className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -374,7 +389,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   type="text"
                   placeholder="Ex: 50% entrada e 50% entrega"
                   value={profile.defaultPaymentTerms}
-                  onChange={(e) => updateProfile({ defaultPaymentTerms: e.target.value })}
+                  onChange={(e) =>
+                    updateProfile({ defaultPaymentTerms: e.target.value })
+                  }
                   className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
@@ -388,7 +405,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   type="text"
                   placeholder="Ex: 3 a 5 dias úteis"
                   value={profile.defaultLeadTime}
-                  onChange={(e) => updateProfile({ defaultLeadTime: e.target.value })}
+                  onChange={(e) =>
+                    updateProfile({ defaultLeadTime: e.target.value })
+                  }
                   className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
@@ -403,7 +422,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                 type="text"
                 placeholder="Ex: Garantia de 90 dias contra defeitos de fabricação dimensional"
                 value={profile.defaultWarranty}
-                onChange={(e) => updateProfile({ defaultWarranty: e.target.value })}
+                onChange={(e) =>
+                  updateProfile({ defaultWarranty: e.target.value })
+                }
                 className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
               />
             </div>
@@ -459,7 +480,9 @@ export const WorkshopBusinessProfileView: React.FC = () => {
               <div className="p-4 rounded-xl bg-surface-sunken border border-border-subtle flex flex-col gap-3 animate-fade-in">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-text-primary">
-                    {isCreatingTemplate ? "Novo Modelo Customizado" : "Editar Modelo"}
+                    {isCreatingTemplate
+                      ? "Novo Modelo Customizado"
+                      : "Editar Modelo"}
                   </span>
                   <button
                     type="button"
@@ -495,8 +518,14 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   </div>
                   <button
                     type="button"
-                    onClick={isCreatingTemplate ? handleCreateTemplate : handleSaveEditTemplate}
-                    disabled={!templateEditName.trim() || !templateEditContent.trim()}
+                    onClick={
+                      isCreatingTemplate
+                        ? handleCreateTemplate
+                        : handleSaveEditTemplate
+                    }
+                    disabled={
+                      !templateEditName.trim() || !templateEditContent.trim()
+                    }
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50"
                   >
                     <Check className="w-3.5 h-3.5" />

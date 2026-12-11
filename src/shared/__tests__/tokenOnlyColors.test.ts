@@ -148,7 +148,7 @@ const stripComments = (s: string): string =>
 
 const GUARDED_DIRS = [
   "src/shared",
-  "src/platform/web/components/studio",
+  "src/shared/components/studio",
   "src/utils",
 ];
 
@@ -166,7 +166,7 @@ const NON_THEME_DATA_FILES = new Set([
   "src/shared/stores/colorPalette.ts",
   "src/shared/stores/spoolStore.ts",
   "src/shared/stores/workshopProfileStore.ts",
-  "src/platform/web/components/studio/studioData.ts",
+  "src/shared/components/studio/studioData.ts",
 ]);
 
 /**

@@ -20,6 +20,7 @@ const pkg = JSON.parse(
   build: {
     publish?: unknown;
     win?: { target?: unknown; artifactName?: string };
+    linux?: { target?: unknown; artifactName?: string };
     asarUnpack?: string[];
   };
 };
@@ -47,5 +48,11 @@ describe("windows packaging + auto-update feed", () => {
     expect(build.asarUnpack?.some((p) => p.includes("better-sqlite3"))).toBe(
       true,
     );
+  });
+
+  it("gera AppImage Linux com artifactName contendo version e arch", () => {
+    expect(build.linux?.artifactName).toContain("${version}");
+    expect(build.linux?.artifactName).toContain("${arch}");
+    expect(build.linux?.artifactName).toContain(".${ext}");
   });
 });

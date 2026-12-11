@@ -13,7 +13,7 @@ const desktopApp = read("platform/desktop/App.tsx");
 // wrapping `<StudioLayout />`, so the web shell is declared in the Studio layout
 // rather than in the App. Reading it is what lets the shell contracts below be
 // asserted against the module that actually carries them.
-const webStudio = read("platform/web/components/studio/StudioLayout.tsx");
+const studioLayout = read("shared/components/studio/StudioLayout.tsx");
 const webCss = read("platform/web/index.css");
 const desktopCss = read("platform/desktop/index.css");
 const tokensPath = resolve(projectRoot, "styles/tokens.css");
@@ -126,32 +126,21 @@ describe("Classic-only tutorial mount points", () => {
  * file only stops claiming the opposite.
  */
 describe("Ultrawide shell & overflow containment", () => {
-  it("shell grows to 1920px on 2xl screens instead of staying at 1600px", () => {
-    expect(desktopApp).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
-  });
-
   it("header container matches the shell width at 2xl", () => {
     expect(webHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
     expect(desktopHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
   });
 
   it("app root clips horizontal overflow without creating a scroll container (sticky-safe)", () => {
-    expect(desktopApp).toMatch(/min-h-dvh flex flex-col overflow-x-clip/);
-    expect(desktopApp).not.toMatch(/overflow-x-hidden/);
-    // Web: the guarantee is the shared body rule, asserted at its own source by
-    // the "body uses overflow-x: clip" test. Pinned here too, because "the web
-    // App no longer carries it" is only true while that import survives.
+    // Both platforms now render the shared StudioLayout and import
+    // styles/components.css (which sets `body { overflow-x: clip }`).
     expect(webCss).toMatch(/@import\s+"\.\.\/\.\.\/styles\/components\.css";/);
-    // The Studio root must not reintroduce a scroll container, which is the
-    // failure mode `overflow-x-hidden` would cause and the reason the rule is
-    // `clip`. `min-h-screen` is the Studio's own root sizing, not this concern.
-    expect(webStudio).not.toMatch(/overflow-x-hidden/);
+    expect(desktopCss).toMatch(
+      /@import\s+"\.\.\/\.\.\/styles\/components\.css";/,
+    );
+    expect(studioLayout).not.toMatch(/overflow-x-hidden/);
     expect(webApp).not.toMatch(/overflow-x-hidden/);
-  });
-
-  it("shell uses overflow-x-clip instead of overflow-hidden", () => {
-    expect(desktopApp).toMatch(/max-w-\[1600px\][^"]*overflow-x-clip/);
-    expect(desktopApp).not.toMatch(/max-w-\[1600px\][^"]*overflow-hidden/);
+    expect(desktopApp).not.toMatch(/overflow-x-hidden/);
   });
 
   it("defines centralized light and dark semantic themes", () => {
@@ -316,7 +305,7 @@ describe("breakpoint matrix (390 → 2000px) — shell width", () => {
       // Class-level contract: max-w-[1600px] base + 2xl:max-w-[1920px]
       expect(shellCap).toBe(is2xl ? 1920 : 1600);
       expect(headerCap).toBe(is2xl ? 1920 : 1600);
-      expect(desktopApp).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
+      expect(desktopHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
       expect(webHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
     },
   );

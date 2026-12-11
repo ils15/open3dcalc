@@ -302,7 +302,10 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                     const hasCount =
                       typeof m.countBadge === "number" && m.countBadge > 0;
                     return (
-                      <div key={m.id} className="flex flex-col gap-0.5 md:gap-0">
+                      <div
+                        key={m.id}
+                        className="flex flex-col gap-0.5 md:gap-0"
+                      >
                         <button
                           type="button"
                           onClick={() => handleSelectTab(m.id)}

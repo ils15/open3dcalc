@@ -498,13 +498,16 @@ function setupIpcHandlers(): void {
   // ── update:check ────────────────────────────────────────────────────
   ipcMain.handle(
     "update:check",
-    async (): Promise<{
+    async (
+      event,
+    ): Promise<{
       available: boolean;
       version?: string;
       releaseNotes?: string;
       manual?: boolean;
       error?: string;
     }> => {
+      assertTrustedSender(event);
       try {
         return await checkForUpdates();
       } catch (error) {
@@ -515,23 +518,28 @@ function setupIpcHandlers(): void {
   );
 
   // ── update:download ──────────────────────────────────────────────────
-  ipcMain.handle("update:download", async (): Promise<void> => {
+  ipcMain.handle("update:download", async (event): Promise<void> => {
+    assertTrustedSender(event);
     await downloadUpdate();
   });
 
   // ── update:install ───────────────────────────────────────────────────
-  ipcMain.handle("update:install", async (): Promise<void> => {
+  ipcMain.handle("update:install", async (event): Promise<void> => {
+    assertTrustedSender(event);
     installUpdate();
   });
 
   // ── update:get-status ────────────────────────────────────────────────
   ipcMain.handle(
     "update:get-status",
-    async (): Promise<{
+    async (
+      event,
+    ): Promise<{
       status: string;
       progress?: number;
       version?: string;
     }> => {
+      assertTrustedSender(event);
       return getUpdateStatus();
     },
   );
@@ -539,7 +547,8 @@ function setupIpcHandlers(): void {
   // ── update:skip ─────────────────────────────────────────────────────
   ipcMain.handle(
     "update:skip",
-    async (_event, version: string): Promise<void> => {
+    async (event, version: string): Promise<void> => {
+      assertTrustedSender(event);
       if (typeof version !== "string" || version.trim().length === 0) {
         throw new Error("Version must be a non-empty string");
       }

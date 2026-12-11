@@ -24,18 +24,18 @@ import { useLayoutStore } from "@/shared/stores/layoutStore";
  * way `studioShellTheme.test.ts` pins the colour contract. Behaviour tests
  * only — no snapshots.
  */
-const srcRoot = resolve(__dirname, "../../../..");
+const srcRoot = resolve(__dirname, "../../..");
 const read = (p: string) => readFileSync(resolve(srcRoot, p), "utf-8");
 
 /** Every Studio view whose root must follow the Example rhythm. */
 const CENTERED_VIEWS: ReadonlyArray<string> = [
-  "platform/web/components/studio/StudioDashboardView.tsx",
+  "shared/components/studio/StudioDashboardView.tsx",
   "shared/components/SpoolShelf/SpoolManagerView.tsx",
-  "platform/web/components/studio/StudioHistoryView.tsx",
-  "platform/web/components/studio/StudioCustomerView.tsx",
-  "platform/web/components/studio/StudioQuotesView.tsx",
-  "platform/web/components/studio/StudioProductsView.tsx",
-  "platform/web/components/studio/StudioPrinterView.tsx",
+  "shared/components/studio/StudioHistoryView.tsx",
+  "shared/components/studio/StudioCustomerView.tsx",
+  "shared/components/studio/StudioQuotesView.tsx",
+  "shared/components/studio/StudioProductsView.tsx",
+  "shared/components/studio/StudioPrinterView.tsx",
 ];
 
 describe("Studio sector grid — centered like the Example", () => {
@@ -48,7 +48,7 @@ describe("Studio sector grid — centered like the Example", () => {
         expect(source).toMatch(/mx-auto/);
         expect(source).toMatch(/max-w-(?:7xl|\[1920px\]|\[100rem\])/);
       } else {
-        const helper = read("platform/web/components/studio/workspaceWidth.ts");
+        const helper = read("shared/components/studio/workspaceWidth.ts");
         expect(helper).toMatch(/max-w-7xl mx-auto/);
         expect(helper).toMatch(/max-w-none mx-auto/);
       }
@@ -60,7 +60,7 @@ describe("Studio sector grid — centered like the Example", () => {
   });
 
   it("StudioLayout uses adaptive WORKSPACE_CONTAINER_CLASSES without max-w-full", () => {
-    const layout = read("platform/web/components/studio/StudioLayout.tsx");
+    const layout = read("shared/components/studio/StudioLayout.tsx");
     expect(layout).toMatch(/WORKSPACE_CONTAINER_CLASSES/);
     expect(layout).not.toMatch(/max-w-full/);
   });

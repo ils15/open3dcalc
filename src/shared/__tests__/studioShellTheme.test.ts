@@ -81,7 +81,7 @@ const tokensCss = read("styles/tokens.css");
 const webHtml = readRepo("index.web.html");
 const desktopHtml = readRepo("index.desktop.html");
 
-const STUDIO = "platform/web/components/studio";
+const STUDIO = "shared/components/studio";
 const shell = {
   layout: read(`${STUDIO}/StudioLayout.tsx`),
   header: read(`${STUDIO}/StudioHeader.tsx`),
@@ -475,7 +475,7 @@ describe("Studio views and overlays use theme tokens", () => {
     // The omission of StudioPrinterView went unnoticed because each entry was
     // hand-written. Reading the directory makes the list self-maintaining: a
     // new view fails here until it is deliberately classified.
-    const dir = resolve(srcRoot, "platform/web/components/studio");
+    const dir = resolve(srcRoot, "shared/components/studio");
     const onDisk = readdirSync(dir)
       .filter((f) => /^Studio.*View\.tsx$/.test(f))
       .map((f) => f.replace(/\.tsx$/, ""))
