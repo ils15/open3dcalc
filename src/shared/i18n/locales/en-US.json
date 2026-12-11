@@ -1736,8 +1736,26 @@
     },
     "versions": [
       {
-        "version": "2.1.4",
+        "version": "2.2.0",
         "date": "",
+        "sections": [
+          {
+            "title": "🚀 Features",
+            "items": [
+              "**desktop:** Add on-the-fly updates, WhatsNewBanner, and installer branding (ee96d10)"
+            ]
+          },
+          {
+            "title": "❤️ Contributors",
+            "items": [
+              "Ils15 (@ils15)"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "2.1.4",
+        "date": "2026-12-07",
         "sections": [
           {
             "title": "🐛 Fixes",
@@ -1747,7 +1765,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1769,7 +1789,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1785,7 +1807,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1801,7 +1825,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1833,7 +1859,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -2006,7 +2034,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2061,7 +2091,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2114,7 +2146,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2176,7 +2210,10 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)", "Lupolima"]
+            "items": [
+              "Ils15 (@ils15)",
+              "Lupolima"
+            ]
           }
         ]
       },
@@ -2201,7 +2238,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2237,7 +2276,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2279,7 +2320,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2363,7 +2406,9 @@
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2379,11 +2424,15 @@
           },
           {
             "title": "🧹 Other",
-            "items": ["**release:** V1.8.1 [skip ci] (079945e)"]
+            "items": [
+              "**release:** V1.8.1 [skip ci] (079945e)"
+            ]
           },
           {
             "title": "❤️ Contributors",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2415,7 +2464,10 @@
           },
           {
             "title": "✅ Tests",
-            "items": ["417 tests, 36/36 files passing", "Coverage >80%"]
+            "items": [
+              "417 tests, 36/36 files passing",
+              "Coverage >80%"
+            ]
           }
         ]
       },
