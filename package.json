@@ -37,7 +37,7 @@
     "@chestnutlabs/gcode-dialects": "0.20.1",
     "@chestnutlabs/gcode-model-renderer": "0.20.1",
     "@chestnutlabs/gcode-parser": "0.20.1",
-    "@chestnutlabs/gcode-preview-react": "0.20.1",
+    "@chestnutlabs/gcode-preview-react": "0.25.0",
     "@chestnutlabs/toolpath-core": "0.20.1",
     "@floating-ui/react": "^0.27.20",
     "@fontsource/bricolage-grotesque": "^5.3.1",
