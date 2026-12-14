@@ -37,7 +37,7 @@ jobs:
 
       - name: Run opencode
         # Pinned to the v1.18.12 release SHA (immutable) instead of @latest.
-        uses: anomalyco/opencode/github@fc31a485317970bcf6be7b431a9830aaef875731 # v2.4.2
+        uses: anomalyco/opencode/github@d98c6c183c72d0f9aa66108721b2a27c04936df2 # v2.5.1
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         with:
