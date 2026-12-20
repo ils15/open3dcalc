@@ -3,6 +3,7 @@ import {
   CalculationResult,
   CurrencyCode,
 } from "../types";
+import { splitHoursMinutes } from "../shared/lib/format";
 
 export function calculatePrintCost(
   data: PrintCalculationData,
@@ -136,9 +137,7 @@ export function formatCurrency(
 }
 
 export function formatTime(hoursDecimal: number): string {
-  const safe = Math.max(0, hoursDecimal || 0);
-  const h = Math.floor(safe);
-  const m = Math.round((safe - h) * 60);
+  const { hours: h, minutes: m } = splitHoursMinutes(hoursDecimal);
   if (h === 0) return `${m}m`;
   if (m === 0) return `${h}h`;
   return `${h}h ${m}m`;

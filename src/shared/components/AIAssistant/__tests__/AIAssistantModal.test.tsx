@@ -6,13 +6,15 @@ import { AIAssistantModal } from "../AIAssistantModal";
 
 const LEGACY_KEY_STORAGE = "open3dcalc_gemini_api_key";
 
+const mockPrint = vi.hoisted(() => ({ hours: 2 }));
+
 vi.mock("@/shared/stores/calculatorStore", () => ({
   useCalculatorStore: () => ({
     results: { sellPrice: 42.27, totalCost: 18.18, profit: 24.09 },
     activeTab: "fdm",
     fdmMaterial: { type: "pla", weightUsed: 50 },
     resinMaterial: { type: "resin" },
-    fdmPrintParams: { printTimeHours: 2 },
+    fdmPrintParams: { printTimeHours: mockPrint.hours },
     fdmSales: { profitMarginPercent: 100 },
     productName: "Bracket",
   }),
@@ -30,6 +32,7 @@ describe("AIAssistantModal local-only behavior", () => {
   });
 
   afterEach(() => {
+    mockPrint.hours = 2;
     cleanup();
     vi.unstubAllGlobals();
     window.localStorage.clear();
@@ -91,5 +94,18 @@ describe("AIAssistantModal local-only behavior", () => {
     expect(
       within(dialog).getAllByRole("button", { name: "Fechar assistente" }),
     ).toHaveLength(1);
+  });
+
+  it("shows the print time in the sales pitch as whole hours and minutes", async () => {
+    mockPrint.hours = 1.5;
+    const user = userEvent.setup();
+
+    render(<AIAssistantModal open onClose={vi.fn()} />);
+    await user.click(
+      screen.getByRole("tab", { name: "Pitch de Vendas & WhatsApp" }),
+    );
+
+    expect(screen.getByText(/1h 30m de impressão/)).toBeInTheDocument();
+    expect(screen.queryByText(/1\.5h/)).not.toBeInTheDocument();
   });
 });

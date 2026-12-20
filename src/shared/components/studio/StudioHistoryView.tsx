@@ -35,6 +35,7 @@ import { StudioKpiStrip, type StudioKpiItem } from "./StudioKpiStrip";
 import { StudioViewToolbar } from "./StudioViewToolbar";
 import { StudioSplitInspector } from "./StudioSplitInspector";
 import type { StudioQuoteModalSeed } from "./StudioQuoteModal";
+import { splitHoursMinutes } from "@/shared/lib/format";
 
 interface StudioHistoryViewProps {
   onTabChange: (tab: Tab) => void;
@@ -168,12 +169,13 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
         ? entry.snapshot?.resinMaterial?.type || "Resina"
         : entry.snapshot?.fdmMaterial?.type || "PLA";
 
+    const duration = splitHoursMinutes(hoursFloat);
     onOpenQuoteModal({
       projectName: entry.name || "Peça 3D",
       material,
       weightGrams: Math.round(weight),
-      hours: Math.floor(hoursFloat),
-      minutes: Math.round((hoursFloat % 1) * 60),
+      hours: duration.hours,
+      minutes: duration.minutes,
       totalCost: entry.totalCost,
       sellPrice: entry.sellPrice,
       profit: entry.profit,

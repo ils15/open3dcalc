@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { guardExport } from "@/shared/lib/demoExportGuard";
+import { splitHoursMinutes } from "@/shared/lib/format";
 import {
   LocalRecommendationsPanel,
   MarginPanel,
@@ -43,7 +44,8 @@ export function AIAssistantModal({ open, onClose }: AIAssistantModalProps) {
       ? calcStore.fdmMaterial?.type
       : calcStore.resinMaterial?.type) || "pla";
   const printHours = calcStore.fdmPrintParams?.printTimeHours ?? 0;
-  const printMinutes = Math.round(printHours * 60) % 60;
+  const { hours: printWholeHours, minutes: printMinutes } =
+    splitHoursMinutes(printHours);
   const printWeight = calcStore.fdmMaterial?.weightUsed ?? 50;
   const targetMargin = calcStore.fdmSales?.profitMarginPercent ?? 100;
   const productName = calcStore.productName || "Peça 3D";
@@ -114,13 +116,13 @@ export function AIAssistantModal({ open, onClose }: AIAssistantModalProps) {
       `Olá! Segue a proposta detalhada para produção da peça *${productName}*:\n\n` +
       `• *Tecnologia & Material:* Manufatura Aditiva FDM em ${materialProfile.name} de alta performance\n` +
       `• *Peso Estimado:* ${printWeight}g com preenchimento estrutural reforçado\n` +
-      `• *Tempo de Produção Dedicado:* ${printHours}h ${printMinutes}m de impressão de alta precisão\n` +
+      `• *Tempo de Produção Dedicado:* ${printWholeHours}h ${printMinutes}m de impressão de alta precisão\n` +
       `• *Investimento Total:* *${suggestedPriceFormatted}*\n\n` +
       `✓ Inclui acabamento técnico, remoção de suportes e garantia de tolerância dimensional.\n` +
       `Podemos aprovar o início da produção agora?`,
     [
       materialProfile.name,
-      printHours,
+      printWholeHours,
       printMinutes,
       printWeight,
       productName,
@@ -212,7 +214,10 @@ export function AIAssistantModal({ open, onClose }: AIAssistantModalProps) {
             onClick={() => setActiveTab("tech")}
             className={`flex whitespace-nowrap items-center gap-1.5 border-b-2 px-3 py-3 font-semibold transition-colors ${activeTab === "tech" ? "border-[var(--color-info)] text-[var(--color-text-primary)]" : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"}`}
           >
-            <Sliders className="h-3.5 w-3.5 text-[var(--color-info)]" aria-hidden="true" />
+            <Sliders
+              className="h-3.5 w-3.5 text-[var(--color-info)]"
+              aria-hidden="true"
+            />
             {t("copilot.technicalTab")}
           </button>
           <button
