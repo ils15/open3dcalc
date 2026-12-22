@@ -34,6 +34,7 @@ import { useDemoModeStore } from "@/shared/stores/demoModeStore";
 import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useWorkspaceContainerClass } from "./workspaceWidth";
+import { splitHoursMinutes } from "@/shared/lib/format";
 
 /* A5: the four workspaces are lazy-mounted so a workspace nobody opens never
    pays for its chart/heatmap code. */
@@ -573,8 +574,8 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                     {t("dashboardView.hoursLabel")}
                   </div>
                   <div className="mt-1 text-xl font-extrabold font-mono text-text-primary">
-                    {Math.floor(machineHours)}h{" "}
-                    {Math.round((machineHours % 1) * 60)}m
+                    {splitHoursMinutes(machineHours).hours}h{" "}
+                    {splitHoursMinutes(machineHours).minutes}m
                   </div>
                   <div className="text-[11px] text-text-muted truncate">
                     {t("dashboardView.hoursHint")}
@@ -1210,7 +1211,8 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                           {material}
                         </span>
                         <span className="font-mono text-text-secondary">
-                          {Math.floor(hours)}h {Math.round((hours % 1) * 60)}m
+                          {splitHoursMinutes(hours).hours}h{" "}
+                          {splitHoursMinutes(hours).minutes}m
                         </span>
                       </li>
                     ))}

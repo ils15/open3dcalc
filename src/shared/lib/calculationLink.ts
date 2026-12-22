@@ -183,67 +183,116 @@ export function encodeCalculationState(
 // Decode
 // ---------------------------------------------------------------------------
 
+// A shared link is untrusted input: anyone can craft one. Every field is
+// type-checked here so a malformed link can't put a non-string product name,
+// a non-numeric quantity or a non-object section into the calculator store
+// (fields outside the numeric sections are not re-normalized downstream).
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function asObject<T>(value: unknown): T | undefined {
+  return isPlainObject(value) ? (value as T) : undefined
+}
+
+function asString(value: unknown): string | undefined {
+  return typeof value === 'string' ? value : undefined
+}
+
+function asFiniteNumber(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
+
+function asBoolean(value: unknown): boolean | undefined {
+  return typeof value === 'boolean' ? value : undefined
+}
+
+function asObjectArray<T>(value: unknown): T[] | undefined {
+  return Array.isArray(value) && value.every(isPlainObject)
+    ? (value as T[])
+    : undefined
+}
+
+function asBooleanRecord(value: unknown): Record<string, boolean> | undefined {
+  if (!isPlainObject(value)) return undefined
+  const out: Record<string, boolean> = {}
+  for (const [key, flag] of Object.entries(value)) {
+    if (typeof flag === 'boolean') out[key] = flag
+  }
+  return out
+}
+
 /**
  * Deserializes a base64-encoded hash back to calculator state.
  * Returns null if the payload is invalid or uses an incompatible version.
+ * Optional fields with the wrong type are dropped instead of being trusted.
  */
 export function decodeCalculationState(
   hash: string,
 ): SharedCalculationState | null {
+  let payload: unknown
   try {
-    const json = decodeURIComponent(atob(hash))
-    const payload: CalculationPayload = JSON.parse(json)
-
-    if (payload.v !== 1) return null
-
-    const state: SharedCalculationState = {
-      activeTab: payload.t,
-    }
-
-    // FDM
-    if (payload.fm) state.fdmMaterial = payload.fm
-    if (payload.fp) state.fdmPrintParams = payload.fp
-    if (payload.fc) state.fdmMachine = payload.fc
-    if (payload.fh) state.fdmHardware = payload.fh
-    if (payload.ff) state.fdmFinishing = payload.ff
-    if (payload.fl) state.fdmLabor = payload.fl
-    if (payload.fe) state.fdmExtras = payload.fe
-    if (payload.fs) state.fdmSales = payload.fs
-    if (payload.fo) state.fdmOps = payload.fo
-    if (payload.fw) state.fdmSoft = payload.fw
-
-    // Resin
-    if (payload.rm) state.resinMaterial = payload.rm
-    if (payload.rp) state.resinPrintParams = payload.rp
-    if (payload.rc) state.resinMachine = payload.rc
-    if (payload.rh) state.resinHardware = payload.rh
-    if (payload.rr) state.resinPostProcess = payload.rr
-    if (payload.rl) state.resinLabor = payload.rl
-    if (payload.re) state.resinExtras = payload.re
-    if (payload.rs) state.resinSales = payload.rs
-    if (payload.ro) state.resinOps = payload.ro
-    if (payload.rw) state.resinSoft = payload.rw
-
-    // Printer / Marketplace
-    if (payload.pi) state.selectedPrinterId = payload.pi
-    if (payload.mi) state.selectedMarketplaceId = payload.mi
-
-    // AMS
-    if (payload.ae !== undefined) state.fdmAmsEnabled = payload.ae
-    if (payload.as) state.fdmAmsSlots = payload.as
-
-    // General
-    if (payload.fk) state.fixedCosts = payload.fk
-    if (payload.pn) state.productName = payload.pn
-    if (payload.q !== undefined) state.quantity = payload.q
-    if (payload.ip !== undefined) state.infillPercent = payload.ip
-    if (payload.tm !== undefined) state.targetMarginMode = payload.tm
-    if (payload.es) state.enabledSections = payload.es
-
-    return state
+    payload = JSON.parse(decodeURIComponent(atob(hash)))
   } catch {
     return null
   }
+
+  if (!isPlainObject(payload) || payload.v !== 1) return null
+  if (payload.t !== 'fdm' && payload.t !== 'resin') return null
+
+  const candidate: SharedCalculationState = {
+    activeTab: payload.t,
+
+    // FDM
+    fdmMaterial: asObject<MaterialStateFDM>(payload.fm),
+    fdmPrintParams: asObject<PrintParameters>(payload.fp),
+    fdmMachine: asObject<MachineCosts>(payload.fc),
+    fdmHardware: asObject<FDMHardware>(payload.fh),
+    fdmFinishing: asObject<FDMFinishing>(payload.ff),
+    fdmLabor: asObject<LaborCosts>(payload.fl),
+    fdmExtras: asObject<AdditionalCosts>(payload.fe),
+    fdmSales: asObject<SalesParameters>(payload.fs),
+    fdmOps: asObject<OperationalCosts>(payload.fo),
+    fdmSoft: asObject<SoftwareCosts>(payload.fw),
+
+    // Resin
+    resinMaterial: asObject<MaterialStateResin>(payload.rm),
+    resinPrintParams: asObject<PrintParameters>(payload.rp),
+    resinMachine: asObject<MachineCosts>(payload.rc),
+    resinHardware: asObject<ResinHardware>(payload.rh),
+    resinPostProcess: asObject<PostProcessingResin>(payload.rr),
+    resinLabor: asObject<LaborCosts>(payload.rl),
+    resinExtras: asObject<AdditionalCosts>(payload.re),
+    resinSales: asObject<SalesParameters>(payload.rs),
+    resinOps: asObject<OperationalCosts>(payload.ro),
+    resinSoft: asObject<SoftwareCosts>(payload.rw),
+
+    // Printer / Marketplace (empty IDs count as absent, as before)
+    selectedPrinterId: asString(payload.pi) || undefined,
+    selectedMarketplaceId: asString(payload.mi) || undefined,
+
+    // AMS
+    fdmAmsEnabled: asBoolean(payload.ae),
+    fdmAmsSlots: asObjectArray<AMSSlot>(payload.as),
+
+    // General
+    fixedCosts: asObject<FixedCosts>(payload.fk),
+    productName: asString(payload.pn) || undefined,
+    quantity: asFiniteNumber(payload.q),
+    infillPercent: asFiniteNumber(payload.ip),
+    targetMarginMode: asBoolean(payload.tm),
+    enabledSections: asBooleanRecord(payload.es),
+  }
+
+  // Keep the decoded object free of undefined keys, as before.
+  const state: SharedCalculationState = { activeTab: candidate.activeTab }
+  for (const [key, value] of Object.entries(candidate)) {
+    if (value !== undefined) {
+      ;(state as unknown as Record<string, unknown>)[key] = value
+    }
+  }
+  return state
 }
 
 // ---------------------------------------------------------------------------

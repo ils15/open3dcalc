@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { formatWeight } from "@/shared/lib/format";
+import { formatWeight, splitHoursMinutes } from "@/shared/lib/format";
+import { formatTime } from "../../../utils/calculator";
 
 // ---------------------------------------------------------------------------
 // Peso da Peça display bug: store keeps full float precision, display shows
@@ -53,5 +54,44 @@ describe("formatWeight", () => {
   it("does not pad small fractional weights into trailing zeros", () => {
     expect(formatWeight(0.04)).toBe("0");
     expect(formatWeight(0.15)).toBe("0.1");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Duration display: rounding only the fractional hour produced "1h 60m".
+// ---------------------------------------------------------------------------
+
+describe("splitHoursMinutes", () => {
+  it("splits a decimal-hours value into whole hours and minutes", () => {
+    expect(splitHoursMinutes(1.5)).toEqual({ hours: 1, minutes: 30 });
+    expect(splitHoursMinutes(0.25)).toEqual({ hours: 0, minutes: 15 });
+  });
+
+  it("carries a rounded-up 60th minute into the next hour", () => {
+    expect(splitHoursMinutes(1.999)).toEqual({ hours: 2, minutes: 0 });
+    expect(splitHoursMinutes(0.9999)).toEqual({ hours: 1, minutes: 0 });
+  });
+
+  it("treats negative and non-finite values as zero", () => {
+    expect(splitHoursMinutes(-3)).toEqual({ hours: 0, minutes: 0 });
+    expect(splitHoursMinutes(Number.NaN)).toEqual({ hours: 0, minutes: 0 });
+    expect(splitHoursMinutes(Number.POSITIVE_INFINITY)).toEqual({
+      hours: 0,
+      minutes: 0,
+    });
+  });
+});
+
+describe("formatTime", () => {
+  it("never renders 60 minutes", () => {
+    expect(formatTime(1.999)).toBe("2h");
+    expect(formatTime(0.9999)).toBe("1h");
+  });
+
+  it("keeps the existing short formats", () => {
+    expect(formatTime(0.5)).toBe("30m");
+    expect(formatTime(3)).toBe("3h");
+    expect(formatTime(2.25)).toBe("2h 15m");
+    expect(formatTime(0)).toBe("0m");
   });
 });

@@ -288,6 +288,53 @@ describe('encodeCalculationState / decodeCalculationState', () => {
     expect(decoded!.quantity).toBeUndefined()
   })
 
+  describe('untrusted payloads', () => {
+    const encodeRaw = (payload: unknown) =>
+      btoa(encodeURIComponent(JSON.stringify(payload)))
+
+    it('rejects a payload that is not an object', () => {
+      expect(decodeCalculationState(encodeRaw(null))).toBeNull()
+      expect(decodeCalculationState(encodeRaw([1, 2]))).toBeNull()
+      expect(decodeCalculationState(encodeRaw('calc'))).toBeNull()
+    })
+
+    it('rejects an unknown or missing tab', () => {
+      expect(decodeCalculationState(encodeRaw({ v: 1 }))).toBeNull()
+      expect(decodeCalculationState(encodeRaw({ v: 1, t: 'sla' }))).toBeNull()
+    })
+
+    it('drops fields with the wrong type instead of trusting them', () => {
+      const decoded = decodeCalculationState(
+        encodeRaw({
+          v: 1,
+          t: 'fdm',
+          pn: { evil: true },
+          q: '3',
+          ip: null,
+          tm: 'yes',
+          ae: 1,
+          pi: 42,
+          fm: 'not-an-object',
+          fp: [1, 2, 3],
+          as: [{ enabled: true }, 'bad'],
+          es: { material: true, energy: 'no' },
+        }),
+      )
+
+      expect(decoded).toEqual({
+        activeTab: 'fdm',
+        enabledSections: { material: true },
+      })
+    })
+
+    it('rejects non-finite numbers', () => {
+      // JSON can't carry NaN, but a huge exponent parses to Infinity.
+      const json = '{"v":1,"t":"fdm","q":1e999}'
+      const decoded = decodeCalculationState(btoa(encodeURIComponent(json)))
+      expect(decoded).toEqual({ activeTab: 'fdm' })
+    })
+  })
+
   it('should produce a URL-safe encoded string', () => {
     const original = createSampleState()
     const encoded = encodeCalculationState(original)
