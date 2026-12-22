@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import enUS from "@/shared/i18n/locales/en-US.json";
 import ptBR from "@/shared/i18n/locales/pt-BR.json";
 import { ChangelogPage } from "../ChangelogPage";
@@ -211,36 +211,37 @@ describe("ChangelogPage", () => {
         string
       >;
 
+      // Look each version up by its test id instead of a page-wide
+      // getByRole: the real changelog grows every release, and one
+      // accessibility-tree scan per version pushed this test past its
+      // timeout on CI.
       realVersions[language].forEach((version) => {
-        fireEvent.click(
-          screen.getByRole("button", {
-            name: new RegExp(`v${version.version}`, "i"),
-          }),
+        const heading = screen.getByTestId(
+          `version-heading-${version.version}`,
         );
-        const versionCard = screen
-          .getByTestId(`version-heading-${version.version}`)
-          .closest("div.surface");
+        const toggle = heading.closest("button");
+        const versionCard = heading.closest("div.surface");
+        expect(toggle).not.toBeNull();
         expect(versionCard).not.toBeNull();
 
-        version.sections.forEach((section) => {
-          const categoryKey = normalizeCategoryKey(section.title);
-          const expectedTitle = categoryKey
-            ? categories[categoryKey]
-            : section.title;
+        fireEvent.click(toggle as HTMLButtonElement);
+        expect(toggle).toHaveAttribute("aria-expanded", "true");
 
-          expect(
-            within(versionCard as HTMLElement).getAllByRole("heading", {
-              level: 2,
-              name: expectedTitle,
-            }),
-          ).not.toHaveLength(0);
+        const renderedTitles = Array.from(
+          (versionCard as HTMLElement).querySelectorAll("h2"),
+          (h2) => h2.textContent,
+        );
+        version.sections.forEach((section) => {
+          // Same fallback as getLocalizedCategoryTitle: a category with no
+          // translation (e.g. "🌐 i18n") keeps its original title.
+          const categoryKey = normalizeCategoryKey(section.title);
+          const expectedTitle =
+            (categoryKey && categories[categoryKey]) || section.title;
+
+          expect(renderedTitles).toContain(expectedTitle);
         });
 
-        fireEvent.click(
-          screen.getByRole("button", {
-            name: new RegExp(`v${version.version}`, "i"),
-          }),
-        );
+        fireEvent.click(toggle as HTMLButtonElement);
       });
 
       const ciTitles = realVersions[language]
