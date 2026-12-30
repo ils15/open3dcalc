@@ -36,24 +36,26 @@ export const StudioKpiStrip: React.FC<{
   className?: string;
 }> = ({ items, className = "" }) => {
   return (
-    <div className={`grid grid-cols-2 lg:grid-cols-4 gap-3 ${className}`}>
+    <div
+      className={`grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 ${className}`}
+    >
       {items.map((item) => {
         const tone = item.tone ?? "default";
         return (
           <div
             key={item.id}
-            className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between gap-2 transition-colors hover:border-border"
+            className="bg-surface-raised border border-border-subtle rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-4 flex flex-col justify-between gap-0.5 sm:gap-2 transition-colors hover:border-border"
           >
             <div className="flex items-start justify-between gap-2 text-text-secondary">
-              <span className="text-[10px] uppercase font-semibold tracking-wider leading-tight line-clamp-2">
+              <span className="text-[10px] uppercase font-semibold leading-tight line-clamp-1 sm:line-clamp-2 sm:tracking-wider">
                 {item.label}
               </span>
-              <span className="shrink-0">{item.icon}</span>
+              <span className="hidden shrink-0 sm:block">{item.icon}</span>
             </div>
 
-            <div className="my-0.5 flex items-baseline gap-1.5 flex-wrap">
+            <div className="flex items-baseline sm:my-0.5 gap-1.5 flex-wrap">
               <span
-                className={`text-2xl font-extrabold tracking-tight ${VALUE_TONE_CLASS[tone]}`}
+                className={`text-lg sm:text-2xl font-extrabold tracking-tight ${VALUE_TONE_CLASS[tone]}`}
               >
                 {item.value}
               </span>
@@ -73,7 +75,9 @@ export const StudioKpiStrip: React.FC<{
                 {item.actionLabel}
               </button>
             ) : item.subtitle ? (
-              <div className={`text-[10px] ${SUBTITLE_TONE_CLASS[tone]}`}>
+              <div
+                className={`hidden text-[10px] sm:block ${SUBTITLE_TONE_CLASS[tone]}`}
+              >
                 {item.subtitle}
               </div>
             ) : null}

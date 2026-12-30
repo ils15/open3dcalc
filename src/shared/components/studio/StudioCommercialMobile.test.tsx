@@ -58,7 +58,7 @@ describe("Studio commercial mobile P0/P1 optimizations", () => {
     vi.restoreAllMocks();
   });
 
-  it("StudioKpiStrip uses leading-tight line-clamp-2 instead of truncate", () => {
+  it("StudioKpiStrip clamps labels to one line on phones, two from sm, instead of truncate", () => {
     render(
       <StudioKpiStrip
         items={[
@@ -73,7 +73,13 @@ describe("Studio commercial mobile P0/P1 optimizations", () => {
     );
 
     const title = screen.getByText("TOTAL DE ORÇAMENTOS");
-    expect(title).toHaveClass("leading-tight", "line-clamp-2");
+    expect(title).toHaveClass(
+      "leading-tight",
+      "line-clamp-1",
+      "sm:line-clamp-2",
+    );
+    // The icon gives its width to the label below sm.
+    expect(title.nextElementSibling).toHaveClass("hidden", "sm:block");
     expect(title).not.toHaveClass("truncate");
   });
 
@@ -258,7 +264,8 @@ describe("Studio commercial mobile P0/P1 optimizations", () => {
 
     expect(screen.getByText("LUCRO LÍQUIDO ACUMULADO")).toHaveClass(
       "leading-tight",
-      "line-clamp-2",
+      "line-clamp-1",
+      "sm:line-clamp-2",
     );
     fireEvent.click(screen.getByText("Engrenagem Helical"));
     expect(screen.getByTestId("studio-split-inspector")).toHaveClass(

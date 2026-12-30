@@ -343,13 +343,13 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={() => onTabChange("calculator")}
-              className="min-h-10 sm:min-h-9 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
+              className="min-h-11 sm:min-h-9 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               Ir à calculadora
             </button>
             <button
               onClick={() => useDemoModeStore.getState().enter()}
-              className="min-h-10 sm:min-h-9 px-3 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
+              className="min-h-11 sm:min-h-9 px-3 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
             >
               Ativar Modo Demo
             </button>
@@ -359,7 +359,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
 
       {/* Top Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
-        <div>
+        <div className="hidden sm:block">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-lg sm:text-xl font-bold text-text-primary tracking-tight flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-accent shrink-0" />
@@ -381,13 +381,13 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
           <div
             role="group"
             aria-label={t("dashboardView.periodLabel")}
-            className="flex items-center bg-surface-raised border border-border-subtle rounded-lg p-0.5 text-xs font-medium"
+            className="flex items-center bg-surface-raised border border-border-subtle rounded-lg p-0.5 text-xs font-medium max-sm:w-full"
           >
             <button
               type="button"
               aria-pressed={activeRange === "7d"}
               onClick={() => setActiveRange("7d")}
-              className={`min-h-9 sm:min-h-10 px-2.5 py-1.5 rounded-md transition-colors ${
+              className={`min-h-11 sm:min-h-10 max-sm:flex-1 px-2.5 py-1.5 rounded-md transition-colors ${
                 activeRange === "7d"
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold"
                   : "text-text-secondary hover:text-text-primary"
@@ -399,7 +399,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               type="button"
               aria-pressed={activeRange === "30d"}
               onClick={() => setActiveRange("30d")}
-              className={`min-h-9 sm:min-h-10 px-2.5 py-1.5 rounded-md transition-colors ${
+              className={`min-h-11 sm:min-h-10 max-sm:flex-1 px-2.5 py-1.5 rounded-md transition-colors ${
                 activeRange === "30d"
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold"
                   : "text-text-secondary hover:text-text-primary"
@@ -411,7 +411,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               type="button"
               aria-pressed={activeRange === "month"}
               onClick={() => setActiveRange("month")}
-              className={`min-h-9 sm:min-h-10 px-2.5 py-1.5 rounded-md transition-colors ${
+              className={`min-h-11 sm:min-h-10 max-sm:flex-1 px-2.5 py-1.5 rounded-md transition-colors ${
                 activeRange === "month"
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold"
                   : "text-text-secondary hover:text-text-primary"
@@ -423,7 +423,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               type="button"
               aria-pressed={activeRange === "all"}
               onClick={() => setActiveRange("all")}
-              className={`min-h-9 sm:min-h-10 px-2.5 py-1.5 rounded-md transition-colors ${
+              className={`min-h-11 sm:min-h-10 max-sm:flex-1 px-2.5 py-1.5 rounded-md transition-colors ${
                 activeRange === "all"
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold"
                   : "text-text-secondary hover:text-text-primary"
@@ -435,7 +435,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
 
           <button
             onClick={() => onTabChange("calculator")}
-            className="min-h-9 sm:min-h-10 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-colors shadow-sm font-display"
+            className="hidden sm:flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-colors shadow-sm font-display"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{t("dashboardView.newCalc")}</span>
@@ -443,7 +443,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
 
           <button
             onClick={() => onTabChange("history")}
-            className="min-h-9 sm:min-h-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary text-xs font-semibold transition-colors"
+            className="hidden sm:flex min-h-10 items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary text-xs font-semibold transition-colors"
           >
             <Clock className="w-3.5 h-3.5 text-accent" />
             <span>
@@ -453,7 +453,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
 
           <button
             onClick={() => onTabChange("catalog")}
-            className="min-h-9 sm:min-h-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary text-xs font-semibold transition-colors"
+            className="hidden sm:flex min-h-10 items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary text-xs font-semibold transition-colors"
           >
             <Package className="w-3.5 h-3.5 text-accent" />
             <span>{t("dashboardView.workshopBtn")}</span>
@@ -465,7 +465,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
       <div
         role="tablist"
         aria-label={t("dashboard.ws.label")}
-        className="surface grid grid-cols-2 gap-1 rounded-xl border border-border-subtle p-1 sm:grid-cols-4 sm:gap-1.5 sm:p-1.5"
+        className="surface grid grid-cols-4 gap-0.5 rounded-xl border border-border-subtle p-1 sm:gap-1.5 sm:p-1.5"
       >
         {WORKSPACES.map(({ id, labelKey, icon: Icon }) => {
           const selected = workspace === id;
@@ -477,13 +477,16 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               aria-selected={selected}
               aria-controls="dashboard-ws-panel"
               onClick={() => setWorkspace(id)}
-              className={`flex min-h-10 sm:min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 sm:py-2 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-2 sm:text-xs ${
+              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg px-0.5 py-1.5 sm:px-2 sm:py-2 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-2 sm:text-xs ${
                 selected
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                   : "text-text-secondary hover:bg-surface-overlay hover:text-text-primary"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Icon
+                className="hidden h-4 w-4 shrink-0 sm:block"
+                aria-hidden="true"
+              />
               <span className="text-center leading-tight">{t(labelKey)}</span>
             </button>
           );
@@ -504,7 +507,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
             {/* Primary Financial Hero Trio */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
               {/* Faturamento */}
-              <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+              <div className="bg-surface-raised border border-border-subtle rounded-2xl p-3 sm:p-5 flex flex-col justify-between shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] uppercase tracking-wider font-bold text-text-secondary">
                     {t("dashboardView.revenueLabel")}
@@ -513,7 +516,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                     <DollarSign className="w-4 h-4" />
                   </span>
                 </div>
-                <div className="my-3">
+                <div className="my-1 sm:my-3">
                   <span className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight text-text-primary">
                     {formatCurrency(revenue)}
                   </span>
@@ -526,7 +529,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               </div>
 
               {/* Lucro Líquido */}
-              <div className="bg-surface-raised border border-positive/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+              <div className="bg-surface-raised border border-positive/30 rounded-2xl p-3 sm:p-5 flex flex-col justify-between shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] uppercase tracking-wider font-bold text-positive">
                     {t("dashboardView.profitLabel")}
@@ -535,7 +538,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                     <Percent className="w-4 h-4" />
                   </span>
                 </div>
-                <div className="my-3">
+                <div className="my-1 sm:my-3">
                   <span className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight text-positive">
                     {formatCurrency(netProfit)}
                   </span>
@@ -551,7 +554,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
               </div>
 
               {/* Custo Fabril */}
-              <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs">
+              <div className="bg-surface-raised border border-border-subtle rounded-2xl p-3 sm:p-5 flex flex-col justify-between shadow-xs">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] uppercase tracking-wider font-bold text-text-secondary">
                     {t("dashboardView.costLabel")}
@@ -560,7 +563,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                     <Layers className="w-4 h-4" />
                   </span>
                 </div>
-                <div className="my-3">
+                <div className="my-1 sm:my-3">
                   <span className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight text-text-primary">
                     {formatCurrency(cost)}
                   </span>
@@ -839,7 +842,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                   </div>
                   <button
                     onClick={() => onTabChange("inventory")}
-                    className="inline-flex min-h-10 sm:min-h-8 items-center rounded-lg px-2 -mr-2 text-xs text-accent hover:bg-surface-overlay font-semibold transition-colors"
+                    className="inline-flex min-h-11 sm:min-h-8 items-center rounded-lg px-2 -mr-2 text-xs text-accent hover:bg-surface-overlay font-semibold transition-colors"
                   >
                     {t("dashboardView.stockLink")}
                   </button>
@@ -980,7 +983,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onTabChange("history")}
-                  className="inline-flex min-h-10 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {t("dashboardView.openHistory")}
                 </button>
@@ -1109,7 +1112,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onTabChange("inventory")}
-                  className="inline-flex min-h-10 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   Abrir Estoque
                 </button>
@@ -1166,7 +1169,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onTabChange("history")}
-                  className="inline-flex min-h-10 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {t("dashboardView.openHistory")}
                 </button>
@@ -1244,7 +1247,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onTabChange("history")}
-            className="inline-flex min-h-10 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-border-subtle px-3 py-2 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {t("dashboardView.openHistory")}
           </button>

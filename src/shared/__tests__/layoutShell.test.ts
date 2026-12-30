@@ -265,12 +265,20 @@ describe("Ultrawide shell & overflow containment", () => {
     }
   });
 
-  it("primary form labels are at least 12px and use text-secondary", () => {
+  it("primary form labels are 13px on phones, 12px uppercase from sm, in text-secondary", () => {
+    const scale =
+      'text-\\[13px\\] font-semibold [^"]*sm:text-\\[12px\\] sm:uppercase sm:tracking-wider';
+    const secondary = "text-\\[var\\(--text-secondary\\)\\]";
+    // InputGroup: the input label picks its color in a cn() branch...
     expect(inputGroup).toMatch(
-      /text-\[12px\][^"]*text-\[var\(--text-secondary\)\]/,
+      new RegExp(`${scale} truncate",\\s*error \\?[^:]*: "${secondary}"`),
     );
+    // ...and SelectGroup / Select carry it in the class string itself.
+    expect(inputGroup).toMatch(new RegExp(`${scale} ${secondary}`));
     expect(select).toMatch(
-      /text-\[12px\][^"]*text-\[var\(--text-secondary\)\]/,
+      new RegExp(
+        `text-\\[13px\\] font-semibold ${secondary} truncate sm:text-\\[12px\\] sm:uppercase sm:tracking-wider`,
+      ),
     );
   });
 });

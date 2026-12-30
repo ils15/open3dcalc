@@ -211,25 +211,26 @@ export function Select({
   // No fluxo a lista abre abaixo do campo; dentro de um modal com rolagem ela
   // pode nascer fora da área visível.
   useEffect(() => {
-    if (open && inFlow) contentRef.current?.scrollIntoView?.({ block: "nearest" });
+    if (open && inFlow)
+      contentRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [open, inFlow, contentRef]);
 
   const floatingStyle: CSSProperties = inFlow
     ? { maxHeight: INLINE_MENU_MAX_HEIGHT }
     : isMobile
-    ? {
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: "var(--z-dropdown)",
-      }
-    : {
-        position: strategy,
-        top: y ?? 0,
-        left: x ?? 0,
-        zIndex: "var(--z-dropdown)",
-      };
+      ? {
+          position: "fixed",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: "var(--z-dropdown)",
+        }
+      : {
+          position: strategy,
+          top: y ?? 0,
+          left: x ?? 0,
+          zIndex: "var(--z-dropdown)",
+        };
 
   const triggerContent = (
     <button
@@ -361,7 +362,7 @@ export function Select({
       <div className="min-h-6 flex items-center justify-between">
         <label
           htmlFor={`${id}-trigger`}
-          className="text-[12px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] truncate"
+          className="text-[13px] font-semibold text-[var(--text-secondary)] truncate sm:text-[12px] sm:uppercase sm:tracking-wider"
         >
           {label}
         </label>

@@ -102,7 +102,8 @@ export const TOURS: Record<TourId, StepConfig[]> = {
     { key: "sales", target: '[data-tutorial="sales"]', tab: "calculator" },
     {
       key: "results",
-      target: '[data-tutorial="results-sidebar"], [data-tutorial="results"]',
+      target:
+        '[data-tutorial="results-sidebar"], [data-tutorial="results"], [data-tutorial="results-pill"]',
       tab: "calculator",
     },
     { key: "export", target: '[data-tutorial="export"]', tab: "calculator" },
@@ -258,7 +259,8 @@ export const TOURS: Record<TourId, StepConfig[]> = {
     },
     {
       key: "adv-results",
-      target: '[data-tutorial="results-sidebar"], [data-tutorial="results"]',
+      target:
+        '[data-tutorial="results-sidebar"], [data-tutorial="results"], [data-tutorial="results-pill"]',
       tab: "calculator",
       level: "advanced",
     },

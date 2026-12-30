@@ -15,16 +15,16 @@ import {
   BookOpen,
   Search,
   Settings,
-  Menu,
   RefreshCw,
   Download,
 } from "lucide-react";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { isWorkshopRoute, Tab } from "@/shared/components/AppShell/tabs";
 import { useUpdaterStore } from "@/platform/desktop/components/UpdateNotification/UpdaterStore";
-import { LogoMark } from "@/shared/components/ui";
 import { cn } from "@/shared/lib/cn";
 import { guardExport } from "@/shared/lib/demoExportGuard";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { MOBILE_NAV_QUERY } from "./StudioMobileNav";
 import { StudioSubHeader } from "./StudioSubHeader";
 
 interface StudioHeaderProps {
@@ -34,7 +34,6 @@ interface StudioHeaderProps {
   onOpenQuoteModal: () => void;
   onOpenWhatsAppModal?: () => void;
   onOpenCommandPalette?: () => void;
-  onOpenMobileMenu?: () => void;
   currentProjectName?: string;
 }
 
@@ -45,7 +44,6 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   onOpenQuoteModal,
   onOpenWhatsAppModal,
   onOpenCommandPalette,
-  onOpenMobileMenu,
   currentProjectName,
 }) => {
   const { t, i18n } = useTranslation();
@@ -116,19 +114,25 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "inventory":
         return {
-          icon: <Spool className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Spool className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: t("workshop.title"),
           subtitle: t("workshop.stock"),
         };
       case "marketplace":
         return {
-          icon: <Store className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Store className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: t("workshop.title"),
           subtitle: t("workshop.salesChannels"),
         };
       case "history":
         return {
-          icon: <Clock className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Clock className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: tr(
             "studio.historyTitle",
             "Histórico & Pedidos",
@@ -142,7 +146,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "infill":
         return {
-          icon: <Grid3x3 className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Grid3x3 className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: tr(
             "studio.infillTitle",
             "Calculadora de Infill",
@@ -156,7 +162,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "customers":
         return {
-          icon: <Users className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Users className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: t("nav.customers"),
           subtitle: tr(
             "studio.customersSub",
@@ -166,7 +174,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "quotes":
         return {
-          icon: <FileText className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <FileText className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: t("nav.quotes"),
           subtitle: tr(
             "studio.quotesSub",
@@ -176,7 +186,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "products":
         return {
-          icon: <Package className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Package className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: t("nav.products"),
           subtitle: tr(
             "studio.productsSub",
@@ -186,7 +198,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "settings":
         return {
-          icon: <Settings className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <Settings className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: tr("nav.settings", "Configurações", "Settings"),
           subtitle: tr(
             "studio.settingsSubtitle",
@@ -212,7 +226,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "wiki":
         return {
-          icon: <BookOpen className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <BookOpen className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: tr(
             "studio.wikiTitle",
             "Documentação & Wiki",
@@ -226,7 +242,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         };
       case "changelog":
         return {
-          icon: <FileText className="w-[18px] h-[18px] text-[var(--color-accent)]" />,
+          icon: (
+            <FileText className="w-[18px] h-[18px] text-[var(--color-accent)]" />
+          ),
           title: tr(
             "studio.changelogTitle",
             "Notas de Versão",
@@ -254,6 +272,13 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   };
 
   const breadcrumb = getBreadcrumbInfo();
+  // Phones get the one-word name: the full titles truncate beside the actions.
+  const isPhone = useMediaQuery(MOBILE_NAV_QUERY);
+  const shortTitleKey = isWorkshopRoute(activeTab)
+    ? "studio.short.workshop"
+    : `studio.short.${activeTab}`;
+  const title =
+    isPhone && i18n.exists(shortTitleKey) ? t(shortTitleKey) : breadcrumb.title;
   const trimmedProject = currentProjectName?.trim();
 
   const handleWhatsApp = () => {
@@ -271,36 +296,16 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between gap-2 border-b border-[var(--color-border)] bg-surface-chrome px-3 py-1.5 text-xs text-[var(--color-text-primary)] select-none sm:gap-3 sm:px-4">
-      {/* Left: Mobile drawer trigger + Breadcrumb / Page Title */}
+    <header className="sticky top-0 z-40 flex min-h-[calc(3rem+env(safe-area-inset-top))] items-center justify-between gap-2 border-b border-[var(--color-border)] bg-surface-chrome pb-0.5 pl-4 pr-2 pt-[calc(0.125rem+env(safe-area-inset-top))] md:min-h-16 md:px-3 md:py-1.5 [@media(max-height:480px)]:md:min-h-12 [@media(max-height:480px)]:md:py-0.5 text-xs text-[var(--color-text-primary)] select-none sm:gap-3 sm:px-4">
+      {/* Left: page title */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5">
-        {onOpenMobileMenu && (
-          <button
-            type="button"
-            onClick={onOpenMobileMenu}
-            aria-label={tr(
-              "studio.openMenu",
-              "Abrir menu de navegação",
-              "Open navigation menu",
-            )}
-            title={tr(
-              "studio.openMenu",
-              "Abrir menu de navegação",
-              "Open navigation menu",
-            )}
-            className="flex md:hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-input)] text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-          >
-            <Menu className="h-4 w-4" aria-hidden="true" />
-          </button>
-        )}
-        <LogoMark size={30} className="shrink-0 md:hidden" />
         <div className="hidden md:flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-accent-icon-bg)]">
           {breadcrumb.icon}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             <h1 className="font-display truncate text-base font-bold tracking-tight text-[var(--color-text-primary)] sm:text-lg">
-              {breadcrumb.title}
+              {title}
             </h1>
             {activeTab === "calculator" && trimmedProject && (
               <span
@@ -392,9 +397,9 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
               "Abrir busca rápida e comandos (Ctrl+K)",
               "Open quick search and commands (Ctrl+K)",
             )}
-            className="hidden md:inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-input)] px-2.5 text-xs font-medium text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border max-md:border-transparent max-md:bg-transparent border-[var(--color-border)] bg-[var(--color-bg-input)] px-2.5 text-xs font-medium text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
-            <Search className="h-3.5 w-3.5 text-[var(--color-accent)] shrink-0" />
+            <Search className="h-5 w-5 shrink-0 text-[var(--color-accent)] max-md:text-[var(--color-text-secondary)] md:h-3.5 md:w-3.5" />
             <span className="hidden xl:inline text-[var(--color-text-muted)]">
               {tr("studio.cmdTrigger", "Buscar...", "Search...")}
             </span>
@@ -419,19 +424,23 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           </div>
         )}
 
-        <StudioSubHeader onOpenQuoteModal={onOpenQuoteModal} />
+        {(!isPhone || activeTab === "calculator") && (
+          <StudioSubHeader onOpenQuoteModal={onOpenQuoteModal} />
+        )}
 
-        {/* Proposta WhatsApp button */}
-        <button
-          type="button"
-          onClick={handleWhatsApp}
-          className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent-fill-border)] bg-[var(--color-accent-fill)] px-2 py-1.5 text-[13px] font-semibold text-[var(--color-accent-fill-fg)] transition-all hover:bg-[var(--color-accent-fill-hover)] active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3 font-display"
-          title="Gerar proposta rápida para WhatsApp"
-          aria-label="Proposta WhatsApp"
-        >
-          <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Proposta WhatsApp</span>
-        </button>
+        {/* Proposta WhatsApp: on a phone, only where there is a price to send. */}
+        {(!isPhone || activeTab === "calculator") && (
+          <button
+            type="button"
+            onClick={handleWhatsApp}
+            className="max-md:border-4 max-md:border-transparent max-md:bg-clip-padding max-md:rounded-xl flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent-fill-border)] bg-[var(--color-accent-fill)] px-2 py-1.5 text-[13px] font-semibold text-[var(--color-accent-fill-fg)] transition-all hover:bg-[var(--color-accent-fill-hover)] active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3 font-display"
+            title="Gerar proposta rápida para WhatsApp"
+            aria-label="Proposta WhatsApp"
+          >
+            <BrandIcon brand="whatsapp" className="h-4 w-4 md:h-3.5 md:w-3.5" />
+            <span className="hidden sm:inline">Proposta WhatsApp</span>
+          </button>
+        )}
 
         {/* Desktop Updater Pill (Desktop only — hidden on Web) */}
         {hasDesktopUpdater &&
@@ -518,7 +527,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             return null;
           })()}
 
-        {/* Settings button */}
+        {/* Settings button (phones reach it through "Mais") */}
         <button
           type="button"
           onClick={() => onTabChange("settings")}
@@ -526,7 +535,7 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
           aria-current={activeTab === "settings" ? "page" : undefined}
           title={tr("nav.settings", "Configurações", "Settings")}
           className={cn(
-            "flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
+            "hidden md:flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
             activeTab === "settings"
               ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
               : "border-[var(--color-border)] bg-[var(--color-bg-input)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",

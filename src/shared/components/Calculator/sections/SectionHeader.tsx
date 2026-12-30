@@ -29,11 +29,11 @@ export function SectionHeader({
       {step !== undefined && <StepBadge step={step} size="md" />}
       <Icon className="w-4 h-4 text-[var(--accent)] shrink-0" />
       <div className="flex-1 min-w-0">
-        <h2 className="text-lg font-bold text-[var(--text-primary)] truncate">
+        <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] truncate">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-xs text-[var(--text-muted)] truncate">
+          <p className="hidden text-xs text-[var(--text-muted)] truncate sm:block">
             {subtitle}
           </p>
         )}

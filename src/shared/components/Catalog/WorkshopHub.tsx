@@ -111,15 +111,15 @@ export function WorkshopHub({
 
   return (
     <section
-      className={`${containerClass} flex flex-col gap-4 pb-16 text-[var(--color-text-primary)]`}
+      className={`${containerClass} flex flex-col gap-3 pb-4 sm:gap-4 sm:pb-16 text-[var(--color-text-primary)]`}
     >
       {/* Active Workshop Setup Summary Strip */}
       <div
         data-testid="workshop-active-setup-deck"
-        className="surface flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 lg:flex-row lg:items-center lg:justify-between"
+        className="surface flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-1.5 sm:px-3 sm:py-2 lg:flex-row lg:items-center lg:justify-between"
       >
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-          <div className="flex items-center gap-1.5 pr-1">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 max-sm:overflow-x-auto max-sm:[scrollbar-width:none] sm:flex-wrap">
+          <div className="hidden items-center gap-1.5 pr-1 sm:flex">
             <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
               {t("workshop.activeSetupTitle")}
@@ -134,7 +134,7 @@ export function WorkshopHub({
             data-testid="workshop-slot-printer"
             onClick={() => selectSection("printers")}
             title={t("workshop.activePrinterSlot")}
-            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            className={`inline-flex min-h-11 sm:min-h-9 max-w-full shrink-0 items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "printers"
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -155,7 +155,7 @@ export function WorkshopHub({
             data-testid="workshop-slot-material"
             onClick={() => selectSection("materials")}
             title={t("workshop.activeMaterialSlot")}
-            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            className={`inline-flex min-h-11 sm:min-h-9 max-w-full shrink-0 items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "materials"
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -178,7 +178,7 @@ export function WorkshopHub({
             data-testid="workshop-slot-stock"
             onClick={() => selectSection("stock")}
             title={t("workshop.activeStockSlot")}
-            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            className={`inline-flex min-h-11 sm:min-h-9 max-w-full shrink-0 items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "stock"
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -208,7 +208,7 @@ export function WorkshopHub({
             data-testid="workshop-slot-channel"
             onClick={() => selectSection("marketplaces")}
             title={t("workshop.activeChannelSlot")}
-            className={`inline-flex min-h-10 sm:min-h-9 max-w-full items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+            className={`inline-flex min-h-11 sm:min-h-9 max-w-full shrink-0 items-center gap-1.5 rounded-lg border px-2.5 sm:px-2 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
               section === "marketplaces"
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -231,7 +231,7 @@ export function WorkshopHub({
           type="button"
           data-testid="workshop-open-calculator-btn"
           onClick={() => onTabChange("calculator")}
-          className="inline-flex min-h-10 sm:min-h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:self-auto font-display"
+          className="hidden sm:inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:self-auto font-display"
         >
           <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{t("workshop.openInCalculator")}</span>
@@ -240,7 +240,7 @@ export function WorkshopHub({
       </div>
 
       <div
-        className="surface grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--color-border)] p-1.5 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center"
+        className="surface flex gap-1 overflow-x-auto rounded-xl border border-[var(--color-border)] p-1 [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-1.5 sm:p-1.5 lg:flex lg:flex-wrap lg:items-center"
         role="tablist"
         aria-label={t("workshop.title")}
       >
@@ -255,7 +255,7 @@ export function WorkshopHub({
               aria-controls="workshop-panel"
               aria-selected={selected}
               onClick={() => selectSection(id)}
-              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-center text-xs font-semibold leading-tight transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
+              className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 max-sm:shrink-0 max-sm:whitespace-nowrap py-2 text-center text-xs font-semibold leading-tight transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
                 selected
                   ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                   : "border-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"

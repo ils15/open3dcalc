@@ -477,7 +477,9 @@
     "profitLabel": "Lucro",
     "marginQuickEdit": "Editar margem rápida",
     "marginQuickLabel": "Ajuste rápido de margem",
-    "exportProposalPdf": "Gerar Proposta Comercial (PDF)"
+    "exportProposalPdf": "Gerar Proposta Comercial (PDF)",
+    "startOver": "Começar outra peça",
+    "startOverConfirm": "Voltar todos os campos ao padrão? O que não foi salvo no histórico se perde."
   },
   "catalog": {
     "title": "Cadastros e Presets",
@@ -3491,6 +3493,21 @@
     "widthWideHint": "Largura fluida para monitores Full HD/Ultrawide (Alt+W)",
     "widthCycleTitle": "Alternar largura da tela: {{mode}} (Alt+W)",
     "settingsSectionDesktopUpdates": "Desktop & Atualizações",
-    "settingsCurrentVersion": "Versão atual"
+    "settingsCurrentVersion": "Versão atual",
+    "mobileWorkshop": "Oficina",
+    "mobileMore": "Mais",
+    "short": {
+      "dashboard": "Painel",
+      "calculator": "Calculadora",
+      "workshop": "Oficina",
+      "history": "Histórico",
+      "infill": "Infill",
+      "privacy": "Privacidade",
+      "wiki": "Ajuda",
+      "changelog": "Novidades"
+    },
+    "mobileSummary": "Resumo",
+    "mobileThemeLight": "Tema claro",
+    "mobileThemeDark": "Tema escuro"
   }
 }

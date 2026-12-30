@@ -839,7 +839,7 @@ export function StlPreview({
                   {dropZoneText}
                 </p>
                 <p className="text-[10px] text-[var(--color-text-muted)]">
-                  STL, OBJ, 3MF, GCODE &mdash; max 100 MB
+                  STL, OBJ, 3MF, GCODE &mdash; max 50 MB
                 </p>
               </>
             )}

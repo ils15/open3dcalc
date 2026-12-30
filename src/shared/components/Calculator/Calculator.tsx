@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronUp, X } from "lucide-react";
+import { ChevronUp, RotateCcw, X } from "lucide-react";
+import { ConfirmDialog } from "@/shared/components/ui/ConfirmDialog";
 import { ToastContainer } from "@/shared/components/ui/Toast";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
@@ -156,6 +157,7 @@ export function Calculator() {
     return () => observer.disconnect();
   }, []);
 
+  const [confirmReset, setConfirmReset] = useState(false);
   const handlePrinterSelect = (id: string) => {
     const p = catalogPrinters.find((p) => p.id === id);
     // Wave B (B4): a action setSelectedPrinter deriva power e custos da
@@ -176,6 +178,19 @@ export function Calculator() {
 
   return (
     <>
+      <ConfirmDialog
+        open={confirmReset}
+        title={t("calc.startOver")}
+        message={t("calc.startOverConfirm")}
+        confirmLabel={t("studio.workbenchReset")}
+        cancelLabel={t("common.cancel")}
+        variant="warning"
+        onConfirm={() => {
+          setConfirmReset(false);
+          store.resetCalculator();
+        }}
+        onCancel={() => setConfirmReset(false)}
+      />
       <ToastContainer items={toastItems} onDismiss={dismissToast} />
       <h1 className="sr-only">{t("nav.calculator")}</h1>
       <div
@@ -188,10 +203,10 @@ export function Calculator() {
           data-layout-mode={
             hasThreeRegionSpace ? "three-region" : "inline-results"
           }
-          className={`grid pb-32 md:pb-[72px] lg:pb-0 ${
+          className={`${hasThreeRegionSpace ? "" : "pb-14 md:pb-[72px]"} ${
             hasThreeRegionSpace
-              ? "calculator-layout--three-region"
-              : "grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-4 xl:gap-6"
+              ? "grid calculator-layout--three-region"
+              : "flex flex-col gap-3 md:grid md:grid-cols-[auto_minmax(0,1fr)] md:gap-4 xl:gap-6"
           }`}
         >
           <div
@@ -199,7 +214,7 @@ export function Calculator() {
             className={`min-w-0 ${
               hasThreeRegionSpace
                 ? "col-start-1 row-start-1"
-                : "row-start-1 md:col-start-1 md:row-start-1"
+                : "calc-section-tabs md:col-start-1 md:row-start-1"
             }`}
           >
             <SectionNav
@@ -228,16 +243,16 @@ export function Calculator() {
                 ? { zIndex: 51 }
                 : undefined
             }
-            className={`min-w-0 ${
+            className={`calculator-results min-w-0 ${
               hasThreeRegionSpace
                 ? "calculator-results-sidebar col-start-3 row-start-1 flex flex-col gap-4 self-start sticky top-[var(--calc-sticky-top,4.5rem)] max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] scroll-mt-24"
                 : mobileResultsOpen
-                  ? "fixed inset-x-0 bottom-0 max-h-[85dvh] flex flex-col rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] shadow-2xl p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:static md:inset-auto md:max-h-none md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:p-0 md:block md:col-start-2 md:row-start-1 scroll-mt-24"
-                  : "hidden md:block md:col-start-2 md:row-start-1 scroll-mt-24"
+                  ? "calculator-results-sheet fixed inset-x-0 bottom-0 mx-auto flex max-h-[85dvh] max-w-2xl scroll-mt-24 flex-col rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl"
+                  : "hidden"
             }`}
           >
             {!hasThreeRegionSpace && mobileResultsOpen && (
-              <div className="flex md:hidden items-center justify-between gap-2 pb-3 mb-2 border-b border-[var(--color-border)] shrink-0">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-[var(--color-border)] shrink-0">
                 <span className="text-sm font-bold text-[var(--text-primary)]">
                   {t("calc.results")}
                 </span>
@@ -264,20 +279,31 @@ export function Calculator() {
           </div>
           <div
             data-testid="calculator-inputs"
-            className={`calculator-controls min-w-0 @container space-y-4 ${
+            className={`calculator-controls min-w-0 @container space-y-3 sm:space-y-4 ${
               hasThreeRegionSpace
                 ? "col-start-2 row-start-1"
-                : "row-start-2 md:col-start-2 md:row-start-2"
+                : "md:col-start-2 md:row-start-1"
             }`}
           >
             <QuickStartBanner />
-            <div className="surface rounded-2xl p-3 sm:px-4 sm:py-3 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                <TechToggle wrapOnNarrow />
-                <div className="flex-1 min-w-[200px]">
-                  <ProductName />
+            <div className="calc-setup surface rounded-2xl sm:px-4 sm:py-3">
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:flex-wrap sm:gap-3">
+                <div className="order-2 sm:order-none">
+                  <TechToggle wrapOnNarrow />
                 </div>
-                <div className="w-full pt-2 border-t border-[var(--color-border)] xl:w-auto xl:pt-0 xl:border-t-0 xl:border-l xl:pl-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="order-1 col-span-2 flex min-w-0 gap-2 sm:order-none sm:min-w-[200px] sm:flex-1">
+                  <ProductName />
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(true)}
+                    aria-label={t("calc.startOver")}
+                    title={t("calc.startOver")}
+                    className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] md:hidden"
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="order-3 min-w-0 sm:order-none sm:w-full sm:pt-2 sm:border-t border-[var(--color-border)] xl:w-auto xl:pt-0 xl:border-t-0 xl:border-l xl:pl-3 flex flex-wrap items-center justify-between gap-2">
                   <LevelToggle wrapOnNarrow />
                 </div>
               </div>
@@ -301,28 +327,28 @@ export function Calculator() {
             data-testid="mobile-results-backdrop"
             aria-hidden="true"
             onClick={() => setMobileResultsOpen(false)}
-            className="fixed inset-0 md:hidden bg-[var(--color-overlay-scrim)] backdrop-blur-xs"
+            className="fixed inset-0 bg-[var(--color-overlay-scrim)] backdrop-blur-xs"
             style={{ zIndex: 50 }}
           />
         )}
         {!hasThreeRegionSpace && (
           <div
-            className="fixed inset-x-3 md:hidden pointer-events-none"
+            className="mobile-results-bar fixed inset-x-3 mx-auto max-w-xl pointer-events-none"
             style={{
-              bottom: "calc(68px + env(safe-area-inset-bottom, 0px))",
               zIndex: "var(--z-viewer)",
             }}
           >
             <button
               type="button"
               data-testid="mobile-results-pill"
+              data-tutorial="results-pill"
               aria-expanded={mobileResultsOpen}
               aria-controls="section-results"
               onClick={() => setMobileResultsOpen((prev) => !prev)}
-              className="pointer-events-auto w-full min-h-11 px-3.5 py-2 rounded-lg border border-[var(--positive)]/40 bg-[var(--color-bg-elevated)]/95 backdrop-blur-md shadow-[var(--shadow-lg)] flex items-center justify-between gap-2 text-left transition-colors hover:border-[var(--positive)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="pointer-events-auto w-full min-h-12 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-5 py-1.5 shadow-[var(--shadow-lg)] flex items-center justify-between gap-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <div className="min-w-0 flex items-baseline gap-2 flex-wrap">
-                <span className="text-base font-extrabold tabular-nums text-[var(--text-primary)]">
+                <span className="font-display text-xl font-extrabold tabular-nums text-[var(--text-primary)]">
                   {hasValidResults ? formatMoney(calcResults!.sellPrice) : "--"}
                 </span>
                 {hasValidResults && (

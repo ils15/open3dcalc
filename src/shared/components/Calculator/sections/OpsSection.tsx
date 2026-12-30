@@ -17,14 +17,14 @@ export function OpsSection({ step }: { step?: number }) {
   };
 
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       <SectionHeader
         Icon={ShieldCheck}
         title={t("calc.opsSoftware")}
         step={step}
         subtitle={t("calc.sectionDesc.ops")}
       />
-      <div className="grid grid-cols-1 @form:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 gap-3">
         <div>
           <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-2 mb-3">
             <span className="text-xs font-semibold text-[var(--color-text-secondary)]">

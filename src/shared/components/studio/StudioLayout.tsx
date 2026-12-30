@@ -18,6 +18,12 @@ import { StudioCalculatorModeSelector } from "./StudioCalculatorModeSelector";
 import { StudioHeader } from "./StudioHeader";
 import { StudioSidebar } from "./StudioSidebar";
 import { StudioCockpitDock } from "./StudioCockpitDock";
+import {
+  MOBILE_NAV_CLEARANCE,
+  MOBILE_NAV_QUERY,
+  StudioMobileNav,
+} from "./StudioMobileNav";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { StudioDashboardView } from "./StudioDashboardView";
 import { StudioMiniDashOverlay } from "./StudioMiniDashOverlay";
 import { StudioShortcutsModal } from "./StudioShortcutsModal";
@@ -169,6 +175,7 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
 
   // Modals & mobile drawer state
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const isPhone = useMediaQuery(MOBILE_NAV_QUERY);
   const [isMiniDashOpen, setIsMiniDashOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -273,6 +280,7 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
             modules={sidebarModuleOverrides}
             mobileOpen={mobileNavOpen}
             onCloseMobile={() => setMobileNavOpen(false)}
+            onOpenMiniDash={() => setIsMiniDashOpen(true)}
           />
         )}
 
@@ -281,166 +289,180 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
         <div
           className={`flex min-w-0 flex-1 flex-col ${isBetaChannel ? "" : "min-h-0"}`}
         >
-      {/* Top Header */}
-      {!focusMode && (
-        <>
-          <StudioHeader
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            activeTechnology={activeTechnology}
-            onOpenQuoteModal={() => openQuoteModalWithSeed()}
-            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-            onOpenMobileMenu={() => setMobileNavOpen(true)}
-            onOpenWhatsAppModal={() => {
-              setWhatsAppData({
-                projectName: currentProjectName || "Projeto 3D",
-              });
-              setIsWhatsAppModalOpen(true);
-            }}
-            currentProjectName={currentProjectName}
-          />
-          <DemoModeIndicator />
-          <WhatsNewBanner onViewChangelog={() => setActiveTab("changelog")} />
-        </>
-      )}
-
-      {topBanners}
-
-        {/* Main Content Area */}
-        <main
-          ref={mainRef}
-          style={
-            !isBetaChannel
-              ? ({
-                  "--calc-sticky-top": "1rem",
-                  "--calc-sticky-max-h": "calc(100dvh - 6.5rem)",
-                } as React.CSSProperties)
-              : undefined
-          }
-          className={`flex-1 min-w-0 w-full ${mainPaddingClass} ${
-            isBetaChannel
-              ? "overflow-x-clip"
-              : "min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain"
-          } ${focusMode ? containerWidthClass : ""}`}
-        >
-          {/* Focus mode exit banner. */}
-          {focusMode && (
-            <div className="mb-4 flex items-center justify-between p-2.5 rounded-xl bg-accent-subtle border border-accent/40 text-xs">
-              <span className="text-accent font-semibold">
-                Modo Foco Ativo • Visualização maximizada para produção
-              </span>
-              <button
-                onClick={() => setFocusMode(false)}
-                className="px-3 py-1 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold font-display"
-              >
-                Sair do Modo Foco (Esc)
-              </button>
-            </div>
+          {/* Top Header */}
+          {!focusMode && (
+            <>
+              <StudioHeader
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                activeTechnology={activeTechnology}
+                onOpenQuoteModal={() => openQuoteModalWithSeed()}
+                onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+                onOpenWhatsAppModal={() => {
+                  setWhatsAppData({
+                    projectName: currentProjectName || "Projeto 3D",
+                  });
+                  setIsWhatsAppModalOpen(true);
+                }}
+                currentProjectName={currentProjectName}
+              />
+              <DemoModeIndicator />
+              <WhatsNewBanner
+                onViewChangelog={() => setActiveTab("changelog")}
+              />
+            </>
           )}
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={isWorkshopRoute(activeTab) ? "workshop" : activeTab}
-              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.16,
-                ease: "easeOut",
-              }}
-              className={focusMode ? undefined : containerWidthClass}
-            >
-              {activeTab === "dashboard" && (
-                <StudioDashboardView onTabChange={setActiveTab} />
-              )}
+          {topBanners}
 
-              {activeTab === "calculator" && (
-                <>
-                  <StudioCalculatorModeSelector
-                    mode={layoutMode}
-                    onModeChange={setLayoutMode}
-                    onOpenSettings={() => setActiveTab("settings")}
+          {/* Main Content Area */}
+          <main
+            ref={mainRef}
+            style={
+              !isBetaChannel
+                ? ({
+                    "--calc-sticky-top": "1rem",
+                    "--calc-sticky-max-h": "calc(100dvh - 6.5rem)",
+                  } as React.CSSProperties)
+                : undefined
+            }
+            className={`flex-1 min-w-0 w-full ${mainPaddingClass} ${
+              isPhone && !focusMode ? MOBILE_NAV_CLEARANCE : ""
+            } ${
+              isBetaChannel
+                ? "overflow-x-clip"
+                : "min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain"
+            } ${focusMode ? containerWidthClass : ""}`}
+          >
+            {/* Focus mode exit banner. */}
+            {focusMode && (
+              <div className="mb-4 flex items-center justify-between p-2.5 rounded-xl bg-accent-subtle border border-accent/40 text-xs">
+                <span className="text-accent font-semibold">
+                  Modo Foco Ativo • Visualização maximizada para produção
+                </span>
+                <button
+                  onClick={() => setFocusMode(false)}
+                  className="px-3 py-1 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold font-display"
+                >
+                  Sair do Modo Foco (Esc)
+                </button>
+              </div>
+            )}
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={isWorkshopRoute(activeTab) ? "workshop" : activeTab}
+                initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.16,
+                  ease: "easeOut",
+                }}
+                className={focusMode ? undefined : containerWidthClass}
+              >
+                {activeTab === "dashboard" && (
+                  <StudioDashboardView onTabChange={setActiveTab} />
+                )}
+
+                {activeTab === "calculator" && (
+                  <>
+                    <StudioCalculatorModeSelector
+                      mode={layoutMode}
+                      onModeChange={setLayoutMode}
+                      onOpenSettings={() => setActiveTab("settings")}
+                    />
+                    <CalculatorSurface
+                      onManagePrinters={() => setActiveTab("catalog")}
+                    />
+                  </>
+                )}
+
+                {(activeTab === "catalog" ||
+                  activeTab === "inventory" ||
+                  activeTab === "marketplace") && (
+                  <WorkshopHub
+                    activeTab={activeTab}
+                    onTabChange={setActiveTab}
                   />
-                  <CalculatorSurface
-                    onManagePrinters={() => setActiveTab("catalog")}
+                )}
+
+                {activeTab === "history" && (
+                  <StudioHistoryView
+                    onTabChange={setActiveTab}
+                    onOpenQuoteModal={openQuoteModalWithSeed}
                   />
-                </>
-              )}
+                )}
 
-              {(activeTab === "catalog" ||
-                activeTab === "inventory" ||
-                activeTab === "marketplace") && (
-                <WorkshopHub activeTab={activeTab} onTabChange={setActiveTab} />
-              )}
+                {activeTab === "infill" && (
+                  <div className="mx-auto w-full bg-surface-raised/0 pb-20">
+                    <InfillCalculator
+                      onApplyInfill={(pct) => {
+                        useCalculatorStore.getState().setInfillPercent(pct);
+                        setActiveTab("calculator");
+                      }}
+                    />
+                  </div>
+                )}
 
-              {activeTab === "history" && (
-                <StudioHistoryView
-                  onTabChange={setActiveTab}
-                  onOpenQuoteModal={openQuoteModalWithSeed}
-                />
-              )}
-
-              {activeTab === "infill" && (
-                <div className="mx-auto w-full bg-surface-raised/0 pb-20">
-                  <InfillCalculator
-                    onApplyInfill={(pct) => {
-                      useCalculatorStore.getState().setInfillPercent(pct);
-                      setActiveTab("calculator");
-                    }}
+                {activeTab === "customers" && (
+                  <StudioCustomerView
+                    onTabChange={setActiveTab}
+                    onOpenQuoteModal={openQuoteModalWithSeed}
                   />
-                </div>
-              )}
+                )}
 
-              {activeTab === "customers" && (
-                <StudioCustomerView
-                  onTabChange={setActiveTab}
-                  onOpenQuoteModal={openQuoteModalWithSeed}
-                />
-              )}
+                {activeTab === "quotes" && (
+                  <StudioQuotesView
+                    onTabChange={setActiveTab}
+                    onOpenNewQuote={() => openQuoteModalWithSeed()}
+                  />
+                )}
 
-              {activeTab === "quotes" && (
-                <StudioQuotesView
-                  onTabChange={setActiveTab}
-                  onOpenNewQuote={() => openQuoteModalWithSeed()}
-                />
-              )}
+                {activeTab === "products" && (
+                  <StudioProductsView
+                    onTabChange={setActiveTab}
+                    onOpenQuoteModal={openQuoteModalWithSeed}
+                  />
+                )}
 
-              {activeTab === "products" && (
-                <StudioProductsView
-                  onTabChange={setActiveTab}
-                  onOpenQuoteModal={openQuoteModalWithSeed}
-                />
-              )}
+                {activeTab === "wiki" && (
+                  <div className="w-full mx-auto pb-10">
+                    <WikiPage />
+                  </div>
+                )}
 
-              {activeTab === "wiki" && (
-                <div className="w-full mx-auto pb-10">
-                  <WikiPage />
-                </div>
-              )}
+                {activeTab === "changelog" && (
+                  <div className="w-full mx-auto pb-10">
+                    <ChangelogPage />
+                  </div>
+                )}
 
-              {activeTab === "changelog" && (
-                <div className="w-full mx-auto pb-10">
-                  <ChangelogPage />
-                </div>
-              )}
+                {activeTab === "settings" && (
+                  <StudioSettingsView onTabChange={setActiveTab} />
+                )}
 
-              {activeTab === "settings" && (
-                <StudioSettingsView onTabChange={setActiveTab} />
-              )}
-
-              {activeTab === "privacy" && !isBetaChannel && (
-                <div className="w-full mx-auto pb-10">
-                  <PrivacyScreen />
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </main>
+                {activeTab === "privacy" && !isBetaChannel && (
+                  <div className="w-full mx-auto pb-10">
+                    <PrivacyScreen />
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </main>
         </div>
       </div>
 
       {/* Floating Bottom Cockpit Dock */}
-      {!focusMode && (
+      {!focusMode && isPhone && (
+        <StudioMobileNav
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onOpenMenu={() => setMobileNavOpen(true)}
+          menuOpen={mobileNavOpen}
+        />
+      )}
+      {!focusMode && !isPhone && (
         <StudioCockpitDock
           onOpenMiniDash={() => setIsMiniDashOpen(true)}
           onToggleFocusMode={() => setFocusMode(!focusMode)}

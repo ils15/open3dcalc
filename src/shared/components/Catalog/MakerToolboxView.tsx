@@ -176,7 +176,7 @@ export function MakerToolboxView(): ReactElement {
                 key={mat}
                 type="button"
                 onClick={() => setMaterial(mat)}
-                className={`min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg tabular-nums text-xs font-bold border transition-colors ${
+                className={`min-h-11 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg tabular-nums text-xs font-bold border transition-colors ${
                   material === mat
                     ? "border-accent bg-accent-subtle text-accent"
                     : "border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary"
@@ -200,7 +200,7 @@ export function MakerToolboxView(): ReactElement {
                 onChange={(e) =>
                   setNominalDiameterMm(Number(e.target.value) || 0.5)
                 }
-                className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
@@ -211,7 +211,7 @@ export function MakerToolboxView(): ReactElement {
               <select
                 value={fitType}
                 onChange={(e) => setFitType(e.target.value as FitType)}
-                className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
               >
                 {(Object.keys(FIT_LABELS) as FitType[]).map((key) => (
                   <option key={key} value={key}>
@@ -313,7 +313,7 @@ export function MakerToolboxView(): ReactElement {
                         setSpoolMaterial(found.material);
                       }
                     }}
-                    className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                    className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
                   >
                     <option value="">
                       — Calcular manualmente sem vincular —
@@ -339,7 +339,7 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setGrossScaleGrams(Math.max(0, Number(e.target.value) || 0))
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
@@ -358,7 +358,7 @@ export function MakerToolboxView(): ReactElement {
                       setBrandInput(e.target.value);
                     }
                   }}
-                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
                 >
                   {BRAND_TARE_GRAMS.map((entry) => (
                     <option key={entry.brand} value={entry.brand}>
@@ -383,7 +383,7 @@ export function MakerToolboxView(): ReactElement {
                         Math.max(0, Number(e.target.value) || 0),
                       )
                     }
-                    className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                    className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                   />
                 </label>
               )}
@@ -409,7 +409,7 @@ export function MakerToolboxView(): ReactElement {
                 <button
                   type="button"
                   onClick={handleUpdateStockFromScale}
-                  className="inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all font-display"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all font-display"
                 >
                   {spoolUpdatedId === selectedSpool.id ? (
                     <>
@@ -450,7 +450,7 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setLayerHeightMm(Number(e.target.value) || 0.2)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
@@ -466,7 +466,7 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setLineWidthMm(Number(e.target.value) || 0.42)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
@@ -482,7 +482,7 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setPrintSpeedMmS(Number(e.target.value) || 60)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
             </div>

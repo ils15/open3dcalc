@@ -97,7 +97,11 @@ describe("Studio sector grid — centered like the Example", () => {
         const measure = screen.getByTestId("calculator-measure");
         expect(main).toContainElement(measure);
         expect(measure).toHaveClass("calculator-viewport-measure", "min-w-0");
-        expect(screen.getByTestId("calculator-layout")).toHaveClass("grid");
+        // jsdom measures no width, so both viewports get the inline layout: a
+        // column on phones, the rail + form grid from md.
+        const layout = screen.getByTestId("calculator-layout");
+        expect(layout).toHaveAttribute("data-layout-mode", "inline-results");
+        expect(layout).toHaveClass("flex", "flex-col", "md:grid");
         expect(screen.getByTestId("calculator-inputs")).toBeInTheDocument();
       },
     );

@@ -24,13 +24,13 @@ export function LaborSection({
   store,
 }: LaborSectionProps) {
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       {renderSectionHeader(
         HardHat,
         t("calc.labor"),
         t("calc.sectionDesc.labor"),
       )}
-      <div className="grid grid-cols-1 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
         <InputGroup
           label={t("calc.setupTime")}
           value={

@@ -141,8 +141,14 @@ export function StudioCalculatorModeSelector({
   };
 
   return (
-    <section className="mb-3 flex w-full min-w-0 flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section
+      className={`flex w-full min-w-0 flex-col gap-2 md:mb-3 ${mode !== "classic" || pinnedScenario ? "mb-3" : ""}`}
+    >
+      {/* On a phone the classic form carries these itself: A/B lives with the
+          result, reset beside the part name, preferences in the menu. */}
+      <div
+        className={`${mode === "classic" ? "hidden md:flex" : "flex"} flex-wrap items-center justify-between gap-2`}
+      >
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -154,7 +160,7 @@ export function StudioCalculatorModeSelector({
               "Fixar o resultado atual como Cenário A para comparar alterações ao vivo",
               "Pin current result as Scenario A to compare live changes",
             )}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
+            className={`inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
               pinnedScenario
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -190,7 +196,7 @@ export function StudioCalculatorModeSelector({
                 "Abrir preferências da calculadora em Configurações",
                 "Open calculator preferences in Settings",
               )}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="hidden md:inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:border-[var(--color-border)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <SlidersHorizontal
                 className="h-3.5 w-3.5 shrink-0"
@@ -214,7 +220,7 @@ export function StudioCalculatorModeSelector({
               "Restaurar todos os valores padrão da calculadora",
               "Restore all default calculator values",
             )}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{tr("studio.workbenchReset", "Resetar", "Reset")}</span>
@@ -258,7 +264,7 @@ export function StudioCalculatorModeSelector({
                   "Criar rascunho de orçamento com as duas opções (A vs. B)",
                   "Create a quote draft with both options (A vs. B)",
                 )}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-accent)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="inline-flex min-h-11 md:min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-accent)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 {abQuoteSaved ? (
                   <>
@@ -290,7 +296,7 @@ export function StudioCalculatorModeSelector({
               <button
                 type="button"
                 onClick={() => pinFromCalculator()}
-                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-semibold text-text-secondary transition-colors hover:bg-[var(--color-bg-hover)] hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="inline-flex min-h-11 md:min-h-9 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-semibold text-text-secondary transition-colors hover:bg-[var(--color-bg-hover)] hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 <RefreshCw className="h-3 w-3" aria-hidden="true" />
                 <span>
@@ -314,7 +320,7 @@ export function StudioCalculatorModeSelector({
                   "Limpar Comparação",
                   "Clear Comparison",
                 )}
-                className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-semibold text-text-secondary transition-colors hover:bg-[var(--color-bg-hover)] hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="inline-flex min-h-11 md:min-h-9 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-[11px] font-semibold text-text-secondary transition-colors hover:bg-[var(--color-bg-hover)] hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">

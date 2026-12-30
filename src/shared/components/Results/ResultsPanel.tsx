@@ -239,7 +239,11 @@ export function ResultsPanel({
             ? setFdmSales({ ...fdmSales, profitMarginPercent: percent })
             : setResinSales({ ...resinSales, profitMarginPercent: percent })
         }
-        footerActions={isSidebar ? <QuickResultActionsBar /> : undefined}
+        footerActions={
+          isSidebar || variant === "mobile" ? (
+            <QuickResultActionsBar />
+          ) : undefined
+        }
       />
       <SuggestedPriceTool
         totalCost={results.totalCost}

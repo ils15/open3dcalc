@@ -6,6 +6,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/shared/i18n/i18n";
 import { PreferenceProvider } from "@/shared/contexts/PreferenceProvider";
@@ -18,6 +19,7 @@ import {
   useLayoutStore,
 } from "@/shared/stores/layoutStore";
 import { StudioHeader } from "./StudioHeader";
+import { StudioMobileNav } from "./StudioMobileNav";
 import { StudioSettingsView } from "./StudioSettingsView";
 import { StudioSidebar } from "./StudioSidebar";
 import { APP_VERSION } from "@/shared/version";
@@ -147,36 +149,53 @@ describe("StudioSettingsView", () => {
   });
 });
 
-describe("Mobile navigation drawer & StudioHeader menu trigger", () => {
-  it("opens the mobile drawer from StudioHeader and closes on selection or Escape", () => {
-    const onOpenMobileMenu = vi.fn();
+describe("Mobile navigation drawer & its pill nav trigger", () => {
+  it('opens the mobile drawer from "Mais" and closes on selection or Escape', () => {
     const onCloseMobile = vi.fn();
     const onTabChange = vi.fn();
 
-    render(
-      <>
-        <StudioHeader
-          activeTab="calculator"
-          onTabChange={onTabChange}
-          activeTechnology="fdm"
-          onOpenQuoteModal={vi.fn()}
-          onOpenMobileMenu={onOpenMobileMenu}
-        />
-        <StudioSidebar
-          activeTab="calculator"
-          onTabChange={onTabChange}
-          collapsed={false}
-          onToggleCollapse={vi.fn()}
-          mobileOpen
-          onCloseMobile={onCloseMobile}
-        />
-      </>,
-    );
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <StudioHeader
+            activeTab="calculator"
+            onTabChange={onTabChange}
+            activeTechnology="fdm"
+            onOpenQuoteModal={vi.fn()}
+          />
+          <StudioSidebar
+            activeTab="calculator"
+            onTabChange={onTabChange}
+            collapsed={false}
+            onToggleCollapse={vi.fn()}
+            mobileOpen={open}
+            onCloseMobile={() => {
+              onCloseMobile();
+              setOpen(false);
+            }}
+          />
+          <StudioMobileNav
+            activeTab="calculator"
+            onTabChange={onTabChange}
+            onOpenMenu={() => setOpen(true)}
+            menuOpen={open}
+          />
+        </>
+      );
+    }
+    render(<Harness />);
 
-    fireEvent.click(
-      screen.getByRole("button", { name: /Abrir menu de navegação/i }),
-    );
-    expect(onOpenMobileMenu).toHaveBeenCalledOnce();
+    // The header no longer carries a hamburger.
+    expect(
+      screen.queryByRole("button", { name: /Abrir menu de navegação/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const more = screen.getByRole("button", {
+      name: i18n.t("studio.mobileMore"),
+    });
+    fireEvent.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
 
     const drawer = screen.getByRole("dialog");
     fireEvent.click(
@@ -185,8 +204,13 @@ describe("Mobile navigation drawer & StudioHeader menu trigger", () => {
     expect(onTabChange).toHaveBeenCalledWith("settings");
     expect(onCloseMobile).toHaveBeenCalledTimes(1);
 
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    fireEvent.click(more);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(onCloseMobile).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
 

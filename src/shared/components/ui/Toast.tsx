@@ -57,7 +57,7 @@ export function ToastContainer({
   const containerClassName =
     placement === "flow"
       ? "relative self-end mx-4 mt-4 w-[calc(100%-2rem)] sm:max-w-sm flex flex-col gap-2"
-      : "fixed bottom-4 left-4 right-4 sm:top-4 sm:right-4 sm:left-auto sm:bottom-auto flex flex-col gap-2 sm:max-w-sm";
+      : "fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 right-4 sm:top-4 sm:right-4 sm:left-auto sm:bottom-auto flex flex-col gap-2 sm:max-w-sm";
 
   return (
     // --z-passive, not the modal tier it used to sit in. A toast owns no scrim,

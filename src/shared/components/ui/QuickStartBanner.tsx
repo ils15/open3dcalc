@@ -22,28 +22,28 @@ export function QuickStartBanner() {
   if (dismissed) return null;
 
   return (
-    <div className="surface rounded-xl p-3 sm:p-4 relative">
+    <div className="surface rounded-xl p-2 pl-3 sm:p-4 relative">
       <button
         onClick={dismiss}
-        className="absolute top-2 right-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+        className="absolute top-2 right-1 min-h-11 min-w-11 sm:right-2 sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
         aria-label={t("quickStart.dismiss")}
       >
         <X className="w-3.5 h-3.5" />
       </button>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 pr-5">
+      <div className="flex items-center gap-2 sm:gap-3 pr-9 sm:pr-5">
         <div className="flex-1 min-w-0">
           <p className="text-xs sm:text-sm font-semibold text-[var(--color-text-primary)] flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-[var(--color-accent)]" />
             {t("quickStart.title")}
           </p>
-          <p className="text-[10px] sm:text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">
+          <p className="hidden sm:block text-xs text-[var(--color-text-secondary)] mt-0.5 leading-relaxed">
             {t("quickStart.description")}
           </p>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             onClick={resetCalculator}
-            className="min-h-[44px] px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1"
+            className="max-sm:hidden min-h-[44px] px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1"
             aria-label={t("quickStart.clearFields")}
           >
             <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />

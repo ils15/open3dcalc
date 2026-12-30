@@ -49,7 +49,7 @@ export function InputGroup({
           <label
             htmlFor={id}
             className={cn(
-              "text-[12px] font-semibold uppercase tracking-wider truncate",
+              "text-[13px] font-semibold sm:text-[12px] sm:uppercase sm:tracking-wider truncate",
               error ? "text-[var(--critical)]" : "text-[var(--text-secondary)]",
             )}
           >
@@ -85,7 +85,9 @@ export function InputGroup({
           /* Prefixo e unidade ficam dentro do campo, então ele reserva o
              espaço dos dois pelo tamanho do texto. */
           style={{
-            paddingLeft: prefix ? `calc(${prefix.length}ch + 1.1rem)` : undefined,
+            paddingLeft: prefix
+              ? `calc(${prefix.length}ch + 1.1rem)`
+              : undefined,
             paddingRight: unit ? `calc(${unit.length}ch + 1.1rem)` : undefined,
           }}
           className={cn(
@@ -141,7 +143,7 @@ export function SelectGroup({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <label
         htmlFor={id}
-        className="text-[12px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]"
+        className="text-[13px] font-semibold sm:text-[12px] sm:uppercase sm:tracking-wider text-[var(--text-secondary)]"
       >
         {label}
       </label>

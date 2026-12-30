@@ -28,6 +28,8 @@
 
 @theme inline {
   /* Calculator form grids only go 2-up when the container has room (~608px). */
+  /* Two short fields side by side on a phone (360px and up). */
+  --container-pair: 20rem;
   --container-form: 38rem;
   /* WIDER variant: four field groups go 3-up only when the container can still
      give each control a usable width. Derived, not guessed:
@@ -525,6 +527,29 @@ pre,
     padding: 0 !important;
     max-width: 100% !important;
   }
+  /* The app shell clips its content to one screen; paper has no scrollbar. */
+  body,
+  main,
+  div:has(main) {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  aside:has(nav) {
+    display: none !important;
+  }
+  div:has(> .calculator-results) {
+    display: block !important;
+  }
+  /* Closed or opened as a sheet on screen, the results always reach paper. */
+  .calculator-results {
+    display: block !important;
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
   .gradient-text {
     color: black !important;
     -webkit-text-fill-color: black !important;
@@ -644,7 +669,8 @@ pre,
   box-shadow: none;
 }
 
-@media (min-width: 640px) {
+/* Not on touch: iPads zoom the page when a focused field is under 16px. */
+@media (min-width: 640px) and (not (pointer: coarse)) {
   .calculator-controls
     :is(
       input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not(

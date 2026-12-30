@@ -460,7 +460,7 @@ export function FilamentInventory() {
             <button
               key={m}
               onClick={() => setFilterMaterial(m)}
-              className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors border ${
+              className={`px-3 py-1 max-sm:min-h-11 rounded-[6px] text-xs font-semibold transition-colors border ${
                 filterMaterial === m
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] border-[var(--color-accent)]"
                   : "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
@@ -474,7 +474,7 @@ export function FilamentInventory() {
             <button
               key={s.value}
               onClick={() => setFilterStatus(s.value)}
-              className={`px-3 py-1 rounded-[6px] text-xs font-semibold transition-colors border ${
+              className={`px-3 py-1 max-sm:min-h-11 rounded-[6px] text-xs font-semibold transition-colors border ${
                 filterStatus === s.value
                   ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] border-[var(--color-accent)]"
                   : "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
@@ -621,7 +621,7 @@ export function FilamentInventory() {
               </h3>
               <button
                 onClick={closeForm}
-                className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)] transition-colors"
+                className="h-11 w-11 sm:h-8 sm:w-8 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -789,7 +789,7 @@ export function FilamentInventory() {
               <button
                 onClick={() => setShowPalette(false)}
                 aria-label="Fechar paleta"
-                className="w-8 h-8 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)] transition-colors"
+                className="h-11 w-11 sm:h-8 sm:w-8 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

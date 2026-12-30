@@ -19,7 +19,7 @@ export const StudioViewToolbar: React.FC<StudioViewToolbarProps> = ({
   actions,
 }) => {
   return (
-    <div className="bg-surface-raised border border-border-subtle rounded-2xl p-3 flex flex-col xl:flex-row xl:items-center justify-between gap-3 text-xs">
+    <div className="bg-surface-raised border border-border-subtle rounded-2xl p-2 sm:p-3 flex flex-col xl:flex-row xl:items-center justify-between gap-2 sm:gap-3 text-xs">
       <div className="relative w-full xl:max-w-sm">
         <Search className="w-3.5 h-3.5 text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
@@ -44,7 +44,9 @@ export const StudioViewToolbar: React.FC<StudioViewToolbarProps> = ({
 
       <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2.5 w-full xl:w-auto">
         {filters ? (
-          <div className="flex flex-wrap items-center gap-2">{filters}</div>
+          <div className="flex items-center gap-2 max-sm:w-full max-sm:overflow-x-auto max-sm:[&>*]:shrink-0 sm:flex-wrap">
+            {filters}
+          </div>
         ) : null}
         {actions ? (
           <div className="flex flex-wrap items-center gap-2 ml-auto">

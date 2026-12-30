@@ -138,13 +138,12 @@ export function SectionNav({
       <nav
         aria-label={t("sections.title")}
         data-testid="section-nav-mobile"
-        className="flex md:hidden items-center overflow-x-auto gap-1.5 pb-1"
+        className="flex md:hidden items-stretch overflow-x-auto border-b border-[var(--color-border)] [scrollbar-width:none]"
       >
         {visibleSections.map((s) => {
           const keys = SECTION_ENABLES[s.id] || [];
           const anyEnabled =
             keys.length === 0 || keys.some((k) => enabledSections[k]);
-          const step = stepById.get(s.id);
           const isActive = activeSection === s.id;
           const isResults = s.id === "results";
           return (
@@ -161,18 +160,21 @@ export function SectionNav({
                   .getElementById(`section-${s.id}`)
                   ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={`shrink-0 min-h-10 px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium whitespace-nowrap transition-all active:translate-y-[1px] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+              aria-current={isActive ? "true" : undefined}
+              className={`relative flex min-h-11 shrink-0 grow items-center justify-center whitespace-nowrap px-3 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-accent)] ${
                 isActive
-                  ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] font-semibold border border-[var(--color-border-accent)]"
-                  : `bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-[var(--color-border-subtle)] ${
+                  ? "font-semibold text-[var(--color-accent)]"
+                  : `font-medium text-[var(--color-text-secondary)] ${
                       keys.length > 0 && !anyEnabled ? "opacity-50" : ""
                     }`
               }`}
             >
-              {step !== undefined && <StepBadge step={step} size="sm" />}
-              <s.Icon
-                className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[var(--color-accent)]" : ""}`}
-              />
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-2 bottom-0 h-0.5 rounded-t-full bg-[var(--color-accent)]"
+                />
+              )}
               <span>{t(s.shortKey)}</span>
             </button>
           );
