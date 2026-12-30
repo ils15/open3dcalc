@@ -19,6 +19,7 @@ import {
   Check,
   Store,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   useProductInventory,
   isBelowCost,
@@ -36,6 +37,7 @@ import type { Product, ProductFormData } from "@/shared/types";
 import confetti from "canvas-confetti";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { useWorkspaceContainerClass } from "./workspaceWidth";
+import { useEscapeKey } from "./useEscapeKey";
 import { StudioKpiStrip, type StudioKpiItem } from "./StudioKpiStrip";
 import { StudioViewToolbar } from "./StudioViewToolbar";
 import { StudioSplitInspector } from "./StudioSplitInspector";
@@ -50,6 +52,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
   onTabChange,
   onOpenQuoteModal,
 }) => {
+  const { t } = useTranslation();
   const containerClass = useWorkspaceContainerClass();
   const isDemoMode = useIsDemoMode();
   const { format: formatCurrency, symbol: currencySymbol } = useCurrency();
@@ -83,6 +86,11 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
   const [filamentType, setFilamentType] = useState("PLA");
   const [costPrice, setCostPrice] = useState<number | "">("");
   const [salePrice, setSalePrice] = useState<number | "">("");
+
+  useEscapeKey(isFormOpen || confirmDeleteId !== null, () => {
+    if (confirmDeleteId !== null) setConfirmDeleteId(null);
+    else setIsFormOpen(false);
+  });
 
   // Filtered products
   const filteredProducts = useMemo(() => {
@@ -187,32 +195,35 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
   const kpiItems: StudioKpiItem[] = [
     {
       id: "total-products",
-      label: "TOTAL DE PRODUTOS",
+      label: t("studio.products.kpiTotal"),
       value: totalProducts,
-      unit: "itens cadastrados",
-      subtitle: `${availableProducts.length} disponíveis • ${soldProducts.length} vendidos`,
+      unit: t("studio.products.kpiItemsUnit", { count: totalProducts }),
+      subtitle: t("studio.products.kpiTotalSub", {
+        available: availableProducts.length,
+        sold: soldProducts.length,
+      }),
       icon: <Package className="w-4 h-4 text-accent" />,
     },
     {
       id: "potential-revenue",
-      label: "FATURAMENTO POTENCIAL",
+      label: t("studio.products.kpiRevenue"),
       value: formatCurrency(potentialRevenue),
-      subtitle: "Valor bruto se todo estoque for vendido",
+      subtitle: t("studio.products.kpiRevenueSub"),
       icon: <DollarSign className="w-4 h-4 text-positive" />,
       tone: "positive",
     },
     {
       id: "stock-cost",
-      label: "CUSTO TOTAL DE PRODUÇÃO",
+      label: t("studio.products.kpiCost"),
       value: formatCurrency(stockCostValue),
-      subtitle: "Filamento + energia + desgaste investidos",
+      subtitle: t("studio.products.kpiCostSub"),
       icon: <Layers className="w-4 h-4 text-accent" />,
     },
     {
       id: "projected-profit",
-      label: "LUCRO PROJETADO",
+      label: t("studio.products.kpiProfit"),
       value: formatCurrency(projectedProfit),
-      subtitle: `Margem média prevista de +${avgMargin}%`,
+      subtitle: t("studio.products.kpiProfitSub", { percent: avgMargin }),
       icon: <TrendingUp className="w-4 h-4 text-accent" />,
       tone: "accent",
     },
@@ -224,8 +235,8 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
     setName("");
     setWeightGrams(100);
     setFilamentType("PLA");
-    setCostPrice(15.0);
-    setSalePrice(45.0);
+    setCostPrice("");
+    setSalePrice("");
     setIsFormOpen(true);
   };
 
@@ -323,15 +334,23 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
       <StudioViewToolbar
         search={search}
         onSearchChange={setSearch}
-        searchPlaceholder="Buscar por nome da peça ou filamento..."
+        searchPlaceholder={t("studio.products.searchPlaceholder")}
         filters={
           <>
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
-                  ["all", "Todos", products.length],
-                  ["available", "Disponíveis", availableProducts.length],
-                  ["sold", "Vendidos", soldProducts.length],
+                  ["all", t("studio.products.filterAll"), products.length],
+                  [
+                    "available",
+                    t("studio.products.filterAvailable"),
+                    availableProducts.length,
+                  ],
+                  [
+                    "sold",
+                    t("studio.products.filterSold"),
+                    soldProducts.length,
+                  ],
                 ] as const
               ).map(([st, label, count]) => {
                 const isActive = statusFilter === st;
@@ -365,10 +384,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
-                title="Visualização em Lista / Tabela"
+                title={t("studio.products.listViewTitle")}
               >
                 <List className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Lista</span>
+                <span className="hidden md:inline">
+                  {t("studio.products.list")}
+                </span>
               </button>
               <button
                 type="button"
@@ -378,10 +399,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
-                title="Visualização em Grade de Cards"
+                title={t("studio.products.gridViewTitle")}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Cards</span>
+                <span className="hidden md:inline">
+                  {t("studio.products.cards")}
+                </span>
               </button>
             </div>
           </>
@@ -392,10 +415,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               type="button"
               onClick={handleExportCsv}
               className="flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle text-xs font-semibold transition-all"
-              title="Exportar inventário para CSV"
+              title={t("studio.products.exportTitle")}
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Exportar CSV</span>
+              <span className="hidden sm:inline">
+                {t("studio.products.exportCsv")}
+              </span>
             </button>
 
             <button
@@ -404,7 +429,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Novo Produto</span>
+              <span>{t("studio.products.newProduct")}</span>
             </button>
           </>
         }
@@ -417,12 +442,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             <ShoppingBag className="w-7 h-7" />
           </div>
           <h3 className="text-base font-bold text-text-primary mb-1">
-            Nenhum produto encontrado
+            {t("studio.products.emptyTitle")}
           </h3>
           <p className="text-xs text-text-secondary max-w-sm mb-4">
             {search || statusFilter !== "all"
-              ? "Nenhum item corresponde aos filtros selecionados."
-              : "Cadastre peças prontas para venda ou pronta entrega com cálculo de custo, preço sugerido e controle de estoque."}
+              ? t("studio.products.emptyFiltered")
+              : t("studio.products.emptyHint")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -431,7 +456,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Cadastrar Primeiro Produto</span>
+              <span>{t("studio.products.addFirst")}</span>
             </button>
             {!isDemoMode && (
               <button
@@ -440,7 +465,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
-                <span>Carregar Demonstração</span>
+                <span>{t("studio.products.loadDemo")}</span>
               </button>
             )}
           </div>
@@ -449,7 +474,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
         <StudioSplitInspector
           isOpen={selectedProduct !== null}
           onClose={() => setSelectedProductId(null)}
-          title={selectedProduct?.name || "Produto"}
+          title={selectedProduct?.name || t("studio.products.product")}
           subtitle={
             selectedProduct
               ? `${selectedProduct.filamentType || "PLA"} • ${selectedProduct.weightGrams}g`
@@ -464,7 +489,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     : "bg-positive-subtle text-positive border-positive/40"
                 }`}
               >
-                {selectedProduct.sold ? "Vendido" : "Disponível"}
+                {selectedProduct.sold
+                  ? t("studio.products.sold")
+                  : t("studio.products.available")}
               </span>
             ) : null
           }
@@ -474,7 +501,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Custo Fabril
+                      {t("studio.products.factoryCost")}
                     </span>
                     <span className="text-sm font-bold text-text-primary tabular-nums">
                       {formatCurrency(selectedProduct.costPrice)}
@@ -482,7 +509,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Preço Venda
+                      {t("studio.products.salePriceShort")}
                     </span>
                     <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedProduct.salePrice)}
@@ -490,7 +517,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   </div>
                   <div>
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Lucro Líquido
+                      {t("studio.products.netProfit")}
                     </span>
                     <span
                       className={`text-sm font-bold tabular-nums ${
@@ -503,7 +530,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Margem
+                      {t("studio.products.margin")}
                     </span>
                     <span
                       className={`text-sm font-bold tabular-nums ${
@@ -520,9 +547,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 {isBelowCost(selectedProduct) ? (
                   <div className="flex items-center gap-2 text-xs text-warning bg-warning-subtle border border-warning/30 rounded-xl p-3">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>
-                      Preço de venda abaixo do custo fabril cadastrado.
-                    </span>
+                    <span>{t("studio.products.belowCostRegistered")}</span>
                   </div>
                 ) : null}
 
@@ -530,7 +555,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] uppercase tracking-wider text-text-muted font-bold">
-                      Ajuste Rápido de Markup
+                      {t("studio.products.quickMarkup")}
                     </span>
                     <button
                       type="button"
@@ -540,8 +565,8 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       className="px-2 py-0.5 rounded-md border border-border-subtle bg-surface-raised hover:bg-surface-overlay text-[10px] font-semibold text-text-secondary hover:text-text-primary transition-colors"
                     >
                       {selectedProduct.sold
-                        ? "Marcar Disponível"
-                        : "Marcar Vendido"}
+                        ? t("studio.products.markAvailable")
+                        : t("studio.products.markSold")}
                     </button>
                   </div>
 
@@ -567,7 +592,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       <input
                         type="number"
                         step="5"
-                        aria-label="Markup inline (%)"
+                        aria-label={t("studio.products.inlineMarkup")}
                         value={inlineMarkupInput}
                         onChange={(e) => setInlineMarkupInput(e.target.value)}
                         className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 pr-7 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
@@ -590,16 +615,20 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       {inlineSavedNotice ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
-                          <span>Aplicado</span>
+                          <span>{t("studio.products.applied")}</span>
                         </>
                       ) : (
-                        <span>Aplicar {formatCurrency(previewSalePrice)}</span>
+                        <span>
+                          {t("studio.products.apply", {
+                            price: formatCurrency(previewSalePrice),
+                          })}
+                        </span>
                       )}
                     </button>
                   </div>
 
                   <div className="flex items-center justify-between text-[11px] tabular-nums text-text-secondary pt-1 border-t border-border-subtle">
-                    <span>Lucro projetado:</span>
+                    <span>{t("studio.products.projectedProfit")}</span>
                     <span
                       className={
                         previewProfit >= 0
@@ -619,7 +648,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-text-muted font-bold">
                         <Store className="w-3 h-3 text-accent" />
-                        Simulação por Canal ({Math.max(0, parsedInlineMarkup)}%)
+                        {t("studio.products.channelSimulation", {
+                          percent: Math.max(0, parsedInlineMarkup),
+                        })}
                       </span>
                     </div>
                     <ul className="space-y-1.5">
@@ -650,7 +681,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               }`}
                             >
                               {row.netProfit >= 0 ? "+" : ""}
-                              {formatCurrency(row.netProfit)} líq.
+                              {t("studio.products.netAmount", {
+                                value: formatCurrency(row.netProfit),
+                              })}
                             </div>
                           </div>
                         </li>
@@ -670,7 +703,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Calculator className="w-3.5 h-3.5" />
-                  <span>Simular na Calculadora</span>
+                  <span>{t("studio.products.simulate")}</span>
                 </button>
                 {onOpenQuoteModal ? (
                   <button
@@ -681,7 +714,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-accent font-semibold text-xs transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5" />
-                    <span>Gerar Orçamento</span>
+                    <span>{t("studio.products.generateQuote")}</span>
                   </button>
                 ) : null}
                 <button
@@ -690,7 +723,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  <span>Editar</span>
+                  <span>{t("studio.products.edit")}</span>
                 </button>
               </>
             ) : null
@@ -703,24 +736,28 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   <thead>
                     <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] uppercase tracking-wider text-text-secondary">
                       <th className="py-3.5 px-4 font-bold text-center w-16">
-                        STATUS
+                        {t("studio.products.colStatus")}
                       </th>
-                      <th className="py-3.5 px-4 font-bold">NOME DO PRODUTO</th>
                       <th className="py-3.5 px-4 font-bold">
-                        MATERIAL / FILAMENTO
+                        {t("studio.products.colName")}
                       </th>
-                      <th className="py-3.5 px-4 font-bold">PESO</th>
-                      <th className="py-3.5 px-4 font-bold text-right">
-                        CUSTO FABRIL
+                      <th className="py-3.5 px-4 font-bold">
+                        {t("studio.products.colMaterial")}
                       </th>
-                      <th className="py-3.5 px-4 font-bold text-right">
-                        PREÇO VENDA
-                      </th>
-                      <th className="py-3.5 px-4 font-bold text-right">
-                        LUCRO / MARGEM
+                      <th className="py-3.5 px-4 font-bold">
+                        {t("studio.products.colWeight")}
                       </th>
                       <th className="py-3.5 px-4 font-bold text-right">
-                        AÇÕES
+                        {t("studio.products.colCost")}
+                      </th>
+                      <th className="py-3.5 px-4 font-bold text-right">
+                        {t("studio.products.colPrice")}
+                      </th>
+                      <th className="py-3.5 px-4 font-bold text-right">
+                        {t("studio.products.colProfit")}
+                      </th>
+                      <th className="py-3.5 px-4 font-bold text-right">
+                        {t("studio.products.colActions")}
                       </th>
                     </tr>
                   </thead>
@@ -770,7 +807,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                     : "bg-positive-subtle text-positive border-positive/40"
                                 }`}
                               >
-                                {p.sold ? "Vendido" : "Disponível"}
+                                {p.sold
+                                  ? t("studio.products.sold")
+                                  : t("studio.products.available")}
                               </span>
                             </label>
                           </td>
@@ -782,12 +821,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               </span>
                               {belowCost && (
                                 <span
-                                  title="Alerta: Preço de venda abaixo do custo de fabricação!"
+                                  title={t("studio.products.belowCostAlert")}
                                   className="text-warning bg-warning-subtle border border-warning/30 px-1.5 py-0.5 rounded text-[10px] flex items-center gap-1"
                                 >
                                   <AlertTriangle className="w-3 h-3 shrink-0" />
                                   <span className="tabular-nums text-[9px]">
-                                    Abaixo do Custo
+                                    {t("studio.products.belowCost")}
                                   </span>
                                 </span>
                               )}
@@ -847,8 +886,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                 type="button"
                                 onClick={() => handleSimulateInCalculator(p)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
-                                title="Simular na Calculadora"
-                                aria-label={`Simular ${p.name} na Calculadora`}
+                                title={t("studio.products.simulate")}
+                                aria-label={t("studio.products.simulateAria", {
+                                  name: p.name,
+                                })}
                               >
                                 <Calculator className="w-3.5 h-3.5" />
                               </button>
@@ -857,8 +898,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                 type="button"
                                 onClick={() => openEditModal(p)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-                                title="Editar Produto"
-                                aria-label={`Editar ${p.name}`}
+                                title={t("studio.products.editTitle")}
+                                aria-label={t("studio.products.editAria", {
+                                  name: p.name,
+                                })}
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
@@ -867,8 +910,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(p.id)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-critical-subtle text-text-secondary hover:text-critical border border-border-subtle hover:border-critical/30 transition-colors"
-                                title="Excluir Produto"
-                                aria-label={`Excluir ${p.name}`}
+                                title={t("studio.products.deleteTitle")}
+                                aria-label={t("studio.products.deleteAria", {
+                                  name: p.name,
+                                })}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -931,7 +976,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               : "bg-positive-subtle text-positive border-positive/40"
                           }`}
                         >
-                          {p.sold ? "Vendido" : "Disponível"}
+                          {p.sold
+                            ? t("studio.products.sold")
+                            : t("studio.products.available")}
                         </button>
                       </div>
 
@@ -943,18 +990,18 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         <div className="flex items-center gap-1.5 text-xs text-warning bg-warning-subtle border border-warning/30 rounded-lg p-2 mt-2">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                           <span className="text-[11px] font-medium">
-                            Preço de venda inferior ao custo fabril
+                            {t("studio.products.belowCostShort")}
                           </span>
                         </div>
                       )}
 
                       <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 mt-3 space-y-1.5 tabular-nums text-xs">
                         <div className="flex items-center justify-between text-text-secondary">
-                          <span>Custo de Fabricação:</span>
+                          <span>{t("studio.products.manufacturingCost")}</span>
                           <span>{formatCurrency(p.costPrice)}</span>
                         </div>
                         <div className="flex items-center justify-between text-text-secondary">
-                          <span>Lucro Líquido:</span>
+                          <span>{t("studio.products.netProfitColon")}</span>
                           <span
                             className={
                               profitVal >= 0
@@ -967,7 +1014,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center justify-between text-text-secondary">
-                          <span>Margem:</span>
+                          <span>{t("studio.products.marginColon")}</span>
                           <span
                             className={
                               marginPct >= 0 ? "text-positive" : "text-critical"
@@ -987,7 +1034,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     >
                       <div>
                         <span className="text-[9px] uppercase text-text-muted block">
-                          PREÇO DE VENDA
+                          {t("studio.products.salePriceUpper")}
                         </span>
                         <span className="text-base font-extrabold text-positive tabular-nums">
                           {formatCurrency(p.salePrice)}
@@ -999,8 +1046,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                           type="button"
                           onClick={() => handleSimulateInCalculator(p)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
-                          title="Simular na Calculadora"
-                          aria-label={`Simular ${p.name} na Calculadora`}
+                          title={t("studio.products.simulate")}
+                          aria-label={t("studio.products.simulateAria", {
+                            name: p.name,
+                          })}
                         >
                           <Calculator className="w-3.5 h-3.5" />
                         </button>
@@ -1013,8 +1062,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                             )
                           }
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-                          title="Inspecionar Produto"
-                          aria-label={`Inspecionar ${p.name}`}
+                          title={t("studio.products.inspectTitle")}
+                          aria-label={t("studio.products.inspectAria", {
+                            name: p.name,
+                          })}
                         >
                           <Eye className="w-3.5 h-3.5" />
                         </button>
@@ -1023,8 +1074,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                           type="button"
                           onClick={() => openEditModal(p)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-                          title="Editar Produto"
-                          aria-label={`Editar ${p.name}`}
+                          title={t("studio.products.editTitle")}
+                          aria-label={t("studio.products.editAria", {
+                            name: p.name,
+                          })}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -1033,8 +1086,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(p.id)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-critical-subtle text-text-secondary hover:text-critical border border-border-subtle hover:border-critical/30 transition-colors"
-                          title="Excluir Produto"
-                          aria-label={`Excluir ${p.name}`}
+                          title={t("studio.products.deleteTitle")}
+                          aria-label={t("studio.products.deleteAria", {
+                            name: p.name,
+                          })}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1051,24 +1106,32 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
       {/* Create / Edit Modal */}
       {isFormOpen && (
         <div className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-surface-raised border border-border-subtle rounded-2xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 text-text-secondary animate-scale-in">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="studio-product-form-title"
+            className="bg-surface-raised border border-border-subtle rounded-2xl max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 text-text-secondary animate-scale-in"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
               <div>
-                <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
+                <h3
+                  id="studio-product-form-title"
+                  className="text-base font-bold text-text-primary flex items-center gap-2"
+                >
                   <Package className="w-4 h-4 text-accent" />
                   {editingProduct
-                    ? "Editar Peça / Produto"
-                    : "Cadastrar Novo Produto para Pronta Entrega"}
+                    ? t("studio.products.formEditTitle")
+                    : t("studio.products.formNewTitle")}
                 </h3>
                 <span className="text-xs text-text-secondary">
-                  Defina os custos fabris e o preço de venda para calcular a
-                  margem real
+                  {t("studio.products.formSubtitle")}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 className="text-text-secondary hover:text-text-primary p-1"
+                aria-label={t("studio.products.close")}
               >
                 ✕
               </button>
@@ -1080,14 +1143,14 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             >
               <div>
                 <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                  NOME DO PRODUTO / PEÇA 3D
+                  {t("studio.products.nameLabel")}
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ex: Vaso Geométrico Espiral 20cm"
+                  placeholder={t("studio.products.namePlaceholder")}
                   className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
                 />
               </div>
@@ -1095,20 +1158,20 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    FILAMENTO / MATERIAL UTILIZADO
+                    {t("studio.products.materialLabel")}
                   </label>
                   <input
                     type="text"
                     value={filamentType}
                     onChange={(e) => setFilamentType(e.target.value)}
-                    placeholder="Ex: PLA Silk Bicolor, PETG..."
+                    placeholder={t("studio.products.materialPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    PESO DA PEÇA (GRAMAS)
+                    {t("studio.products.weightLabel")}
                   </label>
                   <input
                     type="number"
@@ -1120,7 +1183,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         e.target.value === "" ? "" : Number(e.target.value),
                       )
                     }
-                    placeholder="Ex: 120"
+                    placeholder={t("studio.products.weightPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
@@ -1129,7 +1192,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    CUSTO FABRIL ({currencySymbol})
+                    {t("studio.products.costLabel", { symbol: currencySymbol })}
                   </label>
                   <input
                     type="number"
@@ -1141,14 +1204,16 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         e.target.value === "" ? "" : Number(e.target.value),
                       )
                     }
-                    placeholder="Ex: 18.50"
+                    placeholder={t("studio.products.costPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    PREÇO DE VENDA ({currencySymbol})
+                    {t("studio.products.priceLabel", {
+                      symbol: currencySymbol,
+                    })}
                   </label>
                   <input
                     type="number"
@@ -1160,7 +1225,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         e.target.value === "" ? "" : Number(e.target.value),
                       )
                     }
-                    placeholder="Ex: 45.00"
+                    placeholder={t("studio.products.pricePlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs outline-none focus:border-accent font-bold text-positive"
                   />
                 </div>
@@ -1170,7 +1235,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <div className="bg-surface-sunken border border-border-subtle p-3 rounded-xl flex items-center justify-between text-xs">
                 <div>
                   <span className="text-[10px] uppercase text-text-secondary block">
-                    LUCRO PROJETADO:
+                    {t("studio.products.projectedProfitUpper")}
                   </span>
                   <span
                     className={`text-base font-extrabold tabular-nums ${formProfit >= 0 ? "text-accent" : "text-critical"}`}
@@ -1182,7 +1247,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
 
                 <div className="text-right">
                   <span className="text-[10px] uppercase text-text-secondary block">
-                    MARGEM:
+                    {t("studio.products.marginUpper")}
                   </span>
                   <span
                     className={`text-base font-extrabold tabular-nums ${formMargin >= 0 ? "text-positive" : "text-critical"}`}
@@ -1196,8 +1261,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <div className="flex items-center gap-1.5 text-xs text-warning bg-warning-subtle border border-warning/30 rounded-xl p-2.5">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span className="text-[11px] font-medium">
-                    Atenção: O preço de venda está menor que o custo de
-                    produção.
+                    {t("studio.products.belowCostWarning")}
                   </span>
                 </div>
               )}
@@ -1208,14 +1272,16 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   onClick={() => setIsFormOpen(false)}
                   className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
                 >
-                  Cancelar
+                  {t("studio.products.cancel")}
                 </button>
                 <button
                   type="submit"
                   disabled={!name.trim()}
                   className="min-h-11 px-5 py-2 rounded-lg text-xs font-bold bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] shadow-md disabled:opacity-40 transition-colors font-display"
                 >
-                  {editingProduct ? "Salvar Alterações" : "Cadastrar Produto"}
+                  {editingProduct
+                    ? t("studio.products.saveChanges")
+                    : t("studio.products.addProduct")}
                 </button>
               </div>
             </form>
@@ -1226,13 +1292,20 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
       {/* Delete Confirmation Dialog */}
       {confirmDeleteId && (
         <div className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-surface-raised border border-border-subtle rounded-2xl max-w-sm w-full p-5 shadow-2xl flex flex-col gap-3 text-text-secondary">
-            <h4 className="text-sm font-bold text-text-primary">
-              Excluir Produto do Catálogo?
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="studio-product-delete-title"
+            className="bg-surface-raised border border-border-subtle rounded-2xl max-w-sm w-full p-5 shadow-2xl flex flex-col gap-3 text-text-secondary"
+          >
+            <h4
+              id="studio-product-delete-title"
+              className="text-sm font-bold text-text-primary"
+            >
+              {t("studio.products.confirmTitle")}
             </h4>
             <p className="text-xs text-text-secondary">
-              Esta ação removerá este produto do seu inventário de pronta
-              entrega. Deseja prosseguir?
+              {t("studio.products.confirmBody")}
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
@@ -1240,7 +1313,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 onClick={() => setConfirmDeleteId(null)}
                 className="min-h-11 px-3 py-1.5 rounded-lg text-xs text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
               >
-                Cancelar
+                {t("studio.products.cancel")}
               </button>
               <button
                 type="button"
@@ -1255,7 +1328,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 }}
                 className="min-h-11 px-4 py-1.5 rounded-lg text-xs font-bold bg-critical hover:ring-2 hover:ring-critical/40 text-text-inverse"
               >
-                Excluir
+                {t("studio.products.delete")}
               </button>
             </div>
           </div>

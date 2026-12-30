@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Check, Percent, Pencil, X } from "lucide-react";
 
 import { useCurrency } from "@/shared/hooks/useCurrency";
-import { excessiveFeesNote } from "@/shared/lib/calculator";
 import { roundCurrency } from "@/shared/lib/currency";
 import {
   deriveRealMarginPercent,
@@ -147,11 +146,15 @@ export function PriceHeroCard({
           </>
         ) : feesConsumePrice ? (
           <span className="text-[11px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--critical-subtle)] text-[var(--critical)] border border-[var(--critical)]/50">
-            {Math.round(feeFraction * 100)}% taxas
+            {t("results.feesPercent", {
+              percent: Math.round(feeFraction * 100),
+            })}
           </span>
         ) : (
           <span className="text-[11px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--positive-subtle)] text-[var(--positive)] border border-[var(--positive)]/40">
-            +{targetMarkup.toFixed(0)}% lucro
+            {t("results.profitPercent", {
+              percent: targetMarkup.toFixed(0),
+            })}
           </span>
         )}
       </div>
@@ -190,10 +193,9 @@ export function PriceHeroCard({
           data-testid="fees-consume-price-alert"
           className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] tabular-nums text-[var(--critical)]"
         >
-          {excessiveFeesNote(
-            feeFraction,
-            "não existe preço que dê lucro; reduza as taxas.",
-          )}
+          {t("results.feesExceedPrice", {
+            percent: Math.round(feeFraction * 100),
+          })}
         </div>
       )}
 
@@ -356,7 +358,10 @@ export function PriceHeroCard({
           <span className="text-[11px] text-[var(--text-muted)] tabular-nums block mt-0.5">
             {feesConsumePrice
               ? SAFE_MARGIN_PLACEHOLDER
-              : `${fmtCurrency(profitPerHour)}/h máquina`}
+              : t("results.profitPerMachineHour", {
+                  value: fmtCurrency(profitPerHour),
+                  interpolation: { escapeValue: false },
+                })}
           </span>
         </div>
       </div>

@@ -42,7 +42,7 @@ export function CostDistributionBars({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border-subtle pb-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
-          COMPOSIÇÃO DE CUSTOS
+          {t("results.costBars.title")}
         </span>
         <div className="flex items-center gap-1 text-text-muted">
           <HelpCircle className="w-3.5 h-3.5" />
@@ -103,11 +103,11 @@ export function CostDistributionBars({
       <div className="p-3 rounded-xl bg-accent-subtle border border-accent/30 flex items-start gap-2.5 text-[11px] leading-relaxed text-text-secondary">
         <Info className="w-4 h-4 text-info shrink-0 mt-0.5" />
         <p>
-          Lucro projetado de{" "}
+          {t("results.costBars.projectedProfit")}{" "}
           <strong className="text-positive font-bold">
             {formatCurrency(profit)}
           </strong>{" "}
-          sobre o custo total de fabricação de{" "}
+          {t("results.costBars.overTotalCost")}{" "}
           <strong className="text-text-primary font-bold">
             {formatCurrency(totalCost)}
           </strong>
@@ -120,18 +120,21 @@ export function CostDistributionBars({
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-semibold text-text-secondary flex items-center gap-1.5">
             <span className="text-positive font-bold">~</span>
-            Break-Even da Máquina
+            {t("results.costBars.breakEvenTitle")}
           </span>
           <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-positive-subtle text-positive border border-positive/30">
-            {breakEvenUnits} peças
+            {t("results.costBars.parts", { count: breakEvenUnits })}
           </span>
         </div>
         <p className="text-[11px] text-text-secondary leading-normal">
-          Vendendo{" "}
+          {t("results.costBars.selling")}{" "}
           <strong className="text-text-primary">
-            {breakEvenUnits} unidades
+            {t("results.costBars.units", { count: breakEvenUnits })}
           </strong>{" "}
-          deste projeto você quita o valor da máquina ({formatCurrency(3200)}).
+          {t("results.costBars.paysOff", {
+            value: formatCurrency(3200),
+            interpolation: { escapeValue: false },
+          })}
         </p>
       </div>
     </div>

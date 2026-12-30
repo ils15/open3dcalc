@@ -44,6 +44,7 @@ interface DetailModalProps {
 function DetailModal({ entry, onClose }: DetailModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const { t } = useTranslation();
   const { format: formatMoney } = useCurrency();
 
   // Focus trap + ESC close
@@ -95,7 +96,7 @@ function DetailModal({ entry, onClose }: DetailModalProps) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Detalhes do produto"
+      aria-label={t("history.productDetails")}
     >
       <div
         ref={dialogRef}
@@ -108,7 +109,7 @@ function DetailModal({ entry, onClose }: DetailModalProps) {
             ref={closeButtonRef}
             onClick={onClose}
             className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] flex items-center justify-center p-1.5 rounded-lg focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none transition-colors hover:bg-[var(--color-bg-elevated)]"
-            aria-label="Fechar"
+            aria-label={t("common.close")}
           >
             <X className="w-5 h-5" />
           </button>
@@ -117,64 +118,64 @@ function DetailModal({ entry, onClose }: DetailModalProps) {
         <div className="space-y-2 text-sm">
           <Row
             icon={<DollarSign />}
-            label="Preço Final"
+            label={t("history.rows.finalPrice")}
             value={formatMoney(d.sellPrice)}
             bold
           />
           <Row
             icon={<Layers />}
-            label="Material"
+            label={t("history.rows.material")}
             value={formatMoney(d.materialCost)}
           />
           <Row
             icon={<Zap />}
-            label="Energia"
+            label={t("history.rows.energy")}
             value={formatMoney(d.energyCost)}
           />
           <Row
             icon={<Printer />}
-            label="Máquina"
+            label={t("history.rows.machine")}
             value={formatMoney(d.machineCost)}
           />
           <Row
             icon={<Wrench />}
-            label="Hardware"
+            label={t("history.rows.hardware")}
             value={formatMoney(d.hardwareCost)}
           />
           <Row
             icon={<HardHat />}
-            label="Mão de Obra"
+            label={t("history.rows.labor")}
             value={formatMoney(d.laborCost)}
           />
           <Row
             icon={<Monitor />}
-            label="Software"
+            label={t("history.rows.software")}
             value={formatMoney(d.softwareCost)}
           />
           <Row
             icon={<Paintbrush />}
-            label="Acabamento"
+            label={t("history.rows.finishing")}
             value={formatMoney(d.postProcessingCost)}
           />
           <Row
             icon={<DollarSign />}
-            label="Custo Total"
+            label={t("history.rows.totalCost")}
             value={formatMoney(d.totalCost)}
             bold
           />
           <Row
             icon={<Store />}
-            label="Taxa Marketplace"
+            label={t("history.rows.marketplaceFee")}
             value={formatMoney(d.marketplaceFee)}
           />
           <Row
             icon={<Tags />}
-            label="Impostos"
+            label={t("history.rows.taxes")}
             value={formatMoney(d.taxAmount)}
           />
           <Row
             icon={<TrendingUp />}
-            label="Lucro Líquido"
+            label={t("history.rows.netProfit")}
             value={formatMoney(d.profit)}
             bold
           />
@@ -459,8 +460,8 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
       {filtered.length === 0 ? (
         <EmptyState
           icon={Clock}
-          title="Nenhum cálculo salvo ainda"
-          description="Seus cálculos aparecerão aqui após você salvá-los clicando em 'Salvar no Histórico' no painel de resultados."
+          title={t("history.emptyTitle")}
+          description={t("history.emptyDescription")}
         />
       ) : (
         <div className="space-y-2 max-h-[60vh] sm:max-h-80 overflow-y-auto">
@@ -502,7 +503,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
                   <button
                     onClick={() => handleLoadToCalculator(entry)}
                     className="px-2 py-1.5 text-xs rounded-lg bg-[var(--color-positive-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-positive-wash-strong)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-success)] focus-visible:outline-none flex items-center gap-1"
-                    title="Carregar na calculadora"
+                    title={t("history.loadIntoCalculator")}
                   >
                     <RotateCcw className="w-3 h-3" />
                   </button>
@@ -517,7 +518,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
                 <button
                   onClick={() => setConfirmDeleteId(entry.id)}
                   className="p-1.5 text-xs rounded-lg bg-[var(--color-danger-muted)] text-[var(--color-danger)] hover:bg-[var(--color-danger-fill)] hover:text-[var(--color-danger-fill-fg)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-danger)] focus-visible:outline-none flex items-center justify-center"
-                  aria-label="Remover"
+                  aria-label={t("history.remove")}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -571,11 +572,11 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
       )}
       <ConfirmDialog
         open={confirmDeleteId !== null}
-        title="Remover produto"
+        title={t("history.removeProductTitle")}
         message={t("history.deleteConfirm")}
         variant="danger"
-        confirmLabel="Remover"
-        cancelLabel="Cancelar"
+        confirmLabel={t("history.remove")}
+        cancelLabel={t("common.cancel")}
         onConfirm={() => {
           if (confirmDeleteId !== null) {
             store.removeEntry(confirmDeleteId);

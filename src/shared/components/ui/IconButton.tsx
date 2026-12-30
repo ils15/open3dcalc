@@ -3,8 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
 import type { ButtonSize, ButtonVariant } from "./Button";
 
-export interface IconButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   "aria-label": string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -26,7 +25,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 w-9 rounded-lg",
+  sm: "h-9 w-9 pointer-coarse:min-h-11 pointer-coarse:min-w-11 rounded-lg",
   md: "h-11 w-11 rounded-lg",
   lg: "h-12 w-12 rounded-xl",
 };

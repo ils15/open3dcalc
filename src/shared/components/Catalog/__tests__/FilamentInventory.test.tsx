@@ -5,6 +5,7 @@ import { FilamentInventory } from "../FilamentInventory";
 import { useFilamentInventory } from "@/shared/stores/filamentInventory";
 import { useColorPalette } from "@/shared/stores/colorPalette";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
+import { ptBR } from "@/shared/test/ptBR";
 
 // Interpolation mock — mesmo padrão de OnboardingModal/ChangelogPage: tabela
 // mínima inlined para que valores interpolados (tara auto, gramas necessárias)
@@ -31,7 +32,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     i18n: { language: "pt-BR" },
     t: (key: string, options?: Record<string, string | number>) => {
-      let value = TRANSLATIONS[key] ?? key;
+      let value = TRANSLATIONS[key] ?? ptBR(key, options);
       if (options) {
         for (const [name, replacement] of Object.entries(options)) {
           value = value.replace(`{{${name}}}`, String(replacement));
@@ -342,9 +343,9 @@ describe("FilamentInventory CRUD, filters and palette", () => {
     await user.click(screen.getByRole("button", { name: "Adicionar" }));
 
     // A linha inline fecha e a cor nova fica selecionada no formulário.
-    expect(
-      screen.getByRole("combobox", { name: "Cor" }),
-    ).toHaveTextContent("Verde Neon");
+    expect(screen.getByRole("combobox", { name: "Cor" })).toHaveTextContent(
+      "Verde Neon",
+    );
 
     // Persistida na paleta custom do usuário.
     const custom = useColorPalette.getState().colors;
@@ -462,9 +463,7 @@ describe("FilamentInventory CRUD, filters and palette", () => {
     // Sem cores custom: a seção "Minhas cores" mostra o estado vazio.
     render(<FilamentInventory />);
     await user.click(screen.getByText("Paleta de Cores"));
-    expect(
-      screen.getByText("Nenhuma cor personalizada."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Nenhuma cor personalizada.")).toBeInTheDocument();
     // A paleta padrão sempre renderiza, mesmo sem rolos cadastrados.
     expect(screen.getByText("Verde")).toBeInTheDocument();
     fireEvent.click(overlay());
@@ -486,9 +485,7 @@ describe("FilamentInventory CRUD, filters and palette", () => {
     );
 
     expect(useColorPalette.getState().colors).toHaveLength(0);
-    expect(
-      screen.getByText("Nenhuma cor personalizada."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Nenhuma cor personalizada.")).toBeInTheDocument();
   });
 
   it("renders palette swatches and closes via the X button", async () => {

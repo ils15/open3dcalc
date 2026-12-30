@@ -26,7 +26,12 @@ export function Calculator() {
   const undo = useCalculatorStore((s) => s.undo);
 
   useKeyboardShortcuts([
-    { key: "z", ctrl: true, handler: () => undo(), description: "Desfazer" },
+    {
+      key: "z",
+      ctrl: true,
+      handler: () => undo(),
+      description: t("calc.shortcuts.undo"),
+    },
     {
       key: "e",
       ctrl: true,
@@ -34,7 +39,7 @@ export function Calculator() {
         (
           document.querySelector('[data-shortcut="export"]') as HTMLElement
         )?.click(),
-      description: "Exportar",
+      description: t("calc.shortcuts.export"),
     },
     {
       key: "p",
@@ -43,7 +48,7 @@ export function Calculator() {
         if (guardExport()) return;
         window.print();
       },
-      description: "Imprimir",
+      description: t("calc.shortcuts.print"),
     },
   ]);
   const store = useCalculatorStore();

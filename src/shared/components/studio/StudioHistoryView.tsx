@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Eye,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { useHistoryStore } from "@/shared/stores/historyStore";
@@ -46,6 +47,8 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
   onTabChange,
   onOpenQuoteModal,
 }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n?.language || "pt-BR";
   const containerClass = useWorkspaceContainerClass();
   const { format: formatCurrency } = useCurrency();
   const isDemoMode = useIsDemoMode();
@@ -114,35 +117,35 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
   const kpiItems: StudioKpiItem[] = [
     {
       id: "total-orders",
-      label: "TOTAL DE PEDIDOS",
+      label: t("studio.history.kpiTotal"),
       value: entries.length,
-      unit: "itens gravados",
+      unit: t("studio.history.kpiItemsUnit", { count: entries.length }),
       subtitle: isDemoMode
-        ? "Conjunto fictício Estúdio Maria"
-        : "Base de dados local e segura",
+        ? t("studio.history.kpiDemoSub")
+        : t("studio.history.kpiLocalSub"),
       icon: <Layers className="w-4 h-4 text-accent" />,
     },
     {
       id: "total-revenue",
-      label: "FATURAMENTO TOTAL",
+      label: t("studio.history.kpiRevenue"),
       value: formatCurrency(totalRevenue),
-      subtitle: "Soma dos preços de venda",
+      subtitle: t("studio.history.kpiRevenueSub"),
       icon: <DollarSign className="w-4 h-4 text-positive" />,
       tone: "positive",
     },
     {
       id: "total-profit",
-      label: "LUCRO LÍQUIDO ACUMULADO",
+      label: t("studio.history.kpiProfit"),
       value: formatCurrency(totalProfit),
-      subtitle: `Margem média de +${avgMargin}%`,
+      subtitle: t("studio.history.kpiProfitSub", { percent: avgMargin }),
       icon: <TrendingUp className="w-4 h-4 text-positive" />,
       tone: "positive",
     },
     {
       id: "total-hours",
-      label: "HORAS DE MÁQUINA",
+      label: t("studio.history.kpiHours"),
       value: `${displayHours}h ${displayRemainingMins}m`,
-      subtitle: "Tempo total estimado de fatiamento",
+      subtitle: t("studio.history.kpiHoursSub"),
       icon: <Clock className="w-4 h-4 text-warning" />,
       tone: "warning",
     },
@@ -204,8 +207,8 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
     addProduct(payload);
     setStatusFeedback(
       isDuplicate
-        ? `"${productName}" salvo novamente no catálogo de produtos.`
-        : `"${productName}" adicionado ao catálogo de produtos!`,
+        ? t("studio.history.savedAgain", { name: productName })
+        : t("studio.history.added", { name: productName }),
     );
   };
 
@@ -254,7 +257,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
             onClick={() => onTabChange("products")}
             className="underline font-bold hover:opacity-80 shrink-0"
           >
-            Ver Produtos →
+            {t("studio.history.viewProducts")}
           </button>
         </div>
       ) : null}
@@ -264,7 +267,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
       <StudioViewToolbar
         search={search}
         onSearchChange={setSearch}
-        searchPlaceholder="Buscar por nome da peça, modelo ou material..."
+        searchPlaceholder={t("studio.history.searchPlaceholder")}
         filters={
           <>
             <div className="flex flex-wrap items-center bg-surface-sunken border border-border-subtle rounded-xl p-0.5 font-semibold">
@@ -277,7 +280,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
-                Todos ({entries.length})
+                {t("studio.history.filterAll", { count: entries.length })}
               </button>
               <button
                 type="button"
@@ -301,13 +304,13 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 }`}
               >
                 <Droplet className="w-3 h-3" />
-                <span>Resina</span>
+                <span>{t("studio.history.resin")}</span>
               </button>
             </div>
 
             <select
               value={sortBy}
-              aria-label="Ordenar histórico"
+              aria-label={t("studio.history.sort")}
               onChange={(e) =>
                 setSortBy(
                   e.target.value as "date" | "price" | "profit" | "name",
@@ -315,10 +318,10 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               }
               className="min-h-11 bg-surface-sunken border border-border-subtle rounded-lg px-3 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer focus:border-accent"
             >
-              <option value="date">Mais Recentes</option>
-              <option value="price">Maior Preço</option>
-              <option value="profit">Maior Lucro</option>
-              <option value="name">Nome (A-Z)</option>
+              <option value="date">{t("studio.history.sortDate")}</option>
+              <option value="price">{t("studio.history.sortPrice")}</option>
+              <option value="profit">{t("studio.history.sortProfit")}</option>
+              <option value="name">{t("studio.history.sortName")}</option>
             </select>
 
             {entries.length > 0 ? (
@@ -333,14 +336,14 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                     }}
                     className="min-h-11 px-2.5 py-1 rounded-lg bg-critical hover:ring-2 hover:ring-critical/40 text-text-inverse font-bold text-[11px]"
                   >
-                    Confirmar
+                    {t("studio.history.confirm")}
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
                     className="min-h-11 px-2.5 py-1 rounded-lg text-text-secondary hover:text-text-primary text-[11px]"
                   >
-                    Cancelar
+                    {t("studio.history.cancel")}
                   </button>
                 </div>
               ) : (
@@ -348,8 +351,8 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   type="button"
                   onClick={() => setConfirmClear(true)}
                   className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-secondary hover:text-critical rounded-lg border border-border-subtle bg-surface-sunken hover:bg-critical-subtle transition-all active:translate-y-[1px]"
-                  title="Limpar Histórico"
-                  aria-label="Limpar Histórico"
+                  title={t("studio.history.clear")}
+                  aria-label={t("studio.history.clear")}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -366,7 +369,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all active:translate-y-[1px]"
               >
                 <FileText className="w-3.5 h-3.5 text-accent" />
-                <span>Emitir Proposta PDF</span>
+                <span>{t("studio.history.issuePdf")}</span>
               </button>
 
               <button
@@ -375,7 +378,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] font-display"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Novo Cálculo</span>
+                <span>{t("studio.history.newCalculation")}</span>
               </button>
             </>
           ) : null
@@ -387,13 +390,13 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
           <Clock className="w-12 h-12 text-text-disabled mb-3" />
           <h3 className="font-display text-base font-bold text-text-primary mb-1">
             {search
-              ? "Nenhum resultado encontrado"
-              : "Nenhum pedido registrado no histórico"}
+              ? t("studio.history.emptySearchTitle")
+              : t("studio.history.emptyTitle")}
           </h3>
           <p className="text-xs text-text-secondary max-w-md mb-6 leading-relaxed">
             {search
-              ? "Tente ajustar os filtros ou pesquisar por outro termo."
-              : "Seus cálculos salvos e orçamentos finalizados aparecerão automaticamente nesta central de histórico."}
+              ? t("studio.history.emptySearchHint")
+              : t("studio.history.emptyHint")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -402,7 +405,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] font-display"
             >
               <Plus className="w-4 h-4" />
-              <span>Criar Novo Cálculo</span>
+              <span>{t("studio.history.createCalculation")}</span>
             </button>
             {!isDemoMode ? (
               <button
@@ -411,7 +414,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all active:translate-y-[1px]"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
-                <span>Carregar Dados de Demonstração</span>
+                <span>{t("studio.history.loadDemo")}</span>
               </button>
             ) : null}
           </div>
@@ -420,16 +423,18 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
         <StudioSplitInspector
           isOpen={selectedEntry !== null}
           onClose={() => setSelectedEntryId(null)}
-          title={selectedEntry?.name || "Detalhes do Cálculo"}
+          title={selectedEntry?.name || t("studio.history.details")}
           subtitle={
             selectedEntry
-              ? `${selectedEntry.type === "resin" ? "Resina SLA" : "Filamento FDM"} • ${new Date(selectedEntry.timestamp).toLocaleDateString("pt-BR")}`
+              ? `${selectedEntry.type === "resin" ? t("studio.history.resinSla") : t("studio.history.filamentFdm")} • ${new Date(selectedEntry.timestamp).toLocaleDateString(locale)}`
               : undefined
           }
           badge={
             selectedEntry ? (
               <span className="inline-flex text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-accent-subtle text-accent border border-accent/20">
-                {selectedEntry.type === "resin" ? "Resina" : "FDM"}
+                {selectedEntry.type === "resin"
+                  ? t("studio.history.resin")
+                  : "FDM"}
               </span>
             ) : null
           }
@@ -439,7 +444,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Custo Total
+                      {t("studio.history.totalCost")}
                     </span>
                     <span className="text-sm font-bold text-text-primary tabular-nums">
                       {formatCurrency(selectedEntry.totalCost)}
@@ -447,7 +452,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Preço Final
+                      {t("studio.history.finalPrice")}
                     </span>
                     <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedEntry.sellPrice)}
@@ -455,7 +460,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   </div>
                   <div>
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Lucro Líquido
+                      {t("studio.history.netProfit")}
                     </span>
                     <span className="text-sm font-bold text-positive tabular-nums">
                       +{formatCurrency(selectedEntry.profit)}
@@ -463,7 +468,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Margem
+                      {t("studio.history.margin")}
                     </span>
                     <span className="text-sm font-bold text-accent tabular-nums">
                       +{selectedMargin}%
@@ -474,35 +479,35 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 {selectedEntry.result ? (
                   <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1.5">
                     <span className="text-[10px] uppercase font-bold text-text-secondary block mb-1">
-                      Detalhamento de Custos
+                      {t("studio.history.breakdown")}
                     </span>
                     <div className="flex justify-between text-text-secondary">
-                      <span>Material</span>
+                      <span>{t("studio.history.material")}</span>
                       <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.materialCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
-                      <span>Energia</span>
+                      <span>{t("studio.history.energy")}</span>
                       <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.energyCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
-                      <span>Máquina & Depreciação</span>
+                      <span>{t("studio.history.machine")}</span>
                       <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.machineCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
-                      <span>Mão de Obra</span>
+                      <span>{t("studio.history.labor")}</span>
                       <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.laborCost)}
                       </span>
                     </div>
                     {selectedEntry.result.marketplaceFee > 0 ? (
                       <div className="flex justify-between text-text-secondary">
-                        <span>Taxa de Canal</span>
+                        <span>{t("studio.history.channelFee")}</span>
                         <span className="tabular-nums text-text-primary">
                           {formatCurrency(selectedEntry.result.marketplaceFee)}
                         </span>
@@ -513,21 +518,21 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
 
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1 text-[11px] text-text-secondary">
                   <div className="flex justify-between">
-                    <span>Consumo</span>
+                    <span>{t("studio.history.usage")}</span>
                     <strong className="text-text-primary">
                       {selectedWeight}
                       {selectedEntry.type === "resin" ? "ml" : "g"}
                     </strong>
                   </div>
                   <div className="flex justify-between">
-                    <span>Tempo de Impressão</span>
+                    <span>{t("studio.history.printTime")}</span>
                     <strong className="text-text-primary">
                       {selectedHours.toFixed(1)}h
                     </strong>
                   </div>
                   {selectedEntry.snapshot?.selectedPrinterId ? (
                     <div className="flex justify-between">
-                      <span>Impressora</span>
+                      <span>{t("studio.history.printer")}</span>
                       <strong className="text-text-primary truncate max-w-[11rem]">
                         {selectedEntry.snapshot.selectedPrinterId.replace(
                           /_/g,
@@ -549,7 +554,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Calculator className="w-3.5 h-3.5" />
-                  <span>Abrir na Calculadora</span>
+                  <span>{t("studio.history.openCalculator")}</span>
                 </button>
                 <button
                   type="button"
@@ -557,7 +562,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <PackagePlus className="w-3.5 h-3.5 text-accent" />
-                  <span>Salvar Produto</span>
+                  <span>{t("studio.history.saveProduct")}</span>
                 </button>
                 <button
                   type="button"
@@ -565,7 +570,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-accent font-semibold text-xs transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Gerar Orçamento</span>
+                  <span>{t("studio.history.generateQuote")}</span>
                 </button>
               </>
             ) : null
@@ -574,7 +579,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
           <div className="flex flex-col gap-3">
             {filteredEntries.map((entry) => {
               const dateStr = new Date(entry.timestamp).toLocaleDateString(
-                "pt-BR",
+                locale,
                 {
                   day: "2-digit",
                   month: "2-digit",
@@ -582,7 +587,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 },
               );
               const timeStr = new Date(entry.timestamp).toLocaleTimeString(
-                "pt-BR",
+                locale,
                 {
                   hour: "2-digit",
                   minute: "2-digit",
@@ -636,7 +641,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
                         <h3 className="text-sm font-bold text-text-primary group-hover:text-accent transition-colors truncate">
-                          {entry.name || "Projeto sem nome"}
+                          {entry.name || t("studio.history.untitled")}
                         </h3>
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
@@ -645,7 +650,9 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                               : "bg-accent-subtle text-accent border border-accent/20"
                           }`}
                         >
-                          {entry.type === "resin" ? "Resina" : "FDM"}
+                          {entry.type === "resin"
+                            ? t("studio.history.resin")
+                            : "FDM"}
                         </span>
                       </div>
 
@@ -653,7 +660,10 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                         <span className="flex items-center gap-1 text-text-muted">
                           <Calendar className="w-3 h-3" />
                           <span>
-                            {dateStr} às {timeStr}
+                            {t("studio.history.dateAt", {
+                              date: dateStr,
+                              time: timeStr,
+                            })}
                           </span>
                         </span>
                         {weight > 0 ? (
@@ -691,7 +701,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                     <div className="flex items-center gap-4 text-right">
                       <div>
                         <span className="text-[10px] uppercase text-text-muted block">
-                          Custo
+                          {t("studio.history.cost")}
                         </span>
                         <span className="text-xs font-semibold text-text-secondary">
                           {formatCurrency(entry.totalCost)}
@@ -700,7 +710,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
 
                       <div>
                         <span className="text-[10px] uppercase text-text-muted block">
-                          Preço Final
+                          {t("studio.history.finalPrice")}
                         </span>
                         <span className="text-sm font-extrabold text-text-primary">
                           {formatCurrency(entry.sellPrice)}
@@ -729,8 +739,12 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                           )
                         }
                         className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-subtle bg-surface-sunken p-1.5 text-text-secondary hover:bg-surface-overlay hover:text-text-primary transition-colors"
-                        title="Inspecionar detalhes"
-                        aria-label={`Inspecionar ${entry.name || "cálculo"}`}
+                        title={t("studio.history.inspectTitle")}
+                        aria-label={t("studio.history.inspectAria", {
+                          name:
+                            entry.name ||
+                            t("studio.history.calculationFallback"),
+                        })}
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
@@ -739,18 +753,20 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                         type="button"
                         onClick={() => handleLoadItem(entry)}
                         className="flex min-h-11 items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-xs font-semibold text-accent transition-colors"
-                        title="Carregar parâmetros na Calculadora"
+                        title={t("studio.history.loadTitle")}
                       >
                         <Calculator className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">Carregar</span>
+                        <span className="hidden sm:inline">
+                          {t("studio.history.load")}
+                        </span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleWhatsApp(entry)}
                         className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
-                        title="Enviar proposta via WhatsApp"
-                        aria-label="Enviar proposta via WhatsApp"
+                        title={t("studio.history.sendProposal")}
+                        aria-label={t("studio.history.sendProposal")}
                       >
                         <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
                       </button>
@@ -759,8 +775,12 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                         type="button"
                         onClick={() => removeEntry(entry.id)}
                         className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg text-text-muted hover:text-critical hover:bg-critical-subtle transition-colors"
-                        title="Excluir do Histórico"
-                        aria-label={`Excluir ${entry.name || "cálculo"} do histórico`}
+                        title={t("studio.history.deleteTitle")}
+                        aria-label={t("studio.history.deleteAria", {
+                          name:
+                            entry.name ||
+                            t("studio.history.calculationFallback"),
+                        })}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

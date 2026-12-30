@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { X, Copy, Check, FileText, Printer, Table } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import confetti from "canvas-confetti";
 import { downloadBlob } from "@/shared/lib/download";
 import { BrandIcon } from "@/shared/components/BrandIcon";
@@ -48,6 +49,8 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
   profit = 26.5,
   initialCustomerId,
 }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n?.language || "pt-BR";
   const { format: formatCurrency } = useCurrency();
   const customers = useCustomerStore((s) => s.customers);
   const initialCustomer = initialCustomerId
@@ -181,10 +184,10 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 id="studio-quote-modal-title"
                 className="font-bold text-sm text-text-primary truncate"
               >
-                Gerador de Proposta Comercial & Relatório
+                {t("studio.quoteModal.title")}
               </h3>
               <p className="text-[11px] text-text-secondary truncate">
-                Emissão de orçamentos e relatórios técnicos de impressão 3D
+                {t("studio.quoteModal.subtitle")}
               </p>
             </div>
           </div>
@@ -192,7 +195,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             type="button"
             onClick={onClose}
             className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
-            aria-label="Fechar proposta"
+            aria-label={t("studio.quoteModal.close")}
           >
             <X className="w-4 h-4" />
           </button>
@@ -201,7 +204,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
         {/* Mobile Edit / Preview Switcher */}
         <div
           role="tablist"
-          aria-label="Seções da proposta"
+          aria-label={t("studio.quoteModal.sections")}
           className="lg:hidden shrink-0 px-4 sm:px-6 pt-3"
         >
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-sunken border border-border-subtle p-1">
@@ -216,7 +219,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >
-              Editar
+              {t("studio.quoteModal.edit")}
             </button>
             <button
               type="button"
@@ -229,7 +232,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >
-              Prévia
+              {t("studio.quoteModal.preview")}
             </button>
           </div>
         </div>
@@ -238,8 +241,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
           {copyError && (
             <p role="alert" className="text-xs text-critical">
-              Não foi possível copiar a proposta. Verifique as permissões do
-              navegador.
+              {t("studio.quoteModal.copyError")}
             </p>
           )}
 
@@ -255,14 +257,14 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-surface-sunken border border-border-subtle rounded-xl p-3">
               <div>
                 <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
-                  VINCULAR CLIENTE CADASTRADO
+                  {t("studio.quoteModal.linkCustomer")}
                 </label>
                 <select
                   value={selectedCustomerId}
                   onChange={(e) => handleSelectCustomer(e.target.value)}
                   className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-primary outline-none cursor-pointer"
                 >
-                  <option value="">Novo Cliente / Não cadastrado</option>
+                  <option value="">{t("studio.quoteModal.newCustomer")}</option>
                   {customers.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} {c.company ? `(${c.company})` : ""}
@@ -273,13 +275,13 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
 
               <div>
                 <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
-                  NOME DO CLIENTE NA PROPOSTA
+                  {t("studio.quoteModal.clientName")}
                 </label>
                 <input
                   type="text"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  placeholder="Ex: João da Silva"
+                  placeholder={t("studio.quoteModal.clientPlaceholder")}
                   className="w-full min-h-10 bg-surface-raised border border-border-subtle rounded-lg px-3 py-1.5 text-xs text-text-primary outline-none focus:border-positive font-medium"
                 />
               </div>
@@ -289,7 +291,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
                 <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
-                  PRAZO DE FABRICAÇÃO
+                  {t("studio.quoteModal.leadTime")}
                 </label>
                 <input
                   type="text"
@@ -301,7 +303,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
 
               <div>
                 <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
-                  CONDIÇÃO PAGAMENTO
+                  {t("studio.quoteModal.payment")}
                 </label>
                 <input
                   type="text"
@@ -313,7 +315,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
 
               <div>
                 <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
-                  VALIDADE PROPOSTA
+                  {t("studio.quoteModal.validity")}
                 </label>
                 <input
                   type="text"
@@ -333,10 +335,12 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
           >
             <div className="flex items-center justify-between border-b border-border-subtle pb-2">
               <span className="text-[10px] uppercase text-positive font-bold tracking-wider">
-                PRÉVIA DO ORÇAMENTO COMERCIAL
+                {t("studio.quoteModal.previewHeading")}
               </span>
               <span className="text-[11px] tabular-nums text-text-secondary">
-                Emitido em {new Date().toLocaleDateString("pt-BR")}
+                {t("studio.quoteModal.issuedOn", {
+                  date: new Date().toLocaleDateString(locale),
+                })}
               </span>
             </div>
 
@@ -346,13 +350,13 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                   {projectName}
                 </span>
                 <span className="text-xs text-text-secondary">
-                  Cliente:{" "}
+                  {t("studio.quoteModal.client")}{" "}
                   <strong className="text-text-secondary">{clientName}</strong>
                 </span>
               </div>
               <div className="text-left sm:text-right">
                 <span className="text-[10px] text-text-secondary uppercase block">
-                  VALOR SUGERIDO
+                  {t("studio.quoteModal.suggestedPrice")}
                 </span>
                 <span className="text-xl font-extrabold text-positive">
                   {formattedSellPrice}
@@ -363,7 +367,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs bg-surface-raised p-2.5 rounded-lg border border-border-subtle">
               <div>
                 <span className="text-[10px] text-text-secondary uppercase block">
-                  Material
+                  {t("studio.quoteModal.material")}
                 </span>
                 <span className="font-semibold text-text-primary truncate block">
                   {material}
@@ -371,7 +375,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-text-secondary uppercase block">
-                  Peso
+                  {t("studio.quoteModal.weight")}
                 </span>
                 <span className="font-semibold text-text-primary">
                   {weightGrams}g
@@ -379,7 +383,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-text-secondary uppercase block">
-                  Tempo
+                  {t("studio.quoteModal.time")}
                 </span>
                 <span className="font-semibold text-text-primary">
                   {hours}h {minutes}m
@@ -387,7 +391,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-text-secondary uppercase block">
-                  Custo
+                  {t("studio.quoteModal.cost")}
                 </span>
                 <span className="font-semibold text-text-secondary">
                   {formattedCost}
@@ -395,7 +399,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-positive uppercase block font-bold">
-                  Lucro (+{marginPercent}%)
+                  {t("studio.quoteModal.profit", { percent: marginPercent })}
                 </span>
                 <span className="font-bold text-positive">
                   {formattedProfit}
@@ -423,17 +427,21 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}
-              <span>{copied ? "Copiado!" : "Copiar Texto"}</span>
+              <span>
+                {copied
+                  ? t("studio.quoteModal.copied")
+                  : t("studio.quoteModal.copyText")}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadCsv}
               className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
-              title="Exportar planilha CSV para Excel / Sheets"
+              title={t("studio.quoteModal.csvTitle")}
             >
               <Table className="w-3.5 h-3.5 text-accent" />
-              <span>Exportar CSV</span>
+              <span>{t("studio.quoteModal.exportCsv")}</span>
             </button>
           </div>
 
@@ -442,10 +450,10 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               type="button"
               onClick={handlePrint}
               className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-accent/40 text-accent font-bold transition-all shadow-sm"
-              title="Imprimir ou salvar como PDF no navegador"
+              title={t("studio.quoteModal.printTitle")}
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Imprimir / Salvar PDF</span>
+              <span>{t("studio.quoteModal.print")}</span>
             </button>
 
             <button
@@ -454,7 +462,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--accent-fill)] bg-[var(--accent-fill)] px-4 py-2 font-bold text-[var(--accent-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] font-display"
             >
               <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
-              <span>Enviar no WhatsApp</span>
+              <span>{t("studio.quoteModal.send")}</span>
             </button>
           </div>
         </div>

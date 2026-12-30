@@ -6,6 +6,7 @@ import {
   DEFAULT_FDM_FILAMENT,
   DEFAULT_FDM_SLICER_PROFILE,
 } from "@/shared/stores/calculatorStore.defaults";
+import { ptBR } from "@/shared/test/ptBR";
 
 // Mock StlPreview so tests can drive the onClear wiring without 3D setup
 vi.mock("@/shared/components/StlPreview/StlPreview", () => ({
@@ -147,7 +148,8 @@ const defaultProps = {
   renderSectionHeader: vi.fn((_Icon, title) => (
     <div data-testid="section-header">{title}</div>
   )),
-  t: (key: string) => key,
+  t: (key: string) =>
+    key.startsWith("calc.materialPicker.") ? ptBR(key) : key,
   currencySymbol: "R$",
   handleInput: vi.fn(),
   isFDM: true,

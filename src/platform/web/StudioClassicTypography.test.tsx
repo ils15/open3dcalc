@@ -8,13 +8,25 @@
  * no Studio mocks) so these assertions cover what users actually see.
  */
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  beforeAll,
+} from "vitest";
 
 import App from "./App";
 import i18n from "@/shared/i18n/i18n";
 import { useLayoutStore } from "@/shared/stores/layoutStore";
 import { useConsentStore } from "@/shared/stores/consentStore";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 beforeEach(async () => {
   localStorage.clear();

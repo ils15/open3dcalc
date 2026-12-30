@@ -258,7 +258,7 @@ export const SpoolCard = memo(function SpoolCard({
       <div className="flex items-center justify-between text-xs py-1 px-2.5 rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border)]">
         <div>
           <span className="text-[10px] text-[var(--color-text-muted)] block">
-            Preço / kg
+            {t("spools.pricePerKg")}
           </span>
           <span className="font-bold tabular-nums text-[var(--color-text-primary)]">
             {format(spool.costPerKg)}
@@ -266,7 +266,7 @@ export const SpoolCard = memo(function SpoolCard({
         </div>
         <div className="text-right">
           <span className="text-[10px] text-[var(--color-text-muted)] block">
-            Custo por grama
+            {t("spools.costPerGram")}
           </span>
           <span className="tabular-nums text-[var(--color-positive)] font-semibold">
             {format(spool.costPerKg / 1000)}/g
@@ -289,7 +289,7 @@ export const SpoolCard = memo(function SpoolCard({
           className="flex-1 sm:basis-full flex items-center justify-center gap-1.5 whitespace-nowrap text-xs font-bold px-2 py-2 min-h-[44px] rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] shadow-sm transition-colors font-display"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
-          Usar no Cálculo
+          {t("spools.useInCalculation")}
         </button>
         <button
           type="button"

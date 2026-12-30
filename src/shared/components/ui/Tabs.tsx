@@ -139,8 +139,8 @@ export function TabsTrigger({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg)]",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         size === "sm"
-          ? "min-h-[34px] px-2.5 py-1 text-xs gap-1.5 rounded-lg"
-          : "min-h-[40px] px-3.5 py-1.5 text-xs gap-2 rounded-lg",
+          ? "min-h-[34px] pointer-coarse:min-h-11 px-2.5 py-1 text-xs gap-1.5 rounded-lg"
+          : "min-h-[40px] pointer-coarse:min-h-11 px-3.5 py-1.5 text-xs gap-2 rounded-lg",
         variant === "keycap" &&
           (active
             ? "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)]"

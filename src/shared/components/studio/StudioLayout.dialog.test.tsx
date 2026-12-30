@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeAll } from "vitest";
 
 vi.mock("./StudioCockpitDock", () => ({
   StudioCockpitDock: ({ onOpenNewQuote }: { onOpenNewQuote: () => void }) => (
@@ -67,6 +67,11 @@ vi.mock("@/shared/stores/layoutStore", () => ({
 }));
 
 import { StudioLayout } from "./StudioLayout";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("StudioLayout.dialog", () => {
   function openQuoteDialog() {

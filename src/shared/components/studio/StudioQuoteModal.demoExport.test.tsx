@@ -1,12 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi, beforeAll } from "vitest";
 
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 
 import { DemoExportBlockedToast } from "@/shared/components/DemoMode/DemoExportBlockedToast";
 import { useDemoModeStore } from "@/shared/stores/demoModeStore";
 import { StudioQuoteModal } from "./StudioQuoteModal";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("StudioQuoteModal demo export policy", () => {
   afterEach(() => {

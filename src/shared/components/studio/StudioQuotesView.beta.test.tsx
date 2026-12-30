@@ -5,13 +5,18 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  beforeAll,
+} from "vitest";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: true }));
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
 vi.mock("@/shared/lib/download", () => ({ downloadBlob: vi.fn() }));
 vi.mock("@/shared/lib/demoExportGuard", () => ({ guardExport: () => false }));
 vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
@@ -24,6 +29,11 @@ import {
   getLastPiiWriteRefusal,
   resetLocalPiiPersistenceForTests,
 } from "@/shared/lib/localPiiPersistence";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -101,14 +111,22 @@ describe("StudioQuotesView Beta real save (no gate mock)", () => {
     render(<StudioQuotesView />);
 
     await user.click(screen.getByRole("button", { name: /novo orçamento/i }));
+    await user.type(
+      screen.getByPlaceholderText("Nome da peça 3D..."),
+      "Suporte de teste",
+    );
     await user.click(screen.getByRole("button", { name: /criar orçamento/i }));
 
     await waitFor(() => {
       expect(useQuoteStore.getState().quotes).toHaveLength(1);
     });
     expect(getLastPiiWriteRefusal()).toBeNull();
-    expect(screen.queryByText(/privacy\.vault\.writeRefusedTitle/)).toBeNull();
-    expect(await screen.findByText("quotes.saveSuccess")).toBeInTheDocument();
+    expect(
+      screen.queryByText(i18n.t("privacy.vault.writeRefusedTitle")),
+    ).toBeNull();
+    expect(
+      await screen.findByText(i18n.t("quotes.saveSuccess")),
+    ).toBeInTheDocument();
     const raw = window.localStorage.getItem("open3dcalc_quotes_v1");
     expect(raw).toContain("Orçamento de Impressão 3D");
     expect(

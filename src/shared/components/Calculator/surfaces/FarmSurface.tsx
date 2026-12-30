@@ -41,8 +41,7 @@ const SHIFT_OPTIONS: readonly DailyShiftHours[] = [8, 16, 24];
 export function FarmSurface({
   onManagePrinters,
 }: FarmSurfaceProps): React.ReactElement {
-  const { t, i18n } = useTranslation();
-  const isEn = Boolean(i18n?.language?.startsWith("en"));
+  const { t } = useTranslation();
 
   const printers = useCatalogStore((state) => state.printers);
 
@@ -133,12 +132,6 @@ export function FarmSurface({
     resinSales,
   });
 
-  const tr = (key: string, ptFallback: string, enFallback: string): string => {
-    const resolved = t(key);
-    if (resolved && resolved !== key) return resolved;
-    return isEn ? enFallback : ptFallback;
-  };
-
   const handleStatusChange = (id: string, status: FarmPrinterStatus) => {
     setPrinterStatuses((prev) => ({ ...prev, [id]: status }));
   };
@@ -181,19 +174,10 @@ export function FarmSurface({
               </div>
               <div>
                 <h2 className="text-base font-bold text-[var(--text-primary)]">
-                  {tr(
-                    "farm.title",
-                    "Modo Farm — Frota & Prazo de Entrega",
-                    "Farm Mode — Fleet & Lead Time",
-                  )}
+                  {t("farm.title")}
                 </h2>
                 <p className="text-xs text-[var(--text-muted)]">
-                  {productName.trim() ||
-                    tr(
-                      "farm.subtitle",
-                      "Simule lotes em paralelo com as impressoras locais da oficina",
-                      "Simulate parallel batches across your local workshop fleet",
-                    )}
+                  {productName.trim() || t("farm.subtitle")}
                 </p>
               </div>
             </div>
@@ -205,7 +189,7 @@ export function FarmSurface({
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
                 <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
-                {tr("farm.manageFleet", "Gerenciar Frota", "Manage Fleet")}
+                {t("farm.manageFleet")}
               </button>
             )}
           </div>
@@ -214,7 +198,7 @@ export function FarmSurface({
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
               <span className="text-[11px] uppercase text-[var(--text-muted)]">
-                {tr("farm.kpi.total", "Frota Total", "Total Fleet")}
+                {t("farm.kpi.total")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--text-primary)]">
                 {capacity.fleetSummary.total}
@@ -222,7 +206,7 @@ export function FarmSurface({
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--positive-subtle)] p-3">
               <span className="text-[11px] uppercase text-[var(--positive)]">
-                {tr("farm.kpi.idle", "Livres", "Idle")}
+                {t("farm.kpi.idle")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--positive)]">
                 {capacity.fleetSummary.idle}
@@ -230,7 +214,7 @@ export function FarmSurface({
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--info-subtle)] p-3">
               <span className="text-[11px] uppercase text-[var(--info)]">
-                {tr("farm.kpi.printing", "Imprimindo", "Printing")}
+                {t("farm.kpi.printing")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--info)]">
                 {capacity.fleetSummary.printing}
@@ -238,7 +222,7 @@ export function FarmSurface({
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--warning-subtle)] p-3">
               <span className="text-[11px] uppercase text-[var(--warning)]">
-                {tr("farm.kpi.maintenance", "Manutenção", "Maintenance")}
+                {t("farm.kpi.maintenance")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--warning)]">
                 {capacity.fleetSummary.maintenance}
@@ -251,12 +235,11 @@ export function FarmSurface({
         <section className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-raised)] p-4 sm:p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-              <Layers className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              {tr(
-                "farm.batchTitle",
-                "Simulador de Lote & Capacidade",
-                "Batch & Capacity Simulator",
-              )}
+              <Layers
+                className="h-4 w-4 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              {t("farm.batchTitle")}
             </h3>
 
             <button
@@ -266,19 +249,15 @@ export function FarmSurface({
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               {batchApplied
-                ? tr("farm.applied", "Lote aplicado!", "Batch applied!")
-                : tr(
-                    "farm.applyBatch",
-                    `Aplicar ${batchQuantity} un. na Calculadora`,
-                    `Apply ${batchQuantity} units to Calculator`,
-                  )}
+                ? t("farm.applied")
+                : t("farm.applyBatch", { units: batchQuantity })}
             </button>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <label className="block space-y-1.5">
               <span className="block text-[12px] font-medium text-[var(--text-secondary)]">
-                {tr("farm.batchQty", "Unidades no Lote", "Batch Units")}
+                {t("farm.batchQty")}
               </span>
               <input
                 type="number"
@@ -293,7 +272,7 @@ export function FarmSurface({
 
             <label className="block space-y-1.5">
               <span className="block text-[12px] font-medium text-[var(--text-secondary)]">
-                {tr("farm.partsPerPlate", "Peças / Bandeja", "Parts / Plate")}
+                {t("farm.partsPerPlate")}
               </span>
               <input
                 type="number"
@@ -308,14 +287,16 @@ export function FarmSurface({
 
             <label className="block space-y-1.5">
               <span className="block text-[12px] font-medium text-[var(--text-secondary)]">
-                {tr("farm.prepMinutes", "Preparo / Bandeja (min)", "Prep / Plate (min)")}
+                {t("farm.prepMinutes")}
               </span>
               <input
                 type="number"
                 min={0}
                 value={prepMinutesPerPlate}
                 onChange={(e) =>
-                  setPrepMinutesPerPlate(Math.max(0, Number(e.target.value) || 0))
+                  setPrepMinutesPerPlate(
+                    Math.max(0, Number(e.target.value) || 0),
+                  )
                 }
                 className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--surface-input)] px-3 py-2 text-sm font-semibold tabular-nums text-[var(--text-primary)] focus:border-[var(--border-accent)] focus:outline-none"
               />
@@ -323,11 +304,11 @@ export function FarmSurface({
 
             <div className="space-y-1.5">
               <span className="block text-[12px] font-medium text-[var(--text-secondary)]">
-                {tr("farm.dailyShift", "Jornada Diária", "Daily Shift")}
+                {t("farm.dailyShift")}
               </span>
               <div
                 role="group"
-                aria-label={tr("farm.dailyShift", "Jornada Diária", "Daily Shift")}
+                aria-label={t("farm.dailyShift")}
                 className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] p-1"
               >
                 {SHIFT_OPTIONS.map((shift) => {
@@ -357,7 +338,7 @@ export function FarmSurface({
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
               <span className="text-[11px] uppercase text-[var(--text-muted)]">
-                {tr("farm.totalPlates", "Bandejas", "Plates")}
+                {t("farm.totalPlates")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
                 {capacity.totalPlates}
@@ -365,7 +346,7 @@ export function FarmSurface({
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
               <span className="text-[11px] uppercase text-[var(--text-muted)]">
-                {tr("farm.demandVsCap", "Demanda / Cap. Dia", "Demand / Day Cap.")}
+                {t("farm.demandVsCap")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
                 {capacity.totalMachineHours}h / {capacity.dailyCapacityHours}h
@@ -373,7 +354,7 @@ export function FarmSurface({
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
               <span className="text-[11px] uppercase text-[var(--text-muted)]">
-                {tr("farm.parallelTime", "Tempo em Paralelo", "Parallel Wall Time")}
+                {t("farm.parallelTime")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
                 {capacity.parallelWallHours}h
@@ -382,16 +363,16 @@ export function FarmSurface({
             <div className="rounded-xl border border-[var(--border-accent)]/40 bg-[var(--accent-subtle)] p-3">
               <span className="flex items-center gap-1 text-[11px] uppercase text-[var(--accent)]">
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-                {tr("farm.leadTime", "Prazo Estimado", "Est. Lead Time")}
+                {t("farm.leadTime")}
               </span>
               <p
                 data-testid="farm-lead-time"
                 className="mt-1 text-lg font-bold tabular-nums text-[var(--accent)]"
               >
                 {capacity.estimatedBusinessDays !== null
-                  ? isEn
-                    ? `${capacity.estimatedBusinessDays} business ${capacity.estimatedBusinessDays === 1 ? "day" : "days"}`
-                    : `${capacity.estimatedBusinessDays} ${capacity.estimatedBusinessDays === 1 ? "dia útil" : "dias úteis"}`
+                  ? t("farm.businessDays", {
+                      count: capacity.estimatedBusinessDays,
+                    })
                   : "—"}
               </p>
             </div>
@@ -402,16 +383,15 @@ export function FarmSurface({
         <section className="rounded-2xl border border-[var(--border-default)] bg-[var(--surface-raised)] p-4 sm:p-5 shadow-sm">
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              {tr(
-                "farm.fleetPanel",
-                "Painel da Frota & Atribuição de Trabalho",
-                "Fleet Panel & Job Assignment",
-              )}
+              <Cpu
+                className="h-4 w-4 text-[var(--accent)]"
+                aria-hidden="true"
+              />
+              {t("farm.fleetPanel")}
             </h3>
             <span className="text-xs font-medium text-[var(--text-muted)]">
               {capacity.fleetSummary.assigned}/{capacity.fleetSummary.total}{" "}
-              {tr("farm.activeInJob", "no lote", "in batch")}
+              {t("farm.activeInJob")}
             </span>
           </div>
 
@@ -427,11 +407,7 @@ export function FarmSurface({
                   <div className="flex items-center gap-3 min-w-0">
                     <input
                       type="checkbox"
-                      aria-label={
-                        isEn
-                          ? `Assign ${printer.name} to batch`
-                          : `Atribuir ${printer.name} ao lote`
-                      }
+                      aria-label={t("farm.assign", { name: printer.name })}
                       checked={printer.assignedToJob}
                       disabled={isMaintenance}
                       onChange={() =>
@@ -463,11 +439,7 @@ export function FarmSurface({
                         <Wrench className="h-3 w-3" aria-hidden="true" />
                       )}
                       <select
-                        aria-label={
-                          isEn
-                            ? `Status for ${printer.name}`
-                            : `Status de ${printer.name}`
-                        }
+                        aria-label={t("farm.statusFor", { name: printer.name })}
                         value={printer.status}
                         onChange={(e) =>
                           handleStatusChange(
@@ -477,22 +449,19 @@ export function FarmSurface({
                         }
                         className="bg-transparent text-[11px] font-semibold focus:outline-none"
                       >
-                        <option value="idle">
-                          {tr("farm.status.idle", "Livre", "Idle")}
-                        </option>
+                        <option value="idle">{t("farm.status.idle")}</option>
                         <option value="printing">
-                          {tr("farm.status.printing", "Imprimindo", "Printing")}
+                          {t("farm.status.printing")}
                         </option>
                         <option value="maintenance">
-                          {tr("farm.status.maintenance", "Manutenção", "Maintenance")}
+                          {t("farm.status.maintenance")}
                         </option>
                       </select>
                     </div>
 
                     <div className="text-right min-w-24">
                       <p className="text-xs font-bold tabular-nums text-[var(--text-primary)]">
-                        {printer.assignedPlates}{" "}
-                        {tr("farm.platesShort", "bandejas", "plates")}
+                        {printer.assignedPlates} {t("farm.platesShort")}
                       </p>
                       <p className="text-[11px] tabular-nums text-[var(--text-muted)]">
                         {printer.machineHours}h · {printer.energyKwh} kWh

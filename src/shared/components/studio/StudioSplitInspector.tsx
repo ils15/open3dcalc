@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 
 interface StudioSplitInspectorProps {
@@ -24,6 +25,7 @@ export const StudioSplitInspector: React.FC<StudioSplitInspectorProps> = ({
   children,
   dataTestId = "studio-split-inspector",
 }) => {
+  const { t } = useTranslation();
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -79,7 +81,7 @@ export const StudioSplitInspector: React.FC<StudioSplitInspectorProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar painel de detalhes"
+            aria-label={t("studio.common.closeDetails")}
             className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors"
           >
             <X className="w-4 h-4" />

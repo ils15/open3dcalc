@@ -2,9 +2,12 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { Tab } from "@/shared/components/AppShell/tabs";
 import { WorkshopHub } from "../WorkshopHub";
+import { ptBR } from "@/shared/test/ptBR";
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string) => (key.startsWith("businessProfile.") ? ptBR(key) : key),
+  }),
 }));
 
 vi.mock("../CatalogTab", () => ({

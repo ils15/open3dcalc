@@ -1,7 +1,12 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import { describe, beforeAll, expect, it, beforeEach } from "vitest";
+import i18n from "@/shared/i18n/i18n";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { AmsPurgePanel } from "../AmsPurgePanel";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("AmsPurgePanel", () => {
   beforeEach(() => {

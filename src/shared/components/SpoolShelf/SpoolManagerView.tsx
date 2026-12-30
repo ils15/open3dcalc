@@ -49,23 +49,43 @@ interface SpoolManagerViewProps {
 }
 
 const PRESET_PALETTE = [
-  { name: "Preto Profundo", hex: "#111827" },
-  { name: "Branco Puro", hex: "#f8fafc" },
-  { name: "Cinza Espacial", hex: "#64748b" },
-  { name: "Cinza Chumbo", hex: "#334155" },
-  { name: "Vermelho Fogo", hex: "#ef4444" },
-  { name: "Azul Real", hex: "#2563eb" },
-  { name: "Azul Turquesa", hex: "#06b6d4" },
-  { name: "Verde Esmeralda", hex: "#10b981" },
-  { name: "Amarelo Ouro", hex: "#f59e0b" },
-  { name: "Laranja Neon", hex: "#f97316" },
-  { name: "Roxo Galaxy", hex: "#8b5cf6" },
-  { name: "Rosa Magenta", hex: "#ec4899" },
-  { name: "Dourado Silk", hex: "#d97706" },
-  { name: "Prata Metálico", hex: "#94a3b8" },
-  { name: "Cobre Fosco", hex: "#b45309" },
-  { name: "Translúcido / Clear", hex: "#cbd5e1" },
+  { nameKey: "spoolManager.palette.pretoProfundo", hex: "#111827" },
+  { nameKey: "spoolManager.palette.brancoPuro", hex: "#f8fafc" },
+  { nameKey: "spoolManager.palette.cinzaEspacial", hex: "#64748b" },
+  { nameKey: "spoolManager.palette.cinzaChumbo", hex: "#334155" },
+  { nameKey: "spoolManager.palette.vermelhoFogo", hex: "#ef4444" },
+  { nameKey: "spoolManager.palette.azulReal", hex: "#2563eb" },
+  { nameKey: "spoolManager.palette.azulTurquesa", hex: "#06b6d4" },
+  { nameKey: "spoolManager.palette.verdeEsmeralda", hex: "#10b981" },
+  { nameKey: "spoolManager.palette.amareloOuro", hex: "#f59e0b" },
+  { nameKey: "spoolManager.palette.laranjaNeon", hex: "#f97316" },
+  { nameKey: "spoolManager.palette.roxoGalaxy", hex: "#8b5cf6" },
+  { nameKey: "spoolManager.palette.rosaMagenta", hex: "#ec4899" },
+  { nameKey: "spoolManager.palette.douradoSilk", hex: "#d97706" },
+  { nameKey: "spoolManager.palette.prataMetalico", hex: "#94a3b8" },
+  { nameKey: "spoolManager.palette.cobreFosco", hex: "#b45309" },
+  { nameKey: "spoolManager.palette.translucidoClear", hex: "#cbd5e1" },
 ];
+
+/** Valor armazenado do material → chave do rótulo exibido. */
+const MATERIAL_LABEL_KEYS: Record<string, string> = {
+  Todos: "spoolManager.material.all",
+  "Resina Standard": "spoolManager.material.resinStandard",
+  "Resina Tough": "spoolManager.material.resinTough",
+  "Resina Lavável": "spoolManager.material.resinWashable",
+  "Resina Castable": "spoolManager.material.resinCastable",
+  Outro: "spoolManager.material.other",
+};
+
+/** Combinações com nome em português; as demais já são em inglês. */
+const COMBO_LABEL_KEYS: Record<string, string> = {
+  "tri-rose-blue-green": "spoolManager.combo.triRoseBlueGreen",
+  "dual-blue-green": "spoolManager.combo.dualBlueGreen",
+  "dual-purple-gold": "spoolManager.combo.dualPurpleGold",
+  "dual-red-blue": "spoolManager.combo.dualRedBlue",
+  "dual-gold-black": "spoolManager.combo.dualGoldBlack",
+  "tri-red-gold-purple": "spoolManager.combo.triRedGoldPurple",
+};
 
 export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
   onTabChange,
@@ -98,7 +118,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
   // Form fields
   const [brand, setBrand] = useState("Bambu Lab");
   const [material, setMaterial] = useState("PLA Basic");
-  const [color, setColor] = useState("Preto");
+  const [color, setColor] = useState(() => t("spoolManager.defaultColor"));
   const [colorHex, setColorHex] = useState("#111827");
   const [colorCount, setColorCount] = useState<SpoolColorCount>(1);
   const [colorHex2, setColorHex2] = useState(DEFAULT_SECONDARY_COLOR_2);
@@ -146,6 +166,12 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           "PC",
           "Outro",
         ];
+
+  const materialLabel = (value: string) =>
+    MATERIAL_LABEL_KEYS[value] ? t(MATERIAL_LABEL_KEYS[value]) : value;
+
+  const presetName = (preset: { id: string; name: string }) =>
+    COMBO_LABEL_KEYS[preset.id] ? t(COMBO_LABEL_KEYS[preset.id]) : preset.name;
 
   const filteredSpools = spools.filter((s) => {
     const isMatResin = isResin(s.material);
@@ -215,7 +241,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
     if (categoryTab === "resin") {
       setBrand("Anycubic");
       setMaterial("Resina Standard");
-      setColor("Cinza");
+      setColor(t("spoolManager.defaultResinColor"));
       setColorHex("#64748b");
       setWeightGrams(1000);
       setOriginalWeightGrams(1000);
@@ -223,11 +249,11 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       setCostPerKg(150);
       setDiameterMm(1.12);
       setPurchaseStore("Shopee");
-      setNotes("Exposição 2.5s base 30s");
+      setNotes(t("spoolManager.defaultResinNotes"));
     } else {
       setBrand("Bambu Lab");
       setMaterial("PLA Basic");
-      setColor("Preto");
+      setColor(t("spoolManager.defaultColor"));
       setColorHex("#111827");
       setWeightGrams(1000);
       setOriginalWeightGrams(1000);
@@ -235,7 +261,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       setCostPerKg(120);
       setDiameterMm(1.75);
       setPurchaseStore("Shopee");
-      setNotes("210°C bico / 60°C mesa");
+      setNotes(t("spoolManager.defaultNotes"));
     }
     setColorCount(1);
     setColorHex2(DEFAULT_SECONDARY_COLOR_2);
@@ -283,7 +309,9 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       material,
       color,
       colorHex,
-      ...(colorCount > 1 ? { colorCount, secondaryColors } : { colorCount: 1 as SpoolColorCount, secondaryColors: undefined }),
+      ...(colorCount > 1
+        ? { colorCount, secondaryColors }
+        : { colorCount: 1 as SpoolColorCount, secondaryColors: undefined }),
       finish: finish || undefined,
       productLine: productLine.trim() || undefined,
       weightGrams: Number(weightGrams),
@@ -324,15 +352,14 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-warning animate-pulse"></span>
             <span className="text-[10px] uppercase tracking-wider text-warning font-bold">
-              ESTOQUE DE INSUMOS & RASTREABILIDADE
+              {t("spoolManager.eyebrow")}
             </span>
           </div>
           <h1 className="text-xl font-bold tracking-tight text-text-primary flex items-center gap-2">
-            Gestão de Insumos da Oficina
+            {t("spoolManager.title")}
           </h1>
           <p className="text-xs text-text-secondary mt-0.5">
-            Controle volumétrico separado de filamentos FDM e resinas líquidas
-            (SLA / DLP)
+            {t("spoolManager.subtitle")}
           </p>
         </div>
 
@@ -344,8 +371,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           <Plus className="w-3.5 h-3.5" />
           <span>
             {categoryTab === "resin"
-              ? "Cadastrar Garrafa de Resina"
-              : "Cadastrar Carretel"}
+              ? t("spoolManager.addResinBottle")
+              : t("spoolManager.addSpool")}
           </span>
         </button>
       </div>
@@ -365,7 +392,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           }`}
         >
           <Package className="w-4 h-4 shrink-0" />
-          <span>Carretéis de Filamento (FDM)</span>
+          <span>{t("spoolManager.filamentTab")}</span>
           <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary">
             {spools.filter((s) => !isResin(s.material)).length}
           </span>
@@ -384,7 +411,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           }`}
         >
           <Droplet className="w-4 h-4 shrink-0" />
-          <span>Garrafas de Resina (SLA / DLP)</span>
+          <span>{t("spoolManager.resinTab")}</span>
           <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary">
             {spools.filter((s) => isResin(s.material)).length}
           </span>
@@ -397,7 +424,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
             <span className="text-[10px] uppercase font-semibold">
-              TOTAL DE CARRETÉIS
+              {t("spoolManager.totalSpools")}
             </span>
             <Package className="w-4 h-4 text-accent" />
           </div>
@@ -406,12 +433,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {spools.length}
             </span>
             <span className="text-xs text-text-secondary ml-1.5">
-              cadastrados
+              {t("spoolManager.registered")}
             </span>
           </div>
           <div className="text-[10px] text-text-muted">
-            {spools.filter((s) => s.status === "in_stock").length} disponíveis
-            para impressão
+            {t("spoolManager.availableToPrint", {
+              total: spools.filter((s) => s.status === "in_stock").length,
+            })}
           </div>
         </div>
 
@@ -419,7 +447,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
             <span className="text-[10px] uppercase font-semibold">
-              PESO TOTAL EM ESTOQUE
+              {t("spoolManager.totalWeight")}
             </span>
             <Scale className="w-4 h-4 text-positive" />
           </div>
@@ -429,7 +457,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             </span>
           </div>
           <div className="text-[10px] text-text-secondary">
-            {totalGramsInStock} gramas líquidas
+            {t("spoolManager.netGrams", { grams: totalGramsInStock })}
           </div>
         </div>
 
@@ -437,7 +465,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
             <span className="text-[10px] uppercase font-semibold">
-              VALOR TOTAL DO ESTOQUE
+              {t("spoolManager.totalValue")}
             </span>
             <DollarSign className="w-4 h-4 text-positive" />
           </div>
@@ -447,7 +475,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             </span>
           </div>
           <div className="text-[10px] text-positive/90 font-medium">
-            Valor de reposição estimado
+            {t("spoolManager.replacementValue")}
           </div>
         </div>
 
@@ -455,7 +483,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
             <span className="text-[10px] uppercase font-semibold">
-              ESTOQUE BAIXO (&lt;{LOW_STOCK_GRAMS}g)
+              {t("spoolManager.lowStockKpi", { grams: LOW_STOCK_GRAMS })}
             </span>
             <AlertTriangle
               className={`w-4 h-4 ${lowStockCount > 0 ? "text-warning" : "text-text-muted"}`}
@@ -468,13 +496,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {lowStockCount}
             </span>
             <span className="text-xs text-text-secondary ml-1.5">
-              carretéis
+              {t("spoolManager.spoolsUnit")}
             </span>
           </div>
           <div className="text-[10px] text-text-muted">
             {lowStockCount > 0
-              ? "Recomenda-se reposição de material"
-              : "Nível seguro de abastecimento"}
+              ? t("spoolManager.restockAdvice")
+              : t("spoolManager.stockSafe")}
           </div>
         </div>
       </div>
@@ -485,7 +513,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div className="relative w-full lg:max-w-md">
           <input
             type="text"
-            placeholder="Buscar cor, marca, material ou anotações..."
+            placeholder={t("spoolManager.searchPlaceholder")}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full min-h-10 sm:min-h-9 bg-surface-raised border border-border-subtle rounded-lg pl-8 pr-3 py-2 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
@@ -508,7 +536,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
                 }`}
               >
-                {type}
+                {materialLabel(type)}
               </button>
             ))}
           </div>
@@ -536,10 +564,12 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             }
             className="min-h-10 sm:min-h-8 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-secondary font-semibold outline-none cursor-pointer"
           >
-            <option value="all">Todos os Status</option>
-            <option value="in_stock">Em Estoque</option>
-            <option value="on_the_way">A Caminho</option>
-            <option value="empty">Vazio</option>
+            <option value="all">{t("spoolManager.allStatuses")}</option>
+            <option value="in_stock">{t("spoolManager.statusInStock")}</option>
+            <option value="on_the_way">
+              {t("spoolManager.statusOnTheWay")}
+            </option>
+            <option value="empty">{t("spoolManager.statusEmpty")}</option>
           </select>
         </div>
       </div>
@@ -550,13 +580,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           <Package className="w-12 h-12 text-text-disabled mb-3" />
           <h3 className="text-base font-bold text-text-primary mb-1">
             {searchTerm
-              ? "Nenhum carretel encontrado"
-              : "Nenhum carretel cadastrado no estoque"}
+              ? t("spoolManager.noneFound")
+              : t("spoolManager.noneRegistered")}
           </h3>
           <p className="text-xs text-text-secondary max-w-md mb-6 leading-relaxed">
             {searchTerm
-              ? "Tente buscar com outros termos ou limpar os filtros de material."
-              : "Cadastre suas bobinas para controlar custos por grama e peso restante com visualização de cores realistas."}
+              ? t("spoolManager.noneFoundHint")
+              : t("spoolManager.noneRegisteredHint")}
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -564,7 +594,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-4 h-4" />
-              <span>Cadastrar Primeiro Carretel</span>
+              <span>{t("spoolManager.addFirstSpool")}</span>
             </button>
             {!isDemoMode && (
               <button
@@ -572,7 +602,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
-                <span>Carregar Estoque Demo</span>
+                <span>{t("spoolManager.loadDemo")}</span>
               </button>
             )}
           </div>
@@ -760,7 +790,9 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                           <span
                             className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-border-subtle shadow-sm flex items-center justify-center text-[8px] font-bold"
                             style={{ background: bg }}
-                            title={`Cores: ${spoolColors.join(" / ")}`}
+                            title={t("spoolManager.colorsTitle", {
+                              colors: spoolColors.join(" / "),
+                            })}
                           />
                         );
                       })()}
@@ -786,11 +818,11 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         >
                           {spool.status === "in_stock"
                             ? isLow
-                              ? "Estoque Baixo"
-                              : "Em Estoque"
+                              ? t("spoolManager.statusLow")
+                              : t("spoolManager.statusInStock")
                             : spool.status === "on_the_way"
-                              ? "A Caminho"
-                              : "Vazio"}
+                              ? t("spoolManager.statusOnTheWay")
+                              : t("spoolManager.statusEmpty")}
                         </span>
                       </div>
 
@@ -840,8 +872,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-text-secondary text-[11px] font-medium">
                         {isResin(spool.material)
-                          ? "Volume restante:"
-                          : "Restante no carretel:"}
+                          ? t("spoolManager.volumeLeft")
+                          : t("spoolManager.spoolLeft")}
                       </span>
                       <span className="tabular-nums font-bold text-text-primary">
                         {spool.weightGrams}
@@ -869,12 +901,16 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                     <div className="flex items-center justify-between text-[10px] text-text-muted pt-0.5">
                       <span>
-                        Valor restante:{" "}
+                        {t("spoolManager.valueLeft")}{" "}
                         <strong className="text-positive">
                           {formatCurrency(spoolRemainingCost)}
                         </strong>
                       </span>
-                      {spool.tareGrams && <span>Tara: {spool.tareGrams}g</span>}
+                      {spool.tareGrams && (
+                        <span>
+                          {t("spoolManager.tare", { grams: spool.tareGrams })}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -902,10 +938,10 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     type="button"
                     onClick={() => handleUseSpoolInCalc(spool)}
                     className="flex min-h-10 sm:min-h-8 items-center gap-1.5 px-3 sm:px-2.5 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 border border-accent/40 text-accent font-semibold text-[11px] transition-all"
-                    title="Definir na calculadora como material de trabalho"
+                    title={t("spoolManager.useTitle")}
                   >
                     <Calculator className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
-                    <span>Usar no Cálculo</span>
+                    <span>{t("spoolManager.useInCalculation")}</span>
                   </button>
 
                   <div className="flex items-center gap-1">
@@ -917,7 +953,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         setGramsToDeduct(50);
                       }}
                       className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-warning rounded-lg hover:bg-surface-overlay transition-colors"
-                      title="Descontar peso impresso"
+                      title={t("spoolManager.deductTitle")}
                     >
                       <MinusCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
@@ -926,7 +962,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       type="button"
                       onClick={() => openEditModal(spool)}
                       className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-overlay transition-colors"
-                      title="Editar Carretel"
+                      title={t("spoolManager.editSpool")}
                     >
                       <Edit2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
@@ -935,7 +971,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       type="button"
                       onClick={() => removeSpool(spool.id)}
                       className="flex min-h-10 min-w-10 sm:min-h-8 sm:min-w-8 items-center justify-center p-1.5 text-text-secondary hover:text-critical rounded-lg hover:bg-critical-subtle transition-colors"
-                      title="Excluir Carretel"
+                      title={t("spoolManager.deleteSpool")}
                     >
                       <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                     </button>
@@ -956,8 +992,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 <Package className="w-4 h-4 text-accent" />
                 <h2 className="text-base font-bold text-text-primary">
                   {editingSpool
-                    ? "Editar Carretel de Filamento"
-                    : "Cadastrar Novo Carretel"}
+                    ? t("spoolManager.editFilamentSpool")
+                    : t("spoolManager.newSpool")}
                 </h2>
               </div>
               <button
@@ -977,21 +1013,21 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    FABRICANTE / MARCA *
+                    {t("spoolManager.brandField")}
                   </label>
                   <input
                     type="text"
                     required
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
-                    placeholder="Ex: Bambu Lab, eSun, Creality"
+                    placeholder={t("spoolManager.brandPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
                   />
                   {/* Real filament brands (reference registry): one tap fills
                       the brand. Free text always wins. */}
                   <div
                     role="group"
-                    aria-label="Marcas de filamento"
+                    aria-label={t("spoolManager.brandsGroup")}
                     className="mt-1.5 flex flex-wrap gap-1"
                   >
                     {filamentBrands.map((fb) => (
@@ -1014,7 +1050,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    MATERIAL *
+                    {t("spoolManager.materialField")}
                   </label>
                   <select
                     value={material}
@@ -1024,7 +1060,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     <option>PLA Basic</option>
                     {SPOOL_MATERIALS.map((m) => (
                       <option key={m} value={m}>
-                        {m}
+                        {materialLabel(m)}
                       </option>
                     ))}
                   </select>
@@ -1032,14 +1068,14 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    NOME DA COR *
+                    {t("spoolManager.colorNameField")}
                   </label>
                   <input
                     type="text"
                     required
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
-                    placeholder="Ex: Blue Purple, Black Green"
+                    placeholder={t("spoolManager.colorPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
                   />
                 </div>
@@ -1049,7 +1085,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    ACABAMENTO
+                    {t("spoolManager.finishField")}
                   </label>
                   <select
                     value={finish}
@@ -1069,13 +1105,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    LINHA / MODELO
+                    {t("spoolManager.lineField")}
                   </label>
                   <input
                     type="text"
                     value={productLine}
                     onChange={(e) => setProductLine(e.target.value)}
-                    placeholder="Ex: Ultra Silk, CR-Silk, Panchroma"
+                    placeholder={t("spoolManager.linePlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
                   />
                 </div>
@@ -1085,7 +1121,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2.5">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <label className="text-[10px] uppercase text-text-secondary font-bold block">
-                    QUANTIDADE DE CORES NO FIO:
+                    {t("spoolManager.colorCountField")}
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
                     {SPOOL_COLOR_COUNTS.map((count) => (
@@ -1104,7 +1140,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         }`}
                       >
                         {count === 1
-                          ? "Cor Única"
+                          ? t("spoolManager.singleColor")
                           : count === 2
                             ? "Dual Color"
                             : "Tri Color"}
@@ -1116,44 +1152,42 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 {colorCount > 1 && (
                   <>
                     <div className="flex flex-wrap items-center gap-2">
-                      {([1, 2, 3] as const)
-                        .slice(0, colorCount)
-                        .map((slot) => {
-                          const slotHex =
-                            slot === 1
-                              ? colorHex
-                              : slot === 2
-                                ? colorHex2
-                                : colorHex3;
-                          const setSlotHex =
-                            slot === 1
-                              ? setColorHex
-                              : slot === 2
-                                ? setColorHex2
-                                : setColorHex3;
-                          return (
-                            <div
-                              key={slot}
-                              onClick={() => setActiveColorSlot(slot)}
-                              className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 cursor-pointer ${
-                                activeColorSlot === slot
-                                  ? "border-accent bg-accent-subtle"
-                                  : "border-border-subtle bg-surface-raised"
-                              }`}
-                            >
-                              <input
-                                type="color"
-                                value={slotHex}
-                                onChange={(e) => setSlotHex(e.target.value)}
-                                aria-label={`Cor ${slot}`}
-                                className="w-5 h-5 rounded border-0 cursor-pointer bg-transparent"
-                              />
-                              <span className="text-[10px] text-text-secondary uppercase">
-                                C{slot} {slotHex}
-                              </span>
-                            </div>
-                          );
-                        })}
+                      {([1, 2, 3] as const).slice(0, colorCount).map((slot) => {
+                        const slotHex =
+                          slot === 1
+                            ? colorHex
+                            : slot === 2
+                              ? colorHex2
+                              : colorHex3;
+                        const setSlotHex =
+                          slot === 1
+                            ? setColorHex
+                            : slot === 2
+                              ? setColorHex2
+                              : setColorHex3;
+                        return (
+                          <div
+                            key={slot}
+                            onClick={() => setActiveColorSlot(slot)}
+                            className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 cursor-pointer ${
+                              activeColorSlot === slot
+                                ? "border-accent bg-accent-subtle"
+                                : "border-border-subtle bg-surface-raised"
+                            }`}
+                          >
+                            <input
+                              type="color"
+                              value={slotHex}
+                              onChange={(e) => setSlotHex(e.target.value)}
+                              aria-label={t("spoolManager.colorSlot", { slot })}
+                              className="w-5 h-5 rounded border-0 cursor-pointer bg-transparent"
+                            />
+                            <span className="text-[10px] text-text-secondary uppercase">
+                              C{slot} {slotHex}
+                            </span>
+                          </div>
+                        );
+                      })}
                       <span
                         className="h-6 flex-1 min-w-[60px] rounded-lg border border-border-default"
                         style={{
@@ -1167,7 +1201,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     </div>
                     <div className="flex flex-wrap items-center gap-1">
                       <span className="text-[10px] text-text-secondary mr-1">
-                        Combinações:
+                        {t("spoolManager.combos")}
                       </span>
                       {MULTICOLOR_PRESETS.filter(
                         (p) => p.colorCount === colorCount,
@@ -1176,10 +1210,11 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                           key={preset.id}
                           type="button"
                           onClick={() => {
-                            setColor(preset.name);
+                            setColor(presetName(preset));
                             setColorHex(preset.colors[0]);
                             setColorHex2(preset.colors[1]);
-                            if (preset.colors[2]) setColorHex3(preset.colors[2]);
+                            if (preset.colors[2])
+                              setColorHex3(preset.colors[2]);
                             if (!finish) setFinish(preset.finish);
                           }}
                           className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-raised px-1.5 py-0.5 text-[10px] text-text-secondary hover:text-text-primary"
@@ -1190,7 +1225,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                               background: buildColorGradientCss(preset.colors),
                             }}
                           />
-                          {preset.name}
+                          {presetName(preset)}
                         </button>
                       ))}
                     </div>
@@ -1200,8 +1235,10 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 <div className="flex items-center justify-between pt-1 border-t border-border-subtle">
                   <label className="text-[10px] uppercase text-text-secondary font-bold block">
                     {colorCount > 1
-                      ? `PALETA (APLICAR NA COR ${activeColorSlot}):`
-                      : "SELECIONAR COR DA PALETA DE FILAMENTOS:"}
+                      ? t("spoolManager.paletteForSlot", {
+                          slot: activeColorSlot,
+                        })
+                      : t("spoolManager.paletteSelect")}
                   </label>
                   <div className="flex items-center gap-2">
                     <span
@@ -1242,7 +1279,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         onClick={() => {
                           if (activeColorSlot === 1) {
                             setColorHex(p.hex);
-                            if (colorCount === 1) setColor(p.name);
+                            if (colorCount === 1) setColor(t(p.nameKey));
                           } else if (activeColorSlot === 2) {
                             setColorHex2(p.hex);
                           } else {
@@ -1255,7 +1292,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             : "border-border-subtle hover:scale-105 opacity-80 hover:opacity-100"
                         }`}
                         style={{ backgroundColor: p.hex }}
-                        title={p.name}
+                        title={t(p.nameKey)}
                       >
                         {activeHex.toLowerCase() === p.hex.toLowerCase() && (
                           <Check className="w-3.5 h-3.5 text-text-primary filter drop-shadow" />
@@ -1268,7 +1305,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 {/* Custom Color Input */}
                 <div className="flex items-center gap-2 mt-2 pt-2 border-t border-border-subtle">
                   <span className="text-[10px] text-text-secondary">
-                    Personalizar Hexadecimal (Cor {activeColorSlot}):
+                    {t("spoolManager.customHex", { slot: activeColorSlot })}
                   </span>
                   <input
                     type="color"
@@ -1281,7 +1318,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     }
                     onChange={(e) => {
                       if (activeColorSlot === 1) setColorHex(e.target.value);
-                      else if (activeColorSlot === 2) setColorHex2(e.target.value);
+                      else if (activeColorSlot === 2)
+                        setColorHex2(e.target.value);
                       else setColorHex3(e.target.value);
                     }}
                     className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
@@ -1297,7 +1335,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     }
                     onChange={(e) => {
                       if (activeColorSlot === 1) setColorHex(e.target.value);
-                      else if (activeColorSlot === 2) setColorHex2(e.target.value);
+                      else if (activeColorSlot === 2)
+                        setColorHex2(e.target.value);
                       else setColorHex3(e.target.value);
                     }}
                     className="w-24 bg-surface-raised border border-border-subtle rounded px-2 py-0.5 text-xs text-text-primary uppercase"
@@ -1309,7 +1348,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    PESO ATUAL (G) *
+                    {t("spoolManager.currentWeightField")}
                   </label>
                   <input
                     type="number"
@@ -1322,7 +1361,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    PESO ORIGINAL (G)
+                    {t("spoolManager.originalWeightField")}
                   </label>
                   <input
                     type="number"
@@ -1336,7 +1375,9 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    CUSTO POR KG ({currencySymbol}) *
+                    {t("spoolManager.costPerKgField", {
+                      symbol: currencySymbol,
+                    })}
                   </label>
                   <input
                     type="number"
@@ -1352,7 +1393,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    TARA CARRETEL (G)
+                    {t("spoolManager.tareField")}
                   </label>
                   <input
                     type="number"
@@ -1365,7 +1406,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    DIÂMETRO (MM)
+                    {t("spoolManager.diameterField")}
                   </label>
                   <select
                     value={diameterMm}
@@ -1379,7 +1420,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    FORNECEDOR / LOJA
+                    {t("spoolManager.storeField")}
                   </label>
                   <input
                     type="text"
@@ -1392,16 +1433,22 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    STATUS DO ITEM
+                    {t("spoolManager.statusField")}
                   </label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as SpoolStatus)}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-2 text-text-primary outline-none cursor-pointer"
                   >
-                    <option value="in_stock">Em Estoque</option>
-                    <option value="on_the_way">A Caminho</option>
-                    <option value="empty">Vazio</option>
+                    <option value="in_stock">
+                      {t("spoolManager.statusInStock")}
+                    </option>
+                    <option value="on_the_way">
+                      {t("spoolManager.statusOnTheWay")}
+                    </option>
+                    <option value="empty">
+                      {t("spoolManager.statusEmpty")}
+                    </option>
                   </select>
                 </div>
               </div>
@@ -1409,13 +1456,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Notes */}
               <div>
                 <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                  NOTAS / PARÂMETROS DE IMPRESSÃO
+                  {t("spoolManager.notesField")}
                 </label>
                 <input
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ex: 215°C bico, 60°C mesa, retração 0.8mm"
+                  placeholder={t("spoolManager.notesPlaceholder")}
                   className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
                 />
               </div>
@@ -1426,7 +1473,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                   onClick={() => setIsModalOpen(false)}
                   className="px-3.5 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
                 >
-                  Cancelar
+                  {t("common.cancel")}
                 </button>
                 <button
                   type="submit"
@@ -1434,7 +1481,9 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>
-                    {editingSpool ? "Salvar Alterações" : "Cadastrar Carretel"}
+                    {editingSpool
+                      ? t("spoolManager.saveChanges")
+                      : t("spoolManager.addSpool")}
                   </span>
                 </button>
               </div>
@@ -1451,7 +1500,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <div className="flex items-center gap-2">
                 <MinusCircle className="w-4 h-4 text-warning" />
                 <h3 className="text-sm font-bold text-text-primary">
-                  Descontar Gramas Impressas
+                  {t("spoolManager.deductHeading")}
                 </h3>
               </div>
               <button
@@ -1464,14 +1513,14 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             </div>
 
             <p className="text-xs text-text-secondary">
-              Carretel:{" "}
+              {t("spoolManager.spoolLabel")}{" "}
               <strong className="text-text-primary">
                 {deductModalSpool.brand} • {deductModalSpool.material} (
                 {deductModalSpool.color})
               </strong>
             </p>
             <p className="text-xs text-text-secondary">
-              Peso atual:{" "}
+              {t("spoolManager.currentWeightLabel")}{" "}
               <strong className="text-positive">
                 {deductModalSpool.weightGrams}g
               </strong>
@@ -1479,7 +1528,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
             <div>
               <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                QUANTIDADE A DESCONTAR (G)
+                {t("spoolManager.deductAmountField")}
               </label>
               <input
                 type="number"
@@ -1492,7 +1541,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             </div>
 
             <div className="text-[11px] text-text-secondary bg-surface-sunken p-2 rounded-lg border border-border-subtle">
-              Novo saldo:{" "}
+              {t("spoolManager.newBalance")}{" "}
               <strong className="text-text-primary">
                 {Math.max(0, deductModalSpool.weightGrams - gramsToDeduct)}g
               </strong>
@@ -1504,14 +1553,14 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 onClick={() => setDeductModalSpool(null)}
                 className="px-3 py-1.5 rounded-lg text-text-secondary hover:text-text-primary"
               >
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDeduct}
                 className="px-4 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold shadow-md font-display"
               >
-                Confirmar Desconto
+                {t("spoolManager.confirmDeduct")}
               </button>
             </div>
           </div>
