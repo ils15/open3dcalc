@@ -401,4 +401,66 @@ describe("SpoolShelf", () => {
     });
     expect(within(card).getByText("#ef4444")).toBeInTheDocument();
   });
+
+  it("adds a Dual Color spool with 2 colors and renders both hex codes", async () => {
+    render(<SpoolShelf />);
+    const dialog = await openForm();
+
+    await user.click(
+      within(dialog).getByRole("button", { name: "spools.form.colorDual" }),
+    );
+    await user.click(within(dialog).getByRole("button", { name: "Blue Purple" }));
+    fireEvent.change(within(dialog).getByLabelText("spools.form.brand"), {
+      target: { value: "Fusionx 3D" },
+    });
+    fireEvent.change(within(dialog).getByLabelText("spools.form.weight"), {
+      target: { value: "500" },
+    });
+    fireEvent.change(
+      within(dialog).getByLabelText("spools.form.originalWeight"),
+      { target: { value: "500" } },
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "spools.form.save" }),
+    );
+
+    const saved = useSpoolStore.getState().spools[0];
+    expect(saved.colorCount).toBe(2);
+    expect(saved.colorHex).toBe("#2b5bbe");
+    expect(saved.secondaryColors).toEqual(["#6a2c91"]);
+    expect(screen.getByText(/Dual Color/)).toBeInTheDocument();
+    expect(screen.getByText("#2b5bbe / #6a2c91")).toBeInTheDocument();
+  });
+
+  it("adds a Tri Color spool with 3 colors and renders all hex codes", async () => {
+    render(<SpoolShelf />);
+    const dialog = await openForm();
+
+    await user.click(
+      within(dialog).getByRole("button", { name: "spools.form.colorTri" }),
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "Blue Purple Black" }),
+    );
+    fireEvent.change(within(dialog).getByLabelText("spools.form.brand"), {
+      target: { value: "Multfila" },
+    });
+    fireEvent.change(within(dialog).getByLabelText("spools.form.weight"), {
+      target: { value: "1000" },
+    });
+    fireEvent.change(
+      within(dialog).getByLabelText("spools.form.originalWeight"),
+      { target: { value: "1000" } },
+    );
+    await user.click(
+      within(dialog).getByRole("button", { name: "spools.form.save" }),
+    );
+
+    const saved = useSpoolStore.getState().spools[0];
+    expect(saved.colorCount).toBe(3);
+    expect(saved.colorHex).toBe("#2563eb");
+    expect(saved.secondaryColors).toEqual(["#7c3aed", "#111827"]);
+    expect(screen.getByText(/Tri Color/)).toBeInTheDocument();
+    expect(screen.getByText("#2563eb / #7c3aed / #111827")).toBeInTheDocument();
+  });
 });

@@ -22,12 +22,33 @@ export const SPOOLS_KEY = "open3dcalc_filaments";
 
 export type SpoolStatus = "in_stock" | "on_the_way" | "empty";
 
+export type SpoolColorCount = 1 | 2 | 3;
+
+export type SpoolFinish =
+  | "solid"
+  | "silk"
+  | "matte"
+  | "glossy"
+  | "translucent"
+  | "marble"
+  | "glitter"
+  | "rainbow"
+  | "cf";
+
 export interface FilamentSpool {
   id: string;
   brand: string;
   material: string;
   color: string;
   colorHex: string;
+  /** Quantidade de cores coextrudadas no mesmo fio: 1 (Cor Única), 2 (Dual Color), 3 (Tri Color). */
+  colorCount?: SpoolColorCount;
+  /** Códigos HEX adicionais para carretéis Dual Color (1 item) ou Tri Color (2 itens). */
+  secondaryColors?: string[];
+  /** Acabamento / tipo visual do filamento (solid, silk, matte, etc.). */
+  finish?: SpoolFinish;
+  /** Linha / modelo comercial opcional (ex.: CR-Silk, Ultra Silk, V-Silk Duo Color Shadow). */
+  productLine?: string;
   weightGrams: number;
   originalWeightGrams: number;
   costPerKg: number;
@@ -44,21 +65,159 @@ export interface FilamentSpool {
   tareGrams?: number;
 }
 
+export const SPOOL_COLOR_COUNTS: readonly SpoolColorCount[] = [1, 2, 3];
+
+export const SPOOL_FINISHES: readonly { id: SpoolFinish; labelKey: string }[] = [
+  { id: "solid", labelKey: "spools.form.finishOptions.solid" },
+  { id: "silk", labelKey: "spools.form.finishOptions.silk" },
+  { id: "matte", labelKey: "spools.form.finishOptions.matte" },
+  { id: "glossy", labelKey: "spools.form.finishOptions.glossy" },
+  { id: "translucent", labelKey: "spools.form.finishOptions.translucent" },
+  { id: "marble", labelKey: "spools.form.finishOptions.marble" },
+  { id: "glitter", labelKey: "spools.form.finishOptions.glitter" },
+  { id: "rainbow", labelKey: "spools.form.finishOptions.rainbow" },
+  { id: "cf", labelKey: "spools.form.finishOptions.cf" },
+];
+
+export interface MulticolorSpoolPreset {
+  readonly id: string;
+  readonly name: string;
+  readonly colorCount: 2 | 3;
+  readonly colors: readonly string[];
+  readonly finish: SpoolFinish;
+}
+
+export const MULTICOLOR_PRESETS: readonly MulticolorSpoolPreset[] = [
+  {
+    id: "dual-black-green",
+    name: "Black Green",
+    colorCount: 2,
+    colors: ["#111827", "#10b981"],
+    finish: "silk",
+  },
+  {
+    id: "dual-blue-purple",
+    name: "Blue Purple",
+    colorCount: 2,
+    colors: ["#2b5bbe", "#6a2c91"],
+    finish: "silk",
+  },
+  {
+    id: "dual-blue-green",
+    name: "Azul e Verde",
+    colorCount: 2,
+    colors: ["#2563eb", "#10b981"],
+    finish: "silk",
+  },
+  {
+    id: "dual-purple-gold",
+    name: "Roxo e Dourado",
+    colorCount: 2,
+    colors: ["#7e22ce", "#d97706"],
+    finish: "silk",
+  },
+  {
+    id: "dual-red-blue",
+    name: "Vermelho e Azul",
+    colorCount: 2,
+    colors: ["#dc2626", "#2563eb"],
+    finish: "silk",
+  },
+  {
+    id: "dual-gold-black",
+    name: "Dourado e Preto",
+    colorCount: 2,
+    colors: ["#d97706", "#111827"],
+    finish: "silk",
+  },
+  {
+    id: "tri-blue-purple-black",
+    name: "Blue Purple Black",
+    colorCount: 3,
+    colors: ["#2563eb", "#7c3aed", "#111827"],
+    finish: "silk",
+  },
+  {
+    id: "tri-blue-green-orange",
+    name: "Blue Green Orange",
+    colorCount: 3,
+    colors: ["#2563eb", "#10b981", "#f97316"],
+    finish: "silk",
+  },
+  {
+    id: "tri-red-gold-purple",
+    name: "Vermelho, Dourado e Roxo",
+    colorCount: 3,
+    colors: ["#dc2626", "#d97706", "#7c3aed"],
+    finish: "silk",
+  },
+  {
+    id: "tri-rose-blue-green",
+    name: "Rose, Blue e Green",
+    colorCount: 3,
+    colors: ["#f43f5e", "#2563eb", "#10b981"],
+    finish: "silk",
+  },
+];
+
+/** Normaliza a contagem de cores do carretel para 1, 2 ou 3. */
+export function normalizeSpoolColorCount(raw: unknown): SpoolColorCount {
+  if (raw === 2 || raw === 3) return raw;
+  return 1;
+}
+
+/** Retorna a lista efetiva de cores (1 a 3 hex) respeitando `colorCount`. */
+export function getSpoolColors(
+  spool: Pick<FilamentSpool, "colorHex" | "colorCount" | "secondaryColors">,
+  fallbackHex = "",
+): string[] {
+  const count = normalizeSpoolColorCount(spool.colorCount);
+  const primary = spool.colorHex?.trim() || fallbackHex;
+  if (count === 1) return primary ? [primary] : [];
+  const extras = (spool.secondaryColors ?? [])
+    .map((c) => c?.trim())
+    .filter((c): c is string => Boolean(c));
+  const merged = primary ? [primary, ...extras] : extras;
+  return merged.slice(0, count);
+}
+
+/** Monta o background CSS sólido ou linear-gradient para preview de 1, 2 ou 3 cores. */
+export function buildColorGradientCss(colors: readonly string[]): string {
+  const clean = colors.filter(Boolean);
+  if (clean.length === 0) return "";
+  if (clean.length === 1) return clean[0];
+  if (clean.length === 2) {
+    return `linear-gradient(135deg, ${clean[0]} 0%, ${clean[0]} 48%, ${clean[1]} 52%, ${clean[1]} 100%)`;
+  }
+  return `linear-gradient(135deg, ${clean[0]} 0%, ${clean[0]} 31%, ${clean[1]} 34%, ${clean[1]} 65%, ${clean[2]} 68%, ${clean[2]} 100%)`;
+}
+
 /**
- * Materiais do spinser de carretéis — o mesmo conjunto do Phase 6, para que
- * carretéis antigos e filtros continuem casando. Fonte única do novo formulário
- * e dos chips de filtro da estante.
+ * Materiais do seletor de carretéis — inclui os valores legados (PLA, PETG, etc.)
+ * e linhas/variações comuns no mercado brasileiro (PLA+, PLA Silk, PLA Matte, CF, etc.).
  */
 export const SPOOL_MATERIALS = [
   "PLA",
+  "PLA+",
+  "PLA Silk",
+  "PLA Matte",
+  "PLA-CF",
   "PETG",
+  "PETG-CF",
   "ABS",
   "ASA",
   "TPU",
   "SILK",
+  "PC",
+  "Wood",
   "Nylon",
+  "PA-CF",
   "PVA",
   "HIPS",
+  "Resina Standard",
+  "Resina Tough",
+  "Resina Lavável",
+  "Resina Castable",
   "Outro",
 ] as const;
 
@@ -112,8 +271,14 @@ export function filterSpools(
     if (status && s.status !== status) return false;
     if (material && s.material.toLowerCase() !== material) return false;
     if (q) {
+      const colorModeLabel =
+        s.colorCount === 3
+          ? "tri color tricolor"
+          : s.colorCount === 2
+            ? "dual color duo bicolor"
+            : "cor unica solida";
       const haystack =
-        `${s.color} ${s.brand} ${s.material} ${s.notes}`.toLowerCase();
+        `${s.color} ${s.brand} ${s.material} ${s.productLine ?? ""} ${s.finish ?? ""} ${colorModeLabel} ${s.notes}`.toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -173,24 +338,50 @@ interface SpoolInventoryState {
   ) => FilamentSpool[];
 }
 
-const migrateSpool = (s: Record<string, unknown>): FilamentSpool => ({
-  id: s.id as string,
-  brand: (s.brand as string) || "",
-  material: (s.material as string) || "PLA",
-  color: (s.color as string) || "",
-  colorHex: (s.colorHex as string) || "",
-  weightGrams: (s.weightGrams as number) || 0,
-  originalWeightGrams: (s.originalWeightGrams as number) || 1000,
-  costPerKg: (s.costPerKg as number) || 0,
-  diameterMm: (s.diameterMm as number) || 1.75,
-  dateAdded: (s.dateAdded as number) || Date.now(),
-  notes: (s.notes as string) || "",
-  status: (s.status as SpoolStatus) || "in_stock",
-  purchaseStore: (s.purchaseStore as string) || "",
-  // default-on-missing para payloads legacy — undefined (não 0) para que a
-  // lib caia no lookup de marca.
-  tareGrams: typeof s.tareGrams === "number" ? s.tareGrams : undefined,
-});
+const VALID_FINISHES = new Set<SpoolFinish>(SPOOL_FINISHES.map((f) => f.id));
+
+const migrateSpool = (s: Record<string, unknown>): FilamentSpool => {
+  const colorCount = normalizeSpoolColorCount(s.colorCount);
+  const rawSecondary = Array.isArray(s.secondaryColors)
+    ? s.secondaryColors
+        .filter((c): c is string => typeof c === "string" && Boolean(c.trim()))
+        .map((c) => c.trim())
+        .slice(0, colorCount - 1)
+    : undefined;
+  const finish =
+    typeof s.finish === "string" && VALID_FINISHES.has(s.finish as SpoolFinish)
+      ? (s.finish as SpoolFinish)
+      : undefined;
+  const productLine =
+    typeof s.productLine === "string" && s.productLine.trim()
+      ? s.productLine.trim()
+      : undefined;
+
+  return {
+    id: s.id as string,
+    brand: (s.brand as string) || "",
+    material: (s.material as string) || "PLA",
+    color: (s.color as string) || "",
+    colorHex: (s.colorHex as string) || "",
+    ...(colorCount > 1 ? { colorCount } : {}),
+    ...(colorCount > 1 && rawSecondary && rawSecondary.length > 0
+      ? { secondaryColors: rawSecondary }
+      : {}),
+    ...(finish ? { finish } : {}),
+    ...(productLine ? { productLine } : {}),
+    weightGrams: (s.weightGrams as number) || 0,
+    originalWeightGrams: (s.originalWeightGrams as number) || 1000,
+    costPerKg: (s.costPerKg as number) || 0,
+    diameterMm: (s.diameterMm as number) || 1.75,
+    dateAdded: (s.dateAdded as number) || Date.now(),
+    notes: (s.notes as string) || "",
+    status: (s.status as SpoolStatus) || "in_stock",
+    purchaseStore: (s.purchaseStore as string) || "",
+    // default-on-missing para payloads legacy — undefined (não 0) para que a
+    // lib caia no lookup de marca.
+    tareGrams: typeof s.tareGrams === "number" ? s.tareGrams : undefined,
+  };
+};
 
 // Intentional starter inventory: new users see a working shelf immediately.
 // Missing, empty, or invalid storage returns these samples on reload as well;
