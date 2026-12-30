@@ -302,6 +302,10 @@ export interface CalculationResult {
   profitPerHour?: number;
   /** Billable hours behind profitPerHour: (print + post + setup minutes) / 60. */
   totalHoursForProfit?: number;
+  /** True when taxPercent + marketplaceFeePercent >= 100%, making profit impossible. */
+  feesConsumePrice?: boolean;
+  /** Combined tax + marketplace fee percent used in the calculation. */
+  totalFeePercent?: number;
 }
 
 export { type Customer, type CustomerFormData } from "./customer.js";

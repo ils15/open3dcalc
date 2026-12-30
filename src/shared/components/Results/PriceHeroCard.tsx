@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Check, Percent, Pencil, X } from "lucide-react";
 
 import { useCurrency } from "@/shared/hooks/useCurrency";
+import { excessiveFeesNote } from "@/shared/lib/calculator";
 import { roundCurrency } from "@/shared/lib/currency";
 import {
   deriveRealMarginPercent,
   formatRealMarginPercent,
+  SAFE_MARGIN_PLACEHOLDER,
 } from "@/shared/lib/realMargin";
 import type { FinancialBreakdown } from "@/shared/hooks/useFinancialBreakdown";
 
@@ -65,12 +67,16 @@ export function PriceHeroCard({
   };
 
   const { overrideCalc, fees } = breakdown;
+  const feesConsumePrice = Boolean(fees.feesConsumePrice && !overrideCalc);
+  const feeFraction = (fees.totalFeePercent ?? 100) / 100;
   const targetMarkup = breakdown.targetMarkupPercent ?? 100;
   const locale = i18n.resolvedLanguage || i18n.language || "pt-BR";
-  const realMargin = deriveRealMarginPercent(
-    breakdown.displayProfit,
-    breakdown.displaySellPrice,
-  );
+  const realMargin = feesConsumePrice
+    ? null
+    : deriveRealMarginPercent(
+        breakdown.displayProfit,
+        breakdown.displaySellPrice,
+      );
   const realMarginValue = formatRealMarginPercent(realMargin, locale);
 
   // useFinancialBreakdown exposes a flat shape; the old `breakdown.result.*`
@@ -84,13 +90,24 @@ export function PriceHeroCard({
     <div
       data-testid="price-hero"
       /* Green-tinted hero, per the Example reference: the suggested price is
-         the one optimistic surface in the panel. */
-      className="rounded-2xl border border-[var(--positive)]/40 bg-[var(--positive-wash)] p-4 text-[var(--text-primary)] shadow-xl space-y-4"
+         the one optimistic surface in the panel. Switches to critical when
+         tax + marketplace fees consume 100%+ of the price. */
+      className={`rounded-2xl border p-4 text-[var(--text-primary)] shadow-xl space-y-4 ${
+        feesConsumePrice
+          ? "border-[var(--critical)]/70 bg-[var(--critical-subtle)]"
+          : "border-[var(--positive)]/40 bg-[var(--positive-wash)]"
+      }`}
     >
       {/* Header: PREÇO SUGERIDO + Badge Lucro */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--positive)]">
+          <span
+            className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
+              feesConsumePrice
+                ? "text-[var(--critical)]"
+                : "text-[var(--positive)]"
+            }`}
+          >
             {t("calc.sellPrice")}
           </span>
           {!isEditingPrice && (
@@ -128,6 +145,10 @@ export function PriceHeroCard({
               {t("calc.sellPriceCustom")}
             </span>
           </>
+        ) : feesConsumePrice ? (
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--critical-subtle)] text-[var(--critical)] border border-[var(--critical)]/50">
+            {Math.round(feeFraction * 100)}% TAXAS
+          </span>
         ) : (
           <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--positive-subtle)] text-[var(--positive)] border border-[var(--positive)]/40">
             +{targetMarkup.toFixed(0)}% LUCRO
@@ -145,7 +166,15 @@ export function PriceHeroCard({
         </span>
         <span className="whitespace-nowrap">
           {t("calc.actualMargin")}:{" "}
-          <strong className="text-[var(--positive)]">{realMarginValue}</strong>
+          <strong
+            className={
+              feesConsumePrice
+                ? "text-[var(--critical)]"
+                : "text-[var(--positive)]"
+            }
+          >
+            {realMarginValue}
+          </strong>
         </span>
         {overrideCalc && (
           <span className="whitespace-nowrap">
@@ -154,6 +183,19 @@ export function PriceHeroCard({
           </span>
         )}
       </div>
+
+      {feesConsumePrice && (
+        <div
+          role="alert"
+          data-testid="fees-consume-price-alert"
+          className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] font-mono text-[var(--critical)]"
+        >
+          {excessiveFeesNote(
+            feeFraction,
+            "não existe preço que dê lucro; reduza as taxas.",
+          )}
+        </div>
+      )}
 
       {overrideCalc?.belowBreakEven && (
         <div
@@ -221,9 +263,15 @@ export function PriceHeroCard({
         <div className="text-center py-1">
           <span
             data-testid="price-hero-value"
-            className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono"
+            className={`text-3xl sm:text-4xl font-extrabold tracking-tight font-mono ${
+              feesConsumePrice
+                ? "text-[var(--critical)]"
+                : "text-[var(--text-primary)]"
+            }`}
           >
-            {fmtCurrency(breakdown.displaySellPrice)}
+            {feesConsumePrice
+              ? SAFE_MARGIN_PLACEHOLDER
+              : fmtCurrency(breakdown.displaySellPrice)}
           </span>
         </div>
       )}
@@ -251,8 +299,8 @@ export function PriceHeroCard({
         </div>
       )}
 
-      {/* Calculated fees — hidden while an override recomputes them */}
-      {!overrideCalc && (
+      {/* Calculated fees — hidden while an override recomputes them or fees >= 100% */}
+      {!overrideCalc && !feesConsumePrice && (
         <div
           data-testid="fee-breakdown"
           className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-mono text-[var(--text-muted)]"
@@ -270,7 +318,7 @@ export function PriceHeroCard({
         </div>
       )}
 
-      {!overrideCalc && fees.hasFees && (
+      {!overrideCalc && !feesConsumePrice && fees.hasFees && (
         <p className="text-center text-[10px] font-mono text-[var(--text-muted)]">
           {t("calc.taxesAndFeesIncluded", { value: fmtCurrency(fees.total) })}
         </p>
@@ -294,11 +342,21 @@ export function PriceHeroCard({
           <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-0.5">
             {t("results.hero.netProfit")}
           </span>
-          <span className="text-sm font-bold font-mono text-[var(--positive)] block">
-            {fmtCurrency(breakdown.displayProfit)}
+          <span
+            className={`text-sm font-bold font-mono block ${
+              feesConsumePrice
+                ? "text-[var(--critical)]"
+                : "text-[var(--positive)]"
+            }`}
+          >
+            {feesConsumePrice
+              ? SAFE_MARGIN_PLACEHOLDER
+              : fmtCurrency(breakdown.displayProfit)}
           </span>
           <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-0.5">
-            {fmtCurrency(profitPerHour)}/h máquina
+            {feesConsumePrice
+              ? SAFE_MARGIN_PLACEHOLDER
+              : `${fmtCurrency(profitPerHour)}/h máquina`}
           </span>
         </div>
       </div>

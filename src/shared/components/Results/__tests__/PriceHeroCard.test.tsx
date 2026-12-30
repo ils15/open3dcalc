@@ -217,3 +217,32 @@ describe("PriceHeroCard — active override", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("PriceHeroCard — excessive fees (>= 100%)", () => {
+  it.each([100, 110])(
+    "shows warning alert and hides bogus price when fees sum to %i%%",
+    (totalFeePercent) => {
+      renderCard(
+        makeBreakdown({
+          displaySellPrice: 0,
+          displayProfit: 0,
+          fees: {
+            taxAmount: 0,
+            marketplaceFee: 0,
+            total: 0,
+            hasFees: false,
+            feesConsumePrice: true,
+            totalFeePercent,
+          },
+        }),
+      );
+
+      expect(screen.getByTestId("fees-consume-price-alert")).toHaveTextContent(
+        `Impostos + taxas somam ${totalFeePercent}% (>= 100% do preço):`,
+      );
+      expect(screen.getByTestId("price-hero-value")).toHaveTextContent("—");
+      expect(screen.queryByTestId("fee-breakdown")).not.toBeInTheDocument();
+      expect(screen.queryByText(/LUCRO/)).not.toBeInTheDocument();
+    },
+  );
+});

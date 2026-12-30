@@ -20,6 +20,65 @@ import { roundCurrency } from "@/shared/lib/currency";
 /** Below this many hours the profit/hr rate is treated as zero (Fase 2 #70 guard). */
 export const MIN_BILLABLE_HOURS = 1e-9;
 
+/** Didactic note shared by calculator and suggested-price views when fees >= 100%. */
+export function excessiveFeesNote(feeFraction: number, tail: string): string {
+  const feeSum = Math.round(feeFraction * 100);
+  return `Impostos + taxas somam ${feeSum}% (>= 100% do preço): ${tail}`;
+}
+
+export interface ResolvedFeePricing {
+  sellPrice: number;
+  taxAmount: number;
+  marketplaceFee: number;
+  profit: number;
+  actualMargin: number;
+  feesConsumePrice: boolean;
+  totalFeePercent: number;
+}
+
+/**
+ * Computes sell price after percentage tax and marketplace fees.
+ * When taxPercent + marketplaceFeePercent >= 100%, no finite sell price can
+ * yield a profit, so we flag `feesConsumePrice: true` and return finite zeros
+ * instead of fabricating `priceBeforeFees * 2`.
+ */
+export function resolveSellPriceAfterFees(
+  totalBaseCost: number,
+  priceBeforeFees: number,
+  taxPercent: number,
+  marketplaceFeePercent: number,
+  marketplaceFeeFixed = 0,
+): ResolvedFeePricing {
+  const feePercentSum = taxPercent + marketplaceFeePercent;
+  const feeFraction = feePercentSum / 100;
+  if (!Number.isFinite(feeFraction) || feeFraction >= 1) {
+    return {
+      sellPrice: 0,
+      taxAmount: 0,
+      marketplaceFee: 0,
+      profit: 0,
+      actualMargin: 0,
+      feesConsumePrice: true,
+      totalFeePercent: feePercentSum,
+    };
+  }
+  const sellPrice = priceBeforeFees / (1 - feeFraction);
+  const taxAmount = sellPrice * (taxPercent / 100);
+  const marketplaceFee =
+    sellPrice * (marketplaceFeePercent / 100) + marketplaceFeeFixed;
+  const profit = sellPrice - totalBaseCost - taxAmount - marketplaceFee;
+  const actualMargin = sellPrice > 0 ? (profit / sellPrice) * 100 : 0;
+  return {
+    sellPrice,
+    taxAmount,
+    marketplaceFee,
+    profit,
+    actualMargin,
+    feesConsumePrice: false,
+    totalFeePercent: feePercentSum,
+  };
+}
+
 /**
  * Total billable hours behind the profit/hr rate (Fase 2 #70).
  * totalHours = (printTimeMinutes + postProcessingTimeMinutes + setupTimeMinutes) / 60.
@@ -184,26 +243,25 @@ export function calculateFDM(
   const profitAmountRaw = totalBaseCost * (sales.profitMarginPercent / 100);
   const priceBeforeFees = totalBaseCost + profitAmountRaw;
 
-  const totalFeePercent =
-    (sales.taxPercent + sales.marketplaceFeePercent) / 100;
-
-  const sellPrice =
-    totalFeePercent < 1
-      ? priceBeforeFees / (1 - totalFeePercent)
-      : priceBeforeFees * 2;
-
-  const taxAmount = sellPrice * (sales.taxPercent / 100);
-  const marketplaceFee = sellPrice * (sales.marketplaceFeePercent / 100);
-  const totalProfit = sellPrice - totalBaseCost - taxAmount - marketplaceFee;
+  const resolved = resolveSellPriceAfterFees(
+    totalBaseCost,
+    priceBeforeFees,
+    sales.taxPercent,
+    sales.marketplaceFeePercent,
+  );
+  const {
+    sellPrice,
+    taxAmount,
+    marketplaceFee,
+    profit: totalProfit,
+    actualMargin,
+    feesConsumePrice,
+    totalFeePercent,
+  } = resolved;
 
   const costPerGram = effectiveWeight > 0 ? matCost / effectiveWeight : 0;
   const unitWeight = effectiveWeight;
   const breakEvenPrice = totalBaseCost;
-  const actualMargin =
-    sellPrice > 0
-      ? ((sellPrice - totalBaseCost - taxAmount - marketplaceFee) / sellPrice) *
-        100
-      : 0;
 
   return {
     materialCost: matCost,
@@ -230,6 +288,8 @@ export function calculateFDM(
     breakEvenPrice,
     actualMargin,
     carbonFootprintGrams,
+    feesConsumePrice,
+    totalFeePercent,
   };
 }
 
@@ -346,27 +406,26 @@ export function calculateResin(
   const profitAmountRaw = totalBaseCost * (sales.profitMarginPercent / 100);
   const priceBeforeFees = totalBaseCost + profitAmountRaw;
 
-  const totalFeePercent =
-    (sales.taxPercent + sales.marketplaceFeePercent) / 100;
-
-  const sellPrice =
-    totalFeePercent < 1
-      ? priceBeforeFees / (1 - totalFeePercent)
-      : priceBeforeFees * 2;
-
-  const taxAmount = sellPrice * (sales.taxPercent / 100);
-  const marketplaceFee = sellPrice * (sales.marketplaceFeePercent / 100);
-  const totalProfit = sellPrice - totalBaseCost - taxAmount - marketplaceFee;
+  const resolved = resolveSellPriceAfterFees(
+    totalBaseCost,
+    priceBeforeFees,
+    sales.taxPercent,
+    sales.marketplaceFeePercent,
+  );
+  const {
+    sellPrice,
+    taxAmount,
+    marketplaceFee,
+    profit: totalProfit,
+    actualMargin,
+    feesConsumePrice,
+    totalFeePercent,
+  } = resolved;
 
   const resinWeight = volumeWithWaste * mat.density;
   const costPerGram =
     matCost > 0 && resinWeight > 0 ? matCost / resinWeight : 0;
   const breakEvenPrice = totalBaseCost;
-  const actualMargin =
-    sellPrice > 0
-      ? ((sellPrice - totalBaseCost - taxAmount - marketplaceFee) / sellPrice) *
-        100
-      : 0;
 
   return {
     materialCost: matCost,
@@ -393,6 +452,8 @@ export function calculateResin(
     breakEvenPrice,
     actualMargin,
     carbonFootprintGrams,
+    feesConsumePrice,
+    totalFeePercent,
   };
 }
 

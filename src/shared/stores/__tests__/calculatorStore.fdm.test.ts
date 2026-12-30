@@ -323,23 +323,60 @@ describe('CalculatorStore FDM', () => {
   })
 
   describe('sell price edge cases', () => {
-    it('feePercent >= 1 → sellPrice uses priceBeforeFees * 2 fallback', () => {
+    it('feePercent 99% → computes valid finite sell price with feesConsumePrice false', () => {
       const store = useCalculatorStore.getState()
-      // tax + marketplace fee = 60 + 50 = 110 → /100 = 1.1 ≥ 1
       store.setFdmSales({
         ...store.fdmSales,
-        taxPercent: 60,
+        taxPercent: 49,
         marketplaceFeePercent: 50,
         profitMarginPercent: 10,
       })
 
-      const after = useCalculatorStore.getState()
-      const r = after.results!
-      const totalBaseCost = r.totalCost
-      const profitAmountRaw = totalBaseCost * 0.10
-      const priceBeforeFees = totalBaseCost + profitAmountRaw
-      // Since (60+50)/100 = 1.1 >= 1, sellPrice = priceBeforeFees * 2
-      expect(r.sellPrice).toBeCloseTo(priceBeforeFees * 2, 1)
+      const r = useCalculatorStore.getState().results!
+      const priceBeforeFees = r.totalCost * 1.1
+      expect(r.feesConsumePrice).toBe(false)
+      expect(r.totalFeePercent).toBe(99)
+      expect(r.sellPrice).toBeCloseTo(priceBeforeFees / 0.01, 1)
+    })
+
+    it.each([
+      { tax: 50, fee: 50, total: 100 },
+      { tax: 60, fee: 50, total: 110 },
+    ])(
+      'feePercent $total% (>= 100%) → flags feesConsumePrice and avoids fake doubled price',
+      ({ tax, fee, total }) => {
+        const store = useCalculatorStore.getState()
+        store.setFdmSales({
+          ...store.fdmSales,
+          taxPercent: tax,
+          marketplaceFeePercent: fee,
+          profitMarginPercent: 10,
+        })
+
+        const r = useCalculatorStore.getState().results!
+        expect(r.feesConsumePrice).toBe(true)
+        expect(r.totalFeePercent).toBe(total)
+        expect(r.sellPrice).toBe(0)
+        expect(r.profit).toBe(0)
+        expect(r.taxAmount).toBe(0)
+        expect(r.marketplaceFee).toBe(0)
+      },
+    )
+
+    it('feePercent >= 100% with fixed marketplace fee → still flags feesConsumePrice', () => {
+      const store = useCalculatorStore.getState()
+      store.setFdmSales({
+        ...store.fdmSales,
+        taxPercent: 50,
+        marketplaceFeePercent: 50,
+        marketplaceFeeFixed: 4,
+        profitMarginPercent: 10,
+      })
+
+      const r = useCalculatorStore.getState().results!
+      expect(r.feesConsumePrice).toBe(true)
+      expect(r.sellPrice).toBe(0)
+      expect(r.profit).toBe(0)
     })
 
     it('zero profitMarginPercent → sellPrice covers only costs', () => {

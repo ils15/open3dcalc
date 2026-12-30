@@ -6,6 +6,7 @@ import {
   computeProfitPerHour,
   computeTotalHoursForProfit,
   getBulkDiscount,
+  resolveSellPriceAfterFees,
 } from "@/shared/lib/calculator";
 
 /**
@@ -42,23 +43,25 @@ function applyMarketplaceFixedFee(
   const feeFixed = sales.marketplaceFeeFixed ?? 0;
   if (feeFixed <= 0) return result;
 
-  const feeRate = (sales.taxPercent + sales.marketplaceFeePercent) / 100;
   const priceBeforeFees =
     baseCost + baseCost * (sales.profitMarginPercent / 100) + feeFixed;
-  const sellPrice =
-    feeRate < 1 ? priceBeforeFees / (1 - feeRate) : priceBeforeFees * 2;
-  const taxAmount = sellPrice * (sales.taxPercent / 100);
-  const marketplaceFee =
-    sellPrice * (sales.marketplaceFeePercent / 100) + feeFixed;
-  const profit = sellPrice - baseCost - taxAmount - marketplaceFee;
+  const resolved = resolveSellPriceAfterFees(
+    baseCost,
+    priceBeforeFees,
+    sales.taxPercent,
+    sales.marketplaceFeePercent,
+    feeFixed,
+  );
 
   return {
     ...result,
-    sellPrice,
-    taxAmount,
-    marketplaceFee,
-    profit,
-    actualMargin: sellPrice > 0 ? (profit / sellPrice) * 100 : 0,
+    sellPrice: resolved.sellPrice,
+    taxAmount: resolved.taxAmount,
+    marketplaceFee: resolved.marketplaceFee,
+    profit: resolved.profit,
+    actualMargin: resolved.actualMargin,
+    feesConsumePrice: resolved.feesConsumePrice,
+    totalFeePercent: resolved.totalFeePercent,
   };
 }
 
@@ -104,23 +107,23 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     const profitAmountRaw =
       totalBaseCost * (s.fdmSales.profitMarginPercent / 100);
     const priceBeforeFees = totalBaseCost + profitAmountRaw;
-    const totalFeePercent =
-      (s.fdmSales.taxPercent + s.fdmSales.marketplaceFeePercent) / 100;
-    const sellPrice =
-      totalFeePercent < 1
-        ? priceBeforeFees / (1 - totalFeePercent)
-        : priceBeforeFees * 2;
-    const taxAmount = sellPrice * (s.fdmSales.taxPercent / 100);
-    const marketplaceFee = sellPrice * (s.fdmSales.marketplaceFeePercent / 100);
-    const totalProfit = sellPrice - totalBaseCost - taxAmount - marketplaceFee;
+    const resolved = resolveSellPriceAfterFees(
+      totalBaseCost,
+      priceBeforeFees,
+      s.fdmSales.taxPercent,
+      s.fdmSales.marketplaceFeePercent,
+    );
     const r = applyMarketplaceFixedFee(
       {
         ...filtered,
         totalCost: totalBaseCost,
-        sellPrice,
-        profit: totalProfit,
-        taxAmount,
-        marketplaceFee,
+        sellPrice: resolved.sellPrice,
+        profit: resolved.profit,
+        taxAmount: resolved.taxAmount,
+        marketplaceFee: resolved.marketplaceFee,
+        actualMargin: resolved.actualMargin,
+        feesConsumePrice: resolved.feesConsumePrice,
+        totalFeePercent: resolved.totalFeePercent,
       },
       totalBaseCost,
       s.fdmSales,
@@ -150,6 +153,17 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
       const discountMultiplier = 1 - bulkDiscount / 100;
       const perUnitCost =
         (r.totalCost - setupCost + setupCost / qty) * discountMultiplier;
+      if (r.feesConsumePrice) {
+        return {
+          ...r,
+          totalCost: perUnitCost,
+          sellPrice: 0,
+          profit: 0,
+          costPerUnit: perUnitCost,
+          totalHoursForProfit,
+          profitPerHour: 0,
+        };
+      }
       const perUnitSellPrice = r.sellPrice - setupCost + setupCost / qty;
       const perUnitProfit =
         perUnitSellPrice - perUnitCost - r.marketplaceFee - r.taxAmount;
@@ -171,12 +185,14 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     return {
       ...r,
       totalHoursForProfit,
-      profitPerHour: computeProfitPerHour(
-        totalProfit,
-        t.printMinutes,
-        t.postMinutes,
-        t.setupEach,
-      ),
+      profitPerHour: r.feesConsumePrice
+        ? 0
+        : computeProfitPerHour(
+            r.profit,
+            t.printMinutes,
+            t.postMinutes,
+            t.setupEach,
+          ),
     };
   } else {
     const result = calculateResin(
@@ -213,24 +229,23 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     const profitAmountRaw =
       totalBaseCost * (s.resinSales.profitMarginPercent / 100);
     const priceBeforeFees = totalBaseCost + profitAmountRaw;
-    const totalFeePercent =
-      (s.resinSales.taxPercent + s.resinSales.marketplaceFeePercent) / 100;
-    const sellPrice =
-      totalFeePercent < 1
-        ? priceBeforeFees / (1 - totalFeePercent)
-        : priceBeforeFees * 2;
-    const taxAmount = sellPrice * (s.resinSales.taxPercent / 100);
-    const marketplaceFee =
-      sellPrice * (s.resinSales.marketplaceFeePercent / 100);
-    const totalProfit = sellPrice - totalBaseCost - taxAmount - marketplaceFee;
+    const resolved = resolveSellPriceAfterFees(
+      totalBaseCost,
+      priceBeforeFees,
+      s.resinSales.taxPercent,
+      s.resinSales.marketplaceFeePercent,
+    );
     const r = applyMarketplaceFixedFee(
       {
         ...filtered,
         totalCost: totalBaseCost,
-        sellPrice,
-        profit: totalProfit,
-        taxAmount,
-        marketplaceFee,
+        sellPrice: resolved.sellPrice,
+        profit: resolved.profit,
+        taxAmount: resolved.taxAmount,
+        marketplaceFee: resolved.marketplaceFee,
+        actualMargin: resolved.actualMargin,
+        feesConsumePrice: resolved.feesConsumePrice,
+        totalFeePercent: resolved.totalFeePercent,
       },
       totalBaseCost,
       s.resinSales,
@@ -260,6 +275,17 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
       const discountMultiplier = 1 - bulkDiscount / 100;
       const perUnitCost =
         (r.totalCost - setupCost + setupCost / qty) * discountMultiplier;
+      if (r.feesConsumePrice) {
+        return {
+          ...r,
+          totalCost: perUnitCost,
+          sellPrice: 0,
+          profit: 0,
+          costPerUnit: perUnitCost,
+          totalHoursForProfit,
+          profitPerHour: 0,
+        };
+      }
       const perUnitSellPrice = r.sellPrice - setupCost + setupCost / qty;
       const perUnitProfit =
         perUnitSellPrice - perUnitCost - r.marketplaceFee - r.taxAmount;
@@ -281,12 +307,14 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     return {
       ...r,
       totalHoursForProfit,
-      profitPerHour: computeProfitPerHour(
-        totalProfit,
-        t.printMinutes,
-        t.postMinutes,
-        t.setupEach,
-      ),
+      profitPerHour: r.feesConsumePrice
+        ? 0
+        : computeProfitPerHour(
+            resolved.profit,
+            t.printMinutes,
+            t.postMinutes,
+            t.setupEach,
+          ),
     };
   }
 }

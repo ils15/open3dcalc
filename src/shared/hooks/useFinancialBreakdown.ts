@@ -33,6 +33,10 @@ export interface FeeBreakdown {
   readonly total: number;
   /** True when the result carries a tax amount (drives the hero footnote). */
   readonly hasFees: boolean;
+  /** True when taxPercent + marketplaceFeePercent >= 100%. */
+  readonly feesConsumePrice?: boolean;
+  /** Combined tax + marketplace fee percentage. */
+  readonly totalFeePercent?: number;
 }
 
 /** Billable-time view of the result. */
@@ -250,6 +254,10 @@ export function useFinancialBreakdown(
         marketplaceFee,
         total: taxAmount + marketplaceFee,
         hasFees: taxAmount > 0,
+        feesConsumePrice: result.feesConsumePrice === true,
+        totalFeePercent:
+          result.totalFeePercent ??
+          sales.taxPercent + sales.marketplaceFeePercent,
       },
       time: {
         estimatedHours: result.estimatedPrintTime,
