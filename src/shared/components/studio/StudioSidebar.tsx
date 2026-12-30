@@ -253,7 +253,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
               <div className="flex flex-col justify-center min-w-0 flex-1">
                 <Wordmark className="text-[17px]" />
                 <span className="mt-1 text-[11px] font-medium text-[var(--color-text-muted)] leading-tight truncate">
-                  3D Print Studio
+                  {isEn ? "3D print pricing" : "Preço certo na impressão 3D"}
                 </span>
               </div>
             )}

@@ -149,8 +149,9 @@ export function Select({
         apply({ availableHeight, rects, elements }) {
           const el = elements.floating;
           if (isMobile || inline) {
-            // Largura/altura vêm do sheet (left/right + max-h da classe).
-            el.style.maxHeight = "";
+            // Sheet: largura/altura vêm de left/right + max-h da classe.
+            // No fluxo: só o teto de altura; a largura é a do campo.
+            el.style.maxHeight = isMobile ? "" : `${INLINE_MENU_MAX_HEIGHT}px`;
             el.style.width = "";
             return;
           }

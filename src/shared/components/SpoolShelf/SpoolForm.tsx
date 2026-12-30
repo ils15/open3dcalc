@@ -213,7 +213,8 @@ export function SpoolForm({
       // Corrigiu o campo, some o aviso dele; os outros ficam até o próximo salvar.
       setErrors((current) => {
         if (!(key in current)) return current;
-        const { [key]: _fixed, ...rest } = current;
+        const rest = { ...current };
+        delete rest[key];
         return rest;
       });
     },
