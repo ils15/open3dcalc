@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { Calculator } from "../Calculator";
@@ -19,6 +19,7 @@ const shortcutRegistry = vi.hoisted(
 );
 const calculatorActions = vi.hoisted(() => ({
   setSelectedPrinter: vi.fn(),
+  resetCalculator: vi.fn(),
 }));
 const interactionHarness = vi.hoisted(() => ({
   enabled: false,
@@ -47,6 +48,7 @@ vi.mock("@/shared/stores/calculatorStore", () => ({
       results: interactionHarness.results ?? null,
       undo: () => interactionHarness.undo?.(),
       setSelectedPrinter: calculatorActions.setSelectedPrinter,
+      resetCalculator: calculatorActions.resetCalculator,
     };
     return selector ? selector(state) : state;
   },
@@ -316,6 +318,7 @@ afterEach(() => {
   resizeObserverTarget = null;
   shortcutRegistry.current = [];
   calculatorActions.setSelectedPrinter.mockReset();
+  calculatorActions.resetCalculator.mockReset();
   interactionHarness.enabled = false;
   interactionHarness.undo = undefined;
   interactionHarness.results = undefined;
@@ -583,31 +586,39 @@ describe("Calculator layout order and responsive results state", () => {
     { width: 900, mode: "inline-results" },
     { width: 768, mode: "inline-results" },
     { width: 390, mode: "inline-results" },
-  ])("keeps results inline at $width effective CSS px", ({ width, mode }) => {
-    availableWidth = width;
-    mockResizeObserver();
-    render(<Calculator />);
+  ])(
+    "keeps the form first and results closed at $width effective CSS px",
+    ({ width, mode }) => {
+      availableWidth = width;
+      mockResizeObserver();
+      render(<Calculator />);
 
-    const layout = screen.getByTestId("calculator-layout");
-    expect(layout).toHaveAttribute("data-layout-mode", mode);
-    expect(layout.className).toContain(
-      "grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)]",
-    );
-    expect(screen.getByTestId("results-sidebar").className).toContain(
-      "md:col-start-2 md:row-start-1",
-    );
-    expect(screen.getByTestId("results-sidebar").className).toContain(
-      "scroll-mt-24",
-    );
-    expect(screen.getByTestId("calculator-inputs").className).toContain(
-      "row-start-2",
-    );
-    expect(screen.getAllByTestId("results-panel-instance")).toHaveLength(1);
-    expect(screen.getByTestId("results-sidebar").className).not.toContain(
-      "calculator-results-sidebar",
-    );
-    expect(screen.queryByTestId("inline-results")).not.toBeInTheDocument();
-  });
+      const layout = screen.getByTestId("calculator-layout");
+      expect(layout).toHaveAttribute("data-layout-mode", mode);
+      expect(layout).toHaveClass(
+        "flex",
+        "flex-col",
+        "md:grid",
+        "md:grid-cols-[auto_minmax(0,1fr)]",
+      );
+      const sidebar = screen.getByTestId("results-sidebar");
+      expect(sidebar).toHaveClass("hidden");
+      expect(sidebar.className).not.toMatch(/(^|\s)(\w+:)+(block|flex)(\s|$)/);
+      expect(sidebar).not.toHaveAttribute("role");
+      const inputs = screen.getByTestId("calculator-inputs");
+      expect(inputs).toHaveClass("md:col-start-2", "md:row-start-1");
+      expect(inputs.className).not.toMatch(/(^|[\s:])(order-|row-start-2)/);
+      expect(screen.getByTestId("mobile-results-pill")).toHaveAttribute(
+        "aria-expanded",
+        "false",
+      );
+      expect(screen.getAllByTestId("results-panel-instance")).toHaveLength(1);
+      expect(screen.getByTestId("results-sidebar").className).not.toContain(
+        "calculator-results-sidebar",
+      );
+      expect(screen.queryByTestId("inline-results")).not.toBeInTheDocument();
+    },
+  );
 
   it("renders a sticky mobile result pill and opens/closes the slide-up sheet", async () => {
     availableWidth = 390;
@@ -621,7 +632,7 @@ describe("Calculator layout order and responsive results state", () => {
     render(<Calculator />);
 
     const pill = screen.getByTestId("mobile-results-pill");
-    expect(pill.className).toContain("min-h-11");
+    expect(pill).toHaveClass("min-h-12");
     expect(pill).toHaveAttribute("aria-expanded", "false");
     expect(pill).toHaveTextContent("R$ 120.00");
     expect(pill).toHaveTextContent("R$ 45.00");
@@ -632,7 +643,15 @@ describe("Calculator layout order and responsive results state", () => {
     expect(pill).toHaveAttribute("aria-expanded", "true");
     const sheet = screen.getByTestId("results-sidebar");
     expect(sheet).toHaveAttribute("role", "dialog");
-    expect(sheet.className).toContain("rounded-t-2xl");
+    expect(sheet).toHaveClass(
+      "calculator-results-sheet",
+      "fixed",
+      "bottom-0",
+      "max-h-[85dvh]",
+      "scroll-mt-24",
+      "rounded-t-2xl",
+    );
+    expect(sheet).not.toHaveClass("hidden");
     expect(screen.getByTestId("mobile-results-backdrop")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
@@ -644,6 +663,47 @@ describe("Calculator layout order and responsive results state", () => {
     await user.click(pill);
     await user.click(screen.getByTestId("mobile-results-close"));
     expect(pill).toHaveAttribute("aria-expanded", "false");
+    expect(sheet).toHaveClass("hidden");
+  });
+
+  it("asks before the phone reset button clears the calculator", async () => {
+    availableWidth = 390;
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(max-width: 767px)",
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    mockResizeObserver();
+    const user = userEvent.setup();
+    render(<Calculator />);
+
+    const reset = screen.getByRole("button", { name: "calc.startOver" });
+    expect(reset).toHaveClass("min-h-11", "min-w-11", "md:hidden");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    await user.click(reset);
+    let dialog = screen.getByRole("dialog", { name: "calc.startOver" });
+    expect(dialog).toHaveTextContent("calc.startOverConfirm");
+    expect(calculatorActions.resetCalculator).not.toHaveBeenCalled();
+
+    await user.click(
+      within(dialog).getByRole("button", { name: "common.cancel" }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    expect(calculatorActions.resetCalculator).not.toHaveBeenCalled();
+
+    await user.click(reset);
+    dialog = screen.getByRole("dialog", { name: "calc.startOver" });
+    await user.click(
+      within(dialog).getByRole("button", { name: "studio.workbenchReset" }),
+    );
+    expect(calculatorActions.resetCalculator).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
   });
 
   it.each([960, 992, 1008, 1040, 1280, 1440])(

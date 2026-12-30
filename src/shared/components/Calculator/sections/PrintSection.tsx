@@ -46,7 +46,7 @@ export function PrintSection({
   roiPrintTimeHours,
 }: PrintSectionProps) {
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       {renderSectionHeader(
         SlidersHorizontal,
         t("calc.printParams"),
@@ -58,7 +58,7 @@ export function PrintSection({
         printTimeHours={roiPrintTimeHours}
         printerName={store.selectedPrinter.name}
       />
-      <div className="grid grid-cols-1 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
         <InputGroup
           label={t("calc.printTime")}
           value={
@@ -133,7 +133,7 @@ export function PrintSection({
           tooltip={t("tooltip.energyCostPerKwh")}
         />
         {isFDM && isFieldVisible("print", "selectedPrinter") && (
-          <div className="@form:col-span-2 @form3:col-span-3">
+          <div className="@pair:col-span-2 @form:col-span-2 @form3:col-span-3">
             <Select
               label={t("calc.printer")}
               value={store.selectedPrinter.id}

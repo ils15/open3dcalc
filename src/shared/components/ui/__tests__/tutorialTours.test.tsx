@@ -647,7 +647,7 @@ const ADV_SECTION_ANCHORS = [
   "labor",
   "ops",
 ];
-const ADV_RESULTS_ANCHORS = ["results-sidebar", "results"];
+const ADV_RESULTS_ANCHORS = ["results-sidebar", "results", "results-pill"];
 
 // Mirrors SectionRenderer: the advanced sections mount only after the level
 // switch, so the harness subscribes to calcLevel — otherwise the engine's

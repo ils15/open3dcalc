@@ -380,9 +380,11 @@ describe("FilamentInventory CRUD, filters and palette", () => {
     ).toBeInTheDocument();
 
     // Botão X fecha.
-    await user.click(
-      formOverlay.querySelector('button[class*="w-8 h-8"]') as HTMLElement,
-    );
+    const formClose = formOverlay.querySelector(
+      'button[class*="h-11 w-11"]',
+    ) as HTMLElement;
+    expect(formClose).toHaveClass("h-11", "w-11", "sm:h-8", "sm:w-8");
+    await user.click(formClose);
     expect(
       screen.queryByRole("button", { name: "Salvar Rolo" }),
     ).not.toBeInTheDocument();
@@ -502,9 +504,10 @@ describe("FilamentInventory CRUD, filters and palette", () => {
     fireEvent.click(paletteOverlay.querySelector(".surface") as HTMLElement);
     expect(paletteOverlay).toBeInTheDocument();
 
-    await user.click(
-      paletteOverlay.querySelector('button[class*="w-8 h-8"]') as HTMLElement,
-    );
+    const paletteClose = screen.getByRole("button", { name: "Fechar paleta" });
+    expect(paletteOverlay).toContainElement(paletteClose);
+    expect(paletteClose).toHaveClass("h-11", "w-11", "sm:h-8", "sm:w-8");
+    await user.click(paletteClose);
     expect(overlay()).not.toBeInTheDocument();
   });
 });

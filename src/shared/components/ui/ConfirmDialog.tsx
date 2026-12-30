@@ -16,12 +16,14 @@ type DialogState = "visible" | "closing" | "hidden";
 type DialogAction =
   { type: "open" } | { type: "close" } | { type: "closeComplete" };
 
-function dialogReducer(_state: DialogState, action: DialogAction): DialogState {
+function dialogReducer(state: DialogState, action: DialogAction): DialogState {
   switch (action.type) {
     case "open":
       return "visible";
     case "close":
-      return "closing";
+      // Mounted closed: stay hidden. "closing" would lay an invisible, clickable
+      // dialog over the page for 200ms.
+      return state === "hidden" ? "hidden" : "closing";
     case "closeComplete":
       return "hidden";
   }

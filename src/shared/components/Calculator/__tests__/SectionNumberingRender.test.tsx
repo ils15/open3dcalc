@@ -179,7 +179,7 @@ describe("numbered sections in the DOM", () => {
     }
   });
 
-  it("renders a horizontal mobile pill bar with min-h-10 targets and opens mobile results", async () => {
+  it("renders a horizontal mobile underline tab bar with min-h-11 targets and opens mobile results", async () => {
     const onSectionClick = vi.fn();
     const onOpenMobileResults = vi.fn();
     const user = userEvent.setup();
@@ -198,7 +198,19 @@ describe("numbered sections in the DOM", () => {
     const pills = within(mobileNav).getAllByRole("button");
     expect(pills).toHaveLength(4);
     for (const pill of pills) {
-      expect(pill.className).toContain("min-h-10");
+      expect(pill).toHaveClass("min-h-11");
+      expect(pill).not.toHaveClass("rounded-full");
+    }
+
+    // Only the active tab is marked, for assistive tech and by the underline.
+    expect(pills[0]).toHaveAttribute("aria-current", "true");
+    expect(pills[0].querySelector('span[aria-hidden="true"]')).toHaveClass(
+      "h-0.5",
+      "bottom-0",
+    );
+    for (const pill of pills.slice(1)) {
+      expect(pill).not.toHaveAttribute("aria-current");
+      expect(pill.querySelector('span[aria-hidden="true"]')).toBeNull();
     }
 
     await user.click(

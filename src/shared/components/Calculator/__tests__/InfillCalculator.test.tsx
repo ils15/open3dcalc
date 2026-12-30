@@ -75,16 +75,16 @@ describe("InfillCalculator", () => {
     );
   });
 
-  it("ensures preset pills and apply CTA meet min-h-10 touch targets", () => {
+  it("ensures preset pills and apply CTA meet 44px touch targets on phones", () => {
     render(<InfillCalculator onApplyInfill={vi.fn()} />);
     const applyBtn = screen.getByRole("button", {
       name: "infillCalculator.applyInfill",
     });
-    expect(applyBtn.className).toContain("min-h-10");
+    expect(applyBtn).toHaveClass("max-sm:min-h-11", "min-h-10");
 
     for (const pct of ["10%", "15%", "20%", "30%", "50%", "80%", "100%"]) {
       const presetBtn = screen.getByRole("button", { name: pct });
-      expect(presetBtn.className).toContain("min-h-10");
+      expect(presetBtn).toHaveClass("min-h-11", "min-w-[44px]");
     }
   });
 });

@@ -477,7 +477,9 @@
     "profitLabel": "Profit",
     "marginQuickEdit": "Quick margin edit",
     "marginQuickLabel": "Quick margin adjustment",
-    "exportProposalPdf": "Generate commercial proposal (PDF)"
+    "exportProposalPdf": "Generate commercial proposal (PDF)",
+    "startOver": "Start another part",
+    "startOverConfirm": "Reset every field to the defaults? Anything not saved to history is lost."
   },
   "catalog": {
     "title": "Catalogs & Presets",
@@ -3491,6 +3493,21 @@
     "widthWideHint": "Full fluid width for 1920px–2560px+ displays (Alt+W)",
     "widthCycleTitle": "Switch workspace width: {{mode}} (Alt+W)",
     "settingsSectionDesktopUpdates": "Desktop & Updates",
-    "settingsCurrentVersion": "Current version"
+    "settingsCurrentVersion": "Current version",
+    "mobileWorkshop": "Workshop",
+    "mobileMore": "More",
+    "short": {
+      "dashboard": "Dashboard",
+      "calculator": "Calculator",
+      "workshop": "Workshop",
+      "history": "History",
+      "infill": "Infill",
+      "privacy": "Privacy",
+      "wiki": "Help",
+      "changelog": "What's new"
+    },
+    "mobileSummary": "Summary",
+    "mobileThemeLight": "Light theme",
+    "mobileThemeDark": "Dark theme"
   }
 }

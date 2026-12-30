@@ -49,3 +49,61 @@
     column-gap: 2.25rem;
   }
 }
+
+/* Price pill of every layout without a results column (phone and tablet). It
+   sits right above whatever navigation the viewport has: the phone menu pill,
+   the dock from 48rem up, or nothing on a phone held sideways. */
+.mobile-results-bar {
+  bottom: calc(4.625rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 48rem) {
+  .mobile-results-bar {
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 480px) {
+  .mobile-results-bar {
+    bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ── Phones ───────────────────────────────────────────────────────────── */
+@media (max-width: 47.99rem) {
+  /* Section tabs stay in reach while the long form scrolls. The negative
+     margins cancel the page padding so the strip covers the full width. */
+  .calc-section-tabs {
+    position: sticky;
+    /* Browsers measure sticky from inside the scroller padding. */
+    top: -0.75rem;
+    z-index: 15;
+    margin: -0.75rem -0.75rem 0;
+    background: var(--color-bg-primary);
+  }
+
+  .calculator-controls [id^="section-"] {
+    scroll-margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  /* The setup controls sit straight on the page: a card around them would
+     only add padding above the first cost field. */
+  .surface.calc-setup {
+    padding: 0;
+    border-radius: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* Where the on-screen keyboard shrinks the window (Android app), the fixed
+   bars would sit on top of it and cover the field being typed in. */
+@media (max-width: 47.99rem) and (max-height: 28rem) {
+  body:has(input:focus, textarea:focus)
+    :is(.studio-mobile-nav, .mobile-results-bar) {
+    display: none;
+  }
+}

@@ -214,7 +214,7 @@ export function SalesSection({ step }: { step?: number }) {
   );
 
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       <SectionHeader
         Icon={DollarSign}
         title={t("calc.sales")}
@@ -223,7 +223,7 @@ export function SalesSection({ step }: { step?: number }) {
         metric={metric}
       />
       <div className="space-y-3">
-        <div className="grid grid-cols-1 @form:grid-cols-2 @form3:grid-cols-3 gap-3 items-start">
+        <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 @form3:grid-cols-3 gap-3 items-start">
           {salesFields}
         </div>
 
@@ -300,7 +300,7 @@ export function SalesSection({ step }: { step?: number }) {
           </div>
         )}
         {!isFieldVisible("sales", "markupPresets") && (
-          <div className="grid grid-cols-1 @form:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 gap-3">
             <InputGroup
               label={t("calc.profitMargin")}
               value={

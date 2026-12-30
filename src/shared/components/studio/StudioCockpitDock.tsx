@@ -96,7 +96,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
     <>
       <div
         data-testid="studio-cockpit-bar"
-        className={`${dockPosition} pointer-events-none select-none`}
+        className={`${dockPosition} pointer-events-none select-none [@media(max-height:480px)]:hidden`}
         style={{ zIndex: "var(--z-passive)" }}
       >
         {/* Quick actions menu, anchored above the centered trigger. */}
@@ -397,7 +397,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
         <div
           data-testid="cockpit-dock-clearance"
           aria-hidden="true"
-          className="h-[calc(3.5rem+1px+env(safe-area-inset-bottom))] shrink-0"
+          className="h-[calc(3.5rem+1px+env(safe-area-inset-bottom))] shrink-0 [@media(max-height:480px)]:hidden"
         />
       )}
     </>

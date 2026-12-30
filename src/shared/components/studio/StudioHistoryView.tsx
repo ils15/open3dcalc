@@ -271,7 +271,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
-                className={`min-h-10 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
+                className={`min-h-11 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "all"
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
@@ -282,7 +282,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterType("fdm")}
-                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
+                className={`flex min-h-11 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "fdm"
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
@@ -294,7 +294,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterType("resin")}
-                className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
+                className={`flex min-h-11 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "resin"
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
@@ -331,14 +331,14 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       setConfirmClear(false);
                       setSelectedEntryId(null);
                     }}
-                    className="min-h-9 px-2.5 py-1 rounded-lg bg-critical hover:ring-2 hover:ring-critical/40 text-text-inverse font-bold text-[11px]"
+                    className="min-h-11 px-2.5 py-1 rounded-lg bg-critical hover:ring-2 hover:ring-critical/40 text-text-inverse font-bold text-[11px]"
                   >
                     Confirmar
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="min-h-9 px-2.5 py-1 rounded-lg text-text-secondary hover:text-text-primary text-[11px]"
+                    className="min-h-11 px-2.5 py-1 rounded-lg text-text-secondary hover:text-text-primary text-[11px]"
                   >
                     Cancelar
                   </button>

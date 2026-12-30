@@ -71,10 +71,10 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
   });
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="flex flex-col gap-3 sm:gap-6">
       {/* Header Banner */}
-      <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+      <div className="bg-surface-raised border border-border-subtle rounded-2xl p-3 sm:p-6 shadow-sm flex flex-row items-center justify-between gap-3 max-sm:order-last sm:flex-col sm:items-stretch md:flex-row md:items-center sm:gap-4">
+        <div className="hidden items-center gap-3.5 sm:flex">
           <div className="w-11 h-11 rounded-xl bg-accent-subtle flex items-center justify-center text-accent shrink-0 border border-accent/20">
             <Layers className="w-5 h-5" />
           </div>
@@ -97,7 +97,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             <button
               type="button"
               onClick={() => onApplyInfill(parsedInfill)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-10 font-display"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 max-sm:min-h-11 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-10 font-display"
             >
               {t("infillCalculator.applyInfill", { percent: parsedInfill })}
             </button>
@@ -106,17 +106,17 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
       </div>
 
       {/* Bento KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {/* Estimated Weight */}
-        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
+        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-2.5 sm:p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] uppercase font-semibold">
+            <span className="text-[11px] font-semibold sm:uppercase">
               {t("infillCalculator.estimatedWeight")}
             </span>
-            <Scale className="w-4 h-4 text-accent" />
+            <Scale className="hidden sm:block w-4 h-4 text-accent" />
           </div>
           <div className="my-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-text-primary tracking-tight">
+            <span className="text-lg sm:text-3xl font-extrabold text-text-primary tracking-tight">
               {result.weight.toFixed(1)}
             </span>
             <span className="text-sm font-medium text-text-secondary ml-1">
@@ -129,15 +129,15 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         </div>
 
         {/* Material Cost */}
-        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
+        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-2.5 sm:p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] uppercase font-semibold">
+            <span className="text-[11px] font-semibold sm:uppercase">
               {t("infillCalculator.materialCost")}
             </span>
-            <DollarSign className="w-4 h-4 text-positive" />
+            <DollarSign className="hidden sm:block w-4 h-4 text-positive" />
           </div>
           <div className="my-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-positive tracking-tight">
+            <span className="text-lg sm:text-3xl font-extrabold text-positive tracking-tight">
               {fmtCurrency(result.cost)}
             </span>
           </div>
@@ -147,15 +147,15 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         </div>
 
         {/* Solid Volume */}
-        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
+        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-2.5 sm:p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] uppercase font-semibold">
+            <span className="text-[11px] font-semibold sm:uppercase">
               {t("infillCalculator.solidVolume")}
             </span>
-            <Box className="w-4 h-4 text-accent" />
+            <Box className="hidden sm:block w-4 h-4 text-accent" />
           </div>
           <div className="my-1">
-            <span className="text-2xl sm:text-3xl font-extrabold text-accent tracking-tight">
+            <span className="text-lg sm:text-3xl font-extrabold text-accent tracking-tight">
               {solidVolumeCm3.toFixed(1)}
             </span>
             <span className="text-sm font-medium text-text-secondary ml-1">
@@ -171,7 +171,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
       {/* Main Content Grid: Parameters (5) and Comparison Table (7) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Parameters Column */}
-        <div className="lg:col-span-5 bg-surface-raised border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 min-w-0">
+        <div className="lg:col-span-5 bg-surface-raised border border-border-subtle rounded-2xl p-3 sm:p-6 shadow-sm space-y-4 min-w-0">
           <div className="flex items-center justify-between border-b border-border-subtle pb-3">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-accent" />
@@ -209,7 +209,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <InputGroup
               label={t("infillCalculator.wallThickness")}
               value={wallThickness}
@@ -226,7 +226,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <InputGroup
               label={t("infillCalculator.layerHeight")}
               value={layerHeight}
@@ -262,7 +262,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
                   key={pct}
                   type="button"
                   onClick={() => setInfillPercent(String(pct))}
-                  className={`min-h-10 min-w-[44px] px-2.5 py-1.5 text-xs rounded-lg font-medium transition-colors ${
+                  className={`min-h-11 min-w-[44px] px-2.5 py-1.5 text-xs rounded-lg font-medium transition-colors ${
                     parseFloat(infillPercent) === pct
                       ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold shadow-xs"
                       : "bg-surface-sunken hover:bg-surface-canvas border border-border-subtle text-text-secondary"
@@ -276,7 +276,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         </div>
 
         {/* Comparison Table Column */}
-        <div className="lg:col-span-7 bg-surface-raised border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-sm min-w-0 flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-surface-raised border border-border-subtle rounded-2xl p-3 sm:p-6 shadow-sm min-w-0 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-4">
               <h3 className="text-sm sm:text-[15px] font-bold text-text-primary">

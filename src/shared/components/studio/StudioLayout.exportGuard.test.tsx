@@ -21,7 +21,9 @@ vi.mock("./StudioSidebar", () => ({
     </nav>
   ),
 }));
-vi.mock("./StudioCockpitDock", () => ({ StudioCockpitDock: () => null }));
+vi.mock("./StudioCockpitDock", () => ({
+  StudioCockpitDock: () => <div data-testid="cockpit-dock" />,
+}));
 vi.mock("./StudioDashboardView", () => ({ StudioDashboardView: () => null }));
 vi.mock("./StudioCalculatorView", () => ({ StudioCalculatorView: () => null }));
 vi.mock("./StudioSpoolView", () => ({ StudioSpoolView: () => null }));
@@ -106,7 +108,7 @@ describe("StudioLayout demo export feedback", () => {
     expect(root).toHaveClass("bg-surface-canvas", "text-text-primary");
     expect(root).toHaveClass("h-dvh", "overflow-hidden");
     const main = screen.getByRole("main");
-    expect(main).toHaveClass("p-4", "sm:p-5", "lg:p-6");
+    expect(main).toHaveClass("p-3", "sm:p-5", "lg:p-6");
     expect(main).toHaveClass("min-h-0", "overflow-y-auto");
     expect(main).not.toHaveClass("pb-24");
   });
@@ -115,12 +117,38 @@ describe("StudioLayout demo export feedback", () => {
     render(<StudioLayout />);
 
     const main = screen.getByRole("main");
-    expect(main).toHaveClass("p-4", "sm:p-5", "lg:p-6");
+    expect(main).toHaveClass("p-3", "sm:p-5", "lg:p-6");
     expect(main).toHaveClass("min-h-0", "overflow-y-auto");
 
     act(() => {
       fireEvent.keyDown(window, { key: "f" });
     });
     expect(screen.getByRole("main")).toHaveClass("min-h-0", "overflow-y-auto");
+  });
+
+  it("pads the phone page for the pill nav instead of docking", () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query === "(max-width: 767px)",
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as unknown as typeof window.matchMedia;
+    try {
+      render(<StudioLayout />);
+      const main = screen.getByRole("main");
+      const clearance = "pb-[calc(5.25rem+env(safe-area-inset-bottom))]";
+      expect(main).toHaveClass("p-3", "min-h-0", "overflow-y-auto", clearance);
+      expect(screen.getByTestId("studio-mobile-nav")).toBeInTheDocument();
+      expect(screen.queryByTestId("cockpit-dock")).not.toBeInTheDocument();
+
+      act(() => {
+        fireEvent.keyDown(window, { key: "f" });
+      });
+      expect(screen.getByRole("main")).not.toHaveClass(clearance);
+      expect(screen.queryByTestId("studio-mobile-nav")).not.toBeInTheDocument();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 });

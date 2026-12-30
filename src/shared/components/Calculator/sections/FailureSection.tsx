@@ -46,7 +46,7 @@ export function FailureSection({
   };
 
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       {renderSectionHeader(
         AlertTriangle,
         t("calc.failure.title"),
@@ -70,7 +70,7 @@ export function FailureSection({
         <div
           className={`space-y-4 transition-all duration-300 ${failureEnabled ? "" : "opacity-40 pointer-events-none"}`}
         >
-          <div className="grid grid-cols-1 @form:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 gap-3">
             <Select
               label={t("calc.failure.mode")}
               value={failureMode === "none" ? "percent" : failureMode}

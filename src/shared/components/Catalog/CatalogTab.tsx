@@ -460,7 +460,7 @@ function PrinterManager({
   ]);
 
   const tagChipClass = (active: boolean) =>
-    `whitespace-nowrap rounded border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+    `whitespace-nowrap rounded-lg sm:rounded border px-3 sm:px-2.5 py-1 max-sm:min-h-11 max-sm:min-w-11 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
       active
         ? "border-transparent bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
         : "border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -678,7 +678,7 @@ function PrinterManager({
             </button>
           ))}
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1">
+        <div className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 max-sm:min-h-11 sm:py-1">
           <ArrowUpDown
             className="h-3.5 w-3.5 text-[var(--color-text-muted)]"
             aria-hidden="true"
@@ -692,7 +692,7 @@ function PrinterManager({
             aria-label={t("workshop.sortPrintersLabel")}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as PrinterSortKey)}
-            className="bg-transparent text-xs font-semibold text-[var(--color-text-primary)] focus-visible:outline-none"
+            className="bg-transparent max-sm:min-h-11 max-sm:grow text-xs font-semibold text-[var(--color-text-primary)] focus-visible:outline-none"
           >
             <option value="name">{t("workshop.sortName")}</option>
             <option value="powerAsc">{t("workshop.sortPowerAsc")}</option>
@@ -821,7 +821,7 @@ function PrinterManager({
                 type="button"
                 onClick={requestClose}
                 aria-label={t("catalog.cancel")}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -1096,7 +1096,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                   <button
                     type="button"
                     onClick={() => setPresetTechFilter("all")}
-                    className={`px-2.5 py-1 rounded transition-all ${
+                    className={`px-2.5 py-1 max-sm:min-h-11 max-sm:min-w-11 rounded transition-all ${
                       presetTechFilter === "all"
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -1107,7 +1107,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                   <button
                     type="button"
                     onClick={() => setPresetTechFilter("fdm")}
-                    className={`px-2.5 py-1 rounded transition-all ${
+                    className={`px-2.5 py-1 max-sm:min-h-11 max-sm:min-w-11 rounded transition-all ${
                       presetTechFilter === "fdm"
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -1118,7 +1118,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                   <button
                     type="button"
                     onClick={() => setPresetTechFilter("resin")}
-                    className={`px-2.5 py-1 rounded transition-all ${
+                    className={`px-2.5 py-1 max-sm:min-h-11 max-sm:min-w-11 rounded transition-all ${
                       presetTechFilter === "resin"
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -1139,7 +1139,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                     key={b}
                     type="button"
                     onClick={() => setPresetBrandFilter(b)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                    className={`px-2.5 py-1 max-sm:min-h-11 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                       presetBrandFilter === b
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                         : "bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-[var(--color-border)]"
@@ -1497,7 +1497,7 @@ function PrinterProfileCard({
               onClick={onEdit}
               aria-label={t("catalog.editPrinter")}
               title={t("catalog.editPrinter")}
-              className="flex h-8 w-8 items-center justify-center rounded text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <Pencil aria-hidden="true" className="h-3.5 w-3.5" />
             </button>
@@ -1508,7 +1508,7 @@ function PrinterProfileCard({
               onClick={onRemove}
               aria-label={t("catalog.remove")}
               title={t("catalog.remove")}
-              className="flex h-8 w-8 items-center justify-center rounded text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-danger)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-danger)]"
+              className="flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-danger)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-danger)]"
             >
               <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
             </button>
@@ -1756,7 +1756,7 @@ function MaterialManager() {
                   data-testid={`material-filter-tech-${value}`}
                   aria-pressed={techFilter === value}
                   onClick={() => setTechFilter(value)}
-                  className={`min-h-8 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                  className={`min-h-11 sm:min-h-8 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                     techFilter === value
                       ? "bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -1783,7 +1783,7 @@ function MaterialManager() {
                 onChange={(e) =>
                   setSortBy(e.target.value as "name" | "priceAsc" | "priceDesc")
                 }
-                className="bg-transparent text-xs font-semibold text-[var(--color-text-primary)] focus-visible:outline-none"
+                className="bg-transparent max-sm:min-h-11 max-sm:grow text-xs font-semibold text-[var(--color-text-primary)] focus-visible:outline-none"
               >
                 <option value="name">{t("workshop.sortName")}</option>
                 <option value="priceAsc">{t("workshop.sortPriceAsc")}</option>
@@ -1836,7 +1836,7 @@ function MaterialManager() {
                   data-testid="catalog-apply-material-btn"
                   aria-pressed={isActiveInCalc}
                   onClick={() => applyMaterialToCalculator(m)}
-                  className={`inline-flex min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                  className={`inline-flex min-h-11 sm:min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                     isActiveInCalc
                       ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                       : "border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -1861,7 +1861,7 @@ function MaterialManager() {
                     type="button"
                     data-testid="catalog-clone-material-btn"
                     onClick={() => cloneMaterialToMine(m)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    className="inline-flex min-h-11 sm:min-h-8 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   >
                     <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{t("workshop.cloneToMine")}</span>
@@ -2162,7 +2162,7 @@ function MarketplaceManager() {
                   data-testid="catalog-select-channel-btn"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedMarketplace?.(m)}
-                  className={`inline-flex min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                  className={`inline-flex min-h-11 sm:min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                     isSelected
                       ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                       : "border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -2187,7 +2187,7 @@ function MarketplaceManager() {
                     type="button"
                     data-testid="catalog-clone-channel-btn"
                     onClick={() => cloneMarketplaceToMine(m)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                    className="inline-flex min-h-11 sm:min-h-8 items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                   >
                     <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{t("workshop.cloneToMine")}</span>

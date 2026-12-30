@@ -29,10 +29,8 @@ export function LevelToggle({
     <div
       data-tutorial="level-toggle"
       className={`${
-        wrapOnNarrow
-          ? "flex w-full flex-wrap sm:inline-flex sm:w-auto"
-          : "inline-flex"
-      } items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-1`}
+        wrapOnNarrow ? "flex w-full sm:inline-flex sm:w-auto" : "inline-flex"
+      } items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] max-sm:p-0 p-1`}
     >
       {LEVELS.map((level) => {
         const isActive = calcLevel === level;
@@ -47,7 +45,9 @@ export function LevelToggle({
             title={t(LEVEL_DESCRIPTIONS[level])}
             onClick={() => setCalcLevel(level)}
             className={`min-h-[44px] min-w-[44px] rounded-lg py-1.5 text-[13px] font-semibold ${transitionClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-overlay)] ${
-              wrapOnNarrow ? "flex-1 px-2 sm:flex-none sm:px-3.5" : "px-3.5"
+              wrapOnNarrow
+                ? "flex-1 px-1 max-sm:text-xs sm:flex-none sm:px-3.5"
+                : "px-3.5"
             } ${
               isActive
                 ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] shadow-[var(--shadow-sm)]"
@@ -56,9 +56,7 @@ export function LevelToggle({
           >
             <div className="flex items-center justify-center gap-1.5">
               <span>{label}</span>
-              <span className="sr-only">
-                {t(LEVEL_DESCRIPTIONS[level])}
-              </span>
+              <span className="sr-only">{t(LEVEL_DESCRIPTIONS[level])}</span>
             </div>
           </button>
         );

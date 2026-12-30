@@ -117,12 +117,12 @@ describe("StudioDashboardView", () => {
     ).toBeNull();
   });
 
-  it("renders period filter pills with mobile-friendly >= 36px touch targets", () => {
+  it("renders period filter pills with 44px touch targets on phones", () => {
     render(<StudioDashboardView onTabChange={vi.fn()} />);
 
     for (const label of ["7 Dias", "30 Dias", "Este Mês", "Tudo"]) {
       const btn = screen.getByRole("button", { name: label });
-      expect(btn).toHaveClass("min-h-9", "sm:min-h-10");
+      expect(btn).toHaveClass("min-h-11", "sm:min-h-10");
     }
   });
 });

@@ -198,7 +198,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
       className={`${containerClass} w-full min-w-0 flex flex-col gap-5 pb-16 text-[var(--color-text-primary)]`}
     >
       {/* Page Title */}
-      <div className="flex items-start gap-3">
+      <div className="hidden items-start gap-3 sm:flex">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
           <Settings className="h-5 w-5" aria-hidden="true" />
         </div>

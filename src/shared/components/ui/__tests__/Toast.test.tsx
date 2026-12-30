@@ -24,10 +24,13 @@ describe("ToastContainer", () => {
     expect(region).toHaveAttribute("aria-live", "polite");
   });
 
-  it("positions toasts at bottom on mobile (bottom-4 left-4 right-4)", () => {
+  it("positions toasts at bottom on mobile above the phone pill nav (left-4 right-4)", () => {
     render(<ToastContainer items={items} onDismiss={vi.fn()} />);
     const region = screen.getByRole("region");
-    expect(region.className).toContain("bottom-4");
+    expect(region).toHaveClass(
+      "fixed",
+      "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]",
+    );
     expect(region.className).toContain("left-4");
     expect(region.className).toContain("right-4");
   });

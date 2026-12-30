@@ -15,7 +15,12 @@ import {
   ChevronRight,
   ExternalLink,
   X,
+  Gauge,
+  Globe,
+  Moon,
+  Sun,
 } from "lucide-react";
+import { useSafeStudioTheme } from "./useSafeStudioTheme";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { LogoMark, Wordmark } from "@/shared/components/ui";
@@ -34,6 +39,8 @@ interface StudioSidebarProps {
   /** Mobile (< md) slide-over drawer visibility. */
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
+  /** Mini-Dash shortcut in the mobile drawer. */
+  onOpenMiniDash?: () => void;
 }
 
 export interface StudioSubModule {
@@ -64,9 +71,13 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
   modules,
   mobileOpen = false,
   onCloseMobile,
+  onOpenMiniDash,
 }) => {
   const { t, i18n } = useTranslation();
   const isEn = Boolean(i18n?.language?.startsWith("en"));
+  const { theme, toggleTheme } = useSafeStudioTheme();
+  const drawerActionClass =
+    "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg border border-[var(--color-border)] text-[11px] font-medium text-[var(--color-text-secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]";
 
   useEffect(() => {
     if (!mobileOpen || !onCloseMobile) return;
@@ -247,27 +258,27 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
     return (
       <>
         {/* A marca fica fora da área que rola. */}
-          <div className="h-16 shrink-0 border-b border-[var(--color-border)] px-4 flex items-center gap-2.5">
-            <LogoMark size={36} />
-            {!isCollapsed && (
-              <div className="flex flex-col justify-center min-w-0 flex-1">
-                <Wordmark className="text-[17px]" />
-                <span className="mt-1 text-[11px] font-medium text-[var(--color-text-muted)] leading-tight truncate">
-                  {isEn ? "3D print pricing" : "Preço certo na impressão 3D"}
-                </span>
-              </div>
-            )}
-            {isMobileDrawer && onCloseMobile && (
-              <button
-                type="button"
-                onClick={onCloseMobile}
-                aria-label={isEn ? "Close menu" : "Fechar menu"}
-                className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+        <div className="h-16 shrink-0 border-b border-[var(--color-border)] px-4 flex items-center gap-2.5">
+          <LogoMark size={36} />
+          {!isCollapsed && (
+            <div className="flex flex-col justify-center min-w-0 flex-1">
+              <Wordmark className="text-[17px]" />
+              <span className="mt-1 text-[11px] font-medium text-[var(--color-text-muted)] leading-tight truncate">
+                {isEn ? "3D print pricing" : "Preço certo na impressão 3D"}
+              </span>
+            </div>
+          )}
+          {isMobileDrawer && onCloseMobile && (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              aria-label={isEn ? "Close menu" : "Fechar menu"}
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
 
         <div className={sidebarTopClassName}>
           {/* Grouped Modules Navigation */}
@@ -498,6 +509,49 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
 
         {/* Bottom: Version + Collapse toggle (desktop rail only). */}
         <div className={sidebarBottomClassName}>
+          {isMobileDrawer && (
+            <div className="mb-2 grid grid-cols-3 gap-1.5">
+              {onOpenMiniDash && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onCloseMobile?.();
+                    onOpenMiniDash();
+                  }}
+                  className={drawerActionClass}
+                >
+                  <Gauge className="h-4 w-4" aria-hidden="true" />
+                  {t("studio.mobileSummary")}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className={drawerActionClass}
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                )}
+                {t(
+                  theme === "dark"
+                    ? "studio.mobileThemeLight"
+                    : "studio.mobileThemeDark",
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  void i18n.changeLanguage(isEn ? "pt-BR" : "en-US")
+                }
+                className={drawerActionClass}
+              >
+                <Globe className="h-4 w-4" aria-hidden="true" />
+                {isEn ? "Português" : "English"}
+              </button>
+            </div>
+          )}
           {!isCollapsed ? (
             <div className="mb-2 md:mb-1 px-2.5 py-1.5 md:py-1 rounded-xl bg-surface-sunken border border-border-subtle flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -573,7 +627,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
 
       {mobileOpen && (
         <div
-          className="fixed inset-0 flex md:hidden bg-overlay-scrim backdrop-blur-xs"
+          className="fixed inset-0 flex justify-end md:hidden bg-overlay-scrim backdrop-blur-xs"
           style={{ zIndex: "var(--z-panel)" }}
           role="dialog"
           aria-modal="true"
@@ -582,7 +636,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
             if (event.target === event.currentTarget) onCloseMobile?.();
           }}
         >
-          <div className="flex h-full min-h-0 w-72 max-w-[85vw] flex-col overflow-hidden border-r border-border-subtle bg-surface-chrome shadow-2xl select-none">
+          <div className="flex h-full min-h-0 w-72 max-w-[85vw] flex-col overflow-hidden border-l border-border-subtle bg-surface-chrome pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-2xl select-none">
             {renderSidebarBody(true)}
           </div>
         </div>

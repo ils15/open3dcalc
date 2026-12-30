@@ -138,7 +138,7 @@ export function MaterialSection({
     }
   }, [store, isFDM]);
   return (
-    <div className="surface rounded-xl p-4 sm:p-5">
+    <div className="surface rounded-xl p-3 sm:p-5">
       {renderSectionHeader(
         isFDM ? Layers : FlaskConical,
         t("calc.material"),
@@ -307,7 +307,7 @@ export function MaterialSection({
               </div>
             </>
           ) : (
-            <div className="grid grid-cols-1 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
               <Select
                 label={t("calc.filamentType")}
                 value={store.fdmMaterial.type}
@@ -345,13 +345,14 @@ export function MaterialSection({
                        wash pair. Ink is --color-text-primary for the same
                        reason as the QuoteSection button — accent ink on the
                        30% wash is 3.52:1 light / 4.49:1 dark. */
-                    className={`absolute right-0 -top-1.5 min-h-6 text-[11px] font-semibold px-2.5 rounded-md transition-colors ${
+                    className={`absolute right-0 bottom-0 flex h-11 w-11 items-center justify-center rounded-lg sm:bottom-auto sm:-top-1.5 sm:h-6 sm:w-auto sm:rounded-md sm:px-2.5 text-[11px] font-semibold transition-colors ${
                       showSpoolSelector
                         ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] border border-[var(--color-accent)]/40"
                         : "bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)]"
                     }`}
                   >
-                    Inventário
+                    <Package className="h-4 w-4 sm:hidden" aria-hidden="true" />
+                    <span className="sr-only sm:not-sr-only">Inventário</span>
                   </button>
                 )}
                 {showSpoolSelector && (
@@ -463,7 +464,7 @@ export function MaterialSection({
                   tooltip={t("tooltip.density")}
                 />
               )}
-              <div className="w-full min-w-0 @form:col-span-2 @form3:col-span-3">
+              <div className="w-full min-w-0 @pair:col-span-2 @form:col-span-2 @form3:col-span-3">
                 <StlPreview
                   onFileParsed={handleStlParsed}
                   onClear={handleStlClear}
@@ -600,7 +601,7 @@ export function MaterialSection({
           <AmsPurgePanel />
         </>
       ) : (
-        <div className="grid grid-cols-1 @form:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 gap-3">
           <Select
             label={t("calc.resinType")}
             value={store.resinMaterial.type}
@@ -658,7 +659,7 @@ export function MaterialSection({
               tooltip={t("tooltip.wasteMargin")}
             />
           )}
-          <div className="w-full min-w-0 @form:col-span-2">
+          <div className="w-full min-w-0 @pair:col-span-2 @form:col-span-2">
             <StlPreview
               onFileParsed={handleStlParsed}
               onClear={handleStlClear}
