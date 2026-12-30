@@ -1756,8 +1756,35 @@
     },
     "versions": [
       {
+        "version": "2.3.0",
+        "date": "",
+        "sections": [
+          {
+            "title": "🚀 Novidades",
+            "items": [
+              "**android:** Add Capacitor 8.7.2 app and apply Índigo Técnico identity (#400)",
+              "**spools:** Support Dual/Tri Color spools, finishes, and expanded catalog (#402)"
+            ]
+          },
+          {
+            "title": "🐛 Correções",
+            "items": [
+              "**ci:** Atualiza o vite e acelera o teste do changelog (#397)",
+              "Durações sem \"60m\" e validação do link compartilhado (#395)",
+              "**calculator:** Warn when tax and marketplace fees reach 100% (#401)"
+            ]
+          },
+          {
+            "title": "❤️ Contribuidores",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
         "version": "2.2.0",
-        "date": "11/12/2026",
+        "date": "2026-12-11",
         "sections": [
           {
             "title": "🚀 Novidades",
@@ -1769,7 +1796,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -1785,7 +1814,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1807,7 +1838,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1823,7 +1856,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1839,7 +1874,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -1871,7 +1908,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Igor Leite Da Silva"]
+            "items": [
+              "Igor Leite Da Silva"
+            ]
           }
         ]
       },
@@ -2044,7 +2083,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2099,7 +2140,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2152,7 +2195,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2214,7 +2259,10 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)", "Lupolima"]
+            "items": [
+              "Ils15 (@ils15)",
+              "Lupolima"
+            ]
           }
         ]
       },
@@ -2239,7 +2287,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2275,7 +2325,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2317,7 +2369,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2401,7 +2455,9 @@
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2417,11 +2473,15 @@
           },
           {
             "title": "🧹 Outros",
-            "items": ["**release:** V1.8.1 [skip ci] (079945e)"]
+            "items": [
+              "**release:** V1.8.1 [skip ci] (079945e)"
+            ]
           },
           {
             "title": "❤️ Contribuidores",
-            "items": ["Ils15 (@ils15)"]
+            "items": [
+              "Ils15 (@ils15)"
+            ]
           }
         ]
       },
@@ -2453,7 +2513,10 @@
           },
           {
             "title": "✅ Tests",
-            "items": ["417 testes, 36/36 arquivos passando", "Cobertura >80%"]
+            "items": [
+              "417 testes, 36/36 arquivos passando",
+              "Cobertura >80%"
+            ]
           }
         ]
       },
