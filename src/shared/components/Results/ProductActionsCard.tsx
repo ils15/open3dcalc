@@ -150,7 +150,7 @@ export function ProductActionsCard({
       <button
         type="button"
         onClick={handleAddToHistory}
-        className="w-full min-h-[32px] py-1.5 rounded text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--surface-sunken)] border border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--surface-sunken)]"
+        className="w-full min-h-[32px] py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-hover)]"
       >
         <FolderOpen className="w-4 h-4" />
         {historyActionLabel ?? t("calc.addHistory")}
@@ -159,7 +159,7 @@ export function ProductActionsCard({
       <button
         type="button"
         onClick={handleRegisterProduct}
-        className="w-full min-h-[44px] py-2 rounded text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
+        className="w-full min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent)]/30 hover:border-[var(--accent)] font-display"
       >
         <PackagePlus className="w-4 h-4" />
         {t("results.registerProduct")}

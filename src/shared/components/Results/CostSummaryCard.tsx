@@ -29,7 +29,7 @@ export function CostSummaryCard({ costPerGram, failureCost }: CostSummaryCardPro
         <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-0.5 sm:mb-1">
           {t("calc.costPerGram")}
         </div>
-        <div className="text-sm sm:text-lg font-black text-[var(--cost)] font-mono">
+        <div className="text-sm sm:text-lg font-black text-[var(--cost)] tabular-nums">
           {formatOptionalAmount(costPerGram) +
             (Number.isFinite(costPerGram) && costPerGram > 0 ? "/g" : "")}
         </div>
@@ -38,7 +38,7 @@ export function CostSummaryCard({ costPerGram, failureCost }: CostSummaryCardPro
         <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-0.5 sm:mb-1">
           {t("breakdown.failure")}
         </div>
-        <div className="text-sm sm:text-lg font-black text-[var(--cost-failure)] font-mono">
+        <div className="text-sm sm:text-lg font-black text-[var(--cost-failure)] tabular-nums">
           {formatOptionalAmount(failureCost)}
         </div>
       </div>

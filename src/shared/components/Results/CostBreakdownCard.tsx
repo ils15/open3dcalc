@@ -137,7 +137,7 @@ export function CostBreakdownCard({
         {isSidebar && sidebarView === "list" && (
           <div
             data-testid="cost-distribution-dotlist"
-            className="space-y-1 font-mono text-xs"
+            className="space-y-1 tabular-nums text-xs"
           >
             {chartData.map((item) => {
               return (
@@ -200,7 +200,7 @@ export function CostBreakdownCard({
                       <span className="text-xs sm:text-sm text-[var(--text-secondary)]">
                         {item.name}
                       </span>
-                      <span className="text-xs sm:text-sm font-mono font-bold text-[var(--text-primary)]">
+                      <span className="text-xs sm:text-sm tabular-nums font-bold text-[var(--text-primary)]">
                         {fmtCurrency(item.value)}
                       </span>
                     </div>

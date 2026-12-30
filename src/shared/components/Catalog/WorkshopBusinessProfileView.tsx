@@ -126,7 +126,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsTestWhatsAppOpen(true)}
-          className="flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] text-xs font-bold text-[var(--color-positive-fill-fg)] shadow-sm hover:brightness-110 active:scale-[.98] transition-all shrink-0"
+          className="flex min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-lg border border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm hover:brightness-110 active:scale-[.98] transition-all shrink-0 font-display"
         >
           <BrandIcon brand="whatsapp" className="w-4 h-4" />
           <span>Testar Envio WhatsApp</span>
@@ -220,7 +220,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   onChange={(e) =>
                     updateProfile({ workshopName: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
 
@@ -233,7 +233,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="00.000.000/0001-00"
                   value={profile.document}
                   onChange={(e) => updateProfile({ document: e.target.value })}
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="Ex: Alexandre Santos"
                   value={profile.ownerName}
                   onChange={(e) => updateProfile({ ownerName: e.target.value })}
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
 
@@ -264,7 +264,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                     placeholder="(11) 99999-9999"
                     value={profile.phone}
                     onChange={(e) => updateProfile({ phone: e.target.value })}
-                    className="w-full h-10 pl-9 pr-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                    className="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                   />
                 </div>
               </div>
@@ -281,7 +281,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="contato@minhaoficina.com.br"
                   value={profile.email}
                   onChange={(e) => updateProfile({ email: e.target.value })}
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
 
@@ -294,7 +294,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="@oficina3d"
                   value={profile.instagram}
                   onChange={(e) => updateProfile({ instagram: e.target.value })}
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -354,7 +354,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                         "cnpj" | "cpf" | "email" | "phone" | "random",
                     })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 >
                   <option value="cnpj">CNPJ</option>
                   <option value="cpf">CPF</option>
@@ -373,7 +373,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="Insira sua chave PIX..."
                   value={profile.pixKey}
                   onChange={(e) => updateProfile({ pixKey: e.target.value })}
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs font-mono text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs tabular-nums text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   onChange={(e) =>
                     updateProfile({ defaultPaymentTerms: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
 
@@ -408,7 +408,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   onChange={(e) =>
                     updateProfile({ defaultLeadTime: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                  className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
               </div>
             </div>
@@ -425,7 +425,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                 onChange={(e) =>
                   updateProfile({ defaultWarranty: e.target.value })
                 }
-                className="w-full h-10 px-3 rounded-xl bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
+                className="w-full h-10 px-3 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
               />
             </div>
           </div>
@@ -460,7 +460,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                     setTemplateEditName("");
                     setTemplateEditContent("");
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold shadow-sm"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold shadow-sm font-display"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Novo Modelo</span>
@@ -509,7 +509,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   placeholder="Texto da mensagem com placeholders ({cliente}, {projeto}, {valor_total}, {chave_pix}...)"
                   value={templateEditContent}
                   onChange={(e) => setTemplateEditContent(e.target.value)}
-                  className="p-3 rounded-lg bg-surface-overlay border border-border-subtle text-xs font-mono text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] resize-none"
+                  className="p-3 rounded-lg bg-surface-overlay border border-border-subtle text-xs tabular-nums text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] resize-none"
                 />
 
                 <div className="flex items-center justify-between pt-1">
@@ -526,7 +526,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                     disabled={
                       !templateEditName.trim() || !templateEditContent.trim()
                     }
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50 font-display"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>Salvar Modelo</span>
@@ -545,7 +545,7 @@ export const WorkshopBusinessProfileView: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-text-primary flex items-center gap-2">
                       <span>{tpl.name}</span>
-                      <span className="text-[9px] font-mono font-normal uppercase px-1.5 py-0.2 rounded bg-surface-raised border border-border-subtle text-text-secondary">
+                      <span className="text-[9px] font-normal uppercase px-1.5 py-0.2 rounded bg-surface-raised border border-border-subtle text-text-secondary">
                         {tpl.category}
                       </span>
                     </span>

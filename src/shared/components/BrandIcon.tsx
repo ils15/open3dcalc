@@ -25,9 +25,8 @@ export function BrandIcon({
   );
 }
 
-export { LogoMark } from "@/shared/components/ui/LogoMark";
+export { LogoMark, Wordmark } from "@/shared/components/ui/LogoMark";
 export type {
   LogoMarkProps,
   LogoMarkSize,
-  LogoMarkVariant,
 } from "@/shared/components/ui/LogoMark";

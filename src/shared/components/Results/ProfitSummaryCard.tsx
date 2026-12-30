@@ -50,7 +50,7 @@ export function ProfitSummaryCard({
           {t("calc.profit")}
         </div>
         <div
-          className={`text-base sm:text-xl font-black ${profitTextClass} font-mono`}
+          className={`text-base sm:text-xl font-black ${profitTextClass} tabular-nums`}
         >
           {fmtCurrency(profit)}
         </div>
@@ -60,7 +60,7 @@ export function ProfitSummaryCard({
             role="note"
             title={t("calc.profitPerHourTooltip")}
             aria-label={`${t("calc.profitPerHour")}: ${fmtCurrency(profitPerHour)}/h. ${t("calc.profitPerHourTooltip")}`}
-            className={`mt-1 inline-block text-[11px] sm:text-xs font-mono font-semibold ${profitTextClass}/80 underline decoration-dotted underline-offset-2 cursor-help focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none rounded`}
+            className={`mt-1 inline-block text-[11px] sm:text-xs tabular-nums font-semibold ${profitTextClass}/80 underline decoration-dotted underline-offset-2 cursor-help focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none rounded`}
           >
             {fmtCurrency(profitPerHour)}/h
           </span>
@@ -74,7 +74,7 @@ export function ProfitSummaryCard({
         <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-0.5 sm:mb-1">
           {t("calc.totalCost")}
         </div>
-        <div className="text-base sm:text-xl font-black text-[var(--cost)] font-mono">
+        <div className="text-base sm:text-xl font-black text-[var(--cost)] tabular-nums">
           {fmtCurrency(totalCost)}
         </div>
       </div>

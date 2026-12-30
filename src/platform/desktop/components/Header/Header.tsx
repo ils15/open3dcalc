@@ -46,7 +46,7 @@ export function Header() {
         <div className="max-w-[1600px] 2xl:max-w-[1920px] mx-auto min-w-0 px-6 sm:px-8 lg:px-12 h-[56px] flex items-center justify-between gap-4">
           {/* Logo */}
           <div className="flex min-w-0 max-w-[248px] items-center gap-3">
-            <LogoMark size="sm" variant="keycap" />
+            <LogoMark size={30} />
 
             <div className="min-w-0 leading-none">
               <div className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export function Header() {
               href="https://t.me/Impressao3DBR"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 lg:p-3 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none rounded-xl"
+              className="p-2.5 lg:p-3 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none rounded-lg"
               title={t("nav.telegram")}
               aria-label={t("nav.telegram")}
             >
@@ -86,7 +86,7 @@ export function Header() {
               href="https://github.com/ils15/open3dcalc"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 lg:p-3 text-[var(--color-text-secondary)] hover:text-white hover:bg-[var(--color-bg-hover)] rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="p-2.5 lg:p-3 text-[var(--color-text-secondary)] hover:text-white hover:bg-[var(--color-bg-hover)] rounded-lg transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
               title="GitHub"
             >
               <Code2 className="w-5 h-5 lg:w-5 lg:h-5" />
@@ -107,7 +107,7 @@ export function Header() {
               <button
                 onClick={() => useUpdaterStore.getState().checkForUpdates()}
                 disabled={isChecking}
-                className={`min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 lg:p-3 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 lg:p-3 rounded-lg transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
                   isChecking
                     ? "text-[var(--color-text-muted)] cursor-not-allowed"
                     : "text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-muted)]"

@@ -94,7 +94,7 @@ export function AmsPurgePanel(): ReactElement {
         <div className="border-t border-border-subtle p-3.5 space-y-3">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Cores
               </span>
               <input
@@ -105,12 +105,12 @@ export function AmsPurgePanel(): ReactElement {
                 onChange={(e) =>
                   setColorCount(Math.max(2, Number(e.target.value) || 2))
                 }
-                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Trocas
               </span>
               <input
@@ -120,12 +120,12 @@ export function AmsPurgePanel(): ReactElement {
                 onChange={(e) =>
                   setFilamentChanges(Math.max(0, Number(e.target.value) || 0))
                 }
-                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Purga/Troca (g)
               </span>
               <input
@@ -136,12 +136,12 @@ export function AmsPurgePanel(): ReactElement {
                 onChange={(e) =>
                   setPurgeGramsPerSwap(Math.max(0, Number(e.target.value) || 0))
                 }
-                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Torre Prime (g)
               </span>
               <input
@@ -152,12 +152,12 @@ export function AmsPurgePanel(): ReactElement {
                 onChange={(e) =>
                   setPrimeTowerGrams(Math.max(0, Number(e.target.value) || 0))
                 }
-                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
             <label className="block space-y-1 col-span-2 sm:col-span-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Peças na Mesa
               </span>
               <input
@@ -167,17 +167,17 @@ export function AmsPurgePanel(): ReactElement {
                 onChange={(e) =>
                   setBatchQuantity(Math.max(1, Number(e.target.value) || 1))
                 }
-                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="w-full rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="rounded-lg border border-border-subtle bg-surface-raised p-2.5">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Desperdício na Mesa
               </span>
-              <span className="text-sm font-bold font-mono text-warning">
+              <span className="text-sm font-bold tabular-nums text-warning">
                 {summary.totalWastePerPlateGrams} g
               </span>
               <span className="text-[10px] text-text-secondary block">
@@ -187,10 +187,10 @@ export function AmsPurgePanel(): ReactElement {
             </div>
 
             <div className="rounded-lg border border-border-subtle bg-surface-raised p-2.5">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Peso Real por Peça
               </span>
-              <span className="text-sm font-bold font-mono text-text-primary">
+              <span className="text-sm font-bold tabular-nums text-text-primary">
                 {summary.totalFilamentPerUnitGrams} g
               </span>
               <span className="text-[10px] text-text-secondary block">
@@ -200,10 +200,10 @@ export function AmsPurgePanel(): ReactElement {
             </div>
 
             <div className="rounded-lg border border-positive/30 bg-positive-subtle p-2.5">
-              <span className="text-[10px] font-mono uppercase text-positive block font-bold">
+              <span className="text-[10px] uppercase text-positive block font-bold">
                 1 Peça vs. Mesa Cheia ({summary.batchQuantity}x)
               </span>
-              <span className="text-sm font-bold font-mono text-positive">
+              <span className="text-sm font-bold tabular-nums text-positive">
                 {summary.batchQuantity > 1
                   ? `-${summary.savingsGramsPerUnit}g / peça`
                   : "Adicione + peças"}
@@ -218,16 +218,16 @@ export function AmsPurgePanel(): ReactElement {
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-[11px] text-text-secondary inline-flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-info" />
+              <Layers className="w-3.5 h-3.5 text-accent" />
               Custo real de filamento/peça:{" "}
-              <strong className="font-mono text-text-primary">
+              <strong className="tabular-nums text-text-primary">
                 {formatCurrency(summary.totalMaterialCostPerUnit)}
               </strong>
             </span>
             <button
               type="button"
               onClick={handleApplyToCalculator}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all font-display"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>

@@ -38,7 +38,7 @@ export function BentoHeader({
               value={projectName}
               onChange={(e) => setProductName(e.target.value)}
               placeholder={t("bento.unnamedProject")}
-              className="w-full bg-[var(--color-bg-input)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2 text-base font-bold text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              className="w-full bg-[var(--color-bg-input)] border border-[var(--border-subtle)] rounded-lg px-3.5 py-2 text-base font-bold text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
             />
             <Edit3 className="w-4 h-4 text-[var(--text-muted)] absolute right-3 pointer-events-none" />
           </div>
@@ -48,7 +48,7 @@ export function BentoHeader({
           <a
             href="#bento-results"
             aria-label={`${t("bento.finalPrice")}: ${finalPrice}`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--accent-fill)] px-4 py-2 text-sm font-bold text-[var(--accent-fill-fg)] outline-none hover:bg-[var(--accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-overlay)] transition-all shadow-md active:scale-95 shrink-0"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent-fill)] px-4 py-2 text-sm font-bold text-[var(--accent-fill-fg)] outline-none hover:bg-[var(--accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-overlay)] transition-all shadow-md active:scale-95 shrink-0"
           >
             {t("bento.viewSummary")}
             <ArrowDown aria-hidden="true" className="size-4" />

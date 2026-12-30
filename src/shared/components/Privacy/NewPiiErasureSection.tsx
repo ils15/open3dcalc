@@ -196,7 +196,7 @@ export function NewPiiErasureSection(): React.ReactElement {
             {t("privacy.erasure.newPiiUnavailable")}
           </p>
           {status.blockerCodes.length > 0 && (
-            <p className="text-[11px] text-[var(--color-text-muted)] font-mono break-words">
+            <p className="text-[11px] text-[var(--color-text-muted)] tabular-nums break-words">
               {t("privacy.erasure.blockersLabel")}{" "}
               {status.blockerCodes.join(", ")}
             </p>
@@ -229,7 +229,7 @@ export function NewPiiErasureSection(): React.ReactElement {
         type="button"
         onClick={() => void handleDelete()}
         disabled={erasing || !api || status?.available !== true}
-        className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+        className="min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
       >
         {erasing
           ? t("privacy.erasure.newPiiWorking")

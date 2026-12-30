@@ -213,7 +213,7 @@ export function FarmSurface({
           {/* Fleet Status KPI Strip */}
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--text-muted)]">
+              <span className="text-[11px] uppercase text-[var(--text-muted)]">
                 {tr("farm.kpi.total", "Frota Total", "Total Fleet")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--text-primary)]">
@@ -221,7 +221,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--positive-subtle)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--positive)]">
+              <span className="text-[11px] uppercase text-[var(--positive)]">
                 {tr("farm.kpi.idle", "Livres", "Idle")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--positive)]">
@@ -229,7 +229,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--info-subtle)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--info)]">
+              <span className="text-[11px] uppercase text-[var(--info)]">
                 {tr("farm.kpi.printing", "Imprimindo", "Printing")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--info)]">
@@ -237,7 +237,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--warning-subtle)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--warning)]">
+              <span className="text-[11px] uppercase text-[var(--warning)]">
                 {tr("farm.kpi.maintenance", "Manutenção", "Maintenance")}
               </span>
               <p className="mt-1 text-xl font-bold tabular-nums text-[var(--warning)]">
@@ -262,7 +262,7 @@ export function FarmSurface({
             <button
               type="button"
               onClick={handleApplyBatchToCalculator}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fill-fg)] transition-colors hover:bg-[var(--accent-fill-hover)]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fill-fg)] transition-colors hover:bg-[var(--accent-fill-hover)] font-display"
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               {batchApplied
@@ -356,7 +356,7 @@ export function FarmSurface({
           {/* Capacity & Lead-Time Summary Row */}
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--text-muted)]">
+              <span className="text-[11px] uppercase text-[var(--text-muted)]">
                 {tr("farm.totalPlates", "Bandejas", "Plates")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
@@ -364,7 +364,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--text-muted)]">
+              <span className="text-[11px] uppercase text-[var(--text-muted)]">
                 {tr("farm.demandVsCap", "Demanda / Cap. Dia", "Demand / Day Cap.")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
@@ -372,7 +372,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
-              <span className="text-[11px] font-mono uppercase text-[var(--text-muted)]">
+              <span className="text-[11px] uppercase text-[var(--text-muted)]">
                 {tr("farm.parallelTime", "Tempo em Paralelo", "Parallel Wall Time")}
               </span>
               <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
@@ -380,7 +380,7 @@ export function FarmSurface({
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-accent)]/40 bg-[var(--accent-subtle)] p-3">
-              <span className="flex items-center gap-1 text-[11px] font-mono uppercase text-[var(--accent)]">
+              <span className="flex items-center gap-1 text-[11px] uppercase text-[var(--accent)]">
                 <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
                 {tr("farm.leadTime", "Prazo Estimado", "Est. Lead Time")}
               </span>

@@ -384,7 +384,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
           <button
             onClick={() => setShowComparison(true)}
             disabled={selectedForCompare.length !== 2}
-            className={`px-4 py-2 rounded-xl text-xs transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5 ${
+            className={`px-4 py-2 rounded-lg text-xs transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5 ${
               selectedForCompare.length === 2
                 ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)]"
                 : "bg-[var(--color-bg-elevated)] text-[var(--color-text-muted)] cursor-not-allowed"
@@ -437,7 +437,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
                 setDateFrom(null);
                 setDateTo(null);
               }}
-              className="px-4 py-2 rounded-xl text-xs bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[36px]"
+              className="px-4 py-2 rounded-lg text-xs bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[36px]"
             >
               {t("history.clearFilters")}
             </button>
@@ -452,7 +452,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("history.search")}
-          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
         />
       </div>
 
@@ -509,7 +509,7 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
                 )}
                 <button
                   onClick={() => setSelectedEntry(entry)}
-                  className="px-4 py-2 rounded-xl text-xs bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  className="px-4 py-2 rounded-lg text-xs bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
                 >
                   {t("history.details")}
                 </button>
@@ -531,13 +531,13 @@ export function HistoryTab({ onLoadToCalculator }: HistoryTabProps) {
       <div className="flex gap-2 mt-4">
         <button
           onClick={handleExport}
-          className="flex-1 min-h-[44px] py-2.5 rounded-xl text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
+          className="flex-1 min-h-[44px] py-2.5 rounded-lg text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
         >
           <FileJson className="w-4 h-4" /> {t("history.exportJson")}
         </button>
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="flex-1 min-h-[44px] py-2.5 rounded-xl text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
+          className="flex-1 min-h-[44px] py-2.5 rounded-lg text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
         >
           <Upload className="w-4 h-4" /> {t("history.importJson")}
         </button>

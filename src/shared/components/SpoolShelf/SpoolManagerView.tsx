@@ -323,7 +323,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2.5 h-2.5 rounded-full bg-warning animate-pulse"></span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-warning font-bold">
+            <span className="text-[10px] uppercase tracking-wider text-warning font-bold">
               ESTOQUE DE INSUMOS & RASTREABILIDADE
             </span>
           </div>
@@ -339,7 +339,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         <button
           type="button"
           onClick={openCreateModal}
-          className="flex min-h-10 sm:min-h-9 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shadow-accent/40 self-start md:self-auto"
+          className="flex min-h-10 sm:min-h-9 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all self-start md:self-auto font-display"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>
@@ -358,15 +358,15 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             setCategoryTab("fdm");
             setSelectedMaterial("Todos");
           }}
-          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             categoryTab === "fdm"
-              ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-md shadow-accent/50"
+              ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
               : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
           }`}
         >
           <Package className="w-4 h-4 shrink-0" />
           <span>Carretéis de Filamento (FDM)</span>
-          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-sunken">
+          <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary">
             {spools.filter((s) => !isResin(s.material)).length}
           </span>
         </button>
@@ -377,15 +377,15 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             setCategoryTab("resin");
             setSelectedMaterial("Todos");
           }}
-          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+          className={`flex min-h-10 sm:min-h-9 flex-1 sm:flex-initial items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs font-bold transition-all ${
             categoryTab === "resin"
-              ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-md shadow-accent/50"
+              ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
               : "text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
           }`}
         >
           <Droplet className="w-4 h-4 shrink-0" />
           <span>Garrafas de Resina (SLA / DLP)</span>
-          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-sunken">
+          <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary">
             {spools.filter((s) => isResin(s.material)).length}
           </span>
         </button>
@@ -396,10 +396,10 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         {/* Total Bobinas */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-[10px] font-mono uppercase font-semibold">
+            <span className="text-[10px] uppercase font-semibold">
               TOTAL DE CARRETÉIS
             </span>
-            <Package className="w-4 h-4 text-info" />
+            <Package className="w-4 h-4 text-accent" />
           </div>
           <div className="my-2">
             <span className="text-2xl font-extrabold text-text-primary">
@@ -418,7 +418,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         {/* Peso Total */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-[10px] font-mono uppercase font-semibold">
+            <span className="text-[10px] uppercase font-semibold">
               PESO TOTAL EM ESTOQUE
             </span>
             <Scale className="w-4 h-4 text-positive" />
@@ -436,7 +436,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         {/* Valor do Estoque */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-[10px] font-mono uppercase font-semibold">
+            <span className="text-[10px] uppercase font-semibold">
               VALOR TOTAL DO ESTOQUE
             </span>
             <DollarSign className="w-4 h-4 text-positive" />
@@ -454,7 +454,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
         {/* Alerta Estoque Baixo */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-text-secondary">
-            <span className="text-[10px] font-mono uppercase font-semibold">
+            <span className="text-[10px] uppercase font-semibold">
               ESTOQUE BAIXO (&lt;{LOW_STOCK_GRAMS}g)
             </span>
             <AlertTriangle
@@ -480,9 +480,9 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-surface-raised border border-border-subtle rounded-xl p-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
+      <div className="bg-surface-raised border border-border-subtle rounded-xl p-3 flex flex-col items-stretch gap-3 text-xs">
         {/* Search */}
-        <div className="relative flex-1 max-w-md">
+        <div className="relative w-full lg:max-w-md">
           <input
             type="text"
             placeholder="Buscar cor, marca, material ou anotações..."
@@ -534,7 +534,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             onChange={(e) =>
               setSelectedStatus(e.target.value as "all" | SpoolStatus)
             }
-            className="min-h-10 sm:min-h-8 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer"
+            className="min-h-10 sm:min-h-8 bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-secondary font-semibold outline-none cursor-pointer"
           >
             <option value="all">Todos os Status</option>
             <option value="in_stock">Em Estoque</option>
@@ -561,7 +561,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-4 h-4" />
               <span>Cadastrar Primeiro Carretel</span>
@@ -569,7 +569,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             {!isDemoMode && (
               <button
                 onClick={() => useDemoModeStore.getState().enter()}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
                 <span>Carregar Estoque Demo</span>
@@ -769,18 +769,18 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     {/* Spool Titles & Badges */}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1 mb-1">
-                        <span className="text-[10px] font-mono uppercase font-bold text-text-secondary truncate">
+                        <span className="text-[10px] uppercase font-bold text-text-secondary truncate">
                           {spool.brand}
                           {spool.productLine ? ` · ${spool.productLine}` : ""}
                         </span>
                         <span
-                          className={`text-[9px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+                          className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase ${
                             spool.status === "in_stock"
                               ? isLow
                                 ? "bg-warning-subtle text-warning border border-warning/40"
                                 : "bg-positive-subtle text-positive border border-positive/40"
                               : spool.status === "on_the_way"
-                                ? "bg-accent-subtle text-info border border-accent/40"
+                                ? "bg-accent-subtle text-accent border border-accent/40"
                                 : "bg-surface-sunken text-text-secondary"
                           }`}
                         >
@@ -794,7 +794,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         </span>
                       </div>
 
-                      <h3 className="text-sm font-bold text-text-primary group-hover:text-info transition-colors truncate">
+                      <h3 className="text-sm font-bold text-text-primary group-hover:text-accent transition-colors truncate">
                         {spool.material} • {spool.color}
                       </h3>
 
@@ -803,17 +803,17 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         spool.finish) && (
                         <div className="flex flex-wrap items-center gap-1 mt-1">
                           {spool.colorCount === 2 && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
+                            <span className="text-[9px] tabular-nums px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
                               Dual Color
                             </span>
                           )}
                           {spool.colorCount === 3 && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
+                            <span className="text-[9px] tabular-nums px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
                               Tri Color
                             </span>
                           )}
                           {spool.finish && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary border border-border-subtle uppercase">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary border border-border-subtle uppercase">
                               {spool.finish}
                             </span>
                           )}
@@ -826,7 +826,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                           {isResin(spool.material) ? "L" : "kg"}
                         </span>
                         <span>•</span>
-                        <span className="font-mono text-text-secondary">
+                        <span className="tabular-nums text-text-secondary">
                           {isResin(spool.material)
                             ? `${spool.diameterMm || 1.12} g/cm³`
                             : `${spool.diameterMm || 1.75}mm`}
@@ -843,7 +843,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                           ? "Volume restante:"
                           : "Restante no carretel:"}
                       </span>
-                      <span className="font-mono font-bold text-text-primary">
+                      <span className="tabular-nums font-bold text-text-primary">
                         {spool.weightGrams}
                         {isResin(spool.material) ? "ml" : "g"}{" "}
                         <span className="text-text-muted font-normal">
@@ -901,7 +901,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleUseSpoolInCalc(spool)}
-                    className="flex min-h-10 sm:min-h-8 items-center gap-1.5 px-3 sm:px-2.5 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 border border-accent/40 text-info font-semibold text-[11px] transition-all"
+                    className="flex min-h-10 sm:min-h-8 items-center gap-1.5 px-3 sm:px-2.5 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 border border-accent/40 text-accent font-semibold text-[11px] transition-all"
                     title="Definir na calculadora como material de trabalho"
                   >
                     <Calculator className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
@@ -953,7 +953,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           <div className="bg-surface-raised border border-border-subtle rounded-2xl w-full max-w-xl shadow-2xl p-6 relative flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">
               <div className="flex items-center gap-2">
-                <Package className="w-4 h-4 text-info" />
+                <Package className="w-4 h-4 text-accent" />
                 <h2 className="text-base font-bold text-text-primary">
                   {editingSpool
                     ? "Editar Carretel de Filamento"
@@ -976,7 +976,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Row 1: Brand, Material, Color Name */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     FABRICANTE / MARCA *
                   </label>
                   <input
@@ -1013,7 +1013,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     MATERIAL *
                   </label>
                   <select
@@ -1031,7 +1031,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     NOME DA COR *
                   </label>
                   <input
@@ -1048,7 +1048,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Finish + Product Line */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     ACABAMENTO
                   </label>
                   <select
@@ -1068,7 +1068,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     LINHA / MODELO
                   </label>
                   <input
@@ -1084,7 +1084,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Color Count Selector + Palette Color Picker Grid */}
               <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2.5">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <label className="text-[10px] uppercase font-mono text-text-secondary font-bold block">
+                  <label className="text-[10px] uppercase text-text-secondary font-bold block">
                     QUANTIDADE DE CORES NO FIO:
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1148,7 +1148,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                                 aria-label={`Cor ${slot}`}
                                 className="w-5 h-5 rounded border-0 cursor-pointer bg-transparent"
                               />
-                              <span className="text-[10px] font-mono text-text-secondary uppercase">
+                              <span className="text-[10px] text-text-secondary uppercase">
                                 C{slot} {slotHex}
                               </span>
                             </div>
@@ -1198,7 +1198,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 )}
 
                 <div className="flex items-center justify-between pt-1 border-t border-border-subtle">
-                  <label className="text-[10px] uppercase font-mono text-text-secondary font-bold block">
+                  <label className="text-[10px] uppercase text-text-secondary font-bold block">
                     {colorCount > 1
                       ? `PALETA (APLICAR NA COR ${activeColorSlot}):`
                       : "SELECIONAR COR DA PALETA DE FILAMENTOS:"}
@@ -1217,7 +1217,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                             : colorHex,
                       }}
                     />
-                    <span className="font-mono text-[10px] text-text-secondary uppercase">
+                    <span className=" text-[10px] text-text-secondary uppercase">
                       {colorCount === 1
                         ? colorHex
                         : colorCount === 2
@@ -1300,7 +1300,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       else if (activeColorSlot === 2) setColorHex2(e.target.value);
                       else setColorHex3(e.target.value);
                     }}
-                    className="w-24 bg-surface-raised border border-border-subtle rounded px-2 py-0.5 text-xs text-text-primary font-mono uppercase"
+                    className="w-24 bg-surface-raised border border-border-subtle rounded px-2 py-0.5 text-xs text-text-primary uppercase"
                   />
                 </div>
               </div>
@@ -1308,7 +1308,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Row 2: Weight, Tare, Cost */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     PESO ATUAL (G) *
                   </label>
                   <input
@@ -1321,7 +1321,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     PESO ORIGINAL (G)
                   </label>
                   <input
@@ -1335,7 +1335,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     CUSTO POR KG ({currencySymbol}) *
                   </label>
                   <input
@@ -1351,7 +1351,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               {/* Row 3: Tare, Diameter, Store, Status */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     TARA CARRETEL (G)
                   </label>
                   <input
@@ -1364,7 +1364,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     DIÂMETRO (MM)
                   </label>
                   <select
@@ -1378,7 +1378,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     FORNECEDOR / LOJA
                   </label>
                   <input
@@ -1391,7 +1391,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     STATUS DO ITEM
                   </label>
                   <select
@@ -1408,7 +1408,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
               {/* Notes */}
               <div>
-                <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary block mb-1">
                   NOTAS / PARÂMETROS DE IMPRESSÃO
                 </label>
                 <input
@@ -1424,13 +1424,13 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3.5 py-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
+                  className="px-3.5 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold transition-all shadow-md"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold transition-all shadow-md font-display"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>
@@ -1478,7 +1478,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
             </p>
 
             <div>
-              <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+              <label className="text-[10px] uppercase text-text-secondary block mb-1">
                 QUANTIDADE A DESCONTAR (G)
               </label>
               <input
@@ -1509,7 +1509,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmDeduct}
-                className="px-4 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold shadow-md"
+                className="px-4 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold shadow-md font-display"
               >
                 Confirmar Desconto
               </button>

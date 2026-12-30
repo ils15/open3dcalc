@@ -39,7 +39,7 @@ const STATUS_CONFIG: Record<
     color: "text-[var(--color-text-secondary)]",
     bg: "bg-surface-sunken",
   },
-  sent: { label: "Enviado", color: "text-info", bg: "bg-accent-subtle" },
+  sent: { label: "Enviado", color: "text-accent", bg: "bg-accent-subtle" },
   approved: {
     label: "Aprovado",
     color: "text-positive",
@@ -319,7 +319,7 @@ function QuoteFormModal({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Ex: Orçamento para João"
-            className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+            className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
           />
         </div>
 
@@ -371,7 +371,7 @@ function QuoteFormModal({
                  hardcoded alpha: --color-accent is a FOREGROUND token and the
                  washes must be built from the pinned wash hue, which is
                  deliberately theme-independent. */
-              className="px-4 py-2 rounded-xl text-xs bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg text-xs bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5"
             >
               <Plus className="w-3 h-3" />
               Adicionar do Histórico
@@ -406,7 +406,7 @@ function QuoteFormModal({
                         onChange={(e) =>
                           updateItem(idx, "quantity", e.target.value)
                         }
-                        className="w-14 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+                        className="w-14 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
                       />
                     </div>
                     <div className="flex flex-col items-center">
@@ -421,7 +421,7 @@ function QuoteFormModal({
                         onChange={(e) =>
                           updateItem(idx, "unitPrice", e.target.value)
                         }
-                        className="w-20 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+                        className="w-20 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
                       />
                     </div>
                     <div className="flex flex-col items-center">
@@ -436,7 +436,7 @@ function QuoteFormModal({
                         onChange={(e) =>
                           updateItem(idx, "discountPercent", e.target.value)
                         }
-                        className="w-14 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+                        className="w-14 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-2 text-center focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
                       />
                     </div>
                     <button
@@ -465,7 +465,7 @@ function QuoteFormModal({
               max={100}
               value={globalDiscount}
               onChange={(e) => setGlobalDiscount(Number(e.target.value))}
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
           <div>
@@ -476,7 +476,7 @@ function QuoteFormModal({
               type="date"
               value={validUntil}
               onChange={(e) => setValidUntil(e.target.value)}
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
           <div>
@@ -488,7 +488,7 @@ function QuoteFormModal({
               value={paymentTerms}
               onChange={(e) => setPaymentTerms(e.target.value)}
               placeholder="À vista, 30 dias..."
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
           <div>
@@ -500,7 +500,7 @@ function QuoteFormModal({
               value={deliveryEstimate}
               onChange={(e) => setDeliveryEstimate(e.target.value)}
               placeholder="5 dias úteis"
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
         </div>
@@ -515,7 +515,7 @@ function QuoteFormModal({
             onChange={(e) => setFooterNote(e.target.value)}
             placeholder="Notas adicionais..."
             rows={2}
-            className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-3 py-2 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all resize-none"
+            className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-3 py-2 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all resize-none"
           />
         </div>
 
@@ -523,7 +523,7 @@ function QuoteFormModal({
         <div className="rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-4">
           <div className="flex justify-between items-center text-sm">
             <span className="text-[var(--color-text-secondary)]">Subtotal</span>
-            <span className="text-[var(--color-text-primary)] font-mono">
+            <span className="text-[var(--color-text-primary)] tabular-nums">
               {symbol} {formatPrice(subtotal)}
             </span>
           </div>
@@ -532,14 +532,14 @@ function QuoteFormModal({
               <span className="text-[var(--color-danger)]">
                 Desconto ({globalDiscount}%)
               </span>
-              <span className="text-[var(--color-danger)] font-mono">
+              <span className="text-[var(--color-danger)] tabular-nums">
                 -{symbol} {formatPrice(discountAmount)}
               </span>
             </div>
           )}
           <div className="flex justify-between items-center text-base font-bold mt-3 pt-3 border-t border-[var(--color-border)]">
             <span className="text-[var(--color-text-primary)]">TOTAL</span>
-            <span className="text-[var(--color-success)] font-mono text-lg">
+            <span className="text-[var(--color-success)] tabular-nums text-lg">
               {symbol} {formatPrice(total)}
             </span>
           </div>
@@ -557,13 +557,13 @@ function QuoteFormModal({
         <div className="flex gap-3 pt-2">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 rounded-xl text-xs bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="flex-1 px-4 py-2 rounded-lg text-xs bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
-            className="flex-1 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
+            className="flex-1 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2 font-display"
           >
             <FileText className="w-4 h-4" />
             {isEditing ? "Atualizar" : "Salvar Orçamento"}
@@ -587,7 +587,7 @@ function QuoteFormModal({
               <button
                 key={entry.id}
                 onClick={() => addItemFromHistory(entry.id)}
-                className="w-full text-left p-3 rounded-xl bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-elevated)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                className="w-full text-left p-3 rounded-lg bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-elevated)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
               >
                 <div className="text-sm text-[var(--color-text-primary)] font-medium">
                   {entry.name}
@@ -673,7 +673,7 @@ function QuoteViewModal({
             {/* contrast-site: quote-section-export-pdf-button */}
             <button
               onClick={handleExportPdf}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-positive-fill)] text-[var(--color-positive-fill-fg)] hover:brightness-110 transition-colors focus-visible:ring-2 focus-visible:ring-positive focus-visible:outline-none flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-colors focus-visible:ring-2 focus-visible:ring-positive focus-visible:outline-none flex items-center gap-1.5 font-display"
             >
               <Download className="w-3.5 h-3.5" />
               Exportar PDF
@@ -771,10 +771,10 @@ function QuoteViewModal({
                             </span>
                           )}
                         </td>
-                        <td className="py-2.5 px-2 text-right text-[var(--color-text-secondary)] font-mono">
+                        <td className="py-2.5 px-2 text-right text-[var(--color-text-secondary)] tabular-nums">
                           {formatMoney(item.unitPrice)}
                         </td>
-                        <td className="py-2.5 pl-2 text-right text-[var(--color-text-primary)] font-mono font-medium">
+                        <td className="py-2.5 pl-2 text-right text-[var(--color-text-primary)] tabular-nums font-medium">
                           {formatMoney(discountedTotal)}
                         </td>
                       </tr>
@@ -790,7 +790,7 @@ function QuoteViewModal({
         <div className="rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-4 max-w-xs ml-auto">
           <div className="flex justify-between text-sm">
             <span className="text-[var(--color-text-secondary)]">Subtotal</span>
-            <span className="text-[var(--color-text-primary)] font-mono">
+            <span className="text-[var(--color-text-primary)] tabular-nums">
               {formatMoney(quote.subtotal)}
             </span>
           </div>
@@ -799,14 +799,14 @@ function QuoteViewModal({
               <span className="text-[var(--color-danger)]">
                 Desconto ({quote.globalDiscountPercent}%)
               </span>
-              <span className="text-[var(--color-danger)] font-mono">
+              <span className="text-[var(--color-danger)] tabular-nums">
                 -{formatMoney(quote.discountAmount)}
               </span>
             </div>
           )}
           <div className="flex justify-between text-base font-bold mt-3 pt-3 border-t border-[var(--color-border)]">
             <span className="text-[var(--color-text-primary)]">TOTAL</span>
-            <span className="text-[var(--color-success)] font-mono text-lg">
+            <span className="text-[var(--color-success)] tabular-nums text-lg">
               {formatMoney(quote.total)}
             </span>
           </div>
@@ -919,7 +919,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
         <button
           data-tutorial="quote-new"
           onClick={handleNewQuote}
-          className="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5 font-display"
         >
           <Plus className="w-3.5 h-3.5" />
           {t("quotes.newQuote", "Novo Orçamento")}
@@ -960,7 +960,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
             "quotes.searchPlaceholder",
             "Buscar por título ou cliente...",
           )}
-          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
         />
       </div>
 
@@ -993,7 +993,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
                 {/* Quote info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-[var(--color-accent)] font-mono font-bold">
+                    <span className="text-xs text-[var(--color-accent)] tabular-nums font-bold">
                       #{String(quote.number).padStart(3, "0")}
                     </span>
                     <span
@@ -1014,7 +1014,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
 
                 {/* Price */}
                 <div className="text-right shrink-0">
-                  <p className="text-sm font-bold text-[var(--color-success)] font-mono">
+                  <p className="text-sm font-bold text-[var(--color-success)] tabular-nums">
                     {formatMoney(quote.total)}
                   </p>
                 </div>

@@ -127,19 +127,19 @@ export class ErrorBoundary extends Component<Props, State> {
               Um erro inesperado aconteceu durante a inicialização. Você pode
               tentar recarregar ou limpar os dados locais temporários.
             </p>
-            <div className="bg-[var(--color-bg-secondary)] p-3 rounded-lg border border-[var(--color-border)] text-xs font-mono text-[var(--color-danger)] overflow-x-auto mb-6 max-h-40">
+            <div className="bg-[var(--color-bg-secondary)] p-3 rounded-lg border border-[var(--color-border)] text-xs tabular-nums text-[var(--color-danger)] overflow-x-auto mb-6 max-h-40">
               {this.state.error?.message || "Erro desconhecido"}
             </div>
             <div className="flex gap-3">
               <button
                 onClick={() => window.location.reload()}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] font-medium text-sm transition-colors cursor-pointer"
+                className="flex-1 px-4 py-2.5 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] font-medium text-sm transition-colors cursor-pointer font-display"
               >
                 Recarregar Página
               </button>
               <button
                 onClick={this.handleReset}
-                className="px-4 py-2.5 rounded-xl bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-hover)] text-[var(--color-text-primary)] font-medium text-sm transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-lg bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-hover)] text-[var(--color-text-primary)] font-medium text-sm transition-colors cursor-pointer"
               >
                 Limpar Cache Local
               </button>

@@ -25,7 +25,7 @@ export function PrivacyBanner() {
         <div className="w-7 h-7 rounded-lg bg-[var(--color-accent-subtle)] border border-[var(--color-border-accent)] flex items-center justify-center shrink-0 text-[var(--color-accent)]">
           <Shield className="w-4 h-4" aria-hidden="true" />
         </div>
-        <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--color-bg-primary)] text-[var(--color-accent)] border border-[var(--color-border-subtle)] shrink-0">
+        <span className="hidden sm:inline-flex items-center text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--color-bg-primary)] text-[var(--color-accent)] border border-[var(--color-border-subtle)] shrink-0">
           Local-First
         </span>
         <p className="text-xs text-[var(--color-text-secondary)] leading-snug flex-1">

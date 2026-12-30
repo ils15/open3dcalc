@@ -154,7 +154,7 @@ export function ExportActionsCard({
         {isDemoMode && (
           <div
             role="status"
-            className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[var(--accent-subtle)] border border-[var(--accent)]/30 text-[11px] font-semibold text-[var(--accent)]"
+            className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--accent-subtle)] border border-[var(--accent)]/30 text-[11px] font-semibold text-[var(--accent)]"
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{t("demo.export.badge")}</span>
@@ -168,10 +168,10 @@ export function ExportActionsCard({
               setSaveStatus("saved");
               setTimeout(() => setSaveStatus("idle"), 2000);
             }}
-            className={`w-full min-h-[44px] py-2 rounded text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1 truncate ${
+            className={`w-full min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1 truncate ${
               saveStatus === "saved"
                 ? "bg-[var(--positive)] text-[var(--text-inverse)]"
-                : "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
+                : "bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent)]/30 hover:border-[var(--accent)]"
             }`}
           >
             {saveStatus === "saved" ? (
@@ -198,9 +198,9 @@ export function ExportActionsCard({
             const locale = i18n.resolvedLanguage || i18n.language || "pt-BR";
             exportPdf(results, locale, currency);
           }}
-          /* Example reference: the commercial proposal PDF is THE primary
-             action — flat positive fill, full width, first among exports. */
-          className={`w-full min-h-[44px] py-2 rounded text-xs font-semibold bg-[var(--positive-fill)] text-[var(--positive-fill-fg)] hover:brightness-110 transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1.5 truncate${
+          /* A proposta em PDF é a ação principal do grupo: o único botão
+             cheio daqui, na cor da marca. As outras ficam em contorno. */
+          className={`w-full min-h-[44px] py-2 rounded-lg text-xs font-semibold font-display bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-border)] hover:bg-[var(--accent-fill-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1.5 truncate${
             showSaveSettings ? "" : " col-span-2"
           }`}
         >
@@ -232,14 +232,14 @@ export function ExportActionsCard({
               );
               downloadCsv(csv, "open3dcalc_resultado.csv");
             }}
-            className="w-full min-h-[32px] py-1.5 rounded text-xs font-semibold bg-[var(--info)] text-[var(--text-inverse)] hover:bg-[var(--info)]/80 transition-all focus-visible:ring-2 focus-visible:ring-[var(--info)] focus-visible:outline-none flex items-center justify-center gap-1 truncate"
+            className="w-full min-h-[32px] py-1.5 rounded-lg text-xs font-semibold bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1 truncate"
           >
             <BarChart2 className="w-3.5 h-3.5 shrink-0" /> CSV
           </button>
           <button
             type="button"
             onClick={handleExportQuote}
-            className="w-full min-h-[32px] py-1.5 rounded text-xs font-semibold bg-[var(--warning)] text-[var(--text-inverse)] hover:bg-[var(--warning)]/80 transition-all focus-visible:ring-2 focus-visible:ring-[var(--warning)] focus-visible:outline-none flex items-center justify-center gap-1 truncate"
+            className="w-full min-h-[32px] py-1.5 rounded-lg text-xs font-semibold bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1 truncate"
           >
             <ScrollText className="w-3.5 h-3.5 shrink-0" />{" "}
             <span className="truncate">{t("results.exportQuote")}</span>
@@ -251,10 +251,10 @@ export function ExportActionsCard({
       <button
         type="button"
         onClick={handleShareLink}
-        className={`w-full min-h-[32px] py-1.5 rounded text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-2 ${
+        className={`w-full min-h-[32px] py-1.5 rounded-lg text-xs font-semibold transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-2 ${
           shareStatus === "copied"
             ? "bg-[var(--positive)] text-[var(--text-inverse)]"
-            : "bg-[var(--surface-sunken)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-sunken)]"
+            : "bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-hover)]"
         }`}
         aria-label={t("results.shareLink")}
       >

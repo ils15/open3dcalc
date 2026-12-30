@@ -114,7 +114,7 @@ export function MobileSettingsSheet({
                   isClassicLayout ? undefined : classicOnlyDescriptionId
                 }
                 tabIndex={0}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px] ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px] ${
                   isClassicLayout
                     ? "hover:bg-[var(--color-bg-hover)]"
                     : "cursor-not-allowed opacity-60"
@@ -143,13 +143,13 @@ export function MobileSettingsSheet({
               <button
                 onClick={() => setShowCurrencyPicker((v) => !v)}
                 aria-label={t("settings.currency")}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px]"
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px]"
               >
                 <DollarSign className="w-[18px] h-[18px] shrink-0 text-[var(--color-accent-light)]" />
                 <span className="text-sm font-medium">
                   {t("settings.currency")}
                 </span>
-                <span className="ml-auto shrink-0 whitespace-nowrap text-xs text-[var(--color-text-muted)] font-mono">
+                <span className="ml-auto shrink-0 whitespace-nowrap text-xs text-[var(--color-text-muted)] tabular-nums">
                   {symbol} {currencySetting}
                 </span>
               </button>
@@ -172,7 +172,7 @@ export function MobileSettingsSheet({
                       }}
                       className={`w-full px-3.5 py-2.5 text-left text-[12px] flex items-center gap-2 hover:bg-[var(--color-bg-hover)] transition-colors ${currencySetting === code ? "text-[var(--color-accent)]" : "text-[var(--color-text-primary)]"}`}
                     >
-                      <span className="font-mono font-bold w-6">
+                      <span className="tabular-nums font-bold w-6">
                         {info.symbol}
                       </span>
                       <span>{code}</span>
@@ -197,7 +197,7 @@ export function MobileSettingsSheet({
                   onClose();
                 }}
                 aria-label={t("nav.language")}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px]"
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none min-h-[48px]"
               >
                 <Globe className="w-[18px] h-[18px] shrink-0 text-[var(--color-accent-light)]" />
                 <span className="text-sm font-medium">{t("nav.language")}</span>

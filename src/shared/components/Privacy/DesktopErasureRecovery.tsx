@@ -137,7 +137,7 @@ export function DesktopErasureRecovery({
               </p>
             )}
             {state.value.blockerCodes.length > 0 && (
-              <p className="break-words font-mono text-[var(--color-text-muted)]">
+              <p className="break-words tabular-nums text-[var(--color-text-muted)]">
                 {t("privacy.erasure.blockersLabel")}{" "}
                 {state.value.blockerCodes.join(", ")}
               </p>

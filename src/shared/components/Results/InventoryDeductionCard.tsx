@@ -224,7 +224,7 @@ export function InventoryDeductionCard() {
           ref={inventoryBtnRef}
           type="button"
           onClick={() => setShowInventoryDropdown((prev) => !prev)}
-          className="w-full min-h-[44px] rounded-xl border border-[var(--border-default)] bg-[var(--surface-sunken)] py-3 text-[11px] font-bold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-overlay)] focus-visible:ring-2 focus-visible:ring-[var(--critical)] focus-visible:outline-none flex items-center justify-center gap-1.5 relative"
+          className="w-full min-h-[44px] rounded-lg border border-[var(--border-default)] bg-[var(--surface-sunken)] py-3 text-[11px] font-bold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-overlay)] focus-visible:ring-2 focus-visible:ring-[var(--critical)] focus-visible:outline-none flex items-center justify-center gap-1.5 relative"
           aria-label={t("results.deductFromInventory")}
           aria-describedby={actionDescriptionId}
           aria-expanded={showInventoryDropdown}
@@ -274,7 +274,7 @@ export function InventoryDeductionCard() {
                     key={spool.id}
                     type="button"
                     onClick={() => handleDeductClick(spool)}
-                    className="flex min-h-[44px] w-full items-center gap-3 rounded-xl bg-[var(--surface-sunken)] p-2.5 text-left transition-colors hover:bg-[var(--surface-sunken)] focus-visible:ring-2 focus-visible:ring-[var(--positive)] focus-visible:outline-none"
+                    className="flex min-h-[44px] w-full items-center gap-3 rounded-lg bg-[var(--surface-sunken)] p-2.5 text-left transition-colors hover:bg-[var(--surface-sunken)] focus-visible:ring-2 focus-visible:ring-[var(--positive)] focus-visible:outline-none"
                     role="option"
                     aria-selected={selectedSpool?.id === spool.id}
                   >
@@ -293,7 +293,7 @@ export function InventoryDeductionCard() {
                         })}
                       </div>
                     </div>
-                    <div className="text-[10px] font-mono text-[var(--positive)]/70 whitespace-nowrap">
+                    <div className="text-[10px] tabular-nums text-[var(--positive)]/70 whitespace-nowrap">
                       -{unitWeight.toFixed(1)}g
                     </div>
                   </button>
@@ -307,7 +307,7 @@ export function InventoryDeductionCard() {
       <button
         type="button"
         onClick={openAddToShelf}
-        className="w-full min-h-[44px] py-3 rounded-xl text-[11px] sm:text-xs font-bold bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-sunken)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1.5"
+        className="w-full min-h-[44px] py-3 rounded-lg text-[11px] sm:text-xs font-bold bg-[var(--surface-raised)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--surface-sunken)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none flex items-center justify-center gap-1.5"
         aria-label={t("results.addToShelf")}
       >
         <PackagePlus className="w-3.5 h-3.5" aria-hidden="true" />

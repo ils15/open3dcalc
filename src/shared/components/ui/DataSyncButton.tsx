@@ -53,8 +53,8 @@ export function DataSyncButton({
           isIcon
             ? `flex items-center justify-center ${
                 isCompactIcon ? "px-2.5 py-2.5" : "gap-1.5 px-3.5 py-2.5"
-              } min-h-[44px] min-w-[44px] whitespace-nowrap rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] ${className}`
-            : `w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[var(--text-primary)] hover:bg-[var(--surface-sunken)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none min-h-[48px] ${className}`
+              } min-h-[44px] min-w-[44px] whitespace-nowrap rounded-lg transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] ${className}`
+            : `w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-[var(--text-primary)] hover:bg-[var(--surface-sunken)] focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none min-h-[48px] ${className}`
         }
       >
         <RefreshCw

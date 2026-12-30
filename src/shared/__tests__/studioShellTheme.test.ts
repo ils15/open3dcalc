@@ -105,7 +105,7 @@ const SHELL_SURFACES: ReadonlyArray<readonly [string, string, string]> = [
   [
     "StudioSubHeader global action",
     shell.subHeader,
-    "bg-[var(--color-accent-fill)]",
+    "border-[var(--color-border-hover)] bg-surface-raised",
   ],
   [
     "StudioCalculatorModeSelector",
@@ -115,7 +115,7 @@ const SHELL_SURFACES: ReadonlyArray<readonly [string, string, string]> = [
   [
     "StudioSidebar",
     shell.sidebar,
-    "bg-surface-raised border-r border-border-subtle hidden md:flex flex-col",
+    "bg-surface-chrome border-r border-border-subtle hidden md:flex flex-col",
   ],
   ["StudioLayout focus banner", shell.layout, "Sair do Modo Foco (Esc)"],
 ];
@@ -242,11 +242,11 @@ describe("light mode has a CSS anchor, not just an implicit :root fallback", () 
 
   it("still declares the light palette on :root for pre-initTheme renders", () => {
     expect(tokensCss).toMatch(/:root\s*\{\s*\/\* Surfaces \*\//);
-    expect(tokensCss).toMatch(/:root\s*\{[^}]*--surface-canvas:\s*#f8fafc;/i);
+    expect(tokensCss).toMatch(/:root\s*\{[^}]*--surface-canvas:\s*#f2f5fa;/i);
   });
 
   it("keeps the dark palette on .dark", () => {
-    expect(tokensCss).toMatch(/\.dark\s*\{[^}]*--surface-canvas:\s*#0b0f14;/i);
+    expect(tokensCss).toMatch(/\.dark\s*\{[^}]*--surface-canvas:\s*#101724;/i);
   });
 
   it("writes both classes from applyTheme, so neither is orphaned", () => {

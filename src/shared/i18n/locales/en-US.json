@@ -975,7 +975,8 @@
     "units": "units",
     "entries": "entries",
     "edit": "Edit",
-    "actions": "Actions"
+    "actions": "Actions",
+    "delete": "Delete"
   },
   "comparison": {
     "title": "Compare materials",
@@ -1070,7 +1071,10 @@
     "hero": {
       "productionCost": "Production cost",
       "netProfit": "Net profit"
-    }
+    },
+    "totalCost": "Total cost",
+    "sellPrice": "Selling price",
+    "netProfit": "Net profit"
   },
   "tutorial": {
     "start": "Start Tutorial",
@@ -1582,6 +1586,21 @@
         "outcomeUnknown": "An error occurred while applying the migration."
       },
       "outcomeUnknown": "It could not be confirmed whether all destination changes were rolled back or written. Verify the destination before retrying; the source remains preserved."
+    },
+    "webErasure": {
+      "title": "Erase my data from this browser",
+      "description": "Erases Open3DCalc customers, quotes, history, recovery copies of that data, the workshop profile and the consent record from this browser.",
+      "limitations": "Printers, materials, stock, products and preferences stay saved. Files you exported and other browsers or devices are not affected either.",
+      "unavailable": "Erasure is not available in this browser right now. Nothing was erased.",
+      "blockers": "Blocked because",
+      "pending": "An erasure is in progress. Close other Open3DCalc tabs and try again to finish it.",
+      "failed": "The erasure could not be completed. Close other Open3DCalc tabs and try again.",
+      "done": "Your data was erased from this browser.",
+      "working": "Erasing…",
+      "retry": "Try again",
+      "button": "Erase my data",
+      "confirm": "Erase the customers, quotes, history, workshop profile and consent saved on {{origin}}? This cannot be undone.",
+      "recoveryTitle": "Finish erasing your data"
     }
   },
   "tooltip": {

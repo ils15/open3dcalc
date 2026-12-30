@@ -88,7 +88,7 @@ export function LegacyResidueDisclosure({
           <button
             type="button"
             onClick={() => setInspectionRequested(true)}
-            className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             {t("privacy.quarantine.refresh")}
           </button>
@@ -177,7 +177,7 @@ export function LegacyResidueDisclosure({
         <p className="text-xs text-[var(--color-text-secondary)]">
           {t(REHOME_LABEL_KEYS[data.rehome.state])}
         </p>
-        <p className="text-[11px] font-mono text-[var(--color-text-muted)]">
+        <p className="text-[11px] tabular-nums text-[var(--color-text-muted)]">
           {t("privacy.residue.markerNote", { key: data.rehome.markerKey })}
         </p>
       </div>
@@ -190,7 +190,7 @@ export function LegacyResidueDisclosure({
         <p className="text-xs text-[var(--color-text-secondary)]">
           {t(HISTORY_LABEL_KEYS[data.historyMarker.state])}
         </p>
-        <p className="text-[11px] font-mono text-[var(--color-text-muted)]">
+        <p className="text-[11px] tabular-nums text-[var(--color-text-muted)]">
           {t("privacy.residue.markerNote", {
             key: data.historyMarker.markerKey,
           })}

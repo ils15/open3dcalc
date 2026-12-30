@@ -110,10 +110,13 @@ describe("--accent-fill solid-background invariant", () => {
    * that identifies the control, and a transient hover is not required to
    * re-establish it.
    */
-  it("keeps the fill visible against the canvas in both themes (WCAG 1.4.11)", () => {
-    const lightFill = tokenInBlock(tokensCss, ":root", "accent-fill");
+  it("keeps the button edge visible against the canvas in both themes (WCAG 1.4.11)", () => {
+    // The brand indigo of the dark theme is 2.85:1 against its canvas, so the
+    // button's boundary is carried by --accent-fill-border, which every solid
+    // button declares (see the .btn-primary assertion below).
+    const lightFill = tokenInBlock(tokensCss, ":root", "accent-fill-border");
     const lightCanvas = tokenInBlock(tokensCss, ":root", "surface-canvas");
-    const darkFill = tokenInBlock(tokensCss, ".dark", "accent-fill");
+    const darkFill = tokenInBlock(tokensCss, ".dark", "accent-fill-border");
     const darkCanvas = tokenInBlock(tokensCss, ".dark", "surface-canvas");
 
     for (const [name, fill, canvas] of [
@@ -153,11 +156,11 @@ describe("--accent-fill solid-background invariant", () => {
    * to catch. Asserted as a literal so the alias cannot be reintroduced.
    */
   it.each([
-    [":root", "light"],
-    [".dark", "dark"],
-  ])("keeps --accent-fill a literal in %s, not a themed alias", (block) => {
+    [":root", "#3730a3"],
+    [".dark", "#4f46e5"],
+  ])("keeps --accent-fill the brand literal in %s (%s)", (block, brand) => {
     const fill = tokenInBlock(tokensCss, block, "accent-fill");
-    expect(fill).toBe("#4f46e5");
+    expect(fill).toBe(brand);
   });
 
   /**
@@ -180,6 +183,7 @@ describe("--accent-fill solid-background invariant", () => {
     expect(btn, ".btn-primary must exist").not.toBeNull();
     expect(btn![1]).toMatch(/background:\s*var\(--accent-fill\);/);
     expect(btn![1]).toMatch(/color:\s*var\(--accent-fill-fg\);/);
+    expect(btn![1]).toMatch(/border:\s*1px solid var\(--accent-fill-border\);/);
     const btnHover = componentsCss.match(/\.btn-primary:hover\s*{([^}]*)}/);
     expect(btnHover, ".btn-primary:hover must exist").not.toBeNull();
     expect(btnHover![1]).toMatch(/background:\s*var\(--accent-fill-hover\);/);
@@ -244,10 +248,14 @@ describe("status variant fills (danger / warning) are theme-independent", () => 
       // must not start depending on the theme now. Only the INK is allowed
       // to be chosen per variant — and this one is a literal in both blocks,
       // so neither moves.
-      expect(
-        tokenInBlock(tokensCss, block, v.fill),
-        `--${v.fill} must not differ between themes`,
-      ).toBe(tokenInBlock(tokensCss, ":root", v.fill));
+      // The accent is the exception: the brand has one action indigo per theme,
+      // both literals, each measured against this same ink above.
+      if (v.name !== "accent") {
+        expect(
+          tokenInBlock(tokensCss, block, v.fill),
+          `--${v.fill} must not differ between themes`,
+        ).toBe(tokenInBlock(tokensCss, ":root", v.fill));
+      }
       expect(
         tokenInBlock(tokensCss, block, v.fg),
         `--${v.fg} must not differ between themes; a flipping ink is the ` +
@@ -278,7 +286,7 @@ describe("status variant fills (danger / warning) are theme-independent", () => 
   }
 });
 
-describe("toast fills are theme-independent, and paired with their own ink", () => {
+describe("toast fills are paired with their own ink", () => {
   /**
    * The third member of the `--*-fill` / `--*-fill-fg` family, and the one the
    * Toast needed. The toast shipped `bg-[var(--color-success)]/90
@@ -320,15 +328,19 @@ describe("toast fills are theme-independent, and paired with their own ink", () 
     it.each([
       [":root", "light"],
       [".dark", "dark"],
-    ])(`keeps --${v.fill} and --${v.fg} identical in %s`, (block) => {
+    ])(`keeps --${v.fg} (and the semantic fills) identical in %s`, (block) => {
       // The backdrop was theme-independent before it was tokenised, so it must
       // not start depending on the theme now. Only the INK is allowed to be
       // chosen per variant — and here it is a literal in both blocks, so
       // neither moves. A one-theme edit is the exact regression this catches.
-      expect(
-        tokenInBlock(tokensCss, block, v.fill),
-        `--${v.fill} must not differ between themes`,
-      ).toBe(tokenInBlock(tokensCss, ":root", v.fill));
+      // The accent is the exception: the brand has one action indigo per theme,
+      // both literals, each measured against this same ink above.
+      if (v.name !== "accent") {
+        expect(
+          tokenInBlock(tokensCss, block, v.fill),
+          `--${v.fill} must not differ between themes`,
+        ).toBe(tokenInBlock(tokensCss, ":root", v.fill));
+      }
       expect(
         tokenInBlock(tokensCss, block, v.fg),
         `--${v.fg} must not differ between themes; a flipping ink on a ` +
@@ -355,19 +367,21 @@ describe("toast fills are theme-independent, and paired with their own ink", () 
     // boundary as well as a text background: if the fill matches what is behind
     // it, the toast's edge disappears even when the text on it is legible. The
     // canvases are the two surfaces it is anchored against.
+    // The info toast is edged by --accent-fill-border, like every solid button.
     for (const v of FILLS) {
-      const fill = tokenInBlock(tokensCss, ":root", v.fill);
+      const edge = v.name === "accent" ? "accent-fill-border" : v.fill;
       for (const [canvas, block] of [
         ["--surface-canvas", ":root"],
         ["--surface-canvas", ".dark"],
       ] as const) {
+        const fill = tokenInBlock(tokensCss, block, edge);
         const ratio = contrastRatio(
           fill,
           tokenInBlock(tokensCss, block, canvas.replace("--", "")),
         );
         expect(
           ratio,
-          `--${v.fill} ${fill} against ${canvas} in ${block} is ` +
+          `--${edge} ${fill} against ${canvas} in ${block} is ` +
             `${ratio.toFixed(2)}:1 — a toast that matches its own backdrop has ` +
             `no visible edge (WCAG 1.4.11 needs >= ${AA_NON_TEXT}:1)`,
         ).toBeGreaterThanOrEqual(AA_NON_TEXT);
@@ -575,13 +589,13 @@ describe("radius scale has a single source of truth", () => {
     }
   });
 
-  it("keeps --radius-2xl on the squared/flat scale (10px)", () => {
-    // The Example prototype's VS-Code-like density: panels read as flat
-    // squares, not pills. The whole scale lives in tokens.css and drives
+  it("keeps --radius-2xl on the brand card radius (14px)", () => {
+    // Identity: 8px on controls (radius-lg), 12-14px on cards. The whole scale lives in tokens.css and drives
     // Tailwind's rounded-* utilities on both platforms.
     const value = tokensCss.match(/--radius-2xl\s*:\s*(\d+)px/);
     expect(value).not.toBeNull();
-    expect(Number(value![1])).toBe(10);
+    expect(Number(value![1])).toBe(14);
+    expect(tokensCss).toMatch(/--radius-lg\s*:\s*8px;/);
   });
 });
 
@@ -776,31 +790,31 @@ describe("stylesheets the build cannot reject are well-formed", () => {
 /**
  * MONEY IS GREEN, and in BOTH themes.
  *
- * The prototype paints every money figure with its emerald family, and the
- * app's four money tokens followed it. This is a value pin rather than a
+ * The brand palette has one success green per theme, and the app's four money
+ * tokens follow it. This is a value pin rather than a
  * floor for the same reason the wash-hue pin above is one: a rendered colour
  * that drifts silently is invisible to every behavioural test in the suite,
  * and the failure this catches specifically is ONE block being copied into
- * the other — the app has two themes and each needs its own step (#047857
- * clears 4.5:1 on the light canvas, #34d399 on the dark one; neither does
+ * the other — the app has two themes and each needs its own step (#087846
+ * clears 4.5:1 on the light canvas, #64e3a7 on the dark one; neither does
  * both jobs).
  *
  * `--margin-negative` is deliberately absent: direction is what stays
  * colour-coded, so a loss must not follow the money green.
  */
-describe("money tokens use the prototype's money green in both themes", () => {
+describe("money tokens use the brand's money green in both themes", () => {
   const MONEY = ["cost", "revenue", "margin", "positive"] as const;
 
   it.each([
-    [":root", "#047857"],
-    [".dark", "#34d399"],
+    [":root", "#087846"],
+    [".dark", "#64e3a7"],
   ])(
-    "pins every money token in %s to the prototype emerald, %s",
+    "pins every money token in %s to the brand green, %s",
     (block, expected) => {
       for (const token of MONEY) {
         expect(
           tokenInBlock(tokensCss, block, token),
-          `--${token} in ${block} must be ${expected} — the prototype's ` +
+          `--${token} in ${block} must be ${expected} — the brand's ` +
             `money green for that theme`,
         ).toBe(expected);
       }

@@ -66,7 +66,7 @@ export function QuickResultActionsBar(): React.ReactElement | null {
       data-testid="quick-result-actions-bar"
       role="group"
       aria-label={t("workshop.quickActionsLabel")}
-      className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-1.5"
+      className="grid grid-cols-3 gap-1.5 border-t border-[var(--color-border)] pt-2"
     >
       <button
         type="button"

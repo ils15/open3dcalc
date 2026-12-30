@@ -266,7 +266,7 @@ export function PreviewReport({
             type="button"
             disabled={!preview.hasAny || blocked || preview.rejected > 0}
             onClick={onApply}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--color-positive-fill)] px-3 text-xs font-bold text-[var(--color-positive-fill-fg)] transition-all hover:brightness-110 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 text-xs font-bold text-[var(--color-accent-fill-fg)] transition-all hover:brightness-110 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             {t("privacy.betaImport.import")}

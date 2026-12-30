@@ -51,10 +51,10 @@ type HeatmapRung = "loss" | "empty" | "weak" | "strong" | "best";
  *
  *   rung        background            ink                   light    dark
  *   prejuízo    --color-danger-muted   --color-danger         5.89:1  8.52:1
- *   vazio       --surface-sunken       --color-text-muted     5.17:1  7.85:1
+ *   vazio       --surface-sunken       --color-text-muted     5.79:1  8.97:1
  *   fraco       --color-warning-muted  --color-warning        6.84:1  8.83:1
- *   forte       --color-success-muted  --color-success        5.21:1  7.83:1
- *   melhor      --color-success        --color-text-inverse   5.48:1 10.23:1
+ *   forte       --color-success-muted  --color-success        5.27:1  8.08:1
+ *   melhor      --color-success        --color-text-inverse   5.55:1 11.19:1
  *
  * Every pair clears AA_NORMAL_TEXT (4.5:1) in both themes. **Light is the
  * reference theme**: it is the default, and in all five rows the light ratio is
@@ -354,7 +354,7 @@ export function MaterialEfficiencyHeatmap({
                               count: cell.count,
                             })}
                           >
-                            <span className="block font-mono tabular-nums">
+                            <span className="block tabular-nums">
                               {value}
                             </span>
                             <span className="block text-[10px] opacity-80">
@@ -458,7 +458,7 @@ export function MaterialEfficiencyHeatmap({
                 {metricLabel}
               </p>
               <p
-                className={`font-mono text-sm font-semibold tabular-nums ${
+                className={` text-sm font-semibold tabular-nums ${
                   selection.cell.profitPerGram < 0
                     ? "text-[var(--color-danger)]"
                     : "text-[var(--color-success)]"
@@ -471,7 +471,7 @@ export function MaterialEfficiencyHeatmap({
               <p className="text-[10px] text-[var(--color-text-muted)]">
                 {`${t("common.grams")} · ${t("history.analytics.rowProfit")}`}
               </p>
-              <p className="font-mono text-sm font-semibold tabular-nums text-[var(--color-text-primary)]">
+              <p className=" text-sm font-semibold tabular-nums text-[var(--color-text-primary)]">
                 {`${formatCurrency(selection.cell.profit)} ${t("common.grams")}`}
               </p>
             </div>

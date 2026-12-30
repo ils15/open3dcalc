@@ -217,7 +217,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-border-subtle bg-surface-raised shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 shrink-0 rounded-lg bg-[var(--color-positive-fill)] flex items-center justify-center text-[var(--color-positive-fill-fg)] shadow-sm">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-[var(--color-accent-fill)] flex items-center justify-center text-[var(--color-accent-fill-fg)] shadow-sm">
               <BrandIcon brand="whatsapp" className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -360,7 +360,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   placeholder="Texto da mensagem com placeholders como {cliente}, {projeto}, {valor_total}, {prazo}..."
                   value={newTemplateContent}
                   onChange={(e) => setNewTemplateContent(e.target.value)}
-                  className="p-2.5 rounded-lg bg-surface-overlay border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] font-mono resize-none"
+                  className="p-2.5 rounded-lg bg-surface-overlay border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] tabular-nums resize-none"
                 />
                 <button
                   type="button"
@@ -368,7 +368,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   disabled={
                     !newTemplateName.trim() || !newTemplateContent.trim()
                   }
-                  className="self-end flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50"
+                  className="self-end flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50 font-display"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Salvar Novo Modelo</span>
@@ -380,7 +380,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[380px]">
               {/* Left Column: Context Inputs */}
               <div className="lg:col-span-5 flex flex-col gap-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
                   Dados do Destinatário & Peça
                 </span>
 
@@ -521,7 +521,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                       {profile.pixKey || "Não cadastrada"}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-raised border border-border-subtle text-text-secondary shrink-0">
+                  <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-raised border border-border-subtle text-text-secondary shrink-0">
                     Auto-preenchido
                   </span>
                 </div>
@@ -530,7 +530,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               {/* Right Column: Live WhatsApp Bubble & Editable Text */}
               <div className="lg:col-span-7 flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-accent" />
                     <span>Prévia da Mensagem (Estilo WhatsApp)</span>
                   </span>
@@ -555,7 +555,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                       rows={12}
                       value={messageText}
                       onChange={(e) => setCustomMessageText(e.target.value)}
-                      className="w-full flex-1 p-3 rounded-lg bg-surface-raised border border-border-subtle text-xs text-text-primary font-mono outline-none focus:ring-2 focus:ring-positive resize-none leading-relaxed"
+                      className="w-full flex-1 p-3 rounded-lg bg-surface-raised border border-border-subtle text-xs text-text-primary tabular-nums outline-none focus:ring-2 focus:ring-positive resize-none leading-relaxed"
                     />
                   ) : (
                     /* The Speech Bubble */
@@ -611,7 +611,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   ].map((ph) => (
                     <span
                       key={ph}
-                      className="shrink-0 px-1.5 py-0.5 rounded bg-surface-sunken border border-border-subtle font-mono text-[10px]"
+                      className="shrink-0 px-1.5 py-0.5 rounded bg-surface-sunken border border-border-subtle tabular-nums text-[10px]"
                     >
                       {ph}
                     </span>
@@ -655,7 +655,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <button
               type="button"
               onClick={handleSendWhatsApp}
-              className="flex min-h-11 items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg border border-[var(--color-positive-fill)] bg-[var(--color-positive-fill)] text-xs font-bold text-[var(--color-positive-fill-fg)] shadow-sm hover:brightness-110 active:scale-[.98] transition-all"
+              className="flex min-h-11 items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg border border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm hover:brightness-110 active:scale-[.98] transition-all font-display"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Enviar no WhatsApp</span>

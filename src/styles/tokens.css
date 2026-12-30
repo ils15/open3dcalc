@@ -61,24 +61,28 @@
  */
 :root {
   /* Surfaces */
-  --surface-canvas: #f8fafc;
+  --surface-canvas: #f2f5fa;
   --surface-raised: #ffffff;
   --surface-overlay: #ffffff;
-  --surface-sunken: #f1f5f9;
-  --surface-input: #ffffff;
+  --surface-sunken: #f1f4f9;
+  /* Hover de linhas e controles neutros (--bg-hover da identidade). */
+  --surface-hover: #eaf0f7;
+  /* Fundo da barra lateral e da barra inferior. */
+  --surface-chrome: #ffffff;
+  --surface-input: #f1f4f9;
   /* Modal scrim stays dark in both themes; components consume the semantic alias. */
   --overlay-scrim: rgb(0 0 0 / 75%);
 
   /* Borders */
-  --border-subtle: #e2e8f0;
-  --border-default: #cbd5e1;
+  --border-subtle: #dce4ef;
+  --border-default: #c3cfdf;
   --border-strong: #64748b;
   --border-accent: #3730a3;
 
   /* Text */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #475569;
+  --text-primary: #182740;
+  --text-secondary: #394962;
+  --text-muted: #506079;
   --text-disabled: #94a3b8;
   --text-inverse: #ffffff;
 
@@ -86,24 +90,29 @@
   --accent: #3730a3;
   --accent-hover: #312e81;
   --accent-subtle: #eef2ff;
-  --accent-lip: rgba(55, 48, 163, 0.6);
+  /* Fundo de ícone / selo (--q-degrade-icone da identidade). */
+  --accent-icon-bg: #e0e7ff;
+  --accent-lip: rgba(49, 46, 129, 0.6);
   /* Solid accent BACKGROUND (primary buttons, filled active segments).
      Kept separate from --accent because --accent is a FOREGROUND/border
      colour and would not survive as a fill.
-     #4F46E5 (Indigo 600): #ffffff 6.29:1 text (WCAG AA normal text), 6.01:1 vs
-     the light canvas (#f8fafc) and 3.06:1 vs the dark canvas (#0b0f14). */
-  --accent-fill: #4f46e5;
+     #3730A3 (ação da identidade no claro): #ffffff 9.93:1. */
+  --accent-fill: #3730a3;
   /* Foreground ON TOP of --accent-fill. Explicit non-flipping token. */
   --accent-fill-fg: #ffffff;
   /* Hover/active companion (Indigo 700). Deliberately NOT --accent-hover. */
-  --accent-fill-hover: #4338ca;
-  --positive: #047857;
+  --accent-fill-hover: #312e81;
+  /* Borda do preenchimento: é ela que separa o botão do fundo (WCAG 1.4.11).
+     No escuro o #4f46e5 da identidade fica em 2,9:1 sobre #101724, abaixo dos
+     3:1, então a borda é um passo mais clara. */
+  --accent-fill-border: #312e81;
+  --positive: #087846;
   --positive-subtle: #ecfdf5;
   --warning: #92400e;
   --warning-subtle: #fffbeb;
   --critical: #b91c1c;
   --critical-subtle: #fff1f2;
-  --info: #1d4ed8;
+  --info: #086d9a;
   --info-subtle: #eff6ff;
 
   /* Solid variant FILLS for the confirm dialog (danger / warning).
@@ -248,9 +257,9 @@
      `--positive-wash-hue` therefore stays #059669 (emerald-600): no hue in
      this family moved, so the wash is still the same emerald and the pin at
      tokens.test.ts remains correct rather than merely tolerated. */
-  --cost: #047857;
-  --revenue: #047857;
-  --margin: #047857;
+  --cost: #087846;
+  --revenue: #087846;
+  --margin: #087846;
   --margin-negative: #b91c1c;
 
   /* Cost distribution categories */
@@ -262,10 +271,10 @@
   --cost-other: #475569;
 
   /* Theme-aware elevation and layering */
-  --shadow-xs: 0 1px 2px rgb(0 0 0 / 4%);
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 6%);
-  --shadow-md: 0 2px 8px rgb(0 0 0 / 8%);
-  --shadow-lg: 0 4px 16px rgb(0 0 0 / 10%);
+  --shadow-xs: 0 1px 2px rgb(23 40 73 / 4%);
+  --shadow-sm: 0 3px 12px rgb(23 40 73 / 4%);
+  --shadow-md: 0 4px 16px rgb(23 40 73 / 8%);
+  --shadow-lg: 0 8px 28px rgb(23 40 73 / 12%);
 
   /* ── Layering scale ────────────────────────────────────────────────
      One ordered set of steps for the shell, so "what is on top" is a
@@ -407,75 +416,77 @@
   --z-panel: 70;
   --z-tooltip: 80;
 
-  /* Radius — single source of truth for web, desktop and Tailwind's
-     rounded-* utilities. Squared/flat scale per the Example prototype's
-     VS-Code-like density: cards read as panels, not pills. The previous
-     scale (6/10/12/16) rounded every surface twice; this one keeps chips
-     soft (sm) and caps panels at 10px (2xl). */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-2xl: 10px;
+  /* Raios da identidade visual, fonte única para web, desktop e as utilities
+     rounded-* do Tailwind: controles (botão, campo, aba) usam lg = 8px e
+     cartões usam xl/2xl = 12–14px. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
 
   /* Clean Technical semantic tokens (Light mode) */
-  --bg: #f8fafc;
+  --bg: #f2f5fa;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
+  --surface-muted: #f1f4f9;
+  --border: #dce4ef;
+  --text: #182740;
   --accent-fg: #ffffff;
   --focus-ring: #3730a3;
 }
 
 .dark {
   /* Clean Technical semantic tokens (Dark mode) */
-  --bg: #0b0f14;
-  --surface: #12171f;
-  --surface-muted: #18202c;
-  --border: #1f2937;
-  --text: #f8fafc;
+  --bg: #101724;
+  --surface: #1b2637;
+  --surface-muted: #141e2d;
+  --border: #324158;
+  --text: #f2f6ff;
   --accent-fg: #1e1b4b;
   --focus-ring: #818cf8;
 
-  --surface-canvas: #0b0f14;
-  --surface-raised: #12171f;
-  --surface-overlay: #18202c;
-  --surface-sunken: #18202c;
-  --surface-input: #12171f;
+  --surface-canvas: #101724;
+  --surface-raised: #1b2637;
+  --surface-overlay: #1b2637;
+  --surface-sunken: #141e2d;
+  --surface-hover: #29384b;
+  --surface-chrome: #172230;
+  --surface-input: #141e2d;
 
-  --border-subtle: #1f2937;
-  --border-default: #334155;
+  --border-subtle: #324158;
+  --border-default: #455672;
   --border-strong: #94a3b8;
   --border-accent: #818cf8;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #94a3b8;
-  --text-disabled: #526179;
-  --text-inverse: #0b0f14;
+  --text-primary: #f2f6ff;
+  --text-secondary: #ccd8ed;
+  --text-muted: #b0bfd3;
+  --text-disabled: #6f8099;
+  --text-inverse: #101724;
 
   --accent: #818cf8;
   --accent-hover: #a5b4fc;
   --accent-subtle: #1e1b4b;
+  --accent-icon-bg: #232054;
   --accent-lip: rgba(79, 70, 229, 0.6);
   /* Solid accent BACKGROUND. --accent (#818CF8) is a foreground/border colour
      on dark, so the fill needs its own value and its own foreground:
      --accent-fill-fg, not --text-inverse.
-     #4F46E5 (Indigo 600): #ffffff 6.29:1 text (AA normal) and 3.06:1 vs the
-     dark canvas (#0b0f14, WCAG 1.4.11 non-text). */
+     #4F46E5 (ação da identidade no escuro): #ffffff 6.29:1 (AA normal). The
+     3:1 edge against the canvas comes from --accent-fill-border. */
   --accent-fill: #4f46e5;
   --accent-fill-fg: #ffffff;
   /* #4338CA (Indigo 700): #ffffff 7.7+ text. Deliberately NOT --accent-hover. */
   --accent-fill-hover: #4338ca;
-  --positive: #34d399;
-  --positive-subtle: #102b25;
+  --accent-fill-border: #6d66f1;
+  --positive: #64e3a7;
+  --positive-subtle: #15372f;
   --warning: #fbbf24;
   --warning-subtle: #302711;
   --critical: #fda4af;
   --critical-subtle: #351820;
-  --info: #7dd3fc;
-  --info-subtle: #102b3b;
+  --info: #75ceff;
+  --info-subtle: #12324a;
 
   /* Solid variant FILLS. Identical to :root, NOT derived from the .dark
      semantics above, for the same reason --accent-fill is: the background is
@@ -547,9 +558,9 @@
      :root — see the note above the financial semantics there — and the two
      blocks must stay different: a copied value is exactly what the pin in
      tokens.test.ts fails on. */
-  --cost: #34d399;
-  --revenue: #34d399;
-  --margin: #34d399;
+  --cost: #64e3a7;
+  --revenue: #64e3a7;
+  --margin: #64e3a7;
   --margin-negative: #fda4af;
 
   --cost-filament: #c4b5fd;
@@ -592,7 +603,7 @@
   --color-bg-secondary: var(--surface-sunken);
   --color-bg-surface: var(--surface-raised);
   --color-bg-elevated: var(--surface-overlay);
-  --color-bg-hover: var(--surface-sunken);
+  --color-bg-hover: var(--surface-hover);
   --color-bg-input: var(--surface-input);
   --color-overlay-scrim: var(--overlay-scrim);
 
@@ -619,6 +630,9 @@
   --color-accent-fill: var(--accent-fill);
   --color-accent-fill-fg: var(--accent-fill-fg);
   --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-accent-fill-border: var(--accent-fill-border);
+  --color-accent-icon-bg: var(--accent-icon-bg);
+  --color-surface-chrome: var(--surface-chrome);
   --color-accent-wash: var(--accent-wash);
   --color-accent-wash-strong: var(--accent-wash-strong);
   --color-danger-fill: var(--danger-fill);
@@ -680,6 +694,9 @@
   --color-focus-ring: var(--focus-ring);
 
   --color-surface-canvas: var(--surface-canvas);
+  --color-surface-chrome: var(--surface-chrome);
+  --color-surface-hover: var(--surface-hover);
+  --color-accent-icon-bg: var(--accent-icon-bg);
   --color-surface-raised: var(--surface-raised);
   --color-surface-overlay: var(--surface-overlay);
   --color-surface-sunken: var(--surface-sunken);
@@ -724,7 +741,7 @@
   --color-bg-secondary: var(--surface-sunken);
   --color-bg-surface: var(--surface-raised);
   --color-bg-elevated: var(--surface-overlay);
-  --color-bg-hover: var(--surface-sunken);
+  --color-bg-hover: var(--surface-hover);
   --color-bg-input: var(--surface-input);
   --color-overlay-scrim: var(--overlay-scrim);
   --color-border: var(--border-subtle);

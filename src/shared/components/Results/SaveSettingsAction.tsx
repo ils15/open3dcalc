@@ -20,10 +20,10 @@ export function SaveSettingsAction(): React.ReactElement {
     <button
       type="button"
       onClick={handleSave}
-      className={`min-h-[44px] w-full rounded py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
+      className={`min-h-[44px] w-full rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none ${
         status === "saved"
           ? "bg-[var(--positive)] text-[var(--text-inverse)]"
-          : "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)]"
+          : "bg-[var(--accent-subtle)] text-[var(--accent)] border border-[var(--accent)]/30 hover:border-[var(--accent)]"
       }`}
     >
       {status === "saved" ? (

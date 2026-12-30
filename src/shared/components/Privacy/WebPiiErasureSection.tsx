@@ -88,7 +88,7 @@ export function WebPiiErasureSection(): React.ReactElement {
         </p>
       )}
       {status?.blockerCodes.length ? (
-        <p className="text-[11px] text-[var(--color-text-muted)] font-mono break-words">
+        <p className="text-[11px] text-[var(--color-text-muted)] tabular-nums break-words">
           {t("privacy.webErasure.blockers")}: {status.blockerCodes.join(", ")}
         </p>
       ) : null}
@@ -119,7 +119,7 @@ export function WebPiiErasureSection(): React.ReactElement {
         type="button"
         onClick={() => void erase()}
         disabled={busy || unavailable}
-        className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+        className="min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
       >
         {busy
           ? t("privacy.webErasure.working")

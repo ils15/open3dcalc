@@ -28,7 +28,7 @@ export const StudioViewToolbar: React.FC<StudioViewToolbarProps> = ({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchAriaLabel ?? searchPlaceholder}
-          className="w-full min-h-11 bg-surface-sunken border border-border-subtle rounded-xl pl-9 pr-9 py-2 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
+          className="w-full min-h-11 bg-surface-sunken border border-border-subtle rounded-lg pl-9 pr-9 py-2 text-xs text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent"
         />
         {search ? (
           <button

@@ -65,10 +65,10 @@ export function HistoryCard() {
                 {item.summary}
               </div>
               <div className="flex justify-between">
-                <span className={`font-mono text-xs ${item.profit < 0 ? "text-[var(--margin-negative)]" : "text-[var(--margin)]"}`}>
+                <span className={`tabular-nums text-xs ${item.profit < 0 ? "text-[var(--margin-negative)]" : "text-[var(--margin)]"}`}>
                   {fmtCurrency(item.profit)}
                 </span>
-                <span className="text-[var(--revenue)] font-mono font-bold text-xs">
+                <span className="text-[var(--revenue)] tabular-nums font-bold text-xs">
                   {fmtCurrency(item.sellPrice)}
                 </span>
               </div>

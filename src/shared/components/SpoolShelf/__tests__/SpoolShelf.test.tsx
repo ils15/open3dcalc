@@ -463,4 +463,54 @@ describe("SpoolShelf", () => {
     expect(screen.getByText(/Tri Color/)).toBeInTheDocument();
     expect(screen.getByText("#2563eb / #7c3aed / #111827")).toBeInTheDocument();
   });
+
+  it("only validates on save, not when color count or finish change (#404)", async () => {
+    const user = userEvent.setup();
+    render(<SpoolShelf />);
+    await user.click(screen.getByRole("button", { name: "spools.newSpool" }));
+
+    const finish = screen.getByRole("combobox", { name: "spools.form.finish" });
+    await user.click(finish);
+    await user.click(screen.getAllByRole("option")[1]);
+    await user.click(screen.getByRole("button", { name: "spools.form.colorTri" }));
+
+    expect(screen.queryByText("spools.form.errBrand")).not.toBeInTheDocument();
+    expect(screen.queryByText("spools.form.errColor")).not.toBeInTheDocument();
+    expect(useSpoolStore.getState().spools).toHaveLength(0);
+  });
+
+  it("opens the finish list inside the form flow, below its field (#405)", async () => {
+    const user = userEvent.setup();
+    render(<SpoolShelf />);
+    await user.click(screen.getByRole("button", { name: "spools.newSpool" }));
+
+    const finish = screen.getByRole("combobox", { name: "spools.form.finish" });
+    await user.click(finish);
+    const list = screen.getByRole("listbox", { name: "spools.form.finish" });
+
+    expect(finish.closest("form")).toContainElement(list);
+    expect(
+      finish.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(list.style.position).toBe("");
+  });
+
+  it("keeps the diameter typed in the form", async () => {
+    const user = userEvent.setup();
+    render(<SpoolShelf />);
+    await user.click(screen.getByRole("button", { name: "spools.newSpool" }));
+    const type = async (name: string, value: string) => {
+      const field = screen.getByLabelText(name);
+      await user.clear(field);
+      await user.type(field, value);
+    };
+    await type("spools.form.brand", "Marca");
+    await type("spools.form.color", "Azul");
+    await type("spools.form.weight", "1000");
+    await type("spools.form.originalWeight", "1000");
+    await type("spools.form.diameter", "2.85");
+    await user.click(screen.getByRole("button", { name: "spools.form.save" }));
+
+    expect(useSpoolStore.getState().spools[0]?.diameterMm).toBe(2.85);
+  });
 });

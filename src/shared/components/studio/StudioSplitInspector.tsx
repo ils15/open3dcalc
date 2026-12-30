@@ -80,7 +80,7 @@ export const StudioSplitInspector: React.FC<StudioSplitInspectorProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar painel de detalhes"
-            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

@@ -46,7 +46,7 @@ const typeStyles: Record<ToastItem["type"], string> = {
     "bg-[var(--color-danger-fill)] border-[var(--color-danger-fill-fg)]/20 text-[var(--color-danger-fill-fg)]",
   success:
     "bg-[var(--color-positive-fill)] border-[var(--color-positive-fill-fg)]/20 text-[var(--color-positive-fill-fg)]",
-  info: "bg-[var(--color-accent-fill)] border-[var(--color-accent-muted)] text-[var(--color-accent-fill-fg)]",
+  info: "bg-[var(--color-accent-fill)] border-[var(--color-accent-fill-border)] text-[var(--color-accent-fill-fg)]",
 };
 
 export function ToastContainer({

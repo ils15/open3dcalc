@@ -120,7 +120,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
       subtitle: isDemoMode
         ? "Conjunto fictício Estúdio Maria"
         : "Base de dados local e segura",
-      icon: <Layers className="w-4 h-4 text-info" />,
+      icon: <Layers className="w-4 h-4 text-accent" />,
     },
     {
       id: "total-revenue",
@@ -273,7 +273,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 onClick={() => setFilterType("all")}
                 className={`min-h-10 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "all"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -284,7 +284,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 onClick={() => setFilterType("fdm")}
                 className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "fdm"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -296,7 +296,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 onClick={() => setFilterType("resin")}
                 className={`flex min-h-10 items-center gap-1 px-3 py-1 rounded-lg transition-all active:translate-y-[1px] ${
                   filterType === "resin"
-                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                    ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -313,7 +313,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   e.target.value as "date" | "price" | "profit" | "name",
                 )
               }
-              className="min-h-11 bg-surface-sunken border border-border-subtle rounded-xl px-3 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer focus:border-accent"
+              className="min-h-11 bg-surface-sunken border border-border-subtle rounded-lg px-3 py-1.5 text-text-secondary font-semibold outline-none cursor-pointer focus:border-accent"
             >
               <option value="date">Mais Recentes</option>
               <option value="price">Maior Preço</option>
@@ -347,7 +347,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-secondary hover:text-critical rounded-xl border border-border-subtle bg-surface-sunken shadow-[0_1px_0_0_var(--border)] hover:bg-critical-subtle transition-all active:translate-y-[1px]"
+                  className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-secondary hover:text-critical rounded-lg border border-border-subtle bg-surface-sunken hover:bg-critical-subtle transition-all active:translate-y-[1px]"
                   title="Limpar Histórico"
                   aria-label="Limpar Histórico"
                 >
@@ -363,16 +363,16 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal()}
-                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]"
+                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all active:translate-y-[1px]"
               >
-                <FileText className="w-3.5 h-3.5 text-info" />
+                <FileText className="w-3.5 h-3.5 text-accent" />
                 <span>Emitir Proposta PDF</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onTabChange("calculator")}
-                className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] shadow-[0_1px_0_0_var(--border)]"
+                className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] font-display"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Novo Cálculo</span>
@@ -383,7 +383,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
       />
 
       {filteredEntries.length === 0 ? (
-        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-12 flex flex-col items-center justify-center text-center shadow-[0_1px_0_0_var(--border)]">
+        <div className="bg-surface-raised border border-border-subtle rounded-2xl p-12 flex flex-col items-center justify-center text-center">
           <Clock className="w-12 h-12 text-text-disabled mb-3" />
           <h3 className="font-display text-base font-bold text-text-primary mb-1">
             {search
@@ -399,7 +399,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
             <button
               type="button"
               onClick={() => onTabChange("calculator")}
-              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] shadow-[0_1px_0_0_var(--border)]"
+              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all active:translate-y-[1px] font-display"
             >
               <Plus className="w-4 h-4" />
               <span>Criar Novo Cálculo</span>
@@ -408,7 +408,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => useDemoModeStore.getState().enter()}
-                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]"
+                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all active:translate-y-[1px]"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
                 <span>Carregar Dados de Demonstração</span>
@@ -428,7 +428,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
           }
           badge={
             selectedEntry ? (
-              <span className="inline-flex text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase bg-accent-subtle text-info border border-accent/20">
+              <span className="inline-flex text-[10px] px-2 py-0.5 rounded-full font-bold uppercase bg-accent-subtle text-accent border border-accent/20">
                 {selectedEntry.type === "resin" ? "Resina" : "FDM"}
               </span>
             ) : null
@@ -438,34 +438,34 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
               <>
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Custo Total
                     </span>
-                    <span className="text-sm font-bold text-text-primary font-mono">
+                    <span className="text-sm font-bold text-text-primary tabular-nums">
                       {formatCurrency(selectedEntry.totalCost)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Preço Final
                     </span>
-                    <span className="text-base font-extrabold text-positive font-mono">
+                    <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedEntry.sellPrice)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Lucro Líquido
                     </span>
-                    <span className="text-sm font-bold text-positive font-mono">
+                    <span className="text-sm font-bold text-positive tabular-nums">
                       +{formatCurrency(selectedEntry.profit)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Margem
                     </span>
-                    <span className="text-sm font-bold text-accent font-mono">
+                    <span className="text-sm font-bold text-accent tabular-nums">
                       +{selectedMargin}%
                     </span>
                   </div>
@@ -473,37 +473,37 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
 
                 {selectedEntry.result ? (
                   <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1.5">
-                    <span className="text-[10px] font-mono uppercase font-bold text-text-secondary block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-text-secondary block mb-1">
                       Detalhamento de Custos
                     </span>
                     <div className="flex justify-between text-text-secondary">
                       <span>Material</span>
-                      <span className="font-mono text-text-primary">
+                      <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.materialCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
                       <span>Energia</span>
-                      <span className="font-mono text-text-primary">
+                      <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.energyCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
                       <span>Máquina & Depreciação</span>
-                      <span className="font-mono text-text-primary">
+                      <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.machineCost)}
                       </span>
                     </div>
                     <div className="flex justify-between text-text-secondary">
                       <span>Mão de Obra</span>
-                      <span className="font-mono text-text-primary">
+                      <span className="tabular-nums text-text-primary">
                         {formatCurrency(selectedEntry.result.laborCost)}
                       </span>
                     </div>
                     {selectedEntry.result.marketplaceFee > 0 ? (
                       <div className="flex justify-between text-text-secondary">
                         <span>Taxa de Canal</span>
-                        <span className="font-mono text-text-primary">
+                        <span className="tabular-nums text-text-primary">
                           {formatCurrency(selectedEntry.result.marketplaceFee)}
                         </span>
                       </div>
@@ -546,7 +546,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleLoadItem(selectedEntry)}
-                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all"
+                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Calculator className="w-3.5 h-3.5" />
                   <span>Abrir na Calculadora</span>
@@ -554,7 +554,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSaveAsProduct(selectedEntry)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <PackagePlus className="w-3.5 h-3.5 text-accent" />
                   <span>Salvar Produto</span>
@@ -562,7 +562,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCreateQuoteFromEntry(selectedEntry)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-info font-semibold text-xs transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-accent font-semibold text-xs transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Gerar Orçamento</span>
@@ -623,7 +623,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                         entry.type === "resin"
                           ? "bg-accent-subtle border-accent/30 text-accent"
-                          : "bg-accent-subtle border-accent/30 text-info"
+                          : "bg-accent-subtle border-accent/30 text-accent"
                       }`}
                     >
                       {entry.type === "resin" ? (
@@ -635,14 +635,14 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                        <h3 className="text-sm font-bold text-text-primary group-hover:text-info transition-colors truncate">
+                        <h3 className="text-sm font-bold text-text-primary group-hover:text-accent transition-colors truncate">
                           {entry.name || "Projeto sem nome"}
                         </h3>
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
+                          className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
                             entry.type === "resin"
                               ? "bg-accent-subtle text-accent border border-accent/20"
-                              : "bg-accent-subtle text-info border border-accent/20"
+                              : "bg-accent-subtle text-accent border border-accent/20"
                           }`}
                         >
                           {entry.type === "resin" ? "Resina" : "FDM"}
@@ -690,7 +690,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                   <div className="flex items-center justify-between md:justify-end gap-5 shrink-0 border-t md:border-t-0 border-border-subtle pt-3 md:pt-0">
                     <div className="flex items-center gap-4 text-right">
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-text-muted block">
+                        <span className="text-[10px] uppercase text-text-muted block">
                           Custo
                         </span>
                         <span className="text-xs font-semibold text-text-secondary">
@@ -699,7 +699,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       </div>
 
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-text-muted block">
+                        <span className="text-[10px] uppercase text-text-muted block">
                           Preço Final
                         </span>
                         <span className="text-sm font-extrabold text-text-primary">
@@ -708,7 +708,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       </div>
 
                       <div className="hidden sm:block">
-                        <span className="text-[10px] font-mono uppercase text-positive font-bold block">
+                        <span className="text-[10px] uppercase text-positive font-bold block">
                           +{marginCalc}%
                         </span>
                         <span className="text-xs font-bold text-positive">
@@ -738,7 +738,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleLoadItem(entry)}
-                        className="flex min-h-11 items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-xs font-semibold text-info transition-colors"
+                        className="flex min-h-11 items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-xs font-semibold text-accent transition-colors"
                         title="Carregar parâmetros na Calculadora"
                       >
                         <Calculator className="w-3.5 h-3.5" />
@@ -748,7 +748,7 @@ export const StudioHistoryView: React.FC<StudioHistoryViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleWhatsApp(entry)}
-                        className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--positive-fill)] hover:bg-[var(--positive-fill)] hover:text-[var(--positive-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
                         title="Enviar proposta via WhatsApp"
                         aria-label="Enviar proposta via WhatsApp"
                       >

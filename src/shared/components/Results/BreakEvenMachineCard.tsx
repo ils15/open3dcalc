@@ -35,7 +35,7 @@ export function BreakEvenMachineCard({
           <TrendingUp size={12} aria-hidden="true" />
           {t("results.breakEven.title")}
         </span>
-        <span className="font-mono font-bold text-[var(--positive)]">
+        <span className="tabular-nums font-bold text-[var(--positive)]">
           {pieces !== null
             ? t("results.breakEven.pieces", { count: pieces })
             : "—"}

@@ -44,16 +44,18 @@ describe("StudioSidebar Stable layout", () => {
     const { container } = renderSidebar();
     const aside = container.querySelector("aside") as HTMLElement;
     expect(aside.className).toBe(
-      "bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden w-60",
+      "bg-surface-chrome border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden w-60",
     );
     expect(aside.className).toMatch(/(^|\s)h-full(\s|$)/);
     expect(aside.className).toMatch(/(^|\s)overflow-hidden(\s|$)/);
     expect(
       aside.querySelector(".flex-1.min-h-0.overflow-y-auto"),
     ).not.toBeNull();
-    const sidebarTop = aside.firstElementChild as HTMLElement;
-    expect(sidebarTop).toHaveClass("flex-1", "min-h-0", "overflow-y-auto");
-    expect(sidebarTop.firstElementChild).toHaveClass("h-12");
+    // The brand block stays put while the navigation below it scrolls.
+    const [brand, navigation] = Array.from(aside.children) as HTMLElement[];
+    expect(brand).toHaveClass("h-16", "shrink-0");
+    expect(brand.querySelector("svg")).not.toBeNull();
+    expect(navigation).toHaveClass("flex-1", "min-h-0", "overflow-y-auto");
     const sidebarBottom = aside.lastElementChild as HTMLElement;
     expect(sidebarBottom).toHaveClass("p-3", "shrink-0");
     expect(screen.queryByText("Moeda Base")).not.toBeInTheDocument();

@@ -31,11 +31,10 @@ export type { SwitchProps, SwitchSize } from "./Switch";
 export { Badge } from "./Badge";
 export type { BadgeProps, BadgeVariant, BadgeSize } from "./Badge";
 
-export { LogoMark } from "./LogoMark";
+export { LogoMark, Wordmark } from "./LogoMark";
 export type {
   LogoMarkProps,
   LogoMarkSize,
-  LogoMarkVariant,
 } from "./LogoMark";
 
 export { Icon } from "./Icon";

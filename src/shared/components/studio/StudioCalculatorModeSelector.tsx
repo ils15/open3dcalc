@@ -141,7 +141,7 @@ export function StudioCalculatorModeSelector({
   };
 
   return (
-    <section className="mb-2.5 flex w-full min-w-0 flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 shadow-[0_1px_0_0_var(--border)]">
+    <section className="mb-3 flex w-full min-w-0 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
@@ -154,7 +154,7 @@ export function StudioCalculatorModeSelector({
               "Fixar o resultado atual como Cenário A para comparar alterações ao vivo",
               "Pin current result as Scenario A to compare live changes",
             )}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-50 ${
               pinnedScenario
                 ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                 : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
@@ -214,7 +214,7 @@ export function StudioCalculatorModeSelector({
               "Restaurar todos os valores padrão da calculadora",
               "Restore all default calculator values",
             )}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)] transition-all active:translate-y-[1px] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{tr("studio.workbenchReset", "Resetar", "Reset")}</span>
@@ -235,14 +235,14 @@ export function StudioCalculatorModeSelector({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--color-accent)]">
                 <GitCompareArrows className="h-3 w-3" aria-hidden="true" />
                 {tr("studio.compareBaselineLabel", "Base (A)", "Baseline (A)")}
               </span>
               <span className="truncate text-xs font-bold text-text-primary">
                 {pinnedScenario.label}
               </span>
-              <span className="font-mono text-[11px] text-text-secondary">
+              <span className="tabular-nums text-[11px] text-text-secondary">
                 ({pinnedScenario.materialSummary} ·{" "}
                 {pinnedScenario.infillPercent}% infill ·{" "}
                 {pinnedScenario.profitMarginPercent}% markup)
@@ -331,16 +331,16 @@ export function StudioCalculatorModeSelector({
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {/* Metric 1: Total Cost (Lower is positive) */}
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+              <div className="text-[10px] uppercase tracking-wider text-text-muted">
                 {tr("studio.compareCost", "Custo", "Cost")}
               </div>
               <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-1">
-                <span className="font-mono text-xs font-bold text-text-primary">
+                <span className="tabular-nums text-xs font-bold text-text-primary">
                   {formatCurrency(pinnedScenario.totalCost)} →{" "}
                   {formatCurrency(results.totalCost)}
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-bold ${
+                  className={`tabular-nums text-[11px] font-bold ${
                     scenarioDeltas.costDelta < -0.005
                       ? "text-positive"
                       : scenarioDeltas.costDelta > 0.005
@@ -355,16 +355,16 @@ export function StudioCalculatorModeSelector({
 
             {/* Metric 2: Sell Price */}
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+              <div className="text-[10px] uppercase tracking-wider text-text-muted">
                 {tr("studio.comparePrice", "Preço de Venda", "Sell Price")}
               </div>
               <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-1">
-                <span className="font-mono text-xs font-bold text-text-primary">
+                <span className="tabular-nums text-xs font-bold text-text-primary">
                   {formatCurrency(pinnedScenario.sellPrice)} →{" "}
                   {formatCurrency(results.sellPrice)}
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-bold ${
+                  className={`tabular-nums text-[11px] font-bold ${
                     Math.abs(scenarioDeltas.sellPriceDelta) < 0.005
                       ? "text-text-secondary"
                       : "text-accent"
@@ -377,16 +377,16 @@ export function StudioCalculatorModeSelector({
 
             {/* Metric 3: Net Profit (Higher is positive) */}
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+              <div className="text-[10px] uppercase tracking-wider text-text-muted">
                 {tr("studio.compareProfit", "Lucro Líquido", "Net Profit")}
               </div>
               <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-1">
-                <span className="font-mono text-xs font-bold text-text-primary">
+                <span className="tabular-nums text-xs font-bold text-text-primary">
                   {formatCurrency(pinnedScenario.profit)} →{" "}
                   {formatCurrency(results.profit)}
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-bold ${
+                  className={`tabular-nums text-[11px] font-bold ${
                     scenarioDeltas.profitDelta > 0.005
                       ? "text-positive"
                       : scenarioDeltas.profitDelta < -0.005
@@ -401,16 +401,16 @@ export function StudioCalculatorModeSelector({
 
             {/* Metric 4: Margin % (Higher is positive) */}
             <div className="rounded-lg border border-border-subtle bg-surface-raised px-2.5 py-1.5">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+              <div className="text-[10px] uppercase tracking-wider text-text-muted">
                 {tr("studio.compareMargin", "Margem", "Margin")}
               </div>
               <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-1">
-                <span className="font-mono text-xs font-bold text-text-primary">
+                <span className="tabular-nums text-xs font-bold text-text-primary">
                   {pinnedScenario.effectiveMarginPercent.toFixed(1)}% →{" "}
                   {currentMarginPercent.toFixed(1)}%
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-bold ${
+                  className={`tabular-nums text-[11px] font-bold ${
                     scenarioDeltas.marginDeltaPp > 0.05
                       ? "text-positive"
                       : scenarioDeltas.marginDeltaPp < -0.05

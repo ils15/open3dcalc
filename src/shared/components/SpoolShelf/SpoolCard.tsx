@@ -207,7 +207,7 @@ export const SpoolCard = memo(function SpoolCard({
             {colorModeBadge ?? t("spools.color")}
             {spool.finish ? ` · ${spool.finish}` : ""}
           </span>
-          <span className="font-mono normal-case tracking-normal">
+          <span className="tabular-nums normal-case tracking-normal">
             {colors.join(" / ")}
           </span>
         </div>
@@ -260,7 +260,7 @@ export const SpoolCard = memo(function SpoolCard({
           <span className="text-[10px] text-[var(--color-text-muted)] block">
             Preço / kg
           </span>
-          <span className="font-bold font-mono text-[var(--color-text-primary)]">
+          <span className="font-bold tabular-nums text-[var(--color-text-primary)]">
             {format(spool.costPerKg)}
           </span>
         </div>
@@ -268,7 +268,7 @@ export const SpoolCard = memo(function SpoolCard({
           <span className="text-[10px] text-[var(--color-text-muted)] block">
             Custo por grama
           </span>
-          <span className="font-mono text-[var(--color-positive)] font-semibold">
+          <span className="tabular-nums text-[var(--color-positive)] font-semibold">
             {format(spool.costPerKg / 1000)}/g
           </span>
         </div>
@@ -286,7 +286,7 @@ export const SpoolCard = memo(function SpoolCard({
         <button
           type="button"
           onClick={handleUseInCalculation}
-          className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2 min-h-[36px] rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] shadow-sm transition-colors"
+          className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2 min-h-[36px] rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] shadow-sm transition-colors font-display"
         >
           <Play className="w-3.5 h-3.5 fill-current" />
           Usar no Cálculo

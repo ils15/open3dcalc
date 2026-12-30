@@ -254,7 +254,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             {/* Customer Select Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-surface-sunken border border-border-subtle rounded-xl p-3">
               <div>
-                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
                   VINCULAR CLIENTE CADASTRADO
                 </label>
                 <select
@@ -272,7 +272,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
                   NOME DO CLIENTE NA PROPOSTA
                 </label>
                 <input
@@ -288,7 +288,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             {/* Commercial Terms Configuration */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
                   PRAZO DE FABRICAÇÃO
                 </label>
                 <input
@@ -300,7 +300,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
                   CONDIÇÃO PAGAMENTO
                 </label>
                 <input
@@ -312,7 +312,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary font-bold block mb-1">
                   VALIDADE PROPOSTA
                 </label>
                 <input
@@ -332,10 +332,10 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             } border border-border-subtle bg-surface-sunken rounded-xl p-4 flex-col gap-3 font-sans`}
           >
             <div className="flex items-center justify-between border-b border-border-subtle pb-2">
-              <span className="text-[10px] font-mono uppercase text-positive font-bold tracking-wider">
+              <span className="text-[10px] uppercase text-positive font-bold tracking-wider">
                 PRÉVIA DO ORÇAMENTO COMERCIAL
               </span>
-              <span className="text-[11px] font-mono text-text-secondary">
+              <span className="text-[11px] tabular-nums text-text-secondary">
                 Emitido em {new Date().toLocaleDateString("pt-BR")}
               </span>
             </div>
@@ -351,7 +351,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 </span>
               </div>
               <div className="text-left sm:text-right">
-                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                <span className="text-[10px] text-text-secondary uppercase block">
                   VALOR SUGERIDO
                 </span>
                 <span className="text-xl font-extrabold text-positive">
@@ -362,7 +362,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs bg-surface-raised p-2.5 rounded-lg border border-border-subtle">
               <div>
-                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                <span className="text-[10px] text-text-secondary uppercase block">
                   Material
                 </span>
                 <span className="font-semibold text-text-primary truncate block">
@@ -370,7 +370,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                <span className="text-[10px] text-text-secondary uppercase block">
                   Peso
                 </span>
                 <span className="font-semibold text-text-primary">
@@ -378,7 +378,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                <span className="text-[10px] text-text-secondary uppercase block">
                   Tempo
                 </span>
                 <span className="font-semibold text-text-primary">
@@ -386,7 +386,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                <span className="text-[10px] text-text-secondary uppercase block">
                   Custo
                 </span>
                 <span className="font-semibold text-text-secondary">
@@ -394,7 +394,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-positive uppercase font-mono block font-bold">
+                <span className="text-[10px] text-positive uppercase block font-bold">
                   Lucro (+{marginPercent}%)
                 </span>
                 <span className="font-bold text-positive">
@@ -404,7 +404,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             </div>
 
             {/* Formatted Text Box */}
-            <div className="bg-surface-sunken border border-border-subtle rounded-lg p-2.5 text-[11px] font-mono text-text-secondary whitespace-pre-line leading-relaxed max-h-36 overflow-y-auto">
+            <div className="bg-surface-sunken border border-border-subtle rounded-lg p-2.5 text-[11px] tabular-nums text-text-secondary whitespace-pre-line leading-relaxed max-h-36 overflow-y-auto">
               {quoteText}
             </div>
           </div>
@@ -416,7 +416,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <button
               type="button"
               onClick={handleCopy}
-              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-positive" />
@@ -429,7 +429,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold transition-colors"
               title="Exportar planilha CSV para Excel / Sheets"
             >
               <Table className="w-3.5 h-3.5 text-accent" />
@@ -441,7 +441,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-accent/40 text-info font-bold transition-all shadow-sm"
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-accent/40 text-accent font-bold transition-all shadow-sm"
               title="Imprimir ou salvar como PDF no navegador"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -451,7 +451,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
             <button
               type="button"
               onClick={handleWhatsApp}
-              className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--positive-fill)] bg-[var(--positive-fill)] px-4 py-2 font-bold text-[var(--positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--accent-fill)] bg-[var(--accent-fill)] px-4 py-2 font-bold text-[var(--accent-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] font-display"
             >
               <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
               <span>Enviar no WhatsApp</span>

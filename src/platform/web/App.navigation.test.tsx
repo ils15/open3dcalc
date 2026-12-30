@@ -166,10 +166,10 @@ describe("web App navigation owner", () => {
 
     expect(
       within(sidebar).getByRole("button", { name: "Clientes" }).className,
-    ).toContain("bg-[var(--color-accent-wash)]");
+    ).toContain("bg-[var(--color-accent-subtle)]");
     expect(
       within(sidebar).getByRole("button", { name: "Calculadora" }).className,
-    ).not.toContain("bg-[var(--color-accent-wash)]");
+    ).not.toContain("bg-[var(--color-accent-subtle)]");
     expect(
       within(header).queryByRole("button", { name: "Clientes" }),
     ).not.toBeInTheDocument();

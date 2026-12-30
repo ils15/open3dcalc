@@ -156,7 +156,7 @@ export function ResultsPanel({
         <div
           role="group"
           aria-label={t("results.distributionViewLabel")}
-          className="absolute right-3 top-3 z-10 flex items-center rounded border border-[var(--border-default)] bg-[var(--surface-overlay)] p-0.5"
+          className="absolute right-3 top-3 z-10 flex items-center rounded-lg border border-[var(--border-default)] bg-[var(--surface-overlay)] p-0.5"
         >
           {(
             [
@@ -174,7 +174,7 @@ export function ResultsPanel({
                   : "results.distributionViewChart",
               )}
               onClick={() => setBreakdownView(view)}
-              className={`rounded p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              className={`rounded-md p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                 breakdownView === view
                   ? "bg-[var(--surface-raised)] text-[var(--text-primary)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

@@ -37,7 +37,7 @@ export const StudioShortcutsModal: React.FC<StudioShortcutsModalProps> = ({
       <div className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-md shadow-2xl p-5 flex flex-col gap-4 text-text-primary animate-fade-up">
         <div className="flex items-center justify-between border-b border-border-subtle pb-3">
           <div className="flex items-center gap-2">
-            <Keyboard className="w-4 h-4 text-info" />
+            <Keyboard className="w-4 h-4 text-accent" />
             <h3 className="font-bold text-sm text-text-primary">
               Atalhos de Teclado
             </h3>
@@ -70,7 +70,7 @@ export const StudioShortcutsModal: React.FC<StudioShortcutsModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-11 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="min-h-11 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-display"
           >
             Entendido
           </button>

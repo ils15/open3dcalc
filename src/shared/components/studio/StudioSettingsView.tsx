@@ -305,8 +305,8 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
           </div>
 
           {/* Results Sidebar Mode + Default Compact View */}
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-            <div className="space-y-2 xl:col-span-8">
+          <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12">
+            <div className="space-y-2 2xl:col-span-8">
               <span className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 {tr(
                   "studio.settingsResultsLayout",
@@ -369,7 +369,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
               </div>
             </div>
 
-            <div className="space-y-2 xl:col-span-4">
+            <div className="space-y-2 2xl:col-span-4">
               <span className="block text-xs font-semibold text-[var(--color-text-primary)]">
                 {tr(
                   "studio.settingsResultsDefaultView",
@@ -465,7 +465,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                     type="button"
                     aria-pressed={isPresetActive}
                     onClick={() => handleApplyPreset(preset.id)}
-                    className={`flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                    className={`flex min-h-11 items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                       isPresetActive
                         ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]"
                         : "border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -486,7 +486,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                      className={`shrink-0 rounded-md px-2 py-0.5 tabular-nums text-[10px] font-semibold ${
                         isPresetActive
                           ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                           : "bg-[var(--color-bg-primary)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
@@ -614,7 +614,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                   onChange={(event) =>
                     setCurrency(event.currentTarget.value as CurrencySetting)
                   }
-                  className="min-h-11 flex-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-3 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="min-h-11 flex-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-primary)] px-3 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   <option value="auto">
                     {tr("settings.currencyAuto", "Automático", "Auto")}
@@ -624,7 +624,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                   <option value="EUR">EUR (€)</option>
                   <option value="GBP">GBP (£)</option>
                 </select>
-                <span className="shrink-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-2 font-mono text-[11px] font-bold text-[var(--color-text-secondary)]">
+                <span className="shrink-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-secondary)] px-2.5 py-2 tabular-nums text-[11px] font-bold text-[var(--color-text-secondary)]">
                   {resolvedCurrency}
                 </span>
               </div>
@@ -640,7 +640,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                     "Workspace Width",
                   )}
                 </span>
-                <span className="font-mono text-[10px] text-[var(--color-text-muted)]">
+                <span className="tabular-nums text-[10px] text-[var(--color-text-muted)]">
                   Alt+W
                 </span>
               </div>
@@ -722,7 +722,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => useDemoModeStore.getState().exit()}
-                  className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-4 py-2 text-xs font-bold text-[var(--color-accent)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="flex min-h-11 items-center gap-2 rounded-lg border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-4 py-2 text-xs font-bold text-[var(--color-accent)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   <span>
                     {tr(
@@ -862,7 +862,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => void installUpdate()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--color-accent-fill)] px-4 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--color-accent-fill)] px-4 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
                 >
                   <Download
                     className="h-3.5 w-3.5 shrink-0"
@@ -880,7 +880,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => void startDownload()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--color-accent-fill)] px-4 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--color-accent-fill)] px-4 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
                 >
                   <Download
                     className="h-3.5 w-3.5 shrink-0"
@@ -896,7 +896,7 @@ export const StudioSettingsView: React.FC<StudioSettingsViewProps> = ({
                     updaterStatus === "downloading"
                   }
                   onClick={() => void checkForUpdates()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-xs font-bold text-[var(--color-text-primary)] shadow-sm transition-colors hover:bg-[var(--color-bg-hover)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-2 text-xs font-bold text-[var(--color-text-primary)] shadow-sm transition-colors hover:bg-[var(--color-bg-hover)] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   <RefreshCw
                     className={`h-3.5 w-3.5 shrink-0 ${

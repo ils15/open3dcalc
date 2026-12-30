@@ -13,7 +13,7 @@ import type { CalculationResult } from "@/shared/types";
  * The prototype's compact button rhythm, guarded against a touch-target
  * regression.
  *
- * `Example/EnhancedClassicLayout.tsx` gets its density from a 4px radius and
+ * The radius is the brand's 8px control radius. The prototype got its density from
  * `py-1`/`py-2` padding. That padding is NOT portable: the app renders these
  * controls at `min-h-[44px]` for WCAG 2.5.8, and the prototype's secondary
  * buttons measure ~26-30px. Adopting the prototype's padding wholesale would
@@ -25,7 +25,7 @@ import type { CalculationResult } from "@/shared/types";
  *   - SECONDARY (outline, ghost, chips) may compress, but never under 32px.
  *   - ICON controls keep their declared `min-h`/`min-w` untouched.
  *
- * A failing assertion here means either the rhythm drifted back to `rounded-xl`,
+ * A failing assertion here means either a button left the 8px control radius,
  * or — the one that actually matters — a control lost its tap target.
  */
 
@@ -92,10 +92,11 @@ beforeEach(() => {
   mockDemo.isActive = false;
 });
 
-/** A filled accent/positive background marks the highlighted action. */
+/** A filled or tonal accent background marks the highlighted action. */
 const isPrimary = (cls: string): boolean =>
   cls.includes("bg-[var(--accent-fill)]") ||
   cls.includes("bg-[var(--accent)]") ||
+  cls.includes("bg-[var(--accent-subtle)]") ||
   cls.includes("bg-[var(--positive)]");
 
 const label = (el: Element): string =>
@@ -169,23 +170,23 @@ describe("compact action rhythm", () => {
       ).toEqual([]);
     });
 
-    it("uses the 4px prototype radius rather than rounded-xl", () => {
+    it("uses the 8px control radius", () => {
       const buttons = [...mount().querySelectorAll("button")];
       const wide = buttons
         .map((b) => ({ b, tokens: b.className.split(/\s+/) }))
         .filter(({ tokens }) =>
           tokens.some((t) =>
-            ["rounded-xl", "rounded-lg", "rounded-md"].includes(t),
+            ["rounded-xl", "rounded-md", "rounded"].includes(t),
           ),
         )
         .map(({ b }) => `"${label(b)}"`);
 
-      expect(wide, `still on a wide radius: ${wide.join(", ")}`).toEqual([]);
+      expect(wide, `off the control radius: ${wide.join(", ")}`).toEqual([]);
       buttons.forEach((b) => {
         expect(
           b.className.split(/\s+/),
-          `"${label(b)}" must declare rounded`,
-        ).toContain("rounded");
+          `"${label(b)}" must declare rounded-lg`,
+        ).toContain("rounded-lg");
       });
     });
 

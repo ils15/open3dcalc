@@ -339,7 +339,7 @@ export function ProfitAnalyticsModule({
           <p className="truncate text-sm font-semibold text-[var(--color-text-primary)]">
             {topMaterial ? topMaterial.label : noData}
           </p>
-          <p className="font-mono text-xs text-[var(--color-text-secondary)]">
+          <p className="tabular-nums text-xs text-[var(--color-text-secondary)]">
             {topMaterial ? `${topMaterial.marginPercent.toFixed(1)}%` : noData}
           </p>
         </div>
@@ -354,7 +354,7 @@ export function ProfitAnalyticsModule({
           <p className="truncate text-sm font-semibold text-[var(--color-text-primary)]">
             {topPrinter ? topPrinter.label : noData}
           </p>
-          <p className="font-mono text-xs text-[var(--color-text-secondary)]">
+          <p className="tabular-nums text-xs text-[var(--color-text-secondary)]">
             {topPrinter
               ? `${formatCurrency(topPrinter.profitPerHour)} / ${hoursLabel}`
               : noData}
@@ -376,7 +376,7 @@ export function ProfitAnalyticsModule({
           <p className="text-[11px] text-[var(--color-text-muted)]">
             {t("history.analytics.kpiWeightedMargin")}
           </p>
-          <p className="font-mono text-sm font-semibold text-[var(--color-text-primary)]">
+          <p className="tabular-nums text-sm font-semibold text-[var(--color-text-primary)]">
             {`${totals.weightedMarginPercent.toFixed(1)}%`}
           </p>
           <p className="text-[11px] text-[var(--color-text-muted)]">
@@ -391,7 +391,7 @@ export function ProfitAnalyticsModule({
           <p className="text-[11px] text-[var(--color-text-muted)]">
             {t("history.analytics.kpiAvgPerHour")}
           </p>
-          <p className="font-mono text-sm font-semibold text-[var(--color-text-primary)]">
+          <p className="tabular-nums text-sm font-semibold text-[var(--color-text-primary)]">
             {`${formatCurrency(totals.profitPerHour)} / ${hoursLabel}`}
           </p>
         </div>
@@ -447,7 +447,7 @@ export function ProfitAnalyticsModule({
                     {/* The margin is the number the whole view is ranked by, so
                         it is labeled rather than left as a bare percentage
                         beside the material name. */}
-                    <span className="shrink-0 font-mono text-[var(--color-text-primary)]">
+                    <span className="shrink-0 tabular-nums text-[var(--color-text-primary)]">
                       {`${t("history.analytics.rowMargin")}: ${row.marginPercent.toFixed(1)}%`}
                     </span>
                   </div>

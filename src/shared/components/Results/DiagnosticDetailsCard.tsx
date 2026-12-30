@@ -31,7 +31,7 @@ export function DiagnosticDetailsCard({
   return (
     <details
       data-testid="diagnostic-details"
-      className="group min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)]"
+      className="group min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)]"
     >
       <summary
         aria-describedby={descriptionId}
@@ -64,7 +64,7 @@ export function DiagnosticDetailsCard({
             </p>
             <p
               aria-label={`${t("results.failureRate")}: ${formatPercent(failureRatePercent)}`}
-              className="mt-1 font-mono text-lg font-black text-[var(--cost-failure)]"
+              className="mt-1 tabular-nums text-lg font-black text-[var(--cost-failure)]"
             >
               {formatPercent(failureRatePercent)}
             </p>
@@ -78,7 +78,7 @@ export function DiagnosticDetailsCard({
             </p>
             <p
               aria-label={`${t("calc.profitPerHour")}: ${formatCurrency(profitPerHour)}/h`}
-              className="mt-1 font-mono text-lg font-black text-[var(--margin)]"
+              className="mt-1 tabular-nums text-lg font-black text-[var(--margin)]"
             >
               {formatCurrency(profitPerHour)}/h
             </p>

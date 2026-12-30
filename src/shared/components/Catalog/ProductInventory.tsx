@@ -231,14 +231,14 @@ function ProductFormModal({
         <div className="flex justify-end gap-2 mt-5">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 rounded-lg text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             {t("common.cancel")}
           </button>
           <button
             onClick={handleSubmit}
             disabled={!canSave}
-            className="px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
             {t("common.save")}
           </button>
@@ -315,7 +315,7 @@ export function ProductInventory() {
         <div className="flex gap-2">
           <button
             onClick={handleExportCsv}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--color-border)] text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             <Download className="w-4 h-4" />
             {t("products.exportCsv")}
@@ -325,7 +325,7 @@ export function ProductInventory() {
               setEditing(null);
               setFormOpen(true);
             }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
             <Plus className="w-4 h-4" />
             {t("products.newProduct")}
@@ -344,7 +344,7 @@ export function ProductInventory() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("products.searchPlaceholder")}
             aria-label={t("products.searchPlaceholder")}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           />
         </div>
         <select
@@ -353,7 +353,7 @@ export function ProductInventory() {
           onChange={(e) =>
             setStatusFilter(e.target.value as "all" | "available" | "sold")
           }
-          className="px-3 py-2 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="px-3 py-2 rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
         >
           <option value="all">{t("products.filterAll")}</option>
           <option value="available">{t("products.filterAvailable")}</option>

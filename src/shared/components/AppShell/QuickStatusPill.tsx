@@ -38,7 +38,7 @@ export function QuickStatusPill(): React.ReactElement | null {
         {hasHistory && (
           <span
             data-testid="pill-segment-revenue"
-            className="font-mono font-semibold text-[var(--color-text-primary)] text-[11px]"
+            className="tabular-nums font-semibold text-[var(--color-text-primary)] text-[11px]"
           >
             {format(revenue)}
           </span>
@@ -47,7 +47,7 @@ export function QuickStatusPill(): React.ReactElement | null {
         {/* Low Stock Warning */}
         <span
           data-testid="pill-segment-lowstock"
-          className="flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--color-warning-muted)] text-[var(--color-warning)] border border-[var(--color-warning)]/30"
+          className="flex items-center gap-1 text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--color-warning-muted)] text-[var(--color-warning)] border border-[var(--color-warning)]/30"
         >
           <AlertTriangle
             className="w-3 h-3 text-[var(--color-warning)]"

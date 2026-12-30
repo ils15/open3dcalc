@@ -29,7 +29,7 @@ export function SectionHeader({
       {step !== undefined && <StepBadge step={step} size="md" />}
       <Icon className="w-4 h-4 text-[var(--accent)] shrink-0" />
       <div className="flex-1 min-w-0">
-        <h2 className="text-lg font-semibold text-[var(--text-primary)] truncate">
+        <h2 className="text-lg font-bold text-[var(--text-primary)] truncate">
           {title}
         </h2>
         {subtitle && (
@@ -48,7 +48,7 @@ export function SectionHeader({
       {hasMetric ? (
         <div className="flex items-center justify-between gap-2 flex-1 min-w-0">
           {heading}
-          <span className="shrink-0 text-[10px] font-mono text-[var(--text-secondary)]">
+          <span className="shrink-0 text-[10px] tabular-nums text-[var(--text-secondary)]">
             {metric}
           </span>
         </div>

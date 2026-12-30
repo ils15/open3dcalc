@@ -89,23 +89,23 @@ export function PriceHeroCard({
   return (
     <div
       data-testid="price-hero"
-      /* Green-tinted hero, per the Example reference: the suggested price is
-         the one optimistic surface in the panel. Switches to critical when
-         tax + marketplace fees consume 100%+ of the price. */
-      className={`rounded-2xl border p-4 text-[var(--text-primary)] shadow-xl space-y-4 ${
+      /* Cartão neutro com o preço na cor de destaque (--price da identidade).
+         Verde fica só para lucro. Vira crítico quando imposto + taxas
+         consomem 100%+ do preço. */
+      className={`rounded-2xl border p-4 text-[var(--text-primary)] shadow-[var(--shadow-sm)] space-y-3.5 ${
         feesConsumePrice
           ? "border-[var(--critical)]/70 bg-[var(--critical-subtle)]"
-          : "border-[var(--positive)]/40 bg-[var(--positive-wash)]"
+          : "border-[var(--border-subtle)] bg-[var(--surface-raised)]"
       }`}
     >
       {/* Header: PREÇO SUGERIDO + Badge Lucro */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <span
-            className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
+            className={`text-[11px] font-bold uppercase tracking-wider ${
               feesConsumePrice
                 ? "text-[var(--critical)]"
-                : "text-[var(--positive)]"
+                : "text-[var(--text-muted)]"
             }`}
           >
             {t("calc.sellPrice")}
@@ -115,7 +115,7 @@ export function PriceHeroCard({
               type="button"
               onClick={openPriceEditor}
               aria-label={t("calc.sellPriceEdit")}
-              className="p-1 rounded-md text-[var(--positive)] hover:text-[var(--positive)] hover:bg-[var(--positive-subtle)] transition-colors"
+              className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-colors"
             >
               <Pencil className="w-3.5 h-3.5" />
             </button>
@@ -129,8 +129,8 @@ export function PriceHeroCard({
               aria-expanded={isEditingMargin}
               className={`p-1 rounded-md transition-colors ${
                 isEditingMargin
-                  ? "bg-[var(--positive-subtle)] text-[var(--positive)]"
-                  : "text-[var(--positive)] hover:bg-[var(--positive-subtle)]"
+                  ? "bg-[var(--accent-subtle)] text-[var(--accent)]"
+                  : "text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)]"
               }`}
             >
               <Percent className="w-3.5 h-3.5" />
@@ -141,17 +141,17 @@ export function PriceHeroCard({
         {overrideCalc ? (
           <>
             {/* contrast-site: price-hero-margin-label */}
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30">
+            <span className="text-[11px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30">
               {t("calc.sellPriceCustom")}
             </span>
           </>
         ) : feesConsumePrice ? (
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--critical-subtle)] text-[var(--critical)] border border-[var(--critical)]/50">
-            {Math.round(feeFraction * 100)}% TAXAS
+          <span className="text-[11px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--critical-subtle)] text-[var(--critical)] border border-[var(--critical)]/50">
+            {Math.round(feeFraction * 100)}% taxas
           </span>
         ) : (
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--positive-subtle)] text-[var(--positive)] border border-[var(--positive)]/40">
-            +{targetMarkup.toFixed(0)}% LUCRO
+          <span className="text-[11px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-[var(--positive-subtle)] text-[var(--positive)] border border-[var(--positive)]/40">
+            +{targetMarkup.toFixed(0)}% lucro
           </span>
         )}
       </div>
@@ -159,7 +159,7 @@ export function PriceHeroCard({
       {/* Commercial context: target markup vs. the real margin actually earned */}
       <div
         data-testid="commercial-context"
-        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-mono text-[var(--text-muted)]"
+        className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] tabular-nums text-[var(--text-muted)]"
       >
         <span className="whitespace-nowrap">
           {t("calc.markupTarget")}: <strong>{targetMarkup.toFixed(0)}%</strong>
@@ -188,7 +188,7 @@ export function PriceHeroCard({
         <div
           role="alert"
           data-testid="fees-consume-price-alert"
-          className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] font-mono text-[var(--critical)]"
+          className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] tabular-nums text-[var(--critical)]"
         >
           {excessiveFeesNote(
             feeFraction,
@@ -200,7 +200,7 @@ export function PriceHeroCard({
       {overrideCalc?.belowBreakEven && (
         <div
           role="alert"
-          className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] font-mono text-[var(--critical)]"
+          className="rounded-xl border border-[var(--critical)]/70 bg-[var(--critical-subtle)] px-3 py-2 text-[11px] tabular-nums text-[var(--critical)]"
         >
           {t("calc.belowBreakEven", {
             value: fmtCurrency(breakdown.breakEvenPrice),
@@ -211,7 +211,7 @@ export function PriceHeroCard({
       {priceError && (
         <div
           role="alert"
-          className="rounded-xl border border-[var(--warning)]/70 bg-[var(--warning-subtle)] px-3 py-2 text-[11px] font-mono text-[var(--warning)]"
+          className="rounded-xl border border-[var(--warning)]/70 bg-[var(--warning-subtle)] px-3 py-2 text-[11px] tabular-nums text-[var(--warning)]"
         >
           {t("calc.sellPriceInvalid")}
         </div>
@@ -239,14 +239,14 @@ export function PriceHeroCard({
                 handleCancelPrice();
               }
             }}
-            className="w-36 px-3 py-1.5 rounded-xl text-center text-xl font-mono font-bold bg-[var(--surface-input)] border border-[var(--border-default)] text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-36 px-3 py-1.5 rounded-lg text-center text-xl tabular-nums font-bold bg-[var(--surface-input)] border border-[var(--border-default)] text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           />
           {/* contrast-site: price-hero-confirm-price-button */}
           <button
             type="button"
             onClick={handleConfirmPrice}
             aria-label={t("calc.sellPriceConfirm")}
-            className="p-2 rounded-xl bg-[var(--positive-fill)] text-[var(--positive-fill-fg)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+            className="p-2 rounded-lg bg-[var(--positive-fill)] text-[var(--positive-fill-fg)] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] font-display"
           >
             <Check className="w-4 h-4" />
           </button>
@@ -254,7 +254,7 @@ export function PriceHeroCard({
             type="button"
             onClick={handleCancelPrice}
             aria-label={t("calc.sellPriceCancel")}
-            className="p-2 rounded-xl bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-canvas)]"
+            className="p-2 rounded-lg bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-canvas)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -263,10 +263,10 @@ export function PriceHeroCard({
         <div className="text-center py-1">
           <span
             data-testid="price-hero-value"
-            className={`text-3xl sm:text-4xl font-extrabold tracking-tight font-mono ${
+            className={`font-display text-4xl font-extrabold tracking-tight tabular-nums ${
               feesConsumePrice
                 ? "text-[var(--critical)]"
-                : "text-[var(--text-primary)]"
+                : "text-[var(--accent)]"
             }`}
           >
             {feesConsumePrice
@@ -279,10 +279,10 @@ export function PriceHeroCard({
       {/* Quick margin slider (Example reference): recomputes the base price
           live; a set override keeps overriding and stays labelled custom. */}
       {isEditingMargin && onMarginChange && marginPercent !== undefined && (
-        <div className="mt-1 space-y-1 border-t border-[var(--positive)]/30 pt-2">
-          <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)]">
+        <div className="mt-1 space-y-1 border-t border-[var(--border-subtle)] pt-2">
+          <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
             <span>{t("calc.marginQuickLabel")}</span>
-            <span className="font-mono font-bold text-[var(--positive)]">
+            <span className="tabular-nums font-bold text-[var(--accent)]">
               {marginPercent}%
             </span>
           </div>
@@ -294,7 +294,7 @@ export function PriceHeroCard({
             value={marginPercent}
             onChange={(e) => onMarginChange(Number(e.target.value))}
             aria-label={t("calc.marginQuickEdit")}
-            className="h-1.5 w-full cursor-pointer rounded bg-[var(--positive)]/20 accent-[var(--positive)]"
+            className="h-1.5 w-full cursor-pointer rounded bg-[var(--accent-icon-bg)] accent-[var(--accent)]"
           />
         </div>
       )}
@@ -303,7 +303,7 @@ export function PriceHeroCard({
       {!overrideCalc && !feesConsumePrice && (
         <div
           data-testid="fee-breakdown"
-          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-mono text-[var(--text-muted)]"
+          className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] tabular-nums text-[var(--text-muted)]"
         >
           <span className="whitespace-nowrap">
             {t("bento.fields.taxAmount")}: {fmtCurrency(fees.taxAmount)}
@@ -319,31 +319,31 @@ export function PriceHeroCard({
       )}
 
       {!overrideCalc && !feesConsumePrice && fees.hasFees && (
-        <p className="text-center text-[10px] font-mono text-[var(--text-muted)]">
+        <p className="text-center text-[11px] tabular-nums text-[var(--text-muted)]">
           {t("calc.taxesAndFeesIncluded", { value: fmtCurrency(fees.total) })}
         </p>
       )}
 
       {/* Two Metric Sub-Boxes: Custo de Produção & Lucro Líquido */}
-      <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--border-default)]">
-        <div className="p-2.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-default)] text-center">
-          <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-0.5">
+      <div className="grid grid-cols-2 gap-2 pt-3.5 border-t border-[var(--border-subtle)]">
+        <div className="p-2.5 rounded-xl bg-[var(--surface-sunken)] text-center">
+          <span className="text-[11px] uppercase font-bold text-[var(--text-muted)] block mb-0.5">
             {t("results.hero.productionCost")}
           </span>
-          <span className="text-sm font-bold font-mono text-[var(--text-primary)] block">
+          <span className="text-base font-bold tabular-nums text-[var(--text-primary)] block">
             {fmtCurrency(totalCost)}
           </span>
-          <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-0.5">
+          <span className="text-[11px] text-[var(--text-muted)] tabular-nums block mt-0.5">
             {fmtCurrency(costPerGram)}/g
           </span>
         </div>
 
-        <div className="p-2.5 rounded-xl bg-[var(--surface-sunken)] border border-[var(--border-default)] text-center">
-          <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-0.5">
+        <div className="p-2.5 rounded-xl bg-[var(--surface-sunken)] text-center">
+          <span className="text-[11px] uppercase font-bold text-[var(--text-muted)] block mb-0.5">
             {t("results.hero.netProfit")}
           </span>
           <span
-            className={`text-sm font-bold font-mono block ${
+            className={`text-base font-bold tabular-nums block ${
               feesConsumePrice
                 ? "text-[var(--critical)]"
                 : "text-[var(--positive)]"
@@ -353,7 +353,7 @@ export function PriceHeroCard({
               ? SAFE_MARGIN_PLACEHOLDER
               : fmtCurrency(breakdown.displayProfit)}
           </span>
-          <span className="text-[10px] text-[var(--text-muted)] font-mono block mt-0.5">
+          <span className="text-[11px] text-[var(--text-muted)] tabular-nums block mt-0.5">
             {feesConsumePrice
               ? SAFE_MARGIN_PLACEHOLDER
               : `${fmtCurrency(profitPerHour)}/h máquina`}

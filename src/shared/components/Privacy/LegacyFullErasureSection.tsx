@@ -90,7 +90,7 @@ export function LegacyFullErasureSection(): React.ReactElement {
           {blockers.length > 0 && (
             <p
               data-testid="erasure-blockers"
-              className="text-[11px] text-[var(--color-text-muted)] font-mono break-words"
+              className="text-[11px] text-[var(--color-text-muted)] tabular-nums break-words"
             >
               {t("privacy.erasure.blockersLabel")} {blockers.join(", ")}
             </p>
@@ -122,7 +122,7 @@ export function LegacyFullErasureSection(): React.ReactElement {
         type="button"
         onClick={() => void handleErase()}
         disabled={erasing || !api || available !== true}
-        className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+        className="min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
       >
         {erasing ? t("privacy.erasure.working") : t("privacy.erasure.button")}
       </button>

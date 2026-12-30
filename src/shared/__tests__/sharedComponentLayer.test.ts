@@ -124,6 +124,8 @@ const desktopRules = effectiveRules(desktopCss);
 /*                     --accent-fill/-fg; see tokens.test.ts)                  */
 /*   .btn-primary:hover  --color-accent-hover ->                 (B3: the fill  */
 /*                       --accent-fill-hover so it cannot inherit hover)       */
+/*   .card / .btn-primary  Índigo Técnico: radius from the scale, soft shadow   */
+/*                         instead of the keycap lip, display font on buttons  */
 /* Nothing else in this table changed. B4 moved the wash VALUES in tokens.css */
 /* without renaming the tokens, so all five .segmented-btn.active-* rows still */
 /* match. No assertion below was weakened, deleted or loosened.                 */
@@ -157,7 +159,7 @@ const PINNED_SHARED_LAYER: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     ".card",
-    "background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: 8px; box-shadow: 0 1px 0 0 var(--color-border); padding: 16px",
+    "background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); box-shadow: var(--shadow-sm); padding: 16px",
   ],
   [".card-hover", "transition: border-color 0.18s ease"],
   [".card-hover:hover", "border-color: var(--color-accent)"],
@@ -175,7 +177,7 @@ const PINNED_SHARED_LAYER: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     ".btn-primary",
-    "background: var(--accent-fill); color: var(--accent-fill-fg); border: 1px solid var(--accent-fill-hover); border-radius: 8px; box-shadow: 0 1px 0 0 var(--accent-lip); min-height: 44px; padding: 8px 16px; font-weight: 600; font-size: var(--type-compact-size); transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px",
+    "background: var(--accent-fill); color: var(--accent-fill-fg); border: 1px solid var(--accent-fill-border); border-radius: var(--radius-lg); font-family: var(--font-display); min-height: 44px; padding: 8px 16px; font-weight: 600; font-size: var(--type-compact-size); transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px",
   ],
   [".btn-primary:hover", "background: var(--accent-fill-hover)"],
   [".btn-primary:active", "transform: translateY(1px); box-shadow: none"],
@@ -525,23 +527,23 @@ describe("platform-specific rules stay in their platform", () => {
 
   it("keeps the form-element padding difference platform-specific", () => {
     // desktop pads native form controls; web relies on component classes.
-    expect(webRules.get("input, select, textarea")).toEqual([
-      "font-family: var(--font-sans); font-size: 1rem; color: var(--color-text-primary); background: var(--color-bg-input); border: 1px solid var(--color-border); border-radius: var(--radius-md); transition: border-color 0.15s ease, box-shadow 0.15s ease",
+    expect(webRules.get("@layer base input, select, textarea")).toEqual([
+      "font-family: var(--font-sans); font-size: 0.875rem; color: var(--color-text-primary); background: var(--color-bg-input); border: 1px solid var(--color-border); border-radius: var(--radius-md); transition: border-color 0.15s ease, box-shadow 0.15s ease",
     ]);
-    expect(desktopRules.get("input, select, textarea")).toEqual([
-      "font-family: var(--font-sans); font-size: 1rem; color: var(--color-text-primary); background: var(--color-bg-input); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 10px 14px; transition: border-color 0.15s ease, box-shadow 0.15s ease",
+    expect(desktopRules.get("@layer base input, select, textarea")).toEqual([
+      "font-family: var(--font-sans); font-size: 0.875rem; color: var(--color-text-primary); background: var(--color-bg-input); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 10px 14px; transition: border-color 0.15s ease, box-shadow 0.15s ease",
     ]);
   });
 
   it("keeps the select arrow padding AFTER the form-element base rule", () => {
-    // Both are specificity (0,0,1), so source order decides. desktop's
-    // `padding: 10px 14px` shorthand must NOT come after `padding-right: 36px`,
-    // or the custom select arrow loses its gutter.
+    // The base rule lives in @layer base so component utilities win over it;
+    // the select gutter stays unlayered, so neither desktop's `padding`
+    // shorthand nor a `px-*` utility can run the text under the arrow.
     for (const [platform, rules] of [
       ["web", readRules(webCss)],
       ["desktop", readRules(desktopCss)],
     ] as const) {
-      const baseAt = rules.findIndex(([s]) => s === "input, select, textarea");
+      const baseAt = rules.findIndex(([s]) => s === "@layer base input, select, textarea");
       const selectAt = rules.findIndex(([s]) => s === "select");
       expect(
         baseAt,

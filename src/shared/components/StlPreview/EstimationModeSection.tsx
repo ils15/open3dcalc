@@ -270,7 +270,7 @@ export function EstimationModeSection({
               disabled={parsingGcode}
               aria-busy={parsingGcode}
               aria-describedby={gcodeError ? "gcode-error" : undefined}
-              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-border)] px-3 py-2 text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-70"
+              className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--color-border)] px-3 py-2 text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-70"
             >
               <Upload className="w-4 h-4" />
               {parsingGcode ? t("stl.processing") : t("stl.gcodeUpload")}

@@ -98,7 +98,7 @@ function RecommendationValue({
 }: RecommendationValueProps) {
   return (
     <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-3">
-      <span className="block font-mono text-[10px] uppercase text-[var(--color-text-muted)]">
+      <span className="block text-[10px] uppercase text-[var(--color-text-muted)]">
         {label}
       </span>
       <strong className={`text-xs font-bold ${valueClassName}`}>{value}</strong>
@@ -143,7 +143,7 @@ export function SalesPitchPanel({
       </div>
 
       <div className="relative">
-        <div className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 font-mono text-xs leading-relaxed text-[var(--color-success)]">
+        <div className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 tabular-nums text-xs leading-relaxed text-[var(--color-success)]">
           {pitch}
         </div>
         <button
@@ -178,7 +178,7 @@ export function SalesPitchPanel({
             if (guardExport()) event.preventDefault();
           }}
           aria-label={t("copilot.openWhatsApp")}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[var(--color-positive-fill)] px-4 py-2 text-xs font-bold text-[var(--color-positive-fill-fg)] shadow-md transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-4 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-md transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
         >
           <BrandIcon brand="whatsapp" className="h-4 w-4" aria-hidden="true" />
           {t("copilot.openWhatsApp")}

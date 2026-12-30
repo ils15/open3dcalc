@@ -216,7 +216,7 @@ export function ConsentAccessGate({
             type="button"
             onClick={() => void handleRetryWithdrawal()}
             disabled={busy}
-            className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+            className="min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
           >
             {t("privacy.consent_receipt.withdrawRetry")}
           </button>
@@ -225,7 +225,7 @@ export function ConsentAccessGate({
             type="button"
             onClick={() => void handleReconsent()}
             disabled={busy}
-            className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+            className="min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60 font-display"
           >
             {busy
               ? t("privacy.consent_receipt.reconsentWorking")
@@ -237,7 +237,7 @@ export function ConsentAccessGate({
               type="button"
               onClick={() => setStatusAttempt((attempt) => attempt + 1)}
               disabled={mainState === "checking"}
-              className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+              className="min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
             >
               {t("privacy.consent_receipt.retryStatus")}
             </button>

@@ -208,7 +208,15 @@ export function SpoolForm({
   }, [open, initial, initialValues]);
 
   const upd = useCallback(
-    (key: string, value: string) => setValues((v) => ({ ...v, [key]: value })),
+    (key: string, value: string) => {
+      setValues((v) => ({ ...v, [key]: value }));
+      // Corrigiu o campo, some o aviso dele; os outros ficam até o próximo salvar.
+      setErrors((current) => {
+        if (!(key in current)) return current;
+        const { [key]: _fixed, ...rest } = current;
+        return rest;
+      });
+    },
     [],
   );
 
@@ -257,7 +265,7 @@ export function SpoolForm({
       weightGrams: Number(values.weight),
       originalWeightGrams: Number(values.originalWeight),
       costPerKg: Number(values.costPerKg) || 0,
-      diameterMm: Number(values.diameterMm) || 1.75,
+      diameterMm: Number(values.diameter) || 1.75,
       notes: values.notes.trim(),
       status: values.status as SpoolStatus,
       purchaseStore: values.purchaseStore.trim(),
@@ -332,7 +340,7 @@ export function SpoolForm({
                   <button
                     type="button"
                     onClick={() => onUseExisting(compatibleSpool)}
-                    className="min-h-[36px] rounded-lg bg-[var(--color-positive-fill)] px-3 text-xs font-bold text-[var(--color-positive-fill-fg)] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--color-success)] focus-visible:outline-none"
+                    className="min-h-[36px] rounded-lg bg-[var(--color-accent-fill)] px-3 text-xs font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-[var(--color-success)] focus-visible:outline-none font-display"
                   >
                     {t("spools.useExisting")}
                   </button>
@@ -441,7 +449,7 @@ export function SpoolForm({
                       className="h-5 flex-1 rounded-md border border-[var(--color-border)]"
                       style={{ background: buildColorGradientCss(activeHexes) }}
                     />
-                    <span className="font-mono text-[10px] text-[var(--color-text-secondary)] uppercase shrink-0">
+                    <span className=" text-[10px] text-[var(--color-text-secondary)] uppercase shrink-0">
                       {activeHexes.join(" / ")}
                     </span>
                   </div>
@@ -518,6 +526,7 @@ export function SpoolForm({
                 onChange={(v) => upd("material", v)}
                 options={SPOOL_MATERIALS.map((m) => ({ value: m, label: m }))}
                 search={false}
+                inline
               />
               <Select
                 label={t("spools.form.finish")}
@@ -531,6 +540,7 @@ export function SpoolForm({
                   })),
                 ]}
                 search={false}
+                inline
               />
 
               <InputGroup
@@ -549,6 +559,7 @@ export function SpoolForm({
                   label: t(STATUS_KEY[s]),
                 }))}
                 search={false}
+                inline
               />
 
               <InputGroup
@@ -603,14 +614,14 @@ export function SpoolForm({
               <div className="col-span-2 flex gap-2 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 min-h-[44px] rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-bold hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  className="flex-1 min-h-[44px] rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-bold hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
                 >
                   {t("spools.form.save")}
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] px-5 rounded-xl text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  className="min-h-[44px] px-5 rounded-lg text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
                 >
                   {t("spools.cancel")}
                 </button>

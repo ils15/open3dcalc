@@ -228,7 +228,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
         customers.length > 0
           ? `${Math.round((activeClients / customers.length) * 100)}% de taxa de conversão`
           : "0% conversão",
-      icon: <FileCheck className="w-4 h-4 text-info" />,
+      icon: <FileCheck className="w-4 h-4 text-accent" />,
       tone: "info",
     },
     {
@@ -294,9 +294,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenQuoteModal()}
-              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
             >
-              <FileText className="w-3.5 h-3.5 text-info" />
+              <FileText className="w-3.5 h-3.5 text-accent" />
               <span>Nova Proposta</span>
             </button>
 
@@ -312,7 +312,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               type="button"
               onClick={() => importInputRef.current?.click()}
               title="Importar clientes (.json ou .open3dcalc)"
-              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Importar</span>
@@ -321,7 +321,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-positive-fill)] hover:brightness-110 text-[var(--color-positive-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Cadastrar Cliente</span>
@@ -348,7 +348,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-positive-fill)] hover:brightness-110 text-[var(--color-positive-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-4 h-4" />
               <span>Cadastrar Primeiro Cliente</span>
@@ -357,7 +357,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               <button
                 type="button"
                 onClick={() => useDemoModeStore.getState().enter()}
-                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
+                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
                 <span>Carregar Dados de Demonstração</span>
@@ -379,7 +379,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               <>
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Orçamentos
                     </span>
                     <span className="text-base font-extrabold text-text-primary">
@@ -390,10 +390,10 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       LTV Aprovado
                     </span>
-                    <span className="text-base font-extrabold text-positive font-mono">
+                    <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedCustomerApprovedTotal)}
                     </span>
                   </div>
@@ -428,7 +428,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase font-bold text-text-secondary">
+                    <span className="text-[10px] uppercase font-bold text-text-secondary">
                       Propostas Vinculadas ({selectedCustomerQuotes.length})
                     </span>
                     <button
@@ -459,7 +459,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                               {QUOTE_STATUS_LABEL[quote.status]}
                             </span>
                           </div>
-                          <span className="font-mono font-bold text-positive shrink-0">
+                          <span className="tabular-nums font-bold text-positive shrink-0">
                             {formatCurrency(quote.total)}
                           </span>
                         </div>
@@ -478,7 +478,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   onClick={() =>
                     onOpenQuoteModal({ initialCustomerId: selectedCustomer.id })
                   }
-                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all"
+                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Criar Orçamento</span>
@@ -486,7 +486,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openEditModal(selectedCustomer)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Editar</span>
@@ -542,7 +542,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 shrink-0 rounded-xl bg-[var(--color-positive-fill)] text-[var(--color-positive-fill-fg)] font-bold flex items-center justify-center text-sm shadow-sm">
+                        <div className="w-10 h-10 shrink-0 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold flex items-center justify-center text-sm shadow-sm">
                           {initials}
                         </div>
                         <div className="min-w-0">
@@ -557,7 +557,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                               </span>
                             </span>
                           ) : (
-                            <span className="text-[10px] text-text-muted font-mono">
+                            <span className="text-[10px] text-text-muted tabular-nums">
                               Pessoa Física
                             </span>
                           )}
@@ -565,11 +565,11 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                       </div>
 
                       <div className="flex flex-col items-end gap-1 shrink-0">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-overlay border border-border-subtle text-text-secondary font-semibold">
+                        <span className="text-[10px] tabular-nums px-2 py-0.5 rounded-full bg-surface-overlay border border-border-subtle text-text-secondary font-semibold">
                           {liveQuoteCount} orçamentos
                         </span>
                         {customerLtv > 0 ? (
-                          <span className="text-[10px] font-mono font-bold text-positive">
+                          <span className="text-[10px] tabular-nums font-bold text-positive">
                             {formatCurrency(customerLtv)}
                           </span>
                         ) : null}
@@ -590,7 +590,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleWhatsApp(customer)}
-                            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-lg border border-positive/30 bg-positive-subtle px-2.5 text-[11px] font-semibold text-positive transition-colors hover:border-[var(--positive-fill)] hover:bg-[var(--positive-fill)] hover:text-[var(--positive-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+                            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-lg border border-positive/30 bg-positive-subtle px-2.5 text-[11px] font-semibold text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
                             aria-label={`Enviar mensagem para ${customer.name} no WhatsApp`}
                           >
                             <BrandIcon
@@ -607,20 +607,20 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                           className="flex items-center gap-1.5 text-text-secondary text-[11px] truncate"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <Mail className="w-3 h-3 text-info shrink-0" />
+                          <Mail className="w-3 h-3 text-accent shrink-0" />
                           {isDemoMode ? (
                             <button
                               type="button"
                               onClick={() => guardExport()}
                               aria-label={`Enviar e-mail para ${customer.name}`}
-                              className="hover:text-info truncate transition-colors"
+                              className="hover:text-accent truncate transition-colors"
                             >
                               {customer.email}
                             </button>
                           ) : (
                             <a
                               href={`mailto:${customer.email}`}
-                              className="hover:text-info truncate transition-colors"
+                              className="hover:text-accent truncate transition-colors"
                             >
                               {customer.email}
                             </a>
@@ -741,7 +741,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     NOME COMPLETO *
                   </label>
                   <input
@@ -755,7 +755,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     EMPRESA / PROJETO
                   </label>
                   <input
@@ -770,7 +770,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     WHATSAPP / TELEFONE
                   </label>
                   <input
@@ -783,7 +783,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                  <label className="text-[10px] uppercase text-text-secondary block mb-1">
                     E-MAIL
                   </label>
                   <input
@@ -797,7 +797,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary block mb-1">
                   ENDEREÇO / ENTREGA
                 </label>
                 <input
@@ -810,7 +810,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                <label className="text-[10px] uppercase text-text-secondary block mb-1">
                   OBSERVAÇÕES / PREFERÊNCIAS
                 </label>
                 <textarea
@@ -826,13 +826,13 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="min-h-11 px-3.5 py-2 rounded-xl text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
+                  className="min-h-11 px-3.5 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-positive-fill)] hover:brightness-110 text-[var(--color-positive-fill-fg)] font-bold transition-all shadow-md"
+                  className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold transition-all shadow-md font-display"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>
