@@ -2,6 +2,9 @@ import type { Marketplace } from "@/shared/types";
 
 export type { Marketplace };
 
+/** Last date the built-in marketplace fee presets were reviewed (YYYY-MM-DD). */
+export const MARKETPLACE_FEES_LAST_VERIFIED = "2026-12-30";
+
 // Thumbnails are original stylized artwork (shopping-bag silhouettes with
 // characteristic brand colors) — NOT registered trademark logos.
 export const marketplaces: Marketplace[] = [

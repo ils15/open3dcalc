@@ -55,3 +55,31 @@ describe("computeAmsPurge", () => {
     expect(res.wasteCostPerUnit).toBe(0);
   });
 });
+
+describe("purgeGramsFromVolumeMm3", () => {
+  it("converts transition volume in mm3 using density and multiplier", async () => {
+    const { purgeGramsFromVolumeMm3 } = await import("../amsPurge");
+    expect(purgeGramsFromVolumeMm3(400, 1.24, 1)).toBeCloseTo(0.496, 4);
+    expect(purgeGramsFromVolumeMm3(400, 1.24, 0.5)).toBeCloseTo(0.248, 4);
+    expect(purgeGramsFromVolumeMm3(-100, 1.24, 1)).toBe(0);
+  });
+});
+
+describe("computeAmsPurgeFromSlicerTotals", () => {
+  it("separates useful model weight from discarded purge/support/tower", async () => {
+    const { computeAmsPurgeFromSlicerTotals } = await import("../amsPurge");
+    const r = computeAmsPurgeFromSlicerTotals({
+      usefulModelGrams: 100,
+      discardedFlushGrams: 20,
+      supportGrams: 10,
+      towerGrams: 5,
+      filamentCostPerKg: 100,
+    });
+    expect(r.discardedGrams).toBe(35);
+    expect(r.totalConsumedGrams).toBe(135);
+    expect(r.discardedSharePercent).toBe(25.9);
+    expect(r.overheadPercentOfModel).toBe(35);
+    expect(r.discardedCost).toBe(3.5);
+    expect(r.totalCost).toBe(13.5);
+  });
+});

@@ -74,4 +74,28 @@ describe("lookupBrandTare", () => {
   ])("returns 0 for absent brand (%s)", (_label, brand) => {
     expect(lookupBrandTare(brand as string | undefined)).toBe(0);
   });
+
+  it("resolves Bambu reusable + core (253 g) and eSun (225 g)", () => {
+    expect(lookupBrandTare("Bambu Lab (reutilizável + core)")).toBe(253);
+    expect(lookupBrandTare("eSun")).toBe(225);
+  });
+});
+
+describe("lookupBrandTareRange", () => {
+  it("returns min <= nominal <= max for known brands", async () => {
+    const { lookupBrandTareRange } = await import("@/shared/lib/brandTare");
+    const r = lookupBrandTareRange("Bambu Lab");
+    expect(r.minGrams).toBe(208);
+    expect(r.nominalGrams).toBe(210);
+    expect(r.maxGrams).toBe(216);
+  });
+
+  it("returns zeros for unknown brands", async () => {
+    const { lookupBrandTareRange } = await import("@/shared/lib/brandTare");
+    expect(lookupBrandTareRange("Unknown Brand")).toEqual({
+      minGrams: 0,
+      nominalGrams: 0,
+      maxGrams: 0,
+    });
+  });
 });

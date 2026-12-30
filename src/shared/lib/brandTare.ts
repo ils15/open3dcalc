@@ -19,27 +19,132 @@
 export interface BrandTareEntry {
   /** Nome canônico da marca (ex.: "Bambu Lab"). */
   brand: string;
-  /** Peso do carretel vazio, em gramas. */
+  /** Peso nominal do carretel vazio, em gramas. */
   tareGrams: number;
+  /** Tipo/construção do carretel (plástico, papelão, reutilizável + core). */
+  spoolType?: string;
+  /** Limite inferior observado/catalogado da tara, em gramas. */
+  minTareGrams?: number;
+  /** Limite superior observado/catalogado da tara (pior caso para planejamento). */
+  maxTareGrams?: number;
+  /** Origem/referência da medição ou catálogo. */
+  source?: string;
+  /** Data da última conferência (AAAA-MM). */
+  verifiedDate?: string;
 }
 
 /** Tabela estática de tara por marca (g). */
 export const BRAND_TARE_GRAMS: readonly BrandTareEntry[] = [
-  { brand: "Bambu Lab", tareGrams: 210 },
-  { brand: "Prusament", tareGrams: 194 },
-  { brand: "Polymaker", tareGrams: 140 }, // carretel de papelão
-  { brand: "Anycubic", tareGrams: 127 },
+  {
+    brand: "Bambu Lab",
+    tareGrams: 210,
+    spoolType: "Carretel plástico padrão (catálogo)",
+    minTareGrams: 208,
+    maxTareGrams: 216,
+    source: "Creative3DP Tools benchmark",
+    verifiedDate: "2026-09",
+  },
+  {
+    brand: "Bambu Lab (reutilizável + core)",
+    tareGrams: 253,
+    spoolType: "Carretel reutilizável com core de papelão (37–38 g)",
+    minTareGrams: 245,
+    maxTareGrams: 255,
+    source: "filamentcalcs.com methodology (revisão out/2026)",
+    verifiedDate: "2026-10",
+  },
+  {
+    brand: "Prusament",
+    tareGrams: 194,
+    spoolType: "Carretel plástico/papelão Prusament",
+    minTareGrams: 190,
+    maxTareGrams: 201,
+    source: "Creative3DP Tools / Prusa docs",
+    verifiedDate: "2026-09",
+  },
+  {
+    brand: "Polymaker",
+    tareGrams: 140, // carretel de papelão
+    spoolType: "Carretel de papelão",
+    minTareGrams: 135,
+    maxTareGrams: 148,
+    source: "Creative3DP Tools benchmark",
+    verifiedDate: "2026-09",
+  },
+  {
+    brand: "Anycubic",
+    tareGrams: 127,
+    spoolType: "Carretel plástico padrão",
+    minTareGrams: 124,
+    maxTareGrams: 132,
+    source: "Creative3DP Tools benchmark",
+    verifiedDate: "2026-09",
+  },
+  {
+    brand: "eSun",
+    tareGrams: 225,
+    spoolType: "Carretel plástico padrão",
+    minTareGrams: 215,
+    maxTareGrams: 235,
+    source: "Referência comunitária (confirmar na balança)",
+    verifiedDate: "2026-12",
+  },
 ];
 
 /** Origem dos valores — exibida na UI junto à tabela. */
 export const BRAND_TARE_SOURCE_NOTE =
-  "Tara por marca de catálogo/fabricante (set/2026): Bambu Lab 210 g, " +
-  "Prusament 194 g, Polymaker (papelão) 140 g, Anycubic 127 g. Variações de " +
-  "lote existem; uma tara manual por carretel sempre vence esta tabela.";
+  "Tara por marca de catálogo/fabricante (set–dez/2026): Bambu Lab 210 g " +
+  "(208–216 g), Bambu reutilizável + core 253 g, Prusament 194 g, Polymaker " +
+  "(papelão) 140 g, Anycubic 127 g, eSun 225 g. Variações de lote existem; " +
+  "uma tara manual por carretel sempre vence esta tabela.";
 
 /** Normaliza um nome de marca para lookup: trim, lowercase, espaços colapsados. */
 function normalizeBrand(brand: string): string {
   return brand.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/**
+ * Resolve a entrada completa de tara de uma marca pelo nome; `null` quando
+ * desconhecida/ausente.
+ */
+export function lookupBrandTareEntry(
+  brand?: string | null,
+): BrandTareEntry | null {
+  if (typeof brand !== "string") return null;
+  const needle = normalizeBrand(brand);
+  if (!needle) return null;
+
+  for (const entry of BRAND_TARE_GRAMS) {
+    if (normalizeBrand(entry.brand) === needle) return entry;
+  }
+  for (const entry of BRAND_TARE_GRAMS) {
+    const key = normalizeBrand(entry.brand);
+    if (needle.includes(key) || key.includes(needle)) return entry;
+  }
+  return null;
+}
+
+/** Faixa de tara (min, nominal e max) em gramas. */
+export interface BrandTareRange {
+  minGrams: number;
+  nominalGrams: number;
+  maxGrams: number;
+}
+
+/**
+ * Faixa de tara da marca para planejamento conservador (pior caso = `maxGrams`).
+ * Retorna `{ minGrams: 0, nominalGrams: 0, maxGrams: 0 }` se desconhecida.
+ */
+export function lookupBrandTareRange(brand?: string | null): BrandTareRange {
+  const entry = lookupBrandTareEntry(brand);
+  if (!entry) return { minGrams: 0, nominalGrams: 0, maxGrams: 0 };
+  const minGrams = entry.minTareGrams ?? entry.tareGrams;
+  const maxGrams = entry.maxTareGrams ?? entry.tareGrams;
+  return {
+    minGrams: Math.min(minGrams, entry.tareGrams, maxGrams),
+    nominalGrams: entry.tareGrams,
+    maxGrams: Math.max(minGrams, entry.tareGrams, maxGrams),
+  };
 }
 
 /**
@@ -52,16 +157,5 @@ function normalizeBrand(brand: string): string {
  * é igual ao nome canônico da tabela.
  */
 export function lookupBrandTare(brand?: string | null): number {
-  if (typeof brand !== "string") return 0;
-  const needle = normalizeBrand(brand);
-  if (!needle) return 0;
-
-  for (const entry of BRAND_TARE_GRAMS) {
-    if (normalizeBrand(entry.brand) === needle) return entry.tareGrams;
-  }
-  for (const entry of BRAND_TARE_GRAMS) {
-    const key = normalizeBrand(entry.brand);
-    if (needle.includes(key) || key.includes(needle)) return entry.tareGrams;
-  }
-  return 0;
+  return lookupBrandTareEntry(brand)?.tareGrams ?? 0;
 }

@@ -223,3 +223,106 @@ describe("coversPrint", () => {
     expect(r.marginGrams).toBe(100);
   });
 });
+
+describe("coversPrintWithMargin", () => {
+  it("applies default caution margin of max(10g, 8%)", async () => {
+    const { coversPrintWithMargin } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    // 195g job: 8% = 15.6g (> 10g). Override tare 0 => net 192g.
+    const r = coversPrintWithMargin(spool({ weightGrams: 192 }), 195, {
+      tareGramsOverride: 0,
+    });
+    expect(r.status).toBe("short");
+    expect(r.cautionMarginGrams).toBe(15.6);
+    expect(r.shortByWithMarginGrams).toBe(18.6);
+  });
+
+  it("flags tight when print fits without margin", async () => {
+    const { coversPrintWithMargin } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    const r = coversPrintWithMargin(spool({ weightGrams: 105 }), 100, {
+      tareGramsOverride: 0,
+    });
+    expect(r.status).toBe("tight");
+    expect(r.cautionMarginGrams).toBe(10);
+    expect(r.spareGrams).toBe(5);
+  });
+
+  it("flags check_tare when fit depends on empty spool range", async () => {
+    const { coversPrintWithMargin } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    // Bambu Lab tare range is 208..216g. Gross 312g => net 96..104g.
+    const r = coversPrintWithMargin(
+      spool({ brand: "Bambu Lab", weightGrams: 312 }),
+      100,
+    );
+    expect(r.status).toBe("check_tare");
+    expect(r.planningNetGrams).toBe(96);
+    expect(r.optimisticNetGrams).toBe(104);
+  });
+
+  it("counts usable backup spool when provided", async () => {
+    const { coversPrintWithMargin } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    const r = coversPrintWithMargin(spool({ weightGrams: 100 }), 120, {
+      tareGramsOverride: 0,
+      usableBackupGrams: 50,
+    });
+    expect(r.status).toBe("fits");
+    expect(r.spareGrams).toBe(30);
+  });
+});
+
+describe("checkMulticolorSpools", () => {
+  it("groups slots sharing the same physical spool and flags shortages", async () => {
+    const { checkMulticolorSpools } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    const res = checkMulticolorSpools([
+      { spoolId: "black", label: "Black", availableGrams: 100, requiredGrams: 50 },
+      { spoolId: "black", label: "Black", availableGrams: 100, requiredGrams: 32 },
+      { spoolId: "white", label: "White", availableGrams: 6, requiredGrams: 12 },
+    ]);
+    expect(res.allFit).toBe(false);
+    expect(res.totalAvailableGrams).toBe(106);
+    expect(res.totalRequiredGrams).toBe(94);
+    expect(res.shortSpools).toHaveLength(1);
+    expect(res.shortSpools[0].spoolId).toBe("white");
+    expect(res.shortSpools[0].marginGrams).toBe(-6);
+  });
+});
+
+describe("calculateSpoolsForBatch", () => {
+  it("computes whole jobs per spool and spools required", async () => {
+    const { calculateSpoolsForBatch } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    const res = calculateSpoolsForBatch({
+      spoolNetGrams: 1000,
+      gramsPerJob: 300,
+      jobsNeeded: 7,
+      pricePerSpool: 20,
+    });
+    expect(res.wholeJobsPerSpool).toBe(3);
+    expect(res.spoolsRequired).toBe(3);
+    expect(res.totalSpoolCost).toBe(60);
+  });
+
+  it("returns 0 whole jobs when a single job exceeds spool weight", async () => {
+    const { calculateSpoolsForBatch } = await import(
+      "@/shared/lib/filamentRemaining"
+    );
+    const res = calculateSpoolsForBatch({
+      spoolNetGrams: 1000,
+      gramsPerJob: 1200,
+      jobsNeeded: 2,
+    });
+    expect(res.wholeJobsPerSpool).toBe(0);
+    expect(res.spoolsRequired).toBe(0);
+    expect(res.totalSpoolCost).toBeNull();
+  });
+});
