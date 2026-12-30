@@ -7,8 +7,15 @@ import { InputGroup } from "@/shared/components/ui/InputGroup";
 import { filamentBrands } from "@/shared/lib/filamentBrands";
 import { Select } from "@/shared/components/ui/Select";
 import {
+  MULTICOLOR_PRESETS,
+  SPOOL_COLOR_COUNTS,
+  SPOOL_FINISHES,
   SPOOL_MATERIALS,
+  buildColorGradientCss,
+  normalizeSpoolColorCount,
   type FilamentSpool,
+  type SpoolColorCount,
+  type SpoolFinish,
   type SpoolStatus,
 } from "@/shared/stores/spoolStore";
 
@@ -18,6 +25,10 @@ export interface SpoolFormValues {
   material: string;
   color: string;
   colorHex: string;
+  colorCount?: SpoolColorCount;
+  secondaryColors?: string[];
+  finish?: SpoolFinish;
+  productLine?: string;
   weightGrams: number;
   originalWeightGrams: number;
   costPerKg: number;
@@ -51,6 +62,15 @@ const STATUS_KEY: Record<SpoolStatus, string> = {
   empty: "spools.statusEmpty",
 };
 
+const COLOR_COUNT_KEY: Record<SpoolColorCount, string> = {
+  1: "spools.form.colorSingle",
+  2: "spools.form.colorDual",
+  3: "spools.form.colorTri",
+};
+
+const DEFAULT_SECONDARY_COLOR_2 = "#10b981";
+const DEFAULT_SECONDARY_COLOR_3 = "#7c3aed";
+
 const toStr = (n: number): string => (n > 0 ? String(n) : "");
 
 function toValues(
@@ -58,11 +78,17 @@ function toValues(
   initialValues?: SpoolFormInitialValues,
 ): Record<string, string> {
   if (spool) {
+    const colorCount = normalizeSpoolColorCount(spool.colorCount);
     return {
       brand: spool.brand,
       material: spool.material,
       color: spool.color,
       colorHex: spool.colorHex,
+      colorCount: String(colorCount),
+      colorHex2: spool.secondaryColors?.[0] || DEFAULT_SECONDARY_COLOR_2,
+      colorHex3: spool.secondaryColors?.[1] || DEFAULT_SECONDARY_COLOR_3,
+      finish: spool.finish || "",
+      productLine: spool.productLine || "",
       weight: toStr(spool.weightGrams),
       originalWeight: toStr(spool.originalWeightGrams),
       costPerKg: toStr(spool.costPerKg),
@@ -78,6 +104,11 @@ function toValues(
     material: "PLA",
     color: "",
     colorHex: "",
+    colorCount: "1",
+    colorHex2: DEFAULT_SECONDARY_COLOR_2,
+    colorHex3: DEFAULT_SECONDARY_COLOR_3,
+    finish: "",
+    productLine: "",
     weight: "",
     originalWeight: "",
     costPerKg: "",
@@ -94,6 +125,15 @@ function toValues(
   if (initialValues.color !== undefined) values.color = initialValues.color;
   if (initialValues.colorHex !== undefined)
     values.colorHex = initialValues.colorHex;
+  if (initialValues.colorCount !== undefined)
+    values.colorCount = String(normalizeSpoolColorCount(initialValues.colorCount));
+  if (initialValues.secondaryColors?.[0])
+    values.colorHex2 = initialValues.secondaryColors[0];
+  if (initialValues.secondaryColors?.[1])
+    values.colorHex3 = initialValues.secondaryColors[1];
+  if (initialValues.finish !== undefined) values.finish = initialValues.finish;
+  if (initialValues.productLine !== undefined)
+    values.productLine = initialValues.productLine;
   if (initialValues.weightGrams !== undefined) {
     values.weight = toStr(initialValues.weightGrams);
   }
@@ -130,6 +170,18 @@ export function SpoolForm({
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const dialogRef = useRef<HTMLDivElement>(null);
+
+  const colorCount = normalizeSpoolColorCount(Number(values.colorCount));
+  const activeHexes = useMemo(() => {
+    const c1 = values.colorHex || "#6366f1";
+    if (colorCount === 1) return [c1];
+    if (colorCount === 2) return [c1, values.colorHex2 || DEFAULT_SECONDARY_COLOR_2];
+    return [
+      c1,
+      values.colorHex2 || DEFAULT_SECONDARY_COLOR_2,
+      values.colorHex3 || DEFAULT_SECONDARY_COLOR_3,
+    ];
+  }, [colorCount, values.colorHex, values.colorHex2, values.colorHex3]);
 
   const compatibleSpool = useMemo(() => {
     const material = values.material.trim().toLowerCase();
@@ -182,11 +234,26 @@ export function SpoolForm({
       return;
     }
 
+    const secondaryColors =
+      colorCount === 2
+        ? [values.colorHex2 || DEFAULT_SECONDARY_COLOR_2]
+        : colorCount === 3
+          ? [
+              values.colorHex2 || DEFAULT_SECONDARY_COLOR_2,
+              values.colorHex3 || DEFAULT_SECONDARY_COLOR_3,
+            ]
+          : undefined;
+
     onSubmit({
       brand: values.brand.trim(),
       material: values.material,
       color: values.color.trim(),
       colorHex: values.colorHex,
+      ...(colorCount > 1 ? { colorCount, secondaryColors } : { colorCount: 1 }),
+      ...(values.finish ? { finish: values.finish as SpoolFinish } : {}),
+      ...(values.productLine.trim()
+        ? { productLine: values.productLine.trim() }
+        : {}),
       weightGrams: Number(values.weight),
       originalWeightGrams: Number(values.originalWeight),
       costPerKg: Number(values.costPerKg) || 0,
@@ -272,8 +339,41 @@ export function SpoolForm({
                 </div>
               )}
 
-              <div className="col-span-2 flex gap-2 items-end">
-                <div className="flex-1 min-w-0">
+              {/* Seletor de quantidade de cores no mesmo fio */}
+              <div className="col-span-2 flex flex-col gap-1.5">
+                <span className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">
+                  {t("spools.form.colorCount")}
+                </span>
+                <div
+                  role="group"
+                  aria-label={t("spools.form.colorCount")}
+                  className="grid grid-cols-3 gap-1.5"
+                >
+                  {SPOOL_COLOR_COUNTS.map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      aria-pressed={colorCount === count}
+                      onClick={() => {
+                        upd("colorCount", String(count));
+                        if (count > 1 && !values.colorHex) {
+                          upd("colorHex", "#2b5bbe");
+                        }
+                      }}
+                      className={`min-h-[36px] rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                        colorCount === count
+                          ? "border-transparent bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
+                          : "border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                      }`}
+                    >
+                      {t(COLOR_COUNT_KEY[count])}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="col-span-2 flex gap-2 items-end flex-wrap">
+                <div className="flex-1 min-w-[160px]">
                   <InputGroup
                     label={t("spools.form.color")}
                     value={values.color}
@@ -283,19 +383,99 @@ export function SpoolForm({
                     error={errors.color ?? null}
                   />
                 </div>
-                <div className="flex flex-col gap-1 shrink-0">
-                  <label className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">
-                    {t("spools.form.hex")}
-                  </label>
-                  <input
-                    type="color"
-                    value={values.colorHex || "#6366f1"}
-                    onChange={(e) => upd("colorHex", e.target.value)}
-                    className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
-                    aria-label={t("spools.form.hex")}
-                  />
+                <div className="flex gap-2 shrink-0 items-end">
+                  <div className="flex flex-col gap-1 shrink-0">
+                    <label className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">
+                      {colorCount === 1
+                        ? t("spools.form.hex")
+                        : t("spools.form.colorSlot", { index: 1 })}
+                    </label>
+                    <input
+                      type="color"
+                      value={values.colorHex || "#6366f1"}
+                      onChange={(e) => upd("colorHex", e.target.value)}
+                      className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
+                      aria-label={
+                        colorCount === 1
+                          ? t("spools.form.hex")
+                          : t("spools.form.colorSlot", { index: 1 })
+                      }
+                    />
+                  </div>
+                  {colorCount >= 2 && (
+                    <div className="flex flex-col gap-1 shrink-0">
+                      <label className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">
+                        {t("spools.form.colorSlot", { index: 2 })}
+                      </label>
+                      <input
+                        type="color"
+                        value={values.colorHex2 || DEFAULT_SECONDARY_COLOR_2}
+                        onChange={(e) => upd("colorHex2", e.target.value)}
+                        className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
+                        aria-label={t("spools.form.colorSlot", { index: 2 })}
+                      />
+                    </div>
+                  )}
+                  {colorCount >= 3 && (
+                    <div className="flex flex-col gap-1 shrink-0">
+                      <label className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">
+                        {t("spools.form.colorSlot", { index: 3 })}
+                      </label>
+                      <input
+                        type="color"
+                        value={values.colorHex3 || DEFAULT_SECONDARY_COLOR_3}
+                        onChange={(e) => upd("colorHex3", e.target.value)}
+                        className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
+                        aria-label={t("spools.form.colorSlot", { index: 3 })}
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
+
+              {colorCount > 1 && (
+                <div className="col-span-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-2.5 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      data-testid="multicolor-preview"
+                      className="h-5 flex-1 rounded-md border border-[var(--color-border)]"
+                      style={{ background: buildColorGradientCss(activeHexes) }}
+                    />
+                    <span className="font-mono text-[10px] text-[var(--color-text-secondary)] uppercase shrink-0">
+                      {activeHexes.join(" / ")}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span className="text-[10px] font-semibold text-[var(--color-text-muted)] mr-1">
+                      {t("spools.form.quickCombos")}:
+                    </span>
+                    {MULTICOLOR_PRESETS.filter(
+                      (p) => p.colorCount === colorCount,
+                    ).map((preset) => (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => {
+                          upd("color", preset.name);
+                          upd("colorHex", preset.colors[0]);
+                          upd("colorHex2", preset.colors[1]);
+                          if (preset.colors[2]) upd("colorHex3", preset.colors[2]);
+                          if (!values.finish) upd("finish", preset.finish);
+                        }}
+                        className="inline-flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+                      >
+                        <span
+                          className="inline-block w-3 h-3 rounded-full border border-[var(--color-border)]"
+                          style={{
+                            background: buildColorGradientCss(preset.colors),
+                          }}
+                        />
+                        {preset.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="col-span-2">
                 <InputGroup
@@ -338,6 +518,27 @@ export function SpoolForm({
                 onChange={(v) => upd("material", v)}
                 options={SPOOL_MATERIALS.map((m) => ({ value: m, label: m }))}
                 search={false}
+              />
+              <Select
+                label={t("spools.form.finish")}
+                value={values.finish}
+                onChange={(v) => upd("finish", v)}
+                options={[
+                  { value: "", label: "—" },
+                  ...SPOOL_FINISHES.map((f) => ({
+                    value: f.id,
+                    label: t(f.labelKey),
+                  })),
+                ]}
+                search={false}
+              />
+
+              <InputGroup
+                label={t("spools.form.productLine")}
+                value={values.productLine}
+                onChange={(v) => upd("productLine", v)}
+                type="text"
+                placeholder={t("spools.form.productLinePlaceholder")}
               />
               <Select
                 label={t("spools.form.status")}

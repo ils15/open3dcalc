@@ -2,7 +2,12 @@ import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pencil, Trash2, AlertTriangle, Play } from "lucide-react";
 import type { FilamentSpool, SpoolStatus } from "@/shared/stores/spoolStore";
-import { isLowStockSpool, remainingPct } from "@/shared/stores/spoolStore";
+import {
+  buildColorGradientCss,
+  getSpoolColors,
+  isLowStockSpool,
+  remainingPct,
+} from "@/shared/stores/spoolStore";
 import { SpoolRemainingBlock } from "@/shared/components/Catalog/SpoolRemainingBlock";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useNavigationPrefsStore } from "@/shared/stores/navigationPrefsStore";
@@ -103,6 +108,15 @@ export const SpoolCard = memo(function SpoolCard({
   const status: SpoolStatus = spool.status || "in_stock";
   const isLow = isLowStockSpool(spool, LOW_STOCK_GRAMS);
   const hex = spool.colorHex?.trim() || FALLBACK_HEX;
+  const colors = getSpoolColors(spool, FALLBACK_HEX);
+  const isMulti = colors.length >= 2;
+  const colorModeBadge =
+    spool.colorCount === 3
+      ? "Tri Color"
+      : spool.colorCount === 2
+        ? "Dual Color"
+        : null;
+  const colorBg = isMulti ? buildColorGradientCss(colors) : hex;
   const barColor = pct < 20 ? "var(--color-warning)" : hex;
   const textOnColor = readableTextColor(hex);
 
@@ -155,7 +169,11 @@ export const SpoolCard = memo(function SpoolCard({
       )}
 
       <div className="flex items-center gap-3">
-        <SpoolThumb hex={hex} monogramFrom={spool.brand || spool.color} />
+        <SpoolThumb
+          hex={hex}
+          colors={colors}
+          monogramFrom={spool.brand || spool.color}
+        />
         <div className="min-w-0 flex-1">
           <h3
             id={`spool-${spool.id}-title`}
@@ -165,6 +183,7 @@ export const SpoolCard = memo(function SpoolCard({
           </h3>
           <p className="text-xs text-[var(--color-text-secondary)] mt-0.5 truncate">
             {spool.material} · {spool.brand || "—"}
+            {spool.productLine ? ` · ${spool.productLine}` : ""}
           </p>
         </div>
         <span
@@ -177,13 +196,22 @@ export const SpoolCard = memo(function SpoolCard({
       <div
         data-testid={`spool-color-${spool.id}`}
         className="rounded-xl border border-[var(--color-border)] px-3 py-2.5 shadow-sm"
-        style={{ backgroundColor: hex, color: textOnColor }}
+        style={
+          isMulti
+            ? { background: colorBg, color: "#ffffff" }
+            : { backgroundColor: hex, color: textOnColor }
+        }
       >
-        <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest opacity-80">
-          <span>{t("spools.color")}</span>
-          <span className="font-mono normal-case tracking-normal">{hex}</span>
+        <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-widest opacity-90">
+          <span>
+            {colorModeBadge ?? t("spools.color")}
+            {spool.finish ? ` · ${spool.finish}` : ""}
+          </span>
+          <span className="font-mono normal-case tracking-normal">
+            {colors.join(" / ")}
+          </span>
         </div>
-        <p className="mt-1 text-sm font-bold leading-tight">
+        <p className="mt-1 text-sm font-bold leading-tight drop-shadow-sm">
           {spool.color || t("spools.colorUnknown")}
         </p>
       </div>

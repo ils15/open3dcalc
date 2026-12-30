@@ -16,7 +16,9 @@ import { useSpoolStore } from "@/shared/stores/spoolStore";
 import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import {
+  filterSpools,
   isLowStockSpool,
+  sortSpools,
   SPOOL_MATERIALS,
   type FilamentSpool,
   type SpoolSortDir,
@@ -61,7 +63,6 @@ export function SpoolShelf({
   const addSpool = useSpoolStore((s) => s.addSpool);
   const updateSpool = useSpoolStore((s) => s.updateSpool);
   const removeSpool = useSpoolStore((s) => s.removeSpool);
-  const getVisibleSpools = useSpoolStore((s) => s.getVisibleSpools);
   const unitWeight = useCalculatorStore((s) => s.results?.unitWeight ?? 0);
   const quantity = useCalculatorStore((s) => s.quantity);
   const activeTab = useCalculatorStore((s) => s.activeTab);
@@ -80,8 +81,12 @@ export function SpoolShelf({
   const [deleteTarget, setDeleteTarget] = useState<FilamentSpool | null>(null);
 
   const visible = useMemo(() => {
-    const base = getVisibleSpools(
-      { search, material: filterMaterial, status: filterStatus },
+    const base = sortSpools(
+      filterSpools(spools, {
+        search,
+        material: filterMaterial,
+        status: filterStatus,
+      }),
       sortKey,
       sortDir,
     );
@@ -89,7 +94,7 @@ export function SpoolShelf({
       ? base.filter((s) => isLowStockSpool(s, LOW_STOCK_FILTER_GRAMS))
       : base;
   }, [
-    getVisibleSpools,
+    spools,
     search,
     filterMaterial,
     filterStatus,

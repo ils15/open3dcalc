@@ -22,6 +22,17 @@ import {
   useSpoolStore,
   FilamentSpool,
   SpoolStatus,
+  SpoolColorCount,
+  SpoolFinish,
+  SPOOL_COLOR_COUNTS,
+  SPOOL_FINISHES,
+  SPOOL_MATERIALS,
+  MULTICOLOR_PRESETS,
+  DEFAULT_SECONDARY_COLOR_2,
+  DEFAULT_SECONDARY_COLOR_3,
+  buildColorGradientCss,
+  getSpoolColors,
+  normalizeSpoolColorCount,
   remainingPct,
   isLowStockSpool,
 } from "@/shared/stores/spoolStore";
@@ -89,6 +100,12 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
   const [material, setMaterial] = useState("PLA Basic");
   const [color, setColor] = useState("Preto");
   const [colorHex, setColorHex] = useState("#111827");
+  const [colorCount, setColorCount] = useState<SpoolColorCount>(1);
+  const [colorHex2, setColorHex2] = useState(DEFAULT_SECONDARY_COLOR_2);
+  const [colorHex3, setColorHex3] = useState(DEFAULT_SECONDARY_COLOR_3);
+  const [activeColorSlot, setActiveColorSlot] = useState<1 | 2 | 3>(1);
+  const [finish, setFinish] = useState<SpoolFinish | "">("");
+  const [productLine, setProductLine] = useState("");
   const [weightGrams, setWeightGrams] = useState(1000);
   const [originalWeightGrams, setOriginalWeightGrams] = useState(1000);
   const [tareGrams, setTareGrams] = useState(200);
@@ -113,7 +130,22 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
           "Resina Castable",
           "Outro",
         ]
-      : ["Todos", "PLA", "PETG", "ABS", "ASA", "TPU", "SILK", "Nylon", "Outro"];
+      : [
+          "Todos",
+          "PLA",
+          "PLA+",
+          "PLA Silk",
+          "PLA Matte",
+          "PLA-CF",
+          "PETG",
+          "ABS",
+          "ASA",
+          "TPU",
+          "SILK",
+          "Nylon",
+          "PC",
+          "Outro",
+        ];
 
   const filteredSpools = spools.filter((s) => {
     const isMatResin = isResin(s.material);
@@ -205,6 +237,12 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       setPurchaseStore("Shopee");
       setNotes("210°C bico / 60°C mesa");
     }
+    setColorCount(1);
+    setColorHex2(DEFAULT_SECONDARY_COLOR_2);
+    setColorHex3(DEFAULT_SECONDARY_COLOR_3);
+    setActiveColorSlot(1);
+    setFinish("");
+    setProductLine("");
     setStatus("in_stock");
     setIsModalOpen(true);
   };
@@ -215,6 +253,12 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
     setMaterial(spool.material);
     setColor(spool.color);
     setColorHex(spool.colorHex || "#3b82f6");
+    setColorCount(normalizeSpoolColorCount(spool.colorCount));
+    setColorHex2(spool.secondaryColors?.[0] || DEFAULT_SECONDARY_COLOR_2);
+    setColorHex3(spool.secondaryColors?.[1] || DEFAULT_SECONDARY_COLOR_3);
+    setActiveColorSlot(1);
+    setFinish(spool.finish || "");
+    setProductLine(spool.productLine || "");
     setWeightGrams(spool.weightGrams);
     setOriginalWeightGrams(spool.originalWeightGrams || 1000);
     setTareGrams(spool.tareGrams || 200);
@@ -228,36 +272,33 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
   const handleSaveSpool = (e: React.FormEvent) => {
     e.preventDefault();
+    const secondaryColors =
+      colorCount === 2
+        ? [colorHex2]
+        : colorCount === 3
+          ? [colorHex2, colorHex3]
+          : undefined;
+    const payload = {
+      brand,
+      material,
+      color,
+      colorHex,
+      ...(colorCount > 1 ? { colorCount, secondaryColors } : { colorCount: 1 as SpoolColorCount, secondaryColors: undefined }),
+      finish: finish || undefined,
+      productLine: productLine.trim() || undefined,
+      weightGrams: Number(weightGrams),
+      originalWeightGrams: Number(originalWeightGrams),
+      tareGrams: Number(tareGrams),
+      costPerKg: Number(costPerKg),
+      diameterMm: Number(diameterMm),
+      purchaseStore,
+      notes,
+      status,
+    };
     if (editingSpool) {
-      updateSpool(editingSpool.id, {
-        brand,
-        material,
-        color,
-        colorHex,
-        weightGrams: Number(weightGrams),
-        originalWeightGrams: Number(originalWeightGrams),
-        tareGrams: Number(tareGrams),
-        costPerKg: Number(costPerKg),
-        diameterMm: Number(diameterMm),
-        purchaseStore,
-        notes,
-        status,
-      });
+      updateSpool(editingSpool.id, payload);
     } else {
-      addSpool({
-        brand,
-        material,
-        color,
-        colorHex,
-        weightGrams: Number(weightGrams),
-        originalWeightGrams: Number(originalWeightGrams),
-        tareGrams: Number(tareGrams),
-        costPerKg: Number(costPerKg),
-        diameterMm: Number(diameterMm),
-        purchaseStore,
-        notes,
-        status,
-      });
+      addSpool(payload);
     }
     setIsModalOpen(false);
   };
@@ -709,11 +750,20 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       )}
 
                       {/* Small swatch badge */}
-                      <span
-                        className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-border-subtle shadow-sm flex items-center justify-center text-[8px] font-bold"
-                        style={{ backgroundColor: hex }}
-                        title={`Cor Hex: ${hex}`}
-                      />
+                      {(() => {
+                        const spoolColors = getSpoolColors(spool, hex);
+                        const bg =
+                          spoolColors.length >= 2
+                            ? buildColorGradientCss(spoolColors)
+                            : hex;
+                        return (
+                          <span
+                            className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-border-subtle shadow-sm flex items-center justify-center text-[8px] font-bold"
+                            style={{ background: bg }}
+                            title={`Cores: ${spoolColors.join(" / ")}`}
+                          />
+                        );
+                      })()}
                     </div>
 
                     {/* Spool Titles & Badges */}
@@ -721,6 +771,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       <div className="flex items-center justify-between gap-1 mb-1">
                         <span className="text-[10px] font-mono uppercase font-bold text-text-secondary truncate">
                           {spool.brand}
+                          {spool.productLine ? ` · ${spool.productLine}` : ""}
                         </span>
                         <span
                           className={`text-[9px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
@@ -746,6 +797,28 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                       <h3 className="text-sm font-bold text-text-primary group-hover:text-info transition-colors truncate">
                         {spool.material} • {spool.color}
                       </h3>
+
+                      {(spool.colorCount === 2 ||
+                        spool.colorCount === 3 ||
+                        spool.finish) && (
+                        <div className="flex flex-wrap items-center gap-1 mt-1">
+                          {spool.colorCount === 2 && (
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
+                              Dual Color
+                            </span>
+                          )}
+                          {spool.colorCount === 3 && (
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-accent/30 font-semibold">
+                              Tri Color
+                            </span>
+                          )}
+                          {spool.finish && (
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-surface-sunken text-text-secondary border border-border-subtle uppercase">
+                              {spool.finish}
+                            </span>
+                          )}
+                        </div>
+                      )}
 
                       <div className="flex items-center gap-2 text-[11px] text-text-secondary mt-1">
                         <span className="font-semibold text-text-secondary">
@@ -949,15 +1022,11 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-2 text-text-primary outline-none focus:border-accent cursor-pointer"
                   >
                     <option>PLA Basic</option>
-                    <option>PLA Silk</option>
-                    <option>PLA Matte</option>
-                    <option>PETG</option>
-                    <option>ABS</option>
-                    <option>ASA</option>
-                    <option>TPU 95A</option>
-                    <option>Nylon (PA)</option>
-                    <option>Resina Standard</option>
-                    <option>Outro</option>
+                    {SPOOL_MATERIALS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -970,68 +1039,267 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                     required
                     value={color}
                     onChange={(e) => setColor(e.target.value)}
-                    placeholder="Ex: Laranja Neon, Azul Safira"
+                    placeholder="Ex: Blue Purple, Black Green"
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
-              {/* Palette Color Picker Grid */}
-              <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3">
-                <div className="flex items-center justify-between mb-2">
+              {/* Finish + Product Line */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                    ACABAMENTO
+                  </label>
+                  <select
+                    value={finish}
+                    onChange={(e) =>
+                      setFinish(e.target.value as SpoolFinish | "")
+                    }
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-2 text-text-primary outline-none focus:border-accent cursor-pointer"
+                  >
+                    <option value="">—</option>
+                    {SPOOL_FINISHES.map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {t(f.labelKey)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-[10px] uppercase font-mono text-text-secondary block mb-1">
+                    LINHA / MODELO
+                  </label>
+                  <input
+                    type="text"
+                    value={productLine}
+                    onChange={(e) => setProductLine(e.target.value)}
+                    placeholder="Ex: Ultra Silk, CR-Silk, Panchroma"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-accent"
+                  />
+                </div>
+              </div>
+
+              {/* Color Count Selector + Palette Color Picker Grid */}
+              <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <label className="text-[10px] uppercase font-mono text-text-secondary font-bold block">
-                    SELECIONAR COR DA PALETA DE FILAMENTOS:
+                    QUANTIDADE DE CORES NO FIO:
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {SPOOL_COLOR_COUNTS.map((count) => (
+                      <button
+                        key={count}
+                        type="button"
+                        aria-pressed={colorCount === count}
+                        onClick={() => {
+                          setColorCount(count);
+                          if (activeColorSlot > count) setActiveColorSlot(1);
+                        }}
+                        className={`px-2 py-1 rounded-lg border text-[10px] font-semibold transition-colors ${
+                          colorCount === count
+                            ? "border-transparent bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
+                            : "border-border-subtle bg-surface-raised text-text-secondary hover:text-text-primary"
+                        }`}
+                      >
+                        {count === 1
+                          ? "Cor Única"
+                          : count === 2
+                            ? "Dual Color"
+                            : "Tri Color"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {colorCount > 1 && (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {([1, 2, 3] as const)
+                        .slice(0, colorCount)
+                        .map((slot) => {
+                          const slotHex =
+                            slot === 1
+                              ? colorHex
+                              : slot === 2
+                                ? colorHex2
+                                : colorHex3;
+                          const setSlotHex =
+                            slot === 1
+                              ? setColorHex
+                              : slot === 2
+                                ? setColorHex2
+                                : setColorHex3;
+                          return (
+                            <div
+                              key={slot}
+                              onClick={() => setActiveColorSlot(slot)}
+                              className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 cursor-pointer ${
+                                activeColorSlot === slot
+                                  ? "border-accent bg-accent-subtle"
+                                  : "border-border-subtle bg-surface-raised"
+                              }`}
+                            >
+                              <input
+                                type="color"
+                                value={slotHex}
+                                onChange={(e) => setSlotHex(e.target.value)}
+                                aria-label={`Cor ${slot}`}
+                                className="w-5 h-5 rounded border-0 cursor-pointer bg-transparent"
+                              />
+                              <span className="text-[10px] font-mono text-text-secondary uppercase">
+                                C{slot} {slotHex}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      <span
+                        className="h-6 flex-1 min-w-[60px] rounded-lg border border-border-default"
+                        style={{
+                          background: buildColorGradientCss(
+                            colorCount === 2
+                              ? [colorHex, colorHex2]
+                              : [colorHex, colorHex2, colorHex3],
+                          ),
+                        }}
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-[10px] text-text-secondary mr-1">
+                        Combinações:
+                      </span>
+                      {MULTICOLOR_PRESETS.filter(
+                        (p) => p.colorCount === colorCount,
+                      ).map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => {
+                            setColor(preset.name);
+                            setColorHex(preset.colors[0]);
+                            setColorHex2(preset.colors[1]);
+                            if (preset.colors[2]) setColorHex3(preset.colors[2]);
+                            if (!finish) setFinish(preset.finish);
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-border-subtle bg-surface-raised px-1.5 py-0.5 text-[10px] text-text-secondary hover:text-text-primary"
+                        >
+                          <span
+                            className="w-3 h-3 rounded-full border border-border-subtle"
+                            style={{
+                              background: buildColorGradientCss(preset.colors),
+                            }}
+                          />
+                          {preset.name}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                <div className="flex items-center justify-between pt-1 border-t border-border-subtle">
+                  <label className="text-[10px] uppercase font-mono text-text-secondary font-bold block">
+                    {colorCount > 1
+                      ? `PALETA (APLICAR NA COR ${activeColorSlot}):`
+                      : "SELECIONAR COR DA PALETA DE FILAMENTOS:"}
                   </label>
                   <div className="flex items-center gap-2">
                     <span
                       className="w-4 h-4 rounded-full border border-border-default"
-                      style={{ backgroundColor: colorHex }}
+                      style={{
+                        background:
+                          colorCount > 1
+                            ? buildColorGradientCss(
+                                colorCount === 2
+                                  ? [colorHex, colorHex2]
+                                  : [colorHex, colorHex2, colorHex3],
+                              )
+                            : colorHex,
+                      }}
                     />
                     <span className="font-mono text-[10px] text-text-secondary uppercase">
-                      {colorHex}
+                      {colorCount === 1
+                        ? colorHex
+                        : colorCount === 2
+                          ? `${colorHex} / ${colorHex2}`
+                          : `${colorHex} / ${colorHex2} / ${colorHex3}`}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                  {PRESET_PALETTE.map((p) => (
-                    <button
-                      key={p.hex}
-                      type="button"
-                      onClick={() => {
-                        setColorHex(p.hex);
-                        setColor(p.name);
-                      }}
-                      className={`h-7 rounded-lg border flex items-center justify-center transition-all ${
-                        colorHex.toLowerCase() === p.hex.toLowerCase()
-                          ? "ring-2 ring-accent scale-105 border-border-strong"
-                          : "border-border-subtle hover:scale-105 opacity-80 hover:opacity-100"
-                      }`}
-                      style={{ backgroundColor: p.hex }}
-                      title={p.name}
-                    >
-                      {colorHex.toLowerCase() === p.hex.toLowerCase() && (
-                        <Check className="w-3.5 h-3.5 text-text-primary filter drop-shadow" />
-                      )}
-                    </button>
-                  ))}
+                  {PRESET_PALETTE.map((p) => {
+                    const activeHex =
+                      activeColorSlot === 1
+                        ? colorHex
+                        : activeColorSlot === 2
+                          ? colorHex2
+                          : colorHex3;
+                    return (
+                      <button
+                        key={p.hex}
+                        type="button"
+                        onClick={() => {
+                          if (activeColorSlot === 1) {
+                            setColorHex(p.hex);
+                            if (colorCount === 1) setColor(p.name);
+                          } else if (activeColorSlot === 2) {
+                            setColorHex2(p.hex);
+                          } else {
+                            setColorHex3(p.hex);
+                          }
+                        }}
+                        className={`h-7 rounded-lg border flex items-center justify-center transition-all ${
+                          activeHex.toLowerCase() === p.hex.toLowerCase()
+                            ? "ring-2 ring-accent scale-105 border-border-strong"
+                            : "border-border-subtle hover:scale-105 opacity-80 hover:opacity-100"
+                        }`}
+                        style={{ backgroundColor: p.hex }}
+                        title={p.name}
+                      >
+                        {activeHex.toLowerCase() === p.hex.toLowerCase() && (
+                          <Check className="w-3.5 h-3.5 text-text-primary filter drop-shadow" />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* Custom Color Input */}
                 <div className="flex items-center gap-2 mt-2 pt-2 border-t border-border-subtle">
                   <span className="text-[10px] text-text-secondary">
-                    Personalizar Hexadecimal:
+                    Personalizar Hexadecimal (Cor {activeColorSlot}):
                   </span>
                   <input
                     type="color"
-                    value={colorHex}
-                    onChange={(e) => setColorHex(e.target.value)}
+                    value={
+                      activeColorSlot === 1
+                        ? colorHex
+                        : activeColorSlot === 2
+                          ? colorHex2
+                          : colorHex3
+                    }
+                    onChange={(e) => {
+                      if (activeColorSlot === 1) setColorHex(e.target.value);
+                      else if (activeColorSlot === 2) setColorHex2(e.target.value);
+                      else setColorHex3(e.target.value);
+                    }}
                     className="w-6 h-6 rounded border-0 cursor-pointer bg-transparent"
                   />
                   <input
                     type="text"
-                    value={colorHex}
-                    onChange={(e) => setColorHex(e.target.value)}
+                    value={
+                      activeColorSlot === 1
+                        ? colorHex
+                        : activeColorSlot === 2
+                          ? colorHex2
+                          : colorHex3
+                    }
+                    onChange={(e) => {
+                      if (activeColorSlot === 1) setColorHex(e.target.value);
+                      else if (activeColorSlot === 2) setColorHex2(e.target.value);
+                      else setColorHex3(e.target.value);
+                    }}
                     className="w-24 bg-surface-raised border border-border-subtle rounded px-2 py-0.5 text-xs text-text-primary font-mono uppercase"
                   />
                 </div>

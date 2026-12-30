@@ -474,6 +474,82 @@ describe("SPOOL_MATERIALS", () => {
   it("contém os materiais do Phase 6 para compatibilidade de filtros", () => {
     expect(SPOOL_MATERIALS).toContain("PLA");
     expect(SPOOL_MATERIALS).toContain("PETG");
+    expect(SPOOL_MATERIALS).toContain("PLA Silk");
+    expect(SPOOL_MATERIALS).toContain("PLA+");
+    expect(SPOOL_MATERIALS).toContain("PLA Matte");
     expect(SPOOL_MATERIALS).toContain("Outro");
+  });
+});
+
+describe("carretéis multicor (Dual Color / Tri Color)", () => {
+  it("resolve 1, 2 e 3 cores com fallback retrocompatível", async () => {
+    const { getSpoolColors, buildColorGradientCss, normalizeSpoolColorCount } =
+      await import("../spoolStore");
+
+    expect(normalizeSpoolColorCount(undefined)).toBe(1);
+    expect(normalizeSpoolColorCount(2)).toBe(2);
+    expect(normalizeSpoolColorCount(3)).toBe(3);
+
+    expect(getSpoolColors({ colorHex: "#2563eb" })).toEqual(["#2563eb"]);
+    expect(
+      getSpoolColors({
+        colorHex: "#111827",
+        colorCount: 2,
+        secondaryColors: ["#10b981"],
+      }),
+    ).toEqual(["#111827", "#10b981"]);
+    expect(
+      getSpoolColors({
+        colorHex: "#2563eb",
+        colorCount: 3,
+        secondaryColors: ["#7c3aed", "#111827"],
+      }),
+    ).toEqual(["#2563eb", "#7c3aed", "#111827"]);
+
+    expect(buildColorGradientCss(["#2563eb"])).toBe("#2563eb");
+    expect(buildColorGradientCss(["#111827", "#10b981"])).toContain(
+      "linear-gradient",
+    );
+    expect(
+      buildColorGradientCss(["#2563eb", "#7c3aed", "#111827"]),
+    ).toContain("linear-gradient");
+  });
+
+  it("filtra carretéis por acabamento, linha/modelo e modo dual/tri color", () => {
+    const spools = sampleSpools();
+    spools.push({
+      id: "multi-1",
+      brand: "Fusionx 3D",
+      material: "PLA Silk",
+      color: "Blue Purple",
+      colorHex: "#2b5bbe",
+      colorCount: 2,
+      secondaryColors: ["#6a2c91"],
+      finish: "silk",
+      productLine: "Ultra Silk",
+      weightGrams: 500,
+      originalWeightGrams: 500,
+      costPerKg: 126,
+      diameterMm: 1.75,
+      dateAdded: 1,
+      notes: "",
+      status: "in_stock",
+      purchaseStore: "Fusionx",
+    });
+
+    expect(
+      filterSpools(spools, {
+        search: "dual",
+        material: "Todos",
+        status: "all",
+      }).map((s) => s.id),
+    ).toEqual(["multi-1"]);
+    expect(
+      filterSpools(spools, {
+        search: "ultra silk",
+        material: "Todos",
+        status: "all",
+      }).map((s) => s.id),
+    ).toEqual(["multi-1"]);
   });
 });
