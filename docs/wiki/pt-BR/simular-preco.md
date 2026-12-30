@@ -39,26 +39,26 @@ Com concorrente a R$ 59,90:
 
 ## Como comparar marketplaces
 
-1. Na seção de vendas, abra **Comparar lucro por marketplace**.
-2. Compare **Preço sugerido**, **Taxas estimadas** e **Lucro líquido**. O selo **Melhor lucro** destaca o canal.
+1. Na seção de vendas, abra **Comparar preço por marketplace**.
+2. Compare **Preço a cobrar**, **Taxas estimadas** e **Lucro líquido**. O selo **Menor preço** destaca o canal em que o cliente paga menos.
 3. Toque em **Usar** para aplicar o canal na calculadora.
 
-![tabela comparando o lucro em cada marketplace](wiki/pt-BR/marketplace.webp)
+![tabela comparando o preço em cada marketplace](wiki/pt-BR/marketplace.webp)
 
 ## Comparação de canais com custo de R$ 30 e markup de 100%
 
 | Canal | Preço | Lucro |
 | --- | --- | --- |
 | Venda Direta | R$ 60,00 | R$ 30,00 |
+| Etsy | R$ 67,38 | R$ 30,00 |
+| TikTok Shop | R$ 68,09 | R$ 30,00 |
 | Amazon | R$ 70,59 | R$ 30,00 |
 | Shein e Magalu | R$ 71,43 | R$ 30,00 |
-| Etsy | R$ 64,17 | R$ 27,00 |
-| Shopee (até R$79) | R$ 75,00 | R$ 26,00 |
-| TikTok Shop | R$ 63,83 | R$ 26,00 |
-| Mercado Livre | R$ 71,43 | R$ 23,50 |
-| Shopee (R$80+) | R$ 69,77 | R$ 14,00 |
+| Mercado Livre | R$ 79,17 | R$ 30,00 |
+| Shopee (até R$79) | R$ 80,00 | R$ 30,00 |
+| Shopee (R$80+) | R$ 88,37 | R$ 30,00 |
 
-Na comparação, a taxa fixa sai do seu lucro. Ao tocar em **Usar**, a calculadora passa a taxa fixa para o preço. Na Shopee até R$79, o preço sobe de R$ 75,00 para R$ 80,00 e o lucro volta a R$ 30,00. Note que R$ 80,00 já passa da faixa de R$ 79.
+A taxa fixa já está no preço, então o lucro é o mesmo em todos os canais. O que muda é quanto o cliente paga. Ao tocar em **Usar**, a calculadora mostra esse mesmo preço. Note que R$ 80,00 já passa da faixa de R$ 79 da Shopee.
 
 As taxas mudam. Confira no site de cada canal antes de vender.
 

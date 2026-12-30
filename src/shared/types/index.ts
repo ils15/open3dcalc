@@ -271,6 +271,8 @@ export interface SalesParameters {
   marketplaceFeeFixed?: number;
   profitMarginPercent: number;
   volumeDiscounts: VolumeDiscount[];
+  /** Takes the quantity tier off the price; absent or false keeps the legacy maths. */
+  volumeDiscountOnPrice?: boolean;
 }
 
 export interface CalculationResult {

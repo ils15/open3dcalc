@@ -6,6 +6,7 @@ import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useCatalogStore } from "@/shared/stores/catalogStore";
 import { MarketplaceComparison } from "@/shared/components/Calculator/MarketplaceComparison";
 import { SuggestedPriceTool } from "@/shared/components/Calculator/SuggestedPriceTool";
+import { markupAfterDiscount } from "@/shared/lib/volumeDiscount";
 import type { SuggestedPriceScenario } from "@/shared/lib/suggestedPrice";
 import type { CalculationResult } from "@/shared/types";
 
@@ -69,7 +70,7 @@ export function Step4Result({
       {results && (
         <MarketplaceComparison
           totalCost={results.totalCost}
-          marginPercent={sales.profitMarginPercent}
+          marginPercent={markupAfterDiscount(sales, quantity)}
           taxPercent={sales.taxPercent}
           marketplaces={catalogMarketplaces}
           selectedMarketplaceId={selectedMarketplace.id}

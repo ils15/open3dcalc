@@ -33,9 +33,17 @@ Taxes and the percentage fee are calculated inside the final price, so your prof
 
 If taxes plus fees add up to 100% or more, the app shows an alert, because no price can cover it all.
 
+## Quantity discount
+
+With more than one part in **Quantity**, the **Give a quantity discount on the price** switch shows up. It starts off. When you turn it on, you set how many parts each discount starts at.
+
+Setup time is shared by the parts, and the discount comes out of your profit. To make setup weigh more or less, adjust the hourly rate under [Labor](#user-content-labor).
+
+Example: a cost of R$ 30.00 per part and 100% markup, with 10% off from 10 parts. The price drops from R$ 60.00 to R$ 54.00 and the profit from R$ 30.00 to R$ 24.00 per part.
+
 ## Compare channels
 
-Open **Compare profit by marketplace** inside this section. It is explained in [Price Simulation and Comparison](#user-content-price-simulation-and-comparison). Channels and fees are registered in [My Workshop](#user-content-my-workshop).
+Open **Compare price by marketplace** inside this section. It is explained in [Price Simulation and Comparison](#user-content-price-simulation-and-comparison). Channels and fees are registered in [My Workshop](#user-content-my-workshop).
 
 ## Common pricing mistakes
 

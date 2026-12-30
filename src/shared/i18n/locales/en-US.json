@@ -287,16 +287,16 @@
     "marketplace": "Marketplace",
     "marketplaceFeeFixedHint": "The profile's fixed per-unit fee is included in the calculated price. Marketplace category fees, promotions, and channel shipping rules are not fetched.",
     "marketplaceComparison": {
-      "open": "Compare profit by marketplace",
+      "open": "Compare price by marketplace",
       "profileCount": "{{count}} profiles",
-      "intro": "Compare every saved profile using the same cost, markup, and tax. Choose one to update the calculator marketplace.",
+      "intro": "See what to charge on each channel to earn the same profit. Choose one to update the calculator marketplace.",
       "tableLabel": "Marketplace price, fees, and net profit comparison",
       "marketplace": "Marketplace",
-      "sellPrice": "Suggested price",
+      "sellPrice": "Price to charge",
       "fees": "Estimated fees",
       "netProfit": "Net profit",
       "custom": "Custom",
-      "best": "Best profit",
+      "best": "Lowest price",
       "use": "Use",
       "useLabel": "Use {{name}} in calculator",
       "inUse": "In use",
@@ -305,7 +305,7 @@
       "unavailable": "Unavailable with these fees",
       "empty": "Add a marketplace profile to compare.",
       "assumptionsTitle": "Comparison assumptions",
-      "assumptions": "The comparison estimates a price from markup, tax, and percentage fee, then deducts the profile's fixed fee to show its effect on net profit. In the main calculation, the per-unit fixed fee is also included in the price formula. Marketplace category fees, promotions, and channel shipping charges are not fetched or assumed; review the current rules before publishing."
+      "assumptions": "The price already includes the profile's markup, tax, percentage fee, and fixed fee, just like the main calculation. Marketplace category fees, promotions, and channel shipping charges are not fetched or assumed; review the current rules before publishing."
     },
     "suggestedPrice": {
       "open": "Suggest a selling price",
@@ -500,6 +500,16 @@
     "units": {
       "hoursPerMonth": "h/month",
       "perMonth": "/month"
+    },
+    "volumeDiscount": {
+      "toggle": "Give a quantity discount on the price",
+      "off": "Off: the customer gets no quantity discount.",
+      "tier": "Tier {{number}}",
+      "from": "Starting at",
+      "parts": "parts",
+      "discount": "Discount",
+      "current": "With {{quantity}} parts: {{percent}}% off the price",
+      "hint": "Setup time is shared by the parts. To change its weight, adjust the hourly rate under Labor."
     }
   },
   "catalog": {
@@ -1804,7 +1814,7 @@
     "setupTime": "Time spent preparing the file, slicing, and setting up the printer.",
     "postProcessingTime": "Time removing the part from the bed, removing supports, sanding.",
     "hourlyRate": "How much you want to earn per hour of work. Your time is valuable.",
-    "quantity": "How many identical units will be produced. Setup cost is diluted across units.",
+    "quantity": "How many identical units will be produced. Setup cost is diluted across units. With more than one, you can turn on the quantity discount.",
     "infillPercent": "How much of the interior will be filled. 15% for decorative, 50%+ for functional parts.",
     "packaging": "Packaging cost (box, bubble wrap, tape).",
     "shipping": "Shipping cost for delivery to the customer.",
@@ -4193,7 +4203,9 @@
       "exportCsv": "Export CSV",
       "printTitle": "Print or save as PDF in the browser",
       "print": "Print / Save PDF",
-      "send": "Send on WhatsApp"
+      "send": "Send on WhatsApp",
+      "save": "Save to list",
+      "saved": "Saved to Quotes!"
     },
     "dashboard": {
       "goCalculator": "Go to calculator",

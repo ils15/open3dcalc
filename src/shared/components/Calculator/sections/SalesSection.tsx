@@ -7,9 +7,11 @@ import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { useCatalogStore } from "@/shared/stores/catalogStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { SectionHeader } from "./SectionHeader";
+import { VolumeDiscountPanel } from "./VolumeDiscountPanel";
 import { DerivedMarginDisplay } from "../DerivedMarginDisplay";
 import { isFieldVisibleForLevel } from "../Calculator.constants";
 import { MarketplaceComparison } from "../MarketplaceComparison";
+import { markupAfterDiscount } from "@/shared/lib/volumeDiscount";
 import { resolveMarketplaceImageSource } from "@/shared/components/marketplaceImageSource";
 
 const MARKUP_PRESETS = [100, 150, 200, 250, 300, 500];
@@ -51,6 +53,9 @@ export function SalesSection({ step }: { step?: number }) {
     extrasTotal !== undefined && Number.isFinite(extrasTotal)
       ? `${t("calc.sectionMetric.totalExtras")}: ${formatAmount(extrasTotal)}`
       : undefined;
+
+  const sales = isFDM ? store.fdmSales : store.resinSales;
+  const discountOnPrice = sales.volumeDiscountOnPrice === true;
 
   // One flowing grid (Example reference): every visible field packs into a
   // 3-col row instead of stacked pairs with an empty cell when its partner is
@@ -227,6 +232,14 @@ export function SalesSection({ step }: { step?: number }) {
           {salesFields}
         </div>
 
+        {(store.quantity > 1 || discountOnPrice) && (
+          <VolumeDiscountPanel
+            quantity={store.quantity}
+            sales={sales}
+            onChange={isFDM ? store.setFdmSales : store.setResinSales}
+          />
+        )}
+
         {/* Markup presets + margin + real-margin readout share ONE compact
             band (Example reference), instead of two stacked full-width boxes. */}
         {isFieldVisible("sales", "markupPresets") && (
@@ -330,11 +343,7 @@ export function SalesSection({ step }: { step?: number }) {
         {store.results && (
           <MarketplaceComparison
             totalCost={store.results.totalCost}
-            marginPercent={
-              isFDM
-                ? store.fdmSales.profitMarginPercent
-                : store.resinSales.profitMarginPercent
-            }
+            marginPercent={markupAfterDiscount(sales, store.quantity)}
             taxPercent={
               isFDM ? store.fdmSales.taxPercent : store.resinSales.taxPercent
             }

@@ -120,6 +120,8 @@ function validSalesParameters(value: unknown): boolean {
       "marketplaceFeeFixed",
       "profitMarginPercent",
     ]) &&
+    (value.volumeDiscountOnPrice === undefined ||
+      typeof value.volumeDiscountOnPrice === "boolean") &&
     (value.volumeDiscounts === undefined ||
       (Array.isArray(value.volumeDiscounts) &&
         value.volumeDiscounts.every(

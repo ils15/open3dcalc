@@ -172,11 +172,8 @@ function resinFixture(
 }
 
 describe("compareMarketplaceProfits", () => {
-  it("ranks the full static catalog by net profit (best first)", () => {
-    // base=100 margin=30 tax=0 (price=130):
-    //   direct/balcao/amazon/shein/magalu = 30.00 (feeFixed 0, tie)
-    //   etsy = 27.00   shopee79 = 26.00   tiktok_shop = 26.00
-    //   mlivre = 23.50   shopee80 = 14.00
+  it("ranks the full static catalog by the lowest price for the same profit", () => {
+    // base=100 margin=30 tax=0: price = (130 + feeFixed) / (1 - fee%)
     const rows = compareMarketplaceProfits({
       totalCost: 100,
       marginPercent: 30,
@@ -184,37 +181,19 @@ describe("compareMarketplaceProfits", () => {
     });
 
     expect(rows).toHaveLength(10);
-    expect(rows.map((r) => r.id)).toEqual([
-      "direct",
-      "balcao",
-      "amazon",
-      "shein",
-      "magalu",
-      "etsy",
-      "shopee_ate79",
-      "tiktok_shop",
-      "mercadolivre",
-      "shopee_80mais",
-    ]);
+    expect(rows.slice(0, 2).map((r) => r.id)).toEqual(["direct", "balcao"]);
+    expect(rows[rows.length - 1].id).toBe("shopee_80mais");
     expect(rows.map((r) => r.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (const row of rows) expect(row.netProfit).toBeCloseTo(30, 6);
   });
 
-  it("keeps rows sorted by net profit descending (ties are float-tight)", () => {
-    // net = base*margin/100 - feeFixed — tax and percent fees are passed
-    // through the price, so the ordering is set by the fixed fee. Exact ties
-    // (direct vs amazon, both feeFixed 0) may differ in the last ULP.
-    const rows = compareMarketplaceProfits({
+  it("keeps rows sorted by price ascending", () => {
+    const prices = compareMarketplaceProfits({
       totalCost: 100,
       marginPercent: 30,
       taxPercent: 10,
-    });
-    const profits = rows.map((r) => r.netProfit);
-    for (let i = 1; i < profits.length; i++) {
-      expect(profits[i - 1]).toBeGreaterThanOrEqual(profits[i] - 1e-9);
-    }
-    // best is feeFixed 0, worst is the highest fixed fee
-    expect(rows[0].feeFixed).toBe(0);
-    expect(rows[rows.length - 1].id).toBe("shopee_80mais");
+    }).map((r) => r.sellPrice);
+    expect(prices).toEqual([...prices].sort((x, y) => x - y));
   });
 
   it("computes sellPrice with the fee inversion (markup-on-cost)", () => {
@@ -232,20 +211,19 @@ describe("compareMarketplaceProfits", () => {
     expect(amazon.netProfit).toBeCloseTo(30, 6);
   });
 
-  it("includes the fixed fee in feeTotal and netProfit", () => {
+  it("includes the fixed fee in the price, so the profit is kept", () => {
     const rows = compareMarketplaceProfits({
       totalCost: 100,
       marginPercent: 30,
       taxPercent: 0,
     });
     const shopee80 = rows.find((r) => r.id === "shopee_80mais")!;
-    // 130 / (1 - 0.14) = 151.162790...
-    expect(shopee80.sellPrice).toBeCloseTo(151.1627907, 6);
     expect(shopee80.feeFixed).toBe(16);
-    // 151.162790 * 0.14 + 16 = 37.162790...
-    expect(shopee80.feeTotal).toBeCloseTo(37.1627907, 6);
-    // 151.162790 - 100 - 0 - 37.162790 = 14
-    expect(shopee80.netProfit).toBeCloseTo(14, 6);
+    // (130 + 16) / (1 - 0.14) = 169.767441...
+    expect(shopee80.sellPrice).toBeCloseTo(169.7674419, 6);
+    // 169.767441 * 0.14 + 16 = 39.767441...
+    expect(shopee80.feeTotal).toBeCloseTo(39.7674419, 6);
+    expect(shopee80.netProfit).toBeCloseTo(30, 6);
   });
 
   it("computes tax on the sell price", () => {
@@ -273,9 +251,9 @@ describe("compareMarketplaceProfits", () => {
     expect(best.rank).toBe(1);
     expect(best.deltaVsBest).toBe(0);
     expect(best.netProfit).toBeCloseTo(112.5, 6);
-    // shopee_80mais earns 16 LESS than the best → negative delta
-    expect(last.deltaVsBest).toBeCloseTo(-16, 6);
-    expect(last.netProfit - last.deltaVsBest).toBeCloseTo(best.netProfit, 6);
+    expect(last.netProfit).toBeCloseTo(112.5, 6);
+    expect(last.deltaVsBest).toBeGreaterThan(0);
+    expect(last.sellPrice - last.deltaVsBest).toBeCloseTo(best.sellPrice, 6);
   });
 
   it("runs over a custom catalog slice", () => {
@@ -388,7 +366,7 @@ describe("compareMarketplaceProfits", () => {
     expect(rows.every((r) => r.isValid)).toBe(false);
   });
 
-  it("keeps the direct channel the most profitable when the catalog has no fees", () => {
+  it("keeps the direct channel the cheapest when the catalog has no fees", () => {
     const rows = compareMarketplaceProfits({
       totalCost: 100,
       marginPercent: 30,
@@ -411,10 +389,13 @@ describe("compareMarketplaceProfits", () => {
     });
     const b = base.find((r) => r.id === "etsy")!;
     const d = doubled.find((r) => r.id === "etsy")!;
-    // sell price scales linearly with the base
-    expect(d.sellPrice).toBeCloseTo(b.sellPrice * 2, 6);
-    // net profit = base*margin/100 - feeFixed: doubles minus the fixed fee once more
-    expect(d.netProfit).toBeCloseTo(b.netProfit * 2 + b.feeFixed, 6);
+    expect(d.netProfit).toBeCloseTo(b.netProfit * 2, 6);
+    // the fixed fee is charged once, whatever the base
+    const fixedShare = b.feeFixed / (1 - b.feePercent / 100);
+    expect(d.sellPrice).toBeCloseTo(
+      (b.sellPrice - fixedShare) * 2 + fixedShare,
+      6,
+    );
   });
 
   it("respects the catalog order of ids", () => {
@@ -491,7 +472,11 @@ describe("compareMarketplaceProfits — calculator parity (mirror frozen)", () =
         taxPercent,
         marketplaces: marketplaces.filter((m) => m.id === id),
       });
-      expect(rows[0].sellPrice).toBeCloseTo(real.sellPrice, 2);
+      // The frozen core has no fixed fee: the store adds it, grossed up by the
+      // percentage fees, and the row has to do the same.
+      const fixedShare =
+        rows[0].feeFixed / (1 - (taxPercent + feePercent) / 100);
+      expect(rows[0].sellPrice).toBeCloseTo(real.sellPrice + fixedShare, 2);
     });
   }
 

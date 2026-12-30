@@ -13,7 +13,8 @@ Rent, internet and other monthly expenses exist even when you are not printing. 
 1. Turn on the fixed costs option.
 2. In **Monthly Fixed Cost**, add up the month's expenses.
 3. In **Hours per Month**, enter the printing hours you actually do.
-4. Keep machine costs turned on. The fixed cost is added along with them.
+
+The fixed cost is counted even with machine costs turned off. In the results, it is shown together with the machine.
 
 ## Cost allocation example
 
@@ -36,5 +37,4 @@ Redo the math when your workload changes a lot. If you print twice as many hours
 ## Common fixed cost mistakes
 
 - Entering more hours than you work, which makes each part look too cheap.
-- Turning off the machine and expecting the fixed cost to stay in the total.
 - Forgetting to update it when the rent changes.

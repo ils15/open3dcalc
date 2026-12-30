@@ -1,11 +1,10 @@
 /**
- * Comparador de lucro entre marketplaces para uma mesma peça (lib pura).
+ * Comparador de preço entre marketplaces para uma mesma peça (lib pura).
  *
  * Dado o custo total já calculado (result.totalCost — marketplace-independente:
  * produção + failure/risk + packaging + shipping) e os parâmetros de venda
  * atuais (margem e imposto), calcula para cada marketplace do catálogo o preço
- * de venda sugerido e o lucro líquido, ordenando do mais lucrativo para o
- * menos. É a lógica por trás do comparador da UI (Wave 8) — separada da view
+ * de venda que mantém o mesmo lucro, ordenando do menor preço para o maior. É a lógica por trás do comparador da UI (Wave 8) — separada da view
  * para ser testável isoladamente, sem tocar na camada de cálculo.
  *
  * MIRROR FROZEN (espelho congelado da camada de cálculo):
@@ -14,7 +13,7 @@
  * MESMA ordem de operações, para que o preço seja idêntico ao centavos:
  *
  *   profitAmountRaw = base * (marginPercent/100)
- *   priceBeforeFees = base + profitAmountRaw
+ *   priceBeforeFees = base + profitAmountRaw + feeFixed
  *   feePctTotal     = (taxPercent + feePercent)/100
  *   sellPrice       = feePctTotal < 1
  *                       ? priceBeforeFees / (1 - feePctTotal)
@@ -23,12 +22,10 @@
  * `resolveSellPrice` é exportada justamente para que o teste de paridade prove
  * ao centavos que o espelho corresponde ao pipeline real. DRIFT = CI vermelho.
  *
- * DIFERENÇA DELIBERADA vs. core (honestidade): o core só desconta a taxa
- * percentual (`sales.marketplaceFeePercent`); a taxa FIXA (`feeFixed`) existe
- * no catálogo e em `calculateMarketplaceFee`, mas NÃO entra no cálculo
- * principal. Aqui ela ENTRA — `feeTotal = sellPrice*feePercent/100 + feeFixed`
- * — porque o objetivo é comparar o lucro real por marketplace. A UI explica a
- * diferença reusando o AssumptionsPanel.
+ * TAXA FIXA: entra no preço, como no cálculo principal
+ * (`applyMarketplaceFixedFee` em `calculatorStore.compute.ts`). O preço da linha
+ * é o que a calculadora mostra depois de "Usar". O lucro fica igual em todos os
+ * canais; o que muda é quanto o cliente paga.
  *
  * Função pura: recebe parâmetros, não acessa stores nem estado global.
  * Toda a saída é NaN/Infinity-safe (sanitizada — idem `calculator.ts`).
@@ -72,9 +69,9 @@ export interface MarketplaceComparisonRow {
   tax: number;
   /** Lucro líquido (sellPrice − base − tax − feeTotal). NaN se inválida. */
   netProfit: number;
-  /** Posição no ranking (1 = mais lucrativo). Inválidas ficam ao final. */
+  /** Posição no ranking (1 = menor preço). Inválidas ficam ao final. */
   rank: number;
-  /** Diferença de lucro vs. o melhor (R$); 0 no melhor; NaN em inválidas. */
+  /** Quanto o preço sobe vs. o melhor (R$); 0 no melhor; NaN em inválidas. */
   deltaVsBest: number;
 }
 
@@ -94,9 +91,10 @@ export function resolveSellPrice(
   marginPercent: number,
   taxPercent: number,
   feePercent: number,
+  feeFixed = 0,
 ): number {
   const profitAmountRaw = base * (marginPercent / 100);
-  const priceBeforeFees = base + profitAmountRaw;
+  const priceBeforeFees = base + profitAmountRaw + feeFixed;
   const feePctTotal = (taxPercent + feePercent) / 100;
   const sellPrice =
     feePctTotal < 1 ? priceBeforeFees / (1 - feePctTotal) : priceBeforeFees * 2;
@@ -105,7 +103,7 @@ export function resolveSellPrice(
 
 /**
  * Compara o lucro entre marketplaces para a mesma peça. Retorna linhas
- * ordenadas pelo lucro líquido (desc); marketplaces inválidos (catálogo
+ * ordenadas pelo preço de venda (asc); marketplaces inválidos (catálogo
  * quebrado, tax+fee >= 100% — guard, base negativa) vão ao final marcados como
  * inválidos (nome "—", valores NaN), exatamente como `compareMaterialsForPart`.
  */
@@ -126,6 +124,7 @@ export function compareMarketplaceProfits(
       marginPercent,
       taxPercent,
       feePercent,
+      feeFixed,
     );
     const feeTotal = sellPrice * (feePercent / 100) + feeFixed;
     const tax = sellPrice * (taxPercent / 100);
@@ -158,19 +157,18 @@ export function compareMarketplaceProfits(
   });
 
   const ordered = [
-    ...rows.filter((r) => r.isValid).sort((a, b) => b.netProfit - a.netProfit),
+    ...rows.filter((r) => r.isValid).sort((a, b) => a.sellPrice - b.sellPrice),
     ...rows.filter((r) => !r.isValid),
   ];
 
   const best = ordered.find((r) => r.isValid);
-  const bestNetProfit = best ? best.netProfit : 0;
+  const bestSellPrice = best ? best.sellPrice : 0;
 
   ordered.forEach((row, index) => {
     row.rank = index + 1;
-    // Both operands are finite (guaranteed by isValid), and every row shares the
-    // same base — net profit only differs by feeFixed — so the delta is finite.
+    // Both operands are finite (guaranteed by isValid).
     if (row.isValid) {
-      row.deltaVsBest = row.netProfit - bestNetProfit;
+      row.deltaVsBest = row.sellPrice - bestSellPrice;
     }
   });
   return ordered;

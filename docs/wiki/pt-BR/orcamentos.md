@@ -36,13 +36,13 @@ Em **Orçamentos & Propostas** você monta propostas com várias peças, acompan
 
 ## PDF e WhatsApp
 
-Abra o orçamento e toque em **PDF Comercial** ou em **WhatsApp**. O botão **Proposta Rápida** abre o **Gerador de Proposta Comercial & Relatório**, com as abas **Editar** e **Prévia**, para mandar uma proposta sem cadastrar o orçamento na lista. Lá há **Imprimir / Salvar PDF** e **Enviar no WhatsApp**.
+Abra o orçamento e toque em **PDF Comercial** ou em **WhatsApp**. O botão **Proposta Rápida** abre o **Gerador de Proposta Comercial & Relatório**, com as abas **Editar** e **Prévia**, para mandar uma proposta sem preencher o orçamento inteiro. Lá há **Salvar na lista**, **Imprimir / Salvar PDF** e **Enviar no WhatsApp**. **Salvar na lista** guarda a proposta como **Rascunho** em Orçamentos.
 
 O botão **Gerar Orçamento**, no histórico e nos produtos, abre esse mesmo gerador já preenchido.
 
 ## Erros comuns nos orçamentos
 
-- Gerar uma proposta rápida e procurar por ela na lista.
+- Mandar uma proposta rápida sem tocar em **Salvar na lista** e depois procurar por ela.
 - Digitar o preço sem conferir o custo na calculadora.
 - Deixar vencer a validade sem avisar o cliente.
 

@@ -39,26 +39,26 @@ With a competitor at R$ 59.90:
 
 ## How to compare marketplaces
 
-1. In the sales section, open **Compare profit by marketplace**.
-2. Compare **Suggested price**, **Estimated fees** and **Net profit**. The **Best profit** badge highlights the channel.
+1. In the sales section, open **Compare price by marketplace**.
+2. Compare **Price to charge**, **Estimated fees** and **Net profit**. The **Lowest price** badge highlights the channel where the customer pays least.
 3. Select **Use** to apply the channel in the calculator.
 
-![table comparing profit on each marketplace](wiki/en-US/marketplace.webp)
+![table comparing the price on each marketplace](wiki/en-US/marketplace.webp)
 
 ## Channel comparison with a R$ 30 cost and 100% markup
 
 | Channel | Price | Profit |
 | --- | --- | --- |
 | Venda Direta | R$ 60.00 | R$ 30.00 |
+| Etsy | R$ 67.38 | R$ 30.00 |
+| TikTok Shop | R$ 68.09 | R$ 30.00 |
 | Amazon | R$ 70.59 | R$ 30.00 |
 | Shein and Magalu | R$ 71.43 | R$ 30.00 |
-| Etsy | R$ 64.17 | R$ 27.00 |
-| Shopee (até R$79) | R$ 75.00 | R$ 26.00 |
-| TikTok Shop | R$ 63.83 | R$ 26.00 |
-| Mercado Livre | R$ 71.43 | R$ 23.50 |
-| Shopee (R$80+) | R$ 69.77 | R$ 14.00 |
+| Mercado Livre | R$ 79.17 | R$ 30.00 |
+| Shopee (até R$79) | R$ 80.00 | R$ 30.00 |
+| Shopee (R$80+) | R$ 88.37 | R$ 30.00 |
 
-In the comparison, the fixed fee comes out of your profit. When you select **Use**, the calculator moves the fixed fee into the price. On Shopee (até R$79), the price goes up from R$ 75.00 to R$ 80.00 and the profit goes back to R$ 30.00. Note that R$ 80.00 is already above the R$ 79 tier.
+The fixed fee is already in the price, so the profit is the same on every channel. What changes is how much the customer pays. When you select **Use**, the calculator shows this same price. Note that R$ 80.00 is already above the R$ 79 Shopee tier.
 
 Fees change. Check each channel's website before selling.
 

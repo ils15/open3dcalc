@@ -1,10 +1,16 @@
 import React, { useState } from "react";
-import { X, Copy, Check, FileText, Printer, Table } from "lucide-react";
+import { X, Copy, Check, FileText, Printer, Save, Table } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import confetti from "canvas-confetti";
 import { downloadBlob } from "@/shared/lib/download";
+import { PiiWriteRefusalNotice } from "@/shared/components/Privacy/PiiWriteRefusalNotice";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { useCustomerStore } from "@/shared/stores/customerStore";
+import { useQuoteStore } from "@/shared/stores/quoteStore";
+import {
+  PII_STORE_KEY,
+  beginPiiSurfaceWrite,
+} from "@/shared/lib/localPiiPersistence";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 import { serializeCsvRows } from "@/shared/lib/csvExport";
@@ -20,6 +26,19 @@ export interface StudioQuoteModalSeed {
   sellPrice?: number;
   profit?: number;
   initialCustomerId?: string;
+}
+
+/** Only fills the preview: never saved as if it were a real customer. */
+const SAMPLE_CLIENT_NAME = "Cliente Especial";
+
+/** "10 dias corridos" → a real date, so the saved quote has a deadline. */
+function validUntilFrom(validity: string): string {
+  const days = Number(validity.match(/\d+/)?.[0]);
+  if (!Number.isInteger(days) || days > 3650) return "";
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 interface StudioQuoteModalProps extends StudioQuoteModalSeed {
@@ -60,7 +79,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
     initialCustomerId ?? "",
   );
   const [clientName, setClientName] = useState(
-    initialCustomer?.name || "Cliente Especial",
+    initialCustomer?.name || SAMPLE_CLIENT_NAME,
   );
   const [clientCompany, setClientCompany] = useState(
     initialCustomer?.company || "",
@@ -72,6 +91,10 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
   const [proposalValidity, setProposalValidity] = useState("10 dias corridos");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const addQuote = useQuoteStore((s) => s.addQuote);
+  const updateQuote = useQuoteStore((s) => s.updateQuote);
+  const [savedQuoteId, setSavedQuoteId] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
 
@@ -127,6 +150,48 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
       setCopied(false);
       setCopyError(true);
     }
+  };
+
+  // The modal has no line editor, so a second save updates the same quote
+  // instead of filling the list with copies.
+  const handleSave = (): void => {
+    if (beginPiiSurfaceWrite(PII_STORE_KEY.quotes) !== null) return;
+    const name = clientName.trim();
+    const details = {
+      title: projectName,
+      customerId: selectedCustomerId || undefined,
+      customerSnapshot:
+        name && name !== SAMPLE_CLIENT_NAME
+          ? { name, company: clientCompany || undefined }
+          : undefined,
+      validUntil: validUntilFrom(proposalValidity),
+      paymentTerms,
+      deliveryEstimate: deliveryDays,
+    };
+    if (
+      savedQuoteId &&
+      useQuoteStore.getState().quotes.some((q) => q.id === savedQuoteId)
+    ) {
+      updateQuote(savedQuoteId, details);
+    } else {
+      setSavedQuoteId(
+        addQuote({
+          ...details,
+          globalDiscountPercent: 0,
+          items: [
+            {
+              historyEntryId: `quick_quote_${Date.now()}`,
+              name: `${projectName} (${material})`,
+              quantity: 1,
+              unitPrice: sellPrice,
+              discountPercent: 0,
+            },
+          ],
+        }),
+      );
+    }
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
   };
 
   const handlePrint = (): void => {
@@ -239,6 +304,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+          <PiiWriteRefusalNotice />
           {copyError && (
             <p role="alert" className="text-xs text-critical">
               {t("studio.quoteModal.copyError")}
@@ -414,7 +480,7 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
           </div>
         </div>
 
-        {/* Sticky/Pinned Footer Action Buttons: 4 export methods */}
+        {/* Sticky/Pinned Footer: save to the list + 4 export methods */}
         <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-t border-border-subtle bg-surface-raised text-xs">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -446,6 +512,23 @@ const StudioQuoteModalContent: React.FC<StudioQuoteModalProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSave}
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-accent/40 text-accent font-bold transition-all shadow-sm"
+            >
+              {saved ? (
+                <Check className="w-3.5 h-3.5 text-positive" />
+              ) : (
+                <Save className="w-3.5 h-3.5" />
+              )}
+              <span role="status">
+                {saved
+                  ? t("studio.quoteModal.saved")
+                  : t("studio.quoteModal.save")}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={handlePrint}

@@ -36,13 +36,13 @@ In **Quotes & Proposals** you build proposals with several parts, track their pr
 
 ## PDF and WhatsApp
 
-Open the quote and select **PDF Comercial** or **WhatsApp**. The **Quick proposal** button opens the **Commercial proposal & report generator**, with the **Edit** and **Preview** tabs, to send a proposal without adding the quote to the list. There you find **Print / Save PDF** and **Send on WhatsApp**.
+Open the quote and select **PDF Comercial** or **WhatsApp**. The **Quick proposal** button opens the **Commercial proposal & report generator**, with the **Edit** and **Preview** tabs, to send a proposal without filling in the whole quote. There you find **Save to list**, **Print / Save PDF** and **Send on WhatsApp**. **Save to list** keeps the proposal as a **Draft** in Quotes.
 
 The **Create quote** button, in history and products, opens this same generator already filled in.
 
 ## Common quote mistakes
 
-- Creating a quick proposal and then looking for it in the list.
+- Sending a quick proposal without selecting **Save to list** and then looking for it.
 - Typing the price without checking the cost in the calculator.
 - Letting the validity run out without telling the customer.
 
