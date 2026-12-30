@@ -21,7 +21,9 @@ export default defineConfig(
         apply: "serve",
         transformIndexHtml(html) {
           return html.replace(
-            /script-src 'self'/,
+            // The whole directive: with a hash present the browser ignores
+            // 'unsafe-inline' and dev would open to a blank page.
+            /script-src [^;"]*/,
             "script-src 'self' 'unsafe-inline'",
           );
         },

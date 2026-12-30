@@ -1,4 +1,5 @@
 import { HardHat } from "lucide-react";
+import { SwitchRow } from "@/shared/components/ui/SwitchRow";
 import { InputGroup } from "@/shared/components/ui/InputGroup";
 import type { CalculatorState } from "@/shared/stores/calculatorStore";
 
@@ -23,6 +24,7 @@ export function LaborSection({
   isFDM,
   store,
 }: LaborSectionProps) {
+  const labor = isFDM ? store.fdmLabor : store.resinLabor;
   return (
     <div className="surface rounded-xl p-3 sm:p-5">
       {renderSectionHeader(
@@ -30,6 +32,17 @@ export function LaborSection({
         t("calc.labor"),
         t("calc.sectionDesc.labor"),
       )}
+      <SwitchRow
+        label={t("calc.laborInclude")}
+        offHint={t("calc.costSwitchOff")}
+        checked={labor.enabled}
+        onChange={(enabled) =>
+          isFDM
+            ? store.setFdmLabor({ ...store.fdmLabor, enabled })
+            : store.setResinLabor({ ...store.resinLabor, enabled })
+        }
+        className="mb-3"
+      />
       <div className="grid grid-cols-1 @pair:grid-cols-2 @form:grid-cols-2 @form3:grid-cols-3 gap-3">
         <InputGroup
           label={t("calc.setupTime")}
@@ -52,6 +65,7 @@ export function LaborSection({
             )
           }
           type="number"
+          disabled={!labor.enabled}
           unit="min"
           tooltip={t("tooltip.setupTime")}
         />
@@ -76,6 +90,7 @@ export function LaborSection({
             )
           }
           type="number"
+          disabled={!labor.enabled}
           unit="min"
           tooltip={t("tooltip.postProcessingTime")}
         />
@@ -95,6 +110,7 @@ export function LaborSection({
             )
           }
           type="number"
+          disabled={!labor.enabled}
           prefix={currencySymbol}
           tooltip={t("tooltip.hourlyRate")}
         />

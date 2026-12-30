@@ -479,7 +479,10 @@
     "marginQuickLabel": "Ajuste rápido de margem",
     "exportProposalPdf": "Gerar Proposta Comercial (PDF)",
     "startOver": "Começar outra peça",
-    "startOverConfirm": "Voltar todos os campos ao padrão? O que não foi salvo no histórico se perde."
+    "startOverConfirm": "Voltar todos os campos ao padrão? O que não foi salvo no histórico se perde.",
+    "laborInclude": "Somar mão de obra no preço",
+    "finishingInclude": "Somar insumos de acabamento no preço",
+    "costSwitchOff": "Desligado: este custo não entra na conta."
   },
   "catalog": {
     "title": "Cadastros e Presets",

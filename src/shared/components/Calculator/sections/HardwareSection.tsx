@@ -1,5 +1,6 @@
 import { FlaskConical, Info, Monitor, Palette, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SwitchRow } from "@/shared/components/ui/SwitchRow";
 import { InputGroup } from "@/shared/components/ui/InputGroup";
 import { ToggleSwitch } from "@/shared/components/ui/ToggleCard";
 import { Tooltip } from "@/shared/components/ui/Tooltip";
@@ -134,8 +135,18 @@ export function HardwareSection({ step }: { step?: number }) {
                 {t("calc.fdmFinishing")}
               </span>
             </div>
+            <SwitchRow
+              label={t("calc.finishingInclude")}
+              offHint={t("calc.costSwitchOff")}
+              checked={store.fdmFinishing.enabled}
+              onChange={(enabled) =>
+                store.setFdmFinishing({ ...store.fdmFinishing, enabled })
+              }
+              className="mb-3"
+            />
             <InputGroup
               label={t("calc.finishingSupplies")}
+              disabled={!store.fdmFinishing.enabled}
               value={store.fdmFinishing.suppliesCost}
               onChange={(v) =>
                 handleInput(v, (val) =>

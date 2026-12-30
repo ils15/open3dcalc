@@ -87,7 +87,6 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
   const [activeRange, setActiveRange] = useState<
     "7d" | "30d" | "month" | "all"
   >("30d");
-  const isUsingDemo = isDemoMode;
   const now = new Date();
   const rangeStart = new Date(now);
   if (activeRange === "7d") rangeStart.setDate(now.getDate() - 6);
@@ -174,13 +173,13 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
       realResinMl += snapshot.resinMaterial.volumeUsedMl;
     }
   }
-  const calculationCount = isUsingDemo ? 9 : visibleEntries.length;
-  const revenue = isUsingDemo ? 3737.94 : realRevenue;
-  const netProfit = isUsingDemo ? 1980.05 : realProfit;
-  const cost = isUsingDemo ? 1457.13 : realCost;
-  const machineHours = isUsingDemo ? 106.5 : realMachineHours;
-  const fdmGrams = isUsingDemo ? 4020 : realFdmGrams;
-  const resinMillilitres = isUsingDemo ? 140 : realResinMl;
+  const calculationCount = visibleEntries.length;
+  const revenue = realRevenue;
+  const netProfit = realProfit;
+  const cost = realCost;
+  const machineHours = realMachineHours;
+  const fdmGrams = realFdmGrams;
+  const resinMillilitres = realResinMl;
   const avgTicket = calculationCount > 0 ? revenue / calculationCount : 0;
   const marginPct = revenue > 0 ? (netProfit / revenue) * 100 : 0;
 
@@ -233,82 +232,55 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
       : null;
 
   // Performance chart data
-  const revenueChartData = isUsingDemo
-    ? [
-        { daysAgo: 23, preco: 450, lucro: 240, custo: 210 },
-        { daysAgo: 20, preco: 180, lucro: 95, custo: 85 },
-        { daysAgo: 14, preco: 620, lucro: 330, custo: 290 },
-        { daysAgo: 12, preco: 320, lucro: 170, custo: 150 },
-        { daysAgo: 9, preco: 480, lucro: 255, custo: 225 },
-        { daysAgo: 8, preco: 390, lucro: 205, custo: 185 },
-        { daysAgo: 6, preco: 1250, lucro: 670, custo: 580 },
-        { daysAgo: 5, preco: 210, lucro: 110, custo: 100 },
-        { daysAgo: 3, preco: 80, lucro: 42, custo: 38 },
-      ].map(({ daysAgo, ...point }) => ({
-        ...point,
-        date: new Date(now.getTime() - daysAgo * 86_400_000).toLocaleDateString(
-          locale,
-          { day: "2-digit", month: "2-digit" },
-        ),
-      }))
-    : hasRealData
-      ? [...visibleEntries].reverse().reduce<
-          {
-            date: string;
-            dateKey: string;
-            preco: number;
-            lucro: number;
-            custo: number;
-          }[]
-        >((points, entry) => {
-          const date = new Date(entry.timestamp);
-          const dateKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-          const label = date.toLocaleDateString(locale, {
-            day: "2-digit",
-            month: "2-digit",
+  const revenueChartData = hasRealData
+    ? [...visibleEntries].reverse().reduce<
+        {
+          date: string;
+          dateKey: string;
+          preco: number;
+          lucro: number;
+          custo: number;
+        }[]
+      >((points, entry) => {
+        const date = new Date(entry.timestamp);
+        const dateKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+        const label = date.toLocaleDateString(locale, {
+          day: "2-digit",
+          month: "2-digit",
+        });
+        const point = points.find((item) => item.dateKey === dateKey);
+        if (point) {
+          point.preco += entry.sellPrice;
+          point.lucro += entry.profit;
+          point.custo += entry.totalCost;
+        } else {
+          points.push({
+            date: label,
+            dateKey,
+            preco: entry.sellPrice,
+            lucro: entry.profit,
+            custo: entry.totalCost,
           });
-          const point = points.find((item) => item.dateKey === dateKey);
-          if (point) {
-            point.preco += entry.sellPrice;
-            point.lucro += entry.profit;
-            point.custo += entry.totalCost;
-          } else {
-            points.push({
-              date: label,
-              dateKey,
-              preco: entry.sellPrice,
-              lucro: entry.profit,
-              custo: entry.totalCost,
-            });
-          }
-          return points;
-        }, [])
-      : [];
+        }
+        return points;
+      }, [])
+    : [];
 
   // The material chart is FDM-only because FDM grams and resin millilitres
   // cannot be combined into one truthful total.
-  const materialData = isUsingDemo
-    ? [
-        { name: "PLA", value: 1235, color: "var(--color-accent)" },
-        { name: "PETG", value: 280, color: "var(--color-positive)" },
-        { name: "PLA Silk", value: 1470, color: "var(--color-info)" },
-        {
-          name: "Nylon (PA)",
-          value: 1035,
-          color: "var(--color-cost-filament)",
-        },
-      ]
-    : [...fdmMaterialByType.entries()].map(([name, value], index) => ({
-        name,
-        value: Math.round(value),
-        color: [
-          "var(--color-accent)",
-          "var(--color-info)",
-          "var(--color-positive)",
-          "var(--color-warning)",
-          "var(--color-cost-filament)",
-        ][index % 5],
-      }));
+  const materialData = [...fdmMaterialByType.entries()].map(
+    ([name, value], index) => ({
+      name,
+      value: Math.round(value),
+      color: [
+        "var(--color-accent)",
+        "var(--color-info)",
+        "var(--color-positive)",
+        "var(--color-warning)",
+        "var(--color-cost-filament)",
+      ][index % 5],
+    }),
+  );
 
   const totalMaterialWeight = materialData.reduce(
     (acc, curr) => acc + curr.value,
@@ -647,7 +619,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                   {t("dashboardView.fdmCalcs")}
                 </div>
                 <div className="mt-0.5 text-lg font-bold tabular-nums text-text-primary">
-                  {isUsingDemo ? 7 : fdmCalculations}
+                  {fdmCalculations}
                 </div>
                 <div className="text-[11px] text-text-secondary">
                   {t("dashboardView.inPeriod")}
@@ -658,7 +630,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                   {t("dashboardView.resinCalcs")}
                 </div>
                 <div className="mt-0.5 text-lg font-bold tabular-nums text-text-primary">
-                  {isUsingDemo ? 2 : resinCalculations}
+                  {resinCalculations}
                 </div>
                 <div className="text-[11px] text-text-secondary">
                   {t("dashboardView.inPeriod")}
@@ -726,7 +698,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
                 </div>
 
                 <div className="relative h-64 w-full">
-                  {!isUsingDemo && revenueChartData.length === 0 && (
+                  {revenueChartData.length === 0 && (
                     <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg border border-dashed border-border-subtle text-sm text-text-secondary">
                       {t("dashboardView.noDataInPeriod")}
                     </div>
@@ -1254,7 +1226,7 @@ export const StudioDashboardView: React.FC<StudioDashboardViewProps> = ({
         </div>
         {visibleEntries.length === 0 ? (
           <p className="px-5 py-8 text-center text-sm text-text-secondary">
-            {isUsingDemo
+            {isDemoMode
               ? t("dashboardView.noRecentDemo")
               : t("dashboardView.noRecent")}
           </p>
