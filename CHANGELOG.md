@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.3.1
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.3.0...v2.3.1)
+
+### 🚀 Enhancements
+
+- **ui:** Identidade Índigo Técnico e correções do Novo Carretel ([#406](https://github.com/ils15/open3dcalc/pull/406))
+- **mobile:** Redesenha o app no celular e no tablet ([#407](https://github.com/ils15/open3dcalc/pull/407))
+- **wiki:** Wiki com exemplos, busca e imagens, menus em inglês e roadmap com prazos ([#410](https://github.com/ils15/open3dcalc/pull/410))
+
+### 🩹 Fixes
+
+- **calculator:** Mão de obra e acabamento entram no preço ([#408](https://github.com/ils15/open3dcalc/pull/408))
+- **i18n:** Inglês completo, marca oficial no desktop e formulários sem valores inventados ([#409](https://github.com/ils15/open3dcalc/pull/409))
+- **pricing:** Desconto por quantidade ajustável, taxa fixa no comparador e proposta salva na lista ([#411](https://github.com/ils15/open3dcalc/pull/411))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v2.3.0
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.2.0...v2.3.0)
