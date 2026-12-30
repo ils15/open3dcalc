@@ -28,6 +28,8 @@ import {
   SPOOL_FINISHES,
   SPOOL_MATERIALS,
   MULTICOLOR_PRESETS,
+  DEFAULT_SECONDARY_COLOR_2,
+  DEFAULT_SECONDARY_COLOR_3,
   buildColorGradientCss,
   getSpoolColors,
   normalizeSpoolColorCount,
@@ -99,8 +101,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
   const [color, setColor] = useState("Preto");
   const [colorHex, setColorHex] = useState("#111827");
   const [colorCount, setColorCount] = useState<SpoolColorCount>(1);
-  const [colorHex2, setColorHex2] = useState("#10b981");
-  const [colorHex3, setColorHex3] = useState("#7c3aed");
+  const [colorHex2, setColorHex2] = useState(DEFAULT_SECONDARY_COLOR_2);
+  const [colorHex3, setColorHex3] = useState(DEFAULT_SECONDARY_COLOR_3);
   const [activeColorSlot, setActiveColorSlot] = useState<1 | 2 | 3>(1);
   const [finish, setFinish] = useState<SpoolFinish | "">("");
   const [productLine, setProductLine] = useState("");
@@ -236,8 +238,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
       setNotes("210°C bico / 60°C mesa");
     }
     setColorCount(1);
-    setColorHex2("#10b981");
-    setColorHex3("#7c3aed");
+    setColorHex2(DEFAULT_SECONDARY_COLOR_2);
+    setColorHex3(DEFAULT_SECONDARY_COLOR_3);
     setActiveColorSlot(1);
     setFinish("");
     setProductLine("");
@@ -252,8 +254,8 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
     setColor(spool.color);
     setColorHex(spool.colorHex || "#3b82f6");
     setColorCount(normalizeSpoolColorCount(spool.colorCount));
-    setColorHex2(spool.secondaryColors?.[0] || "#10b981");
-    setColorHex3(spool.secondaryColors?.[1] || "#7c3aed");
+    setColorHex2(spool.secondaryColors?.[0] || DEFAULT_SECONDARY_COLOR_2);
+    setColorHex3(spool.secondaryColors?.[1] || DEFAULT_SECONDARY_COLOR_3);
     setActiveColorSlot(1);
     setFinish(spool.finish || "");
     setProductLine(spool.productLine || "");
@@ -1097,7 +1099,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                         }}
                         className={`px-2 py-1 rounded-lg border text-[10px] font-semibold transition-colors ${
                           colorCount === count
-                            ? "border-transparent bg-accent-fill text-accent-fill-fg"
+                            ? "border-transparent bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                             : "border-border-subtle bg-surface-raised text-text-secondary hover:text-text-primary"
                         }`}
                       >

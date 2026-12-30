@@ -160,6 +160,9 @@ export const MULTICOLOR_PRESETS: readonly MulticolorSpoolPreset[] = [
   },
 ];
 
+export const DEFAULT_SECONDARY_COLOR_2 = "#10b981";
+export const DEFAULT_SECONDARY_COLOR_3 = "#7c3aed";
+
 /** Normaliza a contagem de cores do carretel para 1, 2 ou 3. */
 export function normalizeSpoolColorCount(raw: unknown): SpoolColorCount {
   if (raw === 2 || raw === 3) return raw;
