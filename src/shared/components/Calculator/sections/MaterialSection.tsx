@@ -212,7 +212,9 @@ export function MaterialSection({
                           }}
                           className={`min-h-[44px] min-w-[44px] text-[10px] px-2 py-0.5 rounded-full transition-colors ${slot.enabled ? "bg-[var(--color-info)]/30 text-[var(--color-info)]" : "bg-[var(--color-bg-elevated)] text-[var(--color-text-muted)]"}`}
                         >
-                          {slot.enabled ? "Ativo" : "Inativo"}
+                          {slot.enabled
+                            ? t("calc.materialPicker.slotActive")
+                            : t("calc.materialPicker.slotInactive")}
                         </button>
                       </div>
                     </div>
@@ -242,7 +244,7 @@ export function MaterialSection({
                             prefix={currencySymbol}
                           />
                           <InputGroup
-                            label="Peso (g)"
+                            label={t("calc.materialPicker.weight")}
                             value={slot.weightUsedGrams}
                             onChange={(v) =>
                               store.setFdmAmsSlot(i, {
@@ -256,7 +258,7 @@ export function MaterialSection({
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <InputGroup
-                            label="Purga (g)"
+                            label={t("calc.materialPicker.purge")}
                             value={slot.purgeWeightGrams}
                             onChange={(v) =>
                               store.setFdmAmsSlot(i, {
@@ -352,7 +354,9 @@ export function MaterialSection({
                     }`}
                   >
                     <Package className="h-4 w-4 sm:hidden" aria-hidden="true" />
-                    <span className="sr-only sm:not-sr-only">Inventário</span>
+                    <span className="sr-only sm:not-sr-only">
+                      {t("calc.materialPicker.inventory")}
+                    </span>
                   </button>
                 )}
                 {showSpoolSelector && (
@@ -386,8 +390,8 @@ export function MaterialSection({
                     {inventorySpools.length === 0 && (
                       <EmptyState
                         icon={Package}
-                        title="Inventário vazio"
-                        description="Adicione filamentos ao seu inventário para selecionar rapidamente."
+                        title={t("calc.materialPicker.emptyTitle")}
+                        description={t("calc.materialPicker.emptyDescription")}
                       />
                     )}
                   </div>

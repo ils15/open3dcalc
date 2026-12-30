@@ -195,7 +195,7 @@ function CustomerFormModal({
             />
             {emailError && (
               <p className="text-xs text-[var(--color-danger)] mt-1">
-                Email inválido
+                {t("customers.invalidEmail")}
               </p>
             )}
           </div>

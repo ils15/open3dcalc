@@ -1,11 +1,16 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  beforeAll,
+} from "vitest";
 import { DollarSign } from "lucide-react";
 
 vi.mock("canvas-confetti", () => ({ default: vi.fn() }));
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
 vi.mock("@/shared/lib/demoExportGuard", () => ({ guardExport: () => false }));
 
 import { StudioKpiStrip } from "./StudioKpiStrip";
@@ -20,6 +25,11 @@ import { useCustomerStore } from "@/shared/stores/customerStore";
 import { useHistoryStore } from "@/shared/stores/historyStore";
 import { useProductInventory } from "@/shared/stores/productInventory";
 import { useWorkshopProfileStore } from "@/shared/stores/workshopProfileStore";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 const originalMatchMedia = window.matchMedia;
 

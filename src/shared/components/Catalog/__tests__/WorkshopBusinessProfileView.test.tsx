@@ -1,12 +1,17 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import React from "react";
 import { WorkshopBusinessProfileView } from "../WorkshopBusinessProfileView";
 import { useWorkshopProfileStore } from "@/shared/stores/workshopProfileStore";
+import i18n from "@/shared/i18n/i18n";
 
 vi.mock("canvas-confetti", () => ({
   default: vi.fn(),
 }));
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("WorkshopBusinessProfileView", () => {
   beforeEach(() => {
@@ -36,9 +41,9 @@ describe("WorkshopBusinessProfileView", () => {
       target: { value: "3D Maker Lab Pro" },
     });
 
-    expect(
-      useWorkshopProfileStore.getState().profile.workshopName,
-    ).toBe("3D Maker Lab Pro");
+    expect(useWorkshopProfileStore.getState().profile.workshopName).toBe(
+      "3D Maker Lab Pro",
+    );
   });
 
   it("updates PIX key and type", () => {
@@ -62,9 +67,9 @@ describe("WorkshopBusinessProfileView", () => {
     });
     fireEvent.click(emeraldBtn);
 
-    expect(
-      useWorkshopProfileStore.getState().profile.reportPrimaryColor,
-    ).toBe("#059669");
+    expect(useWorkshopProfileStore.getState().profile.reportPrimaryColor).toBe(
+      "#059669",
+    );
   });
 
   it("opens test WhatsApp modal on button click", () => {

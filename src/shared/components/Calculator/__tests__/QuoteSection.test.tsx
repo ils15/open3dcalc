@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, beforeAll, it, expect, beforeEach, vi } from "vitest";
+import i18n from "@/shared/i18n/i18n";
 import { render, screen } from "@testing-library/react";
 import { QuoteSection } from "../QuoteSection";
 import { useQuoteStore } from "@/shared/stores/quoteStore";
@@ -48,6 +49,10 @@ function createTestQuote() {
   };
   return useQuoteStore.getState().addQuote(data);
 }
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("QuoteSection", () => {
   beforeEach(() => {

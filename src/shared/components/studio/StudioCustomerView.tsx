@@ -17,6 +17,7 @@ import {
   Upload,
   Eye,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { useCustomerStore } from "@/shared/stores/customerStore";
@@ -33,6 +34,7 @@ import {
 } from "@/shared/lib/localPiiPersistence";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 import { useWorkspaceContainerClass } from "./workspaceWidth";
+import { useEscapeKey } from "./useEscapeKey";
 import { StudioKpiStrip, type StudioKpiItem } from "./StudioKpiStrip";
 import { StudioViewToolbar } from "./StudioViewToolbar";
 import { StudioSplitInspector } from "./StudioSplitInspector";
@@ -43,17 +45,12 @@ interface StudioCustomerViewProps {
   onOpenQuoteModal: (seed?: StudioQuoteModalSeed) => void;
 }
 
-const QUOTE_STATUS_LABEL: Record<Quote["status"], string> = {
-  draft: "Rascunho",
-  sent: "Enviado",
-  approved: "Aprovado",
-  rejected: "Recusado",
-};
-
 export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
   onTabChange,
   onOpenQuoteModal,
 }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n?.language || "pt-BR";
   const containerClass = useWorkspaceContainerClass();
   const { format: formatCurrency } = useCurrency();
   const isDemoMode = useIsDemoMode();
@@ -81,6 +78,8 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
 
+  useEscapeKey(isModalOpen, () => setIsModalOpen(false));
+
   const quotesByCustomer = useMemo(() => {
     const map = new Map<string, Quote[]>();
     for (const quote of quotes) {
@@ -97,10 +96,12 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
     if (!file) return;
     try {
       const res = await importData(file, { mode: "merge" });
-      setFeedbackMsg(`${res.imported} categoria(s) importada(s) com sucesso!`);
+      setFeedbackMsg(
+        t("studio.customers.importSuccess", { count: res.imported }),
+      );
     } catch (err) {
       setFeedbackMsg(
-        err instanceof Error ? err.message : "Falha ao importar clientes.",
+        err instanceof Error ? err.message : t("studio.customers.importFailed"),
       );
     } finally {
       if (e.target) e.target.value = "";
@@ -134,7 +135,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
   const handleSubmit = (e: React.FormEvent): void => {
     e.preventDefault();
     if (name.trim().length < 2) {
-      setErrorMsg("O nome do cliente deve ter pelo menos 2 caracteres.");
+      setErrorMsg(t("studio.customers.nameTooShort"));
       return;
     }
 
@@ -158,7 +159,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
       setIsModalOpen(false);
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : "Erro ao salvar cliente.";
+        err instanceof Error ? err.message : t("studio.customers.saveFailed");
       setErrorMsg(msg);
     }
   };
@@ -211,42 +212,44 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
   const kpiItems: StudioKpiItem[] = [
     {
       id: "total-customers",
-      label: "TOTAL DE CLIENTES",
+      label: t("studio.customers.kpiTotal"),
       value: customers.length,
-      unit: "cadastrados",
+      unit: t("studio.customers.kpiRegistered", { count: customers.length }),
       subtitle: isDemoMode
-        ? "Clientes modelo do Estúdio"
-        : "Armazenamento local seguro (LGPD)",
+        ? t("studio.customers.kpiDemoSub")
+        : t("studio.customers.kpiLocalSub"),
       icon: <Users className="w-4 h-4 text-positive" />,
     },
     {
       id: "active-customers",
-      label: "CLIENTES ATIVOS",
+      label: t("studio.customers.kpiActive"),
       value: activeClients,
-      unit: "com pedidos",
+      unit: t("studio.customers.kpiWithOrders"),
       subtitle:
         customers.length > 0
-          ? `${Math.round((activeClients / customers.length) * 100)}% de taxa de conversão`
-          : "0% conversão",
+          ? t("studio.customers.kpiConversion", {
+              percent: Math.round((activeClients / customers.length) * 100),
+            })
+          : t("studio.customers.kpiNoConversion"),
       icon: <FileCheck className="w-4 h-4 text-accent" />,
       tone: "info",
     },
     {
       id: "linked-quotes",
-      label: "PROPOSTAS VINCULADAS",
+      label: t("studio.customers.kpiLinked"),
       value: totalQuotes,
-      unit: "orçamentos",
-      subtitle: "Propostas nominais geradas",
+      unit: t("studio.customers.kpiQuotesUnit", { count: totalQuotes }),
+      subtitle: t("studio.customers.kpiLinkedSub"),
       icon: <FileText className="w-4 h-4 text-accent" />,
       tone: "accent",
     },
     {
       id: "quick-action",
-      label: "AÇÃO RÁPIDA",
-      value: "Envio Direto",
-      subtitle: "Envie propostas com 1 clique",
+      label: t("studio.customers.kpiQuick"),
+      value: t("studio.customers.kpiQuickValue"),
+      subtitle: t("studio.customers.kpiQuickSub"),
       icon: <Sparkles className="w-4 h-4 text-warning" />,
-      actionLabel: "Calcular nova peça →",
+      actionLabel: t("studio.customers.kpiQuickAction"),
       onAction: () => onTabChange("calculator"),
     },
   ];
@@ -283,10 +286,13 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
       <StudioViewToolbar
         search={search}
         onSearchChange={setSearch}
-        searchPlaceholder="Buscar por nome, empresa, e-mail ou telefone..."
+        searchPlaceholder={t("studio.customers.searchPlaceholder")}
         filters={
           <span className="text-text-secondary text-xs font-semibold hidden md:inline">
-            {filteredCustomers.length} de {customers.length} clientes
+            {t("studio.customers.shownOfTotal", {
+              shown: filteredCustomers.length,
+              count: customers.length,
+            })}
           </span>
         }
         actions={
@@ -297,7 +303,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
             >
               <FileText className="w-3.5 h-3.5 text-accent" />
-              <span>Nova Proposta</span>
+              <span>{t("studio.customers.newProposal")}</span>
             </button>
 
             <input
@@ -306,16 +312,18 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               accept=".open3dcalc,.json,application/json"
               onChange={handleImportFile}
               className="sr-only"
-              aria-label="Importar clientes ou backup"
+              aria-label={t("studio.customers.importAria")}
             />
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              title="Importar clientes (.json ou .open3dcalc)"
+              title={t("studio.customers.importTitle")}
               className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Importar</span>
+              <span className="hidden sm:inline">
+                {t("studio.customers.import")}
+              </span>
             </button>
 
             <button
@@ -324,7 +332,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Cadastrar Cliente</span>
+              <span>{t("studio.customers.addCustomer")}</span>
             </button>
           </>
         }
@@ -336,13 +344,13 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
           <Users className="w-12 h-12 text-text-disabled mb-3" />
           <h3 className="text-base font-bold text-text-primary mb-1">
             {search
-              ? "Nenhum cliente encontrado"
-              : "Nenhum cliente cadastrado ainda"}
+              ? t("studio.customers.emptySearchTitle")
+              : t("studio.customers.emptyTitle")}
           </h3>
           <p className="text-xs text-text-secondary max-w-md mb-6 leading-relaxed">
             {search
-              ? "Tente buscar por outro termo ou limpe a pesquisa."
-              : "Cadastre seus primeiros contatos para emitir orçamentos nominais em PDF e gerenciar propostas no WhatsApp."}
+              ? t("studio.customers.emptySearchHint")
+              : t("studio.customers.emptyHint")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -351,7 +359,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-4 h-4" />
-              <span>Cadastrar Primeiro Cliente</span>
+              <span>{t("studio.customers.addFirst")}</span>
             </button>
             {!isDemoMode && (
               <button
@@ -360,7 +368,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-4 h-4 text-accent" />
-                <span>Carregar Dados de Demonstração</span>
+                <span>{t("studio.customers.loadDemo")}</span>
               </button>
             )}
           </div>
@@ -369,10 +377,10 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
         <StudioSplitInspector
           isOpen={selectedCustomer !== null}
           onClose={() => setSelectedCustomerId(null)}
-          title={selectedCustomer?.name || "Detalhes do Cliente"}
+          title={selectedCustomer?.name || t("studio.customers.details")}
           subtitle={
             selectedCustomer?.company ||
-            (selectedCustomer ? "Pessoa Física" : undefined)
+            (selectedCustomer ? t("studio.customers.individual") : undefined)
           }
           inspectorContent={
             selectedCustomer ? (
@@ -380,7 +388,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
                     <span className="text-[10px] uppercase text-text-muted block">
-                      Orçamentos
+                      {t("studio.customers.quotes")}
                     </span>
                     <span className="text-base font-extrabold text-text-primary">
                       {Math.max(
@@ -391,7 +399,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] uppercase text-text-muted block">
-                      LTV Aprovado
+                      {t("studio.customers.approvedLtv")}
                     </span>
                     <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedCustomerApprovedTotal)}
@@ -402,7 +410,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1.5 text-[11px] text-text-secondary">
                   {selectedCustomer.phone ? (
                     <div className="flex justify-between">
-                      <span>Telefone</span>
+                      <span>{t("studio.customers.phone")}</span>
                       <strong className="text-text-primary">
                         {selectedCustomer.phone}
                       </strong>
@@ -410,7 +418,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   ) : null}
                   {selectedCustomer.email ? (
                     <div className="flex justify-between gap-2">
-                      <span>E-mail</span>
+                      <span>{t("studio.customers.email")}</span>
                       <strong className="text-text-primary truncate">
                         {selectedCustomer.email}
                       </strong>
@@ -418,7 +426,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   ) : null}
                   {selectedCustomer.address ? (
                     <div className="flex justify-between gap-2">
-                      <span>Endereço</span>
+                      <span>{t("studio.customers.address")}</span>
                       <strong className="text-text-primary truncate">
                         {selectedCustomer.address}
                       </strong>
@@ -429,19 +437,21 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] uppercase font-bold text-text-secondary">
-                      Propostas Vinculadas ({selectedCustomerQuotes.length})
+                      {t("studio.customers.linkedProposals", {
+                        count: selectedCustomerQuotes.length,
+                      })}
                     </span>
                     <button
                       type="button"
                       onClick={() => onTabChange("quotes")}
                       className="text-[11px] font-semibold text-accent hover:underline"
                     >
-                      Abrir Orçamentos →
+                      {t("studio.customers.openQuotes")}
                     </button>
                   </div>
                   {selectedCustomerQuotes.length === 0 ? (
                     <p className="text-[11px] text-text-muted bg-surface-sunken border border-border-subtle rounded-xl p-3">
-                      Nenhuma proposta vinculada a este cliente ainda.
+                      {t("studio.customers.noLinked")}
                     </p>
                   ) : (
                     <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -456,7 +466,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                               {quote.title}
                             </span>
                             <span className="text-[10px] text-text-muted">
-                              {QUOTE_STATUS_LABEL[quote.status]}
+                              {t(`studio.quotes.status.${quote.status}`)}
                             </span>
                           </div>
                           <span className="tabular-nums font-bold text-positive shrink-0">
@@ -481,7 +491,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>Criar Orçamento</span>
+                  <span>{t("studio.customers.createQuote")}</span>
                 </button>
                 <button
                   type="button"
@@ -489,7 +499,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  <span>Editar</span>
+                  <span>{t("studio.customers.edit")}</span>
                 </button>
               </>
             ) : null
@@ -512,7 +522,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
 
               const dateFormatted = new Date(
                 customer.createdAt,
-              ).toLocaleDateString("pt-BR");
+              ).toLocaleDateString(locale);
 
               const linkedQuotes = quotesByCustomer.get(customer.id) ?? [];
               const liveQuoteCount = Math.max(
@@ -558,7 +568,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                             </span>
                           ) : (
                             <span className="text-[10px] text-text-muted tabular-nums">
-                              Pessoa Física
+                              {t("studio.customers.individual")}
                             </span>
                           )}
                         </div>
@@ -566,7 +576,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
 
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         <span className="text-[10px] tabular-nums px-2 py-0.5 rounded-full bg-surface-overlay border border-border-subtle text-text-secondary font-semibold">
-                          {liveQuoteCount} orçamentos
+                          {t("studio.customers.quoteCount", {
+                            count: liveQuoteCount,
+                          })}
                         </span>
                         {customerLtv > 0 ? (
                           <span className="text-[10px] tabular-nums font-bold text-positive">
@@ -591,7 +603,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                             type="button"
                             onClick={() => handleWhatsApp(customer)}
                             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-lg border border-positive/30 bg-positive-subtle px-2.5 text-[11px] font-semibold text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
-                            aria-label={`Enviar mensagem para ${customer.name} no WhatsApp`}
+                            aria-label={t("studio.customers.whatsappAria", {
+                              name: customer.name,
+                            })}
                           >
                             <BrandIcon
                               brand="whatsapp"
@@ -612,7 +626,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                             <button
                               type="button"
                               onClick={() => guardExport()}
-                              aria-label={`Enviar e-mail para ${customer.name}`}
+                              aria-label={t("studio.customers.emailAria", {
+                                name: customer.name,
+                              })}
                               className="hover:text-accent truncate transition-colors"
                             >
                               {customer.email}
@@ -650,7 +666,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   >
                     <span className="text-[10px] text-text-muted flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
-                      <span>Desde {dateFormatted}</span>
+                      <span>
+                        {t("studio.customers.since", { date: dateFormatted })}
+                      </span>
                     </span>
 
                     <div className="flex items-center gap-1">
@@ -662,8 +680,10 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                           )
                         }
                         className="flex min-h-11 min-w-11 items-center justify-center p-1.5 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-overlay transition-colors"
-                        title="Inspecionar cliente"
-                        aria-label={`Inspecionar ${customer.name}`}
+                        title={t("studio.customers.inspectTitle")}
+                        aria-label={t("studio.customers.inspectAria", {
+                          name: customer.name,
+                        })}
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
@@ -671,8 +691,10 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                         type="button"
                         onClick={() => openEditModal(customer)}
                         className="flex min-h-11 min-w-11 items-center justify-center p-1.5 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-overlay transition-colors"
-                        title="Editar Cliente"
-                        aria-label={`Editar ${customer.name}`}
+                        title={t("studio.customers.editTitle")}
+                        aria-label={t("studio.customers.editAria", {
+                          name: customer.name,
+                        })}
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -680,8 +702,10 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                         type="button"
                         onClick={() => handleDeleteCustomer(customer.id)}
                         className="flex min-h-11 min-w-11 items-center justify-center p-1.5 text-text-secondary hover:text-critical rounded-lg hover:bg-critical-subtle transition-colors"
-                        title="Excluir Cliente"
-                        aria-label={`Excluir ${customer.name}`}
+                        title={t("studio.customers.deleteTitle")}
+                        aria-label={t("studio.customers.deleteAria", {
+                          name: customer.name,
+                        })}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -712,15 +736,15 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   className="text-sm font-bold text-text-primary"
                 >
                   {editingCustomer
-                    ? "Editar Dados do Cliente"
-                    : "Cadastrar Novo Cliente"}
+                    ? t("studio.customers.formEditTitle")
+                    : t("studio.customers.formNewTitle")}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 className="flex min-h-11 min-w-11 items-center justify-center p-1 text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-sunken transition-colors"
-                aria-label="Fechar formulário de cliente"
+                aria-label={t("studio.customers.closeForm")}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -742,27 +766,27 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    NOME COMPLETO *
+                    {t("studio.customers.fullName")}
                   </label>
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Ex: João da Silva"
+                    placeholder={t("studio.customers.namePlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive"
                   />
                 </div>
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    EMPRESA / PROJETO
+                    {t("studio.customers.company")}
                   </label>
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Ex: Studio Design Ltda"
+                    placeholder={t("studio.customers.companyPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive"
                   />
                 </div>
@@ -771,26 +795,26 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    WHATSAPP / TELEFONE
+                    {t("studio.customers.whatsappPhone")}
                   </label>
                   <input
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Ex: (11) 98765-4321"
+                    placeholder={t("studio.customers.phonePlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive"
                   />
                 </div>
 
                 <div>
                   <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                    E-MAIL
+                    {t("studio.customers.emailLabel")}
                   </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Ex: joao@empresa.com"
+                    placeholder={t("studio.customers.emailPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive"
                   />
                 </div>
@@ -798,26 +822,26 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
 
               <div>
                 <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                  ENDEREÇO / ENTREGA
+                  {t("studio.customers.addressDelivery")}
                 </label>
                 <input
                   type="text"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Ex: Av. Paulista, 1000 - São Paulo, SP"
+                  placeholder={t("studio.customers.addressPlaceholder")}
                   className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive"
                 />
               </div>
 
               <div>
                 <label className="text-[10px] uppercase text-text-secondary block mb-1">
-                  OBSERVAÇÕES / PREFERÊNCIAS
+                  {t("studio.customers.notes")}
                 </label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ex: Cliente prefere PETG e entrega expressa."
+                  placeholder={t("studio.customers.notesPlaceholder")}
                   className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-text-primary outline-none focus:border-positive resize-none"
                 />
               </div>
@@ -828,7 +852,7 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                   onClick={() => setIsModalOpen(false)}
                   className="min-h-11 px-3.5 py-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
                 >
-                  Cancelar
+                  {t("studio.customers.cancel")}
                 </button>
                 <button
                   type="submit"
@@ -836,7 +860,9 @@ export const StudioCustomerView: React.FC<StudioCustomerViewProps> = ({
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>
-                    {editingCustomer ? "Salvar Alterações" : "Cadastrar"}
+                    {editingCustomer
+                      ? t("studio.customers.saveChanges")
+                      : t("studio.customers.save")}
                   </span>
                 </button>
               </div>

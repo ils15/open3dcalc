@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { ptBR } from "@/shared/test/ptBR";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: ptBR,
     i18n: { language: "pt-BR" },
   }),
 }));
@@ -54,7 +55,9 @@ describe("FarmSurface (Phase 7e)", () => {
     expect(screen.getByTestId("farm-surface")).toBeInTheDocument();
     expect(screen.getByTestId("farm-printer-farm-p1")).toBeInTheDocument();
     expect(screen.getByTestId("farm-printer-farm-p2")).toBeInTheDocument();
-    expect(screen.getByTestId("farm-lead-time")).toHaveTextContent("1 dia útil");
+    expect(screen.getByTestId("farm-lead-time")).toHaveTextContent(
+      "1 dia útil",
+    );
 
     // Change shift to 24h and verify button state
     const shift24 = screen.getByRole("button", { name: "24h" });

@@ -12,6 +12,7 @@ import { beforeEach, describe, it, expect, vi } from "vitest";
 import { printers } from "@/shared/lib/printers";
 import { marketplaces as builtInMarketplaces } from "@/shared/lib/marketplace";
 import { CatalogTab } from "../CatalogTab";
+import { ptBR } from "@/shared/test/ptBR";
 
 // Mock stores
 const { mockCatalog, mockCalculator } = vi.hoisted(() => ({
@@ -85,7 +86,8 @@ vi.mock("@/shared/stores/calculatorStore", () => ({
 // Mock i18n
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: (key: string) =>
+      key === "catalog.presetSearchPlaceholder" ? ptBR(key) : key,
     i18n: { language: "pt-BR" },
   }),
 }));

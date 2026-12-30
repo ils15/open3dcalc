@@ -1,7 +1,12 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { StudioProductsView } from "./StudioProductsView";
 import { useProductInventory } from "@/shared/stores/productInventory";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 describe("StudioProductsView v2.0.2 — Split Inspector Markup & Channels", () => {
   beforeEach(() => {

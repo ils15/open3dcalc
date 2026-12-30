@@ -165,10 +165,10 @@ export function SpoolShelf({
       <div className="flex flex-wrap gap-3 items-center justify-between">
         <div>
           <h2 className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight">
-            Inventário de Filamentos & Insumos
+            {t("spools.inventoryTitle")}
           </h2>
           <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
-            Controle de carretéis, pesagem restante e custos por grama
+            {t("spools.inventorySubtitle")}
           </p>
         </div>
         <button
@@ -185,56 +185,58 @@ export function SpoolShelf({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="surface rounded-xl p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-sm">
           <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] font-medium mb-1">
-            <span>Total em Estoque</span>
+            <span>{t("spools.kpiTotal")}</span>
             <Package className="w-4 h-4 text-[var(--color-accent)]" />
           </div>
           <div className="text-xl font-black tabular-nums text-[var(--color-text-primary)]">
-            {spools.length} carretéis
+            {t("spools.count", { count: spools.length })}
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
-            Cadastrados na oficina
+            {t("spools.kpiRegistered")}
           </div>
         </div>
 
         <div className="surface rounded-xl p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-sm">
           <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] font-medium mb-1">
-            <span>Peso Restante</span>
+            <span>{t("spools.kpiWeight")}</span>
             <Scale className="w-4 h-4 text-[var(--color-accent)]" />
           </div>
           <div className="text-xl font-black tabular-nums text-[var(--color-text-primary)]">
             {(totalWeightGrams / 1000).toFixed(1)} kg
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
-            {totalWeightGrams}g disponíveis
+            {t("spools.gramsAvailable", { grams: totalWeightGrams })}
           </div>
         </div>
 
         <div className="surface rounded-xl p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-sm">
           <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] font-medium mb-1">
-            <span>Valor Investido</span>
+            <span>{t("spools.kpiInvested")}</span>
             <DollarSign className="w-4 h-4 text-[var(--color-positive)]" />
           </div>
           <div className="text-xl font-black tabular-nums text-[var(--color-positive)]">
             {format(totalInvested)}
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
-            Custo total de aquisição
+            {t("spools.kpiInvestedHint")}
           </div>
         </div>
 
         <div className="surface rounded-xl p-4 border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-sm">
           <div className="flex items-center justify-between text-xs text-[var(--color-text-secondary)] font-medium mb-1">
-            <span>Alerta de Estoque</span>
+            <span>{t("spools.kpiAlert")}</span>
             <AlertTriangle className="w-4 h-4 text-[var(--color-warning)]" />
           </div>
           <div
             className={`text-xl font-black tabular-nums ${lowCount > 0 ? "text-[var(--color-warning)]" : "text-[var(--color-text-muted)]"}`}
           >
             {lowCount}{" "}
-            {lowCount === 1 ? "carretel baixo" : "carretéis acabando"}
+            {lowCount === 1
+              ? t("spools.lowSpoolOne")
+              : t("spools.lowSpoolMany")}
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
-            Abaixo de 100g de filamento
+            {t("spools.below100g")}
           </div>
         </div>
       </div>

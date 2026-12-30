@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { ptBR } from "@/shared/test/ptBR";
 
 // ── Under test ───────────────────────────────────────────────────────────
 import { HistoryTab } from "@/shared/components/Calculator/HistoryTab/HistoryTab";
@@ -46,7 +47,8 @@ vi.mock("@/shared/stores/demoModeStore", () => ({
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: (key: string, options?: Record<string, unknown>) =>
+      key.startsWith("quotes.") ? ptBR(key, options) : key,
     i18n: { resolvedLanguage: "pt-BR", language: "pt-BR" },
   }),
 }));

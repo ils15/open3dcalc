@@ -32,10 +32,10 @@ const FILTER_MATERIALS = [
   "Outro",
 ];
 const FILTER_STATUSES = [
-  { value: "all", label: "Todos status" },
-  { value: "in_stock", label: "Em estoque" },
-  { value: "on_the_way", label: "A caminho" },
-  { value: "empty", label: "Vazio" },
+  { value: "all", labelKey: "inventory.filterAllStatus" },
+  { value: "in_stock", labelKey: "spools.statusInStock" },
+  { value: "on_the_way", labelKey: "spools.statusOnTheWay" },
+  { value: "empty", labelKey: "spools.statusEmpty" },
 ];
 const MATERIALS = [
   "PLA",
@@ -63,9 +63,9 @@ const STORES = [
   "Outro",
 ];
 const STATUS_OPTIONS = [
-  { value: "in_stock", label: "Em estoque" },
-  { value: "on_the_way", label: "A caminho" },
-  { value: "empty", label: "Vazio" },
+  { value: "in_stock", labelKey: "spools.statusInStock" },
+  { value: "on_the_way", labelKey: "spools.statusOnTheWay" },
+  { value: "empty", labelKey: "spools.statusEmpty" },
 ];
 
 type ColorGroup = "Neutras" | "Sólidas" | "Escuras";
@@ -135,6 +135,43 @@ function titleCaseColor(name: string): string {
     .join(" ");
 }
 
+/** Nome armazenado (pt-BR) → chave i18n do rótulo exibido. */
+const COLOR_LABEL_KEYS: Record<string, string> = {
+  preto: "preto",
+  grafite: "grafite",
+  cinza: "cinza",
+  prata: "prata",
+  branco: "branco",
+  "branco dental": "brancoDental",
+  bege: "bege",
+  natural: "natural",
+  transparente: "transparente",
+  vermelho: "vermelho",
+  rosa: "rosa",
+  "rosa bebe": "rosaBebe",
+  laranja: "laranja",
+  amarelo: "amarelo",
+  "amarelo claro": "amareloClaro",
+  dourado: "dourado",
+  bronze: "bronze",
+  marrom: "marrom",
+  verde: "verde",
+  "verde lima": "verdeLima",
+  ciano: "ciano",
+  turquesa: "turquesa",
+  azul: "azul",
+  roxo: "roxo",
+  lilás: "lilas",
+  violeta: "violeta",
+  magenta: "magenta",
+  "azul velvet": "azulVelvet",
+  "azul marinho": "azulMarinho",
+  "verde escuro": "verdeEscuro",
+  "laranja escuro": "laranjaEscuro",
+  "vermelho escuro": "vermelhoEscuro",
+  vinho: "vinho",
+};
+
 function resolveHex(color: string, stored?: string): string {
   if (stored) return stored;
   const lower = color.toLowerCase();
@@ -186,17 +223,18 @@ function SpoolIcon({ color, size = 44 }: { color: string; size?: number }) {
 }
 
 function StatusBadge({ status }: { status: SpoolStatus }) {
+  const { t } = useTranslation();
   const cfg: Record<SpoolStatus, { label: string; cls: string }> = {
     in_stock: {
-      label: "Em estoque",
+      label: t("spools.statusInStock"),
       cls: "bg-[var(--color-success-muted)] text-[var(--color-success)] border-[var(--color-success)]/30",
     },
     on_the_way: {
-      label: "A caminho",
+      label: t("spools.statusOnTheWay"),
       cls: "bg-[var(--color-warning-muted)] text-[var(--color-warning)] border-[var(--color-warning)]/30",
     },
     empty: {
-      label: "Vazio",
+      label: t("spools.statusEmpty"),
       cls: "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)]",
     },
   };
@@ -287,18 +325,18 @@ export function FilamentInventory() {
   const colorOptions = useMemo(() => {
     const std = STD_COLORS.map((c) => ({
       value: titleCaseColor(c.name),
-      label: titleCaseColor(c.name),
+      label: t(`inventory.colors.${COLOR_LABEL_KEYS[c.name]}`),
       color: c.hex,
-      group: "Padrão",
+      group: t("inventory.standardGroup"),
     }));
     const custom = customColors.map((c) => ({
       value: c.name,
       label: c.name,
       color: c.hex,
-      group: "Minhas cores",
+      group: t("inventory.myColors"),
     }));
     return [...std, ...custom];
-  }, [customColors]);
+  }, [customColors, t]);
 
   const upd = (k: keyof FormState, v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -404,11 +442,11 @@ export function FilamentInventory() {
             {t("inventory.title")}
           </h2>
           <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
-            {store.spools.length} rolos cadastrados
+            {t("inventory.registeredRolls", { total: store.spools.length })}
             {lowCount > 0 && (
               <span className="ml-2 text-[var(--color-warning)] inline-flex items-center gap-1">
                 <AlertTriangle className="w-3 h-3" />
-                {lowCount} com estoque baixo
+                {t("inventory.lowStockCount", { total: lowCount })}
               </span>
             )}
           </p>
@@ -419,7 +457,7 @@ export function FilamentInventory() {
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors border border-[var(--color-border)]"
           >
             <Palette className="w-4 h-4" />
-            Paleta de Cores
+            {t("inventory.paletteTitle")}
           </button>
           <button
             onClick={openAdd}
@@ -439,7 +477,7 @@ export function FilamentInventory() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar cor, marca, material..."
+            placeholder={t("inventory.searchPlaceholder")}
             className="w-full h-11 pl-10 pr-9 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
           />
           {search && (
@@ -466,7 +504,11 @@ export function FilamentInventory() {
                   : "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
               }`}
             >
-              {m}
+              {m === "Todos"
+                ? t("inventory.all")
+                : m === "Outro"
+                  ? t("inventory.other")
+                  : m}
             </button>
           ))}
           <div className="w-px h-4 bg-[var(--color-border)] mx-0.5" />
@@ -480,7 +522,7 @@ export function FilamentInventory() {
                   : "bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
               }`}
             >
-              {s.label}
+              {t(s.labelKey)}
             </button>
           ))}
         </div>
@@ -510,7 +552,7 @@ export function FilamentInventory() {
               {isLow && (
                 <div className="absolute top-3 right-3 flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-[6px] bg-[var(--color-warning-muted)] text-[var(--color-warning)] border border-[var(--color-warning)]/30 font-semibold">
                   <AlertTriangle className="w-2.5 h-2.5" />
-                  Estoque baixo
+                  {t("inventory.lowStock")}
                 </div>
               )}
 
@@ -583,12 +625,12 @@ export function FilamentInventory() {
                   className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-2 rounded-lg bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-text-primary)] transition-colors"
                 >
                   <Pencil className="w-3 h-3" />
-                  Editar
+                  {t("common.edit")}
                 </button>
                 <button
                   onClick={() => store.removeSpool(s.id)}
                   className="w-9 h-9 flex items-center justify-center rounded-lg bg-[var(--color-danger-muted)] text-[var(--color-danger)] hover:bg-[var(--color-danger-fill)] hover:text-[var(--color-danger-fill-fg)] transition-colors"
-                  aria-label="Remover rolo"
+                  aria-label={t("inventory.removeRoll")}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -600,8 +642,8 @@ export function FilamentInventory() {
         {filtered.length === 0 && (
           <div className="col-span-full surface rounded-xl p-12 text-center text-[var(--color-text-muted)] text-sm">
             {search || filterMaterial !== "Todos" || filterStatus !== "all"
-              ? "Nenhum rolo encontrado com esses filtros."
-              : 'Nenhum rolo cadastrado. Clique em "+ Novo Rolo" para começar.'}
+              ? t("inventory.noMatches")
+              : t("inventory.noRolls")}
           </div>
         )}
       </div>
@@ -631,20 +673,20 @@ export function FilamentInventory() {
               <div className="col-span-2 flex gap-2 items-end">
                 <div className="flex-1 min-w-0">
                   <Select
-                    label="Cor"
+                    label={t("inventory.color")}
                     value={form.color}
                     onChange={handleColorSelect}
                     options={colorOptions}
                     groups
                     search
-                    placeholder="Selecione a cor"
+                    placeholder={t("inventory.selectColor")}
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAddColor((v) => !v)}
-                  title="Adicionar cor personalizada"
-                  aria-label="Adicionar cor personalizada"
+                  title={t("inventory.addCustomColor")}
+                  aria-label={t("inventory.addCustomColor")}
                   aria-expanded={showAddColor}
                   className="shrink-0 w-11 h-11 flex items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
                 >
@@ -659,7 +701,7 @@ export function FilamentInventory() {
                     value={form.colorHex || resolveHex(form.color)}
                     onChange={(e) => upd("colorHex", e.target.value)}
                     className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
-                    title="Cor da bobina"
+                    title={t("inventory.spoolColor")}
                   />
                 </div>
               </div>
@@ -668,11 +710,11 @@ export function FilamentInventory() {
                 <div className="col-span-2 flex gap-2 items-end rounded-xl border border-dashed border-[var(--color-border)] p-3 bg-[var(--color-bg-elevated)]">
                   <div className="flex-1 min-w-0">
                     <InputGroup
-                      label="Nome da cor"
+                      label={t("inventory.colorName")}
                       value={newColorName}
                       onChange={setNewColorName}
                       type="text"
-                      placeholder="Ex: Verde Neon"
+                      placeholder={t("inventory.colorNamePlaceholder")}
                     />
                   </div>
                   <div className="flex flex-col gap-1 shrink-0">
@@ -684,7 +726,7 @@ export function FilamentInventory() {
                       value={newColorHex}
                       onChange={(e) => setNewColorHex(e.target.value)}
                       className="w-11 h-[42px] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] cursor-pointer p-0.5"
-                      title="Hex da cor personalizada"
+                      title={t("inventory.customHex")}
                     />
                   </div>
                   <button
@@ -693,7 +735,7 @@ export function FilamentInventory() {
                     disabled={!newColorName.trim()}
                     className="shrink-0 h-11 px-4 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-semibold hover:bg-[var(--color-accent-fill-hover)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-display"
                   >
-                    Adicionar
+                    {t("inventory.add")}
                   </button>
                 </div>
               )}
@@ -701,46 +743,55 @@ export function FilamentInventory() {
                 label="Material"
                 value={form.material}
                 onChange={(v) => upd("material", v)}
-                options={MATERIALS.map((m) => ({ label: m, value: m }))}
+                options={MATERIALS.map((m) => ({
+                  label: m === "Outro" ? t("inventory.other") : m,
+                  value: m,
+                }))}
                 search={false}
               />
               <InputGroup
-                label="Marca"
+                label={t("inventory.brand")}
                 value={form.brand}
                 onChange={(v) => upd("brand", v)}
                 type="text"
                 placeholder="Ex: Overture, eSun..."
               />
               <InputGroup
-                label="Peso (g)"
+                label={t("inventory.weightG")}
                 value={form.weight}
                 onChange={(v) => upd("weight", v)}
                 type="number"
                 unit="g"
               />
               <InputGroup
-                label="Custo/kg"
+                label={t("inventory.costPerKgShort")}
                 value={form.costPerKg}
                 onChange={(v) => upd("costPerKg", v)}
                 type="number"
                 prefix={symbol}
               />
               <Select
-                label="Loja"
+                label={t("inventory.store")}
                 value={form.purchaseStore}
                 onChange={(v) => upd("purchaseStore", v)}
-                options={STORES.map((s) => ({ label: s, value: s }))}
+                options={STORES.map((s) => ({
+                  label: s === "Outro" ? t("inventory.other") : s,
+                  value: s,
+                }))}
                 search
               />
               <Select
                 label="Status"
                 value={form.status}
                 onChange={(v) => upd("status", v as SpoolStatus)}
-                options={STATUS_OPTIONS}
+                options={STATUS_OPTIONS.map((o) => ({
+                  value: o.value,
+                  label: t(o.labelKey),
+                }))}
                 search={false}
               />
               <InputGroup
-                label="Diametro"
+                label={t("inventory.diameterShort")}
                 value={form.diameter}
                 onChange={(v) => upd("diameter", v)}
                 type="number"
@@ -748,11 +799,11 @@ export function FilamentInventory() {
               />
               <div className="col-span-2">
                 <InputGroup
-                  label="Notas"
+                  label={t("inventory.notesShort")}
                   value={form.notes}
                   onChange={(v) => upd("notes", v)}
                   type="text"
-                  placeholder="Opcional"
+                  placeholder={t("inventory.optional")}
                 />
               </div>
             </div>
@@ -784,11 +835,11 @@ export function FilamentInventory() {
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-base font-bold text-[var(--color-text-primary)] flex items-center gap-2">
                 <Palette className="w-4 h-4 text-[var(--color-accent)]" />
-                Paleta de Cores
+                {t("inventory.paletteTitle")}
               </h3>
               <button
                 onClick={() => setShowPalette(false)}
-                aria-label="Fechar paleta"
+                aria-label={t("inventory.closePalette")}
                 className="h-11 w-11 sm:h-8 sm:w-8 flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)] transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -797,7 +848,7 @@ export function FilamentInventory() {
             <div className="flex flex-col gap-5">
               <section>
                 <h4 className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)] mb-2">
-                  Padrão
+                  {t("inventory.standardGroup")}
                 </h4>
                 <div className="grid grid-cols-4 gap-3">
                   {STD_COLORS.map((c) => (
@@ -810,7 +861,7 @@ export function FilamentInventory() {
                         style={{ backgroundColor: c.hex }}
                       />
                       <p className="text-[10px] text-[var(--color-text-secondary)] text-center leading-tight break-words w-full font-medium">
-                        {titleCaseColor(c.name)}
+                        {t(`inventory.colors.${COLOR_LABEL_KEYS[c.name]}`)}
                       </p>
                       <p className="text-[9px] text-[var(--color-text-muted)] text-center uppercase">
                         {c.hex}
@@ -821,11 +872,11 @@ export function FilamentInventory() {
               </section>
               <section>
                 <h4 className="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)] mb-2">
-                  Minhas cores
+                  {t("inventory.myColors")}
                 </h4>
                 {customColors.length === 0 ? (
                   <p className="text-sm text-[var(--color-text-muted)] text-center py-6">
-                    Nenhuma cor personalizada.
+                    {t("inventory.noCustomColors")}
                   </p>
                 ) : (
                   <div className="grid grid-cols-4 gap-3">
@@ -848,8 +899,10 @@ export function FilamentInventory() {
                           <button
                             type="button"
                             onClick={() => removePaletteColor(c.id)}
-                            aria-label={`Remover cor ${c.name}`}
-                            title="Remover cor"
+                            aria-label={t("inventory.removeColorNamed", {
+                              name: c.name,
+                            })}
+                            title={t("inventory.removeColor")}
                             className="text-[var(--color-text-muted)] hover:text-[var(--color-danger)] transition-colors"
                           >
                             <Trash2 className="w-3 h-3" />

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Search, X } from "lucide-react";
 
 interface StudioViewToolbarProps {
@@ -18,6 +19,7 @@ export const StudioViewToolbar: React.FC<StudioViewToolbarProps> = ({
   filters,
   actions,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="bg-surface-raised border border-border-subtle rounded-2xl p-2 sm:p-3 flex flex-col xl:flex-row xl:items-center justify-between gap-2 sm:gap-3 text-xs">
       <div className="relative w-full xl:max-w-sm">
@@ -34,7 +36,7 @@ export const StudioViewToolbar: React.FC<StudioViewToolbarProps> = ({
           <button
             type="button"
             onClick={() => onSearchChange("")}
-            aria-label="Limpar busca"
+            aria-label={t("studio.common.clearSearch")}
             className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-overlay transition-colors"
           >
             <X className="w-3.5 h-3.5" />

@@ -32,21 +32,25 @@ import { DemoExportBadge } from "@/shared/components/DemoMode/DemoExportBadge";
 // ── Status helpers ──────────────────────────────────────────────
 const STATUS_CONFIG: Record<
   Quote["status"],
-  { label: string; color: string; bg: string }
+  { labelKey: string; color: string; bg: string }
 > = {
   draft: {
-    label: "Rascunho",
+    labelKey: "quotes.statusDraft",
     color: "text-[var(--color-text-secondary)]",
     bg: "bg-surface-sunken",
   },
-  sent: { label: "Enviado", color: "text-accent", bg: "bg-accent-subtle" },
+  sent: {
+    labelKey: "quotes.statusSent",
+    color: "text-accent",
+    bg: "bg-accent-subtle",
+  },
   approved: {
-    label: "Aprovado",
+    labelKey: "quotes.statusApproved",
     color: "text-positive",
     bg: "bg-positive-subtle",
   },
   rejected: {
-    label: "Recusado",
+    labelKey: "quotes.statusRejected",
     color: "text-critical",
     bg: "bg-critical-subtle",
   },
@@ -106,6 +110,7 @@ function Modal({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { t } = useTranslation();
 
   useFocusTrap(dialogRef, onClose, open);
 
@@ -136,7 +141,7 @@ function Modal({
             ref={closeRef}
             onClick={onClose}
             className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] p-1.5 rounded-lg transition-colors hover:bg-[var(--color-bg-elevated)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
-            aria-label="Fechar"
+            aria-label={t("common.close")}
           >
             <X className="w-5 h-5" />
           </button>
@@ -159,6 +164,7 @@ function QuoteFormModal({
   onSave: () => void;
   locale?: string;
 }) {
+  const { t } = useTranslation();
   const { symbol } = useCurrency();
   const customers = useCustomerStore((s) => s.customers);
   const historyEntries = useHistoryStore((s) => s.entries);
@@ -252,7 +258,7 @@ function QuoteFormModal({
 
   const handleSave = () => {
     if (!title.trim()) {
-      setError("O título do orçamento é obrigatório.");
+      setError(t("quotes.titleRequired"));
       return;
     }
     setError(null);
@@ -303,7 +309,7 @@ function QuoteFormModal({
   return (
     <Modal
       open
-      title={isEditing ? "Editar Orçamento" : "Novo Orçamento"}
+      title={isEditing ? t("quotes.editQuote") : t("quotes.newQuote")}
       onClose={onClose}
       wide
     >
@@ -312,13 +318,13 @@ function QuoteFormModal({
         {/* Title */}
         <div>
           <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-            Título do Orçamento
+            {t("quotes.quoteTitle")}
           </label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ex: Orçamento para João"
+            placeholder={t("quotes.titlePlaceholder")}
             className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
           />
         </div>
@@ -326,12 +332,12 @@ function QuoteFormModal({
         {/* Customer selector */}
         <div data-tutorial="quote-form-customer">
           <Select
-            label="Cliente"
+            label={t("quotes.customer")}
             value={customerId}
             onChange={setCustomerId}
             search
             options={[
-              { value: "", label: "Selecionar cliente" },
+              { value: "", label: t("quotes.selectCustomer") },
               ...customers.map((c) => ({
                 value: c.id,
                 label: c.name,
@@ -353,7 +359,7 @@ function QuoteFormModal({
         <div>
           <div className="flex items-center justify-between mb-2">
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]">
-              Itens ({items.length})
+              {t("quotes.itemsCount", { total: items.length })}
             </label>
             <button
               onClick={() => setShowHistoryPicker(true)}
@@ -374,13 +380,13 @@ function QuoteFormModal({
               className="px-4 py-2 rounded-lg text-xs bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5"
             >
               <Plus className="w-3 h-3" />
-              Adicionar do Histórico
+              {t("quotes.addFromHistory")}
             </button>
           </div>
 
           {items.length === 0 ? (
             <p className="text-sm text-[var(--color-text-muted)] text-center py-4 italic">
-              Adicione itens do histórico de cálculos
+              {t("quotes.emptyItems")}
             </p>
           ) : (
             <div className="space-y-2">
@@ -397,7 +403,7 @@ function QuoteFormModal({
                   <div className="flex items-center gap-2 shrink-0">
                     <div className="flex flex-col items-center">
                       <span className="text-[9px] text-[var(--color-text-muted)] uppercase">
-                        Qtd
+                        {t("quotes.quantity")}
                       </span>
                       <input
                         type="number"
@@ -411,7 +417,7 @@ function QuoteFormModal({
                     </div>
                     <div className="flex flex-col items-center">
                       <span className="text-[9px] text-[var(--color-text-muted)] uppercase">
-                        V.Unit
+                        {t("quotes.unitPriceShort")}
                       </span>
                       <input
                         type="number"
@@ -426,7 +432,7 @@ function QuoteFormModal({
                     </div>
                     <div className="flex flex-col items-center">
                       <span className="text-[9px] text-[var(--color-text-muted)] uppercase">
-                        Desc%
+                        {t("quotes.discountShort")}
                       </span>
                       <input
                         type="number"
@@ -442,7 +448,7 @@ function QuoteFormModal({
                     <button
                       onClick={() => removeItem(idx)}
                       className="p-1.5 rounded-lg text-[var(--color-danger)] hover:bg-critical-subtle transition-colors focus-visible:ring-2 focus-visible:ring-critical focus-visible:outline-none"
-                      aria-label="Remover item"
+                      aria-label={t("quotes.removeItem")}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -457,7 +463,7 @@ function QuoteFormModal({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-              Desc. Global %
+              {t("quotes.globalDiscountShort")}
             </label>
             <input
               type="number"
@@ -470,7 +476,7 @@ function QuoteFormModal({
           </div>
           <div>
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-              Validade
+              {t("quotes.validity")}
             </label>
             <input
               type="date"
@@ -481,25 +487,25 @@ function QuoteFormModal({
           </div>
           <div>
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-              Pagamento
+              {t("quotes.payment")}
             </label>
             <input
               type="text"
               value={paymentTerms}
               onChange={(e) => setPaymentTerms(e.target.value)}
-              placeholder="À vista, 30 dias..."
+              placeholder={t("quotes.paymentPlaceholder")}
               className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
           <div>
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-              Prazo Entrega
+              {t("quotes.deliveryShort")}
             </label>
             <input
               type="text"
               value={deliveryEstimate}
               onChange={(e) => setDeliveryEstimate(e.target.value)}
-              placeholder="5 dias úteis"
+              placeholder={t("quotes.deliveryPlaceholder")}
               className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 px-3 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
             />
           </div>
@@ -508,12 +514,12 @@ function QuoteFormModal({
         {/* Footer note */}
         <div>
           <label className="text-[12px] font-semibold uppercase tracking-wider text-[var(--color-text-secondary)] block mb-1.5">
-            Observações
+            {t("quotes.footerNote")}
           </label>
           <textarea
             value={footerNote}
             onChange={(e) => setFooterNote(e.target.value)}
-            placeholder="Notas adicionais..."
+            placeholder={t("quotes.notesPlaceholder")}
             rows={2}
             className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-3 py-2 placeholder:text-[var(--color-text-secondary)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all resize-none"
           />
@@ -522,7 +528,9 @@ function QuoteFormModal({
         {/* Totals */}
         <div className="rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-4">
           <div className="flex justify-between items-center text-sm">
-            <span className="text-[var(--color-text-secondary)]">Subtotal</span>
+            <span className="text-[var(--color-text-secondary)]">
+              {t("quotes.subtotal")}
+            </span>
             <span className="text-[var(--color-text-primary)] tabular-nums">
               {symbol} {formatPrice(subtotal)}
             </span>
@@ -530,7 +538,7 @@ function QuoteFormModal({
           {globalDiscount > 0 && (
             <div className="flex justify-between items-center text-sm mt-1">
               <span className="text-[var(--color-danger)]">
-                Desconto ({globalDiscount}%)
+                {t("quotes.discountWithPercent", { percent: globalDiscount })}
               </span>
               <span className="text-[var(--color-danger)] tabular-nums">
                 -{symbol} {formatPrice(discountAmount)}
@@ -538,7 +546,9 @@ function QuoteFormModal({
             </div>
           )}
           <div className="flex justify-between items-center text-base font-bold mt-3 pt-3 border-t border-[var(--color-border)]">
-            <span className="text-[var(--color-text-primary)]">TOTAL</span>
+            <span className="text-[var(--color-text-primary)]">
+              {t("quotes.total")}
+            </span>
             <span className="text-[var(--color-success)] tabular-nums text-lg">
               {symbol} {formatPrice(total)}
             </span>
@@ -559,14 +569,14 @@ function QuoteFormModal({
             onClick={onClose}
             className="flex-1 px-4 py-2 rounded-lg text-xs bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
-            Cancelar
+            {t("common.cancel")}
           </button>
           <button
             onClick={handleSave}
             className="flex-1 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2 font-display"
           >
             <FileText className="w-4 h-4" />
-            {isEditing ? "Atualizar" : "Salvar Orçamento"}
+            {isEditing ? t("quotes.update") : t("quotes.saveQuote")}
           </button>
         </div>
       </div>
@@ -574,13 +584,13 @@ function QuoteFormModal({
       {/* History Picker Modal */}
       <Modal
         open={showHistoryPicker}
-        title="Selecionar Item do Histórico"
+        title={t("quotes.pickHistoryTitle")}
         onClose={() => setShowHistoryPicker(false)}
       >
         <div className="max-h-72 overflow-y-auto space-y-2">
           {historyEntries.length === 0 ? (
             <p className="text-sm text-[var(--color-text-muted)] text-center py-4">
-              Nenhum item no histórico
+              {t("quotes.noHistory")}
             </p>
           ) : (
             historyEntries.map((entry) => (
@@ -617,6 +627,7 @@ function QuoteViewModal({
   onClose: () => void;
   locale?: string;
 }) {
+  const { t } = useTranslation();
   const { symbol, format: formatMoney } = useCurrency();
   const quoteStore = useQuoteStore.getState();
   const statusConfig = STATUS_CONFIG[quote.status];
@@ -640,7 +651,9 @@ function QuoteViewModal({
   return (
     <Modal
       open
-      title={`Orçamento #${String(quote.number).padStart(3, "0")}`}
+      title={t("quotes.number", {
+        number: String(quote.number).padStart(3, "0"),
+      })}
       onClose={onClose}
       wide
     >
@@ -652,22 +665,25 @@ function QuoteViewModal({
             <span
               className={`px-3 py-1 rounded-full text-xs font-semibold ${statusConfig.bg} ${statusConfig.color}`}
             >
-              {statusConfig.label}
+              {t(statusConfig.labelKey)}
             </span>
             <span className="text-xs text-[var(--color-text-muted)]">
-              Criado em {new Date(quote.createdAt).toLocaleDateString(locale)}
+              {t("quotes.createdOn", {
+                date: new Date(quote.createdAt).toLocaleDateString(locale),
+                interpolation: { escapeValue: false },
+              })}
             </span>
           </div>
           <div className="flex items-end gap-2">
             <Select
-              label="Status"
+              label={t("quotes.status")}
               value={quote.status}
               onChange={(v) => updateStatus(v as Quote["status"])}
               options={[
-                { value: "draft", label: "Rascunho" },
-                { value: "sent", label: "Enviado" },
-                { value: "approved", label: "Aprovado" },
-                { value: "rejected", label: "Recusado" },
+                { value: "draft", label: t("quotes.statusDraft") },
+                { value: "sent", label: t("quotes.statusSent") },
+                { value: "approved", label: t("quotes.statusApproved") },
+                { value: "rejected", label: t("quotes.statusRejected") },
               ]}
             />
             {/* contrast-site: quote-section-export-pdf-button */}
@@ -676,7 +692,7 @@ function QuoteViewModal({
               className="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-colors focus-visible:ring-2 focus-visible:ring-positive focus-visible:outline-none flex items-center gap-1.5 font-display"
             >
               <Download className="w-3.5 h-3.5" />
-              Exportar PDF
+              {t("quotes.exportPdf")}
             </button>
           </div>
         </div>
@@ -685,7 +701,7 @@ function QuoteViewModal({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-              Título
+              {t("quotes.titleLabel")}
             </p>
             <p className="text-sm text-[var(--color-text-primary)] font-medium">
               {quote.title}
@@ -694,7 +710,7 @@ function QuoteViewModal({
           {quote.validUntil && (
             <div>
               <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                Validade
+                {t("quotes.validity")}
               </p>
               <p className="text-sm text-[var(--color-text-primary)]">
                 {new Date(quote.validUntil + "T00:00:00").toLocaleDateString(
@@ -709,7 +725,7 @@ function QuoteViewModal({
         {customer && (
           <div className="rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-3">
             <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-2">
-              Cliente
+              {t("quotes.customer")}
             </p>
             <p className="text-sm text-[var(--color-text-primary)]">
               {customer.name}
@@ -736,16 +752,24 @@ function QuoteViewModal({
         {quote.items.length > 0 && (
           <div>
             <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-2">
-              Itens
+              {t("quotes.items")}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-[var(--color-border)] text-xs text-[var(--color-text-secondary)] uppercase tracking-wider">
-                    <th className="text-left py-2 pr-2">Qtd</th>
-                    <th className="text-left py-2 px-2">Descrição</th>
-                    <th className="text-right py-2 px-2">V. Unit.</th>
-                    <th className="text-right py-2 pl-2">Total</th>
+                    <th className="text-left py-2 pr-2">
+                      {t("quotes.quantity")}
+                    </th>
+                    <th className="text-left py-2 px-2">
+                      {t("quotes.description")}
+                    </th>
+                    <th className="text-right py-2 px-2">
+                      {t("quotes.unitPriceAbbr")}
+                    </th>
+                    <th className="text-right py-2 pl-2">
+                      {t("quotes.lineTotal")}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -789,7 +813,9 @@ function QuoteViewModal({
         {/* Totals */}
         <div className="rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-4 max-w-xs ml-auto">
           <div className="flex justify-between text-sm">
-            <span className="text-[var(--color-text-secondary)]">Subtotal</span>
+            <span className="text-[var(--color-text-secondary)]">
+              {t("quotes.subtotal")}
+            </span>
             <span className="text-[var(--color-text-primary)] tabular-nums">
               {formatMoney(quote.subtotal)}
             </span>
@@ -797,7 +823,9 @@ function QuoteViewModal({
           {quote.globalDiscountPercent > 0 && (
             <div className="flex justify-between text-sm mt-1">
               <span className="text-[var(--color-danger)]">
-                Desconto ({quote.globalDiscountPercent}%)
+                {t("quotes.discountWithPercent", {
+                  percent: quote.globalDiscountPercent,
+                })}
               </span>
               <span className="text-[var(--color-danger)] tabular-nums">
                 -{formatMoney(quote.discountAmount)}
@@ -805,7 +833,9 @@ function QuoteViewModal({
             </div>
           )}
           <div className="flex justify-between text-base font-bold mt-3 pt-3 border-t border-[var(--color-border)]">
-            <span className="text-[var(--color-text-primary)]">TOTAL</span>
+            <span className="text-[var(--color-text-primary)]">
+              {t("quotes.total")}
+            </span>
             <span className="text-[var(--color-success)] tabular-nums text-lg">
               {formatMoney(quote.total)}
             </span>
@@ -818,7 +848,7 @@ function QuoteViewModal({
             {quote.paymentTerms && (
               <div>
                 <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                  Pagamento
+                  {t("quotes.payment")}
                 </p>
                 <p className="text-[var(--color-text-primary)]">
                   {quote.paymentTerms}
@@ -828,7 +858,7 @@ function QuoteViewModal({
             {quote.deliveryEstimate && (
               <div>
                 <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                  Prazo
+                  {t("quotes.leadTime")}
                 </p>
                 <p className="text-[var(--color-text-primary)]">
                   {quote.deliveryEstimate}
@@ -838,7 +868,7 @@ function QuoteViewModal({
             {quote.footerNote && (
               <div className="sm:col-span-2">
                 <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">
-                  Observações
+                  {t("quotes.footerNote")}
                 </p>
                 <p className="text-[var(--color-text-primary)] italic">
                   {quote.footerNote}
@@ -876,11 +906,11 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
     key: typeof quoteStore.statusFilter;
     label: string;
   }> = [
-    { key: "all", label: "Todos" },
-    { key: "draft", label: "Rascunho" },
-    { key: "sent", label: "Enviado" },
-    { key: "approved", label: "Aprovado" },
-    { key: "rejected", label: "Recusado" },
+    { key: "all", label: t("quotes.filterAll") },
+    { key: "draft", label: t("quotes.statusDraft") },
+    { key: "sent", label: t("quotes.statusSent") },
+    { key: "approved", label: t("quotes.statusApproved") },
+    { key: "rejected", label: t("quotes.statusRejected") },
   ];
 
   const handleNewQuote = () => {
@@ -914,7 +944,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
       <div className="flex items-center justify-between mb-4 border-b border-[var(--color-border)] pb-2">
         <h2 className="text-lg font-semibold text-[var(--color-text-primary)] flex items-center gap-2">
           <FileText className="w-4 h-4 text-[var(--color-accent)]" />
-          {t("quotes.title", "Orçamentos")}
+          {t("quotes.title")}
         </h2>
         <button
           data-tutorial="quote-new"
@@ -922,7 +952,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
           className="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center gap-1.5 font-display"
         >
           <Plus className="w-3.5 h-3.5" />
-          {t("quotes.newQuote", "Novo Orçamento")}
+          {t("quotes.newQuote")}
         </button>
       </div>
 
@@ -956,10 +986,7 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder={t(
-            "quotes.searchPlaceholder",
-            "Buscar por título ou cliente...",
-          )}
+          placeholder={t("quotes.searchPlaceholder")}
           className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
         />
       </div>
@@ -969,10 +996,10 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
         <div data-tutorial="quotes-list">
           <EmptyState
             icon={FileText}
-            title="Nenhum orçamento criado ainda"
-            description="Crie orçamentos profissionais a partir dos seus cálculos salvos no histórico."
+            title={t("quotes.noQuotes")}
+            description={t("quotes.emptyDescription")}
             action={{
-              label: "Criar primeiro orçamento",
+              label: t("quotes.createFirst"),
               onClick: handleNewQuote,
             }}
           />
@@ -999,14 +1026,14 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[9px] font-semibold ${statusCfg.bg} ${statusCfg.color}`}
                     >
-                      {statusCfg.label}
+                      {t(statusCfg.labelKey)}
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate mt-0.5">
                     {quote.title}
                   </p>
                   <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
-                    {customer ? customer.name : "Sem cliente"}
+                    {customer ? customer.name : t("quotes.noCustomer")}
                     <span className="mx-1">·</span>
                     {new Date(quote.createdAt).toLocaleDateString(locale)}
                   </p>
@@ -1025,24 +1052,24 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
                   <button
                     onClick={() => handleViewQuote(quote)}
                     className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent)]/20 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
-                    aria-label="Visualizar"
-                    title="Visualizar"
+                    aria-label={t("quotes.view")}
+                    title={t("quotes.view")}
                   >
                     <Eye className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleEditQuote(quote)}
                     className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-warning)] hover:bg-warning-subtle transition-colors focus-visible:ring-2 focus-visible:ring-warning focus-visible:outline-none"
-                    aria-label="Editar"
-                    title="Editar"
+                    aria-label={t("common.edit")}
+                    title={t("common.edit")}
                   >
                     <Edit className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setConfirmDeleteId(quote.id)}
                     className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] hover:bg-critical-subtle transition-colors focus-visible:ring-2 focus-visible:ring-critical focus-visible:outline-none"
-                    aria-label="Excluir"
-                    title="Excluir"
+                    aria-label={t("common.delete")}
+                    title={t("common.delete")}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -1077,18 +1104,20 @@ export function QuoteSection({ locale: localeProp }: { locale?: string } = {}) {
       {/* Confirm delete */}
       <ConfirmDialog
         open={confirmDeleteId !== null}
-        title="Excluir Orçamento"
+        title={t("quotes.deleteTitle")}
         message={
           confirmDeleteId
-            ? `Tem certeza que deseja excluir o orçamento #${String(
-                useQuoteStore.getState().getQuote(confirmDeleteId)?.number ??
-                  "",
-              ).padStart(3, "0")}?`
+            ? t("quotes.deleteConfirm", {
+                number: String(
+                  useQuoteStore.getState().getQuote(confirmDeleteId)?.number ??
+                    "",
+                ).padStart(3, "0"),
+              })
             : ""
         }
         variant="danger"
-        confirmLabel="Excluir"
-        cancelLabel="Cancelar"
+        confirmLabel={t("common.delete")}
+        cancelLabel={t("common.cancel")}
         onConfirm={() => {
           if (confirmDeleteId !== null) {
             useQuoteStore.getState().removeQuote(confirmDeleteId);

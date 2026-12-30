@@ -13,6 +13,7 @@ import {
   ExternalLink,
   RotateCcw,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import confetti from "canvas-confetti";
 import { BrandIcon } from "@/shared/components/BrandIcon";
 import { guardExport } from "@/shared/lib/demoExportGuard";
@@ -20,6 +21,7 @@ import { useCustomerStore } from "@/shared/stores/customerStore";
 import {
   useWorkshopProfileStore,
   renderWhatsAppMessage,
+  DEFAULT_WHATSAPP_TEMPLATES,
   type WhatsAppTemplateContext,
 } from "@/shared/stores/workshopProfileStore";
 
@@ -45,18 +47,20 @@ interface StudioWhatsAppModalDialogProps {
   initialData?: StudioWhatsAppModalInitialData;
 }
 
-const MOBILE_TEMPLATE_LABEL: Record<string, string> = {
-  quick_quote: "Rápida",
-  detailed_quote: "Completa",
-  in_production: "Em Produção",
-  order_ready: "Peça Pronta",
-  followup_friendly: "Follow-up",
-};
+const MOBILE_TEMPLATE_IDS = [
+  "quick_quote",
+  "detailed_quote",
+  "in_production",
+  "order_ready",
+  "followup_friendly",
+];
 
 const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
   onClose,
   initialData,
 }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n?.language || "pt-BR";
   const customers = useCustomerStore((s) => s.customers);
   const {
     profile,
@@ -114,7 +118,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
   const [newTemplateContent, setNewTemplateContent] = useState("");
 
   const currentTemplate = useMemo(() => {
-    return templates.find((t) => t.id === selectedTemplateId) || templates[0];
+    return (
+      templates.find((tpl) => tpl.id === selectedTemplateId) || templates[0]
+    );
   }, [templates, selectedTemplateId]);
 
   const context: WhatsAppTemplateContext = useMemo(
@@ -153,6 +159,14 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
   }, [currentTemplate, context]);
 
   const messageText = customMessageText ?? computedMessage;
+
+  /** Translates the label of an untouched default template; stored name stays. */
+  const templateLabel = (tpl: { id: string; name: string }): string =>
+    DEFAULT_WHATSAPP_TEMPLATES.some(
+      (def) => def.id === tpl.id && def.name === tpl.name,
+    )
+      ? t(`studio.whatsapp.templates.${tpl.id}`)
+      : tpl.name;
 
   const handleCustomerSelect = (id: string) => {
     setSelectedCustomerId(id);
@@ -225,11 +239,10 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 id="whatsapp-modal-title"
                 className="font-bold text-sm sm:text-base leading-tight truncate"
               >
-                Mensagens & Propostas para WhatsApp
+                {t("studio.whatsapp.title")}
               </h2>
               <p className="text-[11px] text-text-secondary leading-tight truncate">
-                Modelos inteligentes com pré-visualização em tempo real e dados
-                da sua oficina
+                {t("studio.whatsapp.subtitle")}
               </p>
             </div>
           </div>
@@ -237,8 +250,8 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <button
               type="button"
               onClick={() => setIsManagingTemplates(!isManagingTemplates)}
-              aria-label="Gerenciar Modelos"
-              title="Gerenciar modelos e mensagens customizadas"
+              aria-label={t("studio.whatsapp.manageAria")}
+              title={t("studio.whatsapp.manageTitle")}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                 isManagingTemplates
                   ? "bg-accent-subtle border-border-accent text-accent"
@@ -246,12 +259,14 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               }`}
             >
               <Settings className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Modelos</span>
+              <span className="hidden sm:inline">
+                {t("studio.whatsapp.templatesButton")}
+              </span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fechar"
+              aria-label={t("studio.whatsapp.close")}
               className="min-h-9 min-w-9 flex items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors"
             >
               <X className="w-4 h-4" />
@@ -266,12 +281,14 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:overflow-x-auto pb-1 max-w-full">
               {templates.map((tpl) => {
                 const isActive = tpl.id === selectedTemplateId;
-                const mobileLabel = MOBILE_TEMPLATE_LABEL[tpl.id];
+                const mobileLabel = MOBILE_TEMPLATE_IDS.includes(tpl.id)
+                  ? t(`studio.whatsapp.short.${tpl.id}`)
+                  : undefined;
                 return (
                   <button
                     key={tpl.id}
                     type="button"
-                    aria-label={tpl.name}
+                    aria-label={templateLabel(tpl)}
                     onClick={() => {
                       setSelectedTemplateId(tpl.id);
                       setCustomMessageText(null);
@@ -286,10 +303,12 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                     {mobileLabel ? (
                       <>
                         <span className="sm:hidden">{mobileLabel}</span>
-                        <span className="hidden sm:inline">{tpl.name}</span>
+                        <span className="hidden sm:inline">
+                          {templateLabel(tpl)}
+                        </span>
                       </>
                     ) : (
-                      <span>{tpl.name}</span>
+                      <span>{templateLabel(tpl)}</span>
                     )}
                   </button>
                 );
@@ -302,7 +321,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <div className="flex flex-col gap-4 p-4 rounded-xl bg-surface-sunken border border-border-subtle">
               <div className="flex items-center justify-between border-b border-border-subtle pb-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-text-secondary">
-                  Gerenciamento de Modelos de Mensagem
+                  {t("studio.whatsapp.manageHeading")}
                 </span>
                 <button
                   type="button"
@@ -310,7 +329,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   className="flex items-center gap-1 text-[11px] font-medium text-accent hover:underline"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Restaurar Padrões</span>
+                  <span>{t("studio.whatsapp.restore")}</span>
                 </button>
               </div>
 
@@ -323,7 +342,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   >
                     <div className="flex flex-col min-w-0 pr-3">
                       <span className="font-bold truncate text-text-primary">
-                        {tpl.name}
+                        {templateLabel(tpl)}
                       </span>
                       <span className="text-[11px] text-text-muted truncate">
                         {tpl.content}
@@ -334,7 +353,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                         type="button"
                         onClick={() => removeTemplate(tpl.id)}
                         className="text-text-muted hover:text-danger p-1 shrink-0"
-                        title="Remover modelo"
+                        title={t("studio.whatsapp.removeTemplate")}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -346,18 +365,18 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               {/* Add New Template Form */}
               <div className="flex flex-col gap-2 pt-2 border-t border-border-subtle">
                 <span className="text-xs font-bold text-text-primary">
-                  Criar Novo Modelo
+                  {t("studio.whatsapp.createTemplate")}
                 </span>
                 <input
                   type="text"
-                  placeholder="Nome do Modelo (ex: Promoção Fim de Ano)"
+                  placeholder={t("studio.whatsapp.templateName")}
                   value={newTemplateName}
                   onChange={(e) => setNewTemplateName(e.target.value)}
                   className="h-9 px-3 rounded-lg bg-surface-overlay border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                 />
                 <textarea
                   rows={3}
-                  placeholder="Texto da mensagem com placeholders como {cliente}, {projeto}, {valor_total}, {prazo}..."
+                  placeholder={t("studio.whatsapp.templateBody")}
                   value={newTemplateContent}
                   onChange={(e) => setNewTemplateContent(e.target.value)}
                   className="p-2.5 rounded-lg bg-surface-overlay border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] tabular-nums resize-none"
@@ -371,7 +390,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   className="self-end flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-xs font-bold disabled:opacity-50 font-display"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>Salvar Novo Modelo</span>
+                  <span>{t("studio.whatsapp.saveTemplate")}</span>
                 </button>
               </div>
             </div>
@@ -381,21 +400,23 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               {/* Left Column: Context Inputs */}
               <div className="lg:col-span-5 flex flex-col gap-3">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
-                  Dados do Destinatário & Peça
+                  {t("studio.whatsapp.recipient")}
                 </span>
 
                 {/* Customer Selector */}
                 {customers.length > 0 && (
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Vincular Cliente Cadastrado
+                      {t("studio.whatsapp.linkCustomer")}
                     </label>
                     <select
                       value={selectedCustomerId}
                       onChange={(e) => handleCustomerSelect(e.target.value)}
                       className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
                     >
-                      <option value="">Digitação manual / Selecionar...</option>
+                      <option value="">
+                        {t("studio.whatsapp.manualEntry")}
+                      </option>
                       {customers.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.name} {c.company ? `(${c.company})` : ""}{" "}
@@ -410,13 +431,13 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Nome do Cliente
+                      {t("studio.whatsapp.clientName")}
                     </label>
                     <div className="relative flex items-center">
                       <User className="w-3.5 h-3.5 absolute left-2.5 text-text-muted" />
                       <input
                         type="text"
-                        placeholder="Ex: Carlos Silva"
+                        placeholder={t("studio.whatsapp.clientNamePlaceholder")}
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         className="w-full h-9 pl-8 pr-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -425,13 +446,13 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   </div>
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      WhatsApp do Cliente
+                      {t("studio.whatsapp.clientPhone")}
                     </label>
                     <div className="relative flex items-center">
                       <Phone className="w-3.5 h-3.5 absolute left-2.5 text-text-muted" />
                       <input
                         type="text"
-                        placeholder="(DDD) 99999-9999"
+                        placeholder={t("studio.whatsapp.phonePlaceholder")}
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
                         className="w-full h-9 pl-8 pr-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -444,11 +465,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Identificação do Projeto
+                      {t("studio.whatsapp.project")}
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: Suporte Articulado"
+                      placeholder={t("studio.whatsapp.projectPlaceholder")}
                       value={projectName}
                       onChange={(e) => setProjectName(e.target.value)}
                       className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -456,11 +477,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   </div>
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Valor Total (R$)
+                      {t("studio.whatsapp.total", { currency: "R$" })}
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: 85,00"
+                      placeholder={t("studio.whatsapp.totalPlaceholder")}
                       value={totalValue}
                       onChange={(e) => setTotalValue(e.target.value)}
                       className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)] font-semibold text-positive"
@@ -471,11 +492,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 {/* Description of Items */}
                 <div>
                   <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                    Descrição dos Itens / Peças
+                    {t("studio.whatsapp.items")}
                   </label>
                   <input
                     type="text"
-                    placeholder="Ex: 1x Suporte de fone em PETG preto"
+                    placeholder={t("studio.whatsapp.itemsPlaceholder")}
                     value={itemsText}
                     onChange={(e) => setItemsText(e.target.value)}
                     className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -486,11 +507,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Prazo Estimado
+                      {t("studio.whatsapp.leadTime")}
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: 2 a 3 dias úteis"
+                      placeholder={t("studio.whatsapp.leadTimePlaceholder")}
                       value={leadTime}
                       onChange={(e) => setLeadTime(e.target.value)}
                       className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -498,11 +519,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                   </div>
                   <div>
                     <label className="text-[11px] font-medium text-text-secondary mb-1 block">
-                      Condições de Pagamento
+                      {t("studio.whatsapp.payment")}
                     </label>
                     <input
                       type="text"
-                      placeholder="Ex: PIX com 5% desc."
+                      placeholder={t("studio.whatsapp.paymentPlaceholder")}
                       value={paymentTerms}
                       onChange={(e) => setPaymentTerms(e.target.value)}
                       className="w-full h-9 px-2.5 rounded-lg bg-surface-sunken border border-border-subtle text-xs text-text-primary outline-none focus:ring-2 focus:ring-[var(--color-accent)]"
@@ -518,11 +539,11 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                     </span>
                     <span className="text-[11px] text-text-muted truncate">
                       PIX ({profile.pixType.toUpperCase()}):{" "}
-                      {profile.pixKey || "Não cadastrada"}
+                      {profile.pixKey || t("studio.whatsapp.noPix")}
                     </span>
                   </div>
                   <span className="text-[10px] tabular-nums px-1.5 py-0.5 rounded bg-surface-raised border border-border-subtle text-text-secondary shrink-0">
-                    Auto-preenchido
+                    {t("studio.whatsapp.autoFilled")}
                   </span>
                 </div>
               </div>
@@ -532,7 +553,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-accent" />
-                    <span>Prévia da Mensagem (Estilo WhatsApp)</span>
+                    <span>{t("studio.whatsapp.preview")}</span>
                   </span>
                   <button
                     type="button"
@@ -540,8 +561,8 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                     className="text-[11px] font-medium text-accent hover:underline"
                   >
                     {isEditingMessage
-                      ? "Voltar à Prévia Formatada"
-                      : "Editar Texto Livremente"}
+                      ? t("studio.whatsapp.backToPreview")
+                      : t("studio.whatsapp.editText")}
                   </button>
                 </div>
 
@@ -552,6 +573,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
 
                   {isEditingMessage ? (
                     <textarea
+                      aria-label={t("studio.whatsapp.messageAria")}
                       rows={12}
                       value={messageText}
                       onChange={(e) => setCustomMessageText(e.target.value)}
@@ -588,7 +610,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
                       {/* Bubble footer with time and double checkmark */}
                       <div className="self-end flex items-center gap-1 text-[10px] text-text-muted select-none mt-1">
                         <span>
-                          {new Date().toLocaleTimeString("pt-BR", {
+                          {new Date().toLocaleTimeString(locale, {
                             hour: "2-digit",
                             minute: "2-digit",
                           })}
@@ -601,7 +623,9 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
 
                 {/* Quick Placeholders hint */}
                 <div className="flex items-center gap-1.5 text-[11px] text-text-muted overflow-x-auto py-0.5">
-                  <span className="shrink-0 font-medium">Placeholders:</span>
+                  <span className="shrink-0 font-medium">
+                    {t("studio.whatsapp.placeholders")}
+                  </span>
                   {[
                     "{cliente}",
                     "{projeto}",
@@ -628,8 +652,8 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
             <span className="w-2 h-2 rounded-full bg-[var(--color-positive)] inline-block animate-pulse" />
             <span>
               {clientPhone
-                ? `Destino: ${clientPhone}`
-                : "Sem telefone informado (abrirá seletor)"}
+                ? t("studio.whatsapp.destination", { phone: clientPhone })
+                : t("studio.whatsapp.noPhone")}
             </span>
           </div>
 
@@ -642,12 +666,14 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-positive" />
-                  <span className="text-positive font-bold">Copiado!</span>
+                  <span className="text-positive font-bold">
+                    {t("studio.whatsapp.copied")}
+                  </span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-text-secondary" />
-                  <span>Copiar Mensagem</span>
+                  <span>{t("studio.whatsapp.copy")}</span>
                 </>
               )}
             </button>
@@ -658,7 +684,7 @@ const StudioWhatsAppModalDialog: React.FC<StudioWhatsAppModalDialogProps> = ({
               className="flex min-h-11 items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg border border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-xs font-bold text-[var(--color-accent-fill-fg)] shadow-sm hover:brightness-110 active:scale-[.98] transition-all font-display"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Enviar no WhatsApp</span>
+              <span>{t("studio.whatsapp.send")}</span>
               <ExternalLink className="w-3 h-3 opacity-80" />
             </button>
           </div>

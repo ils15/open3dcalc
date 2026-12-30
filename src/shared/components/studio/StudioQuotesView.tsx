@@ -38,6 +38,7 @@ import {
   type StudioWhatsAppModalInitialData,
 } from "./StudioWhatsAppModal";
 import { useWorkspaceContainerClass } from "./workspaceWidth";
+import { useEscapeKey } from "./useEscapeKey";
 import { StudioKpiStrip, type StudioKpiItem } from "./StudioKpiStrip";
 import { StudioViewToolbar } from "./StudioViewToolbar";
 import { StudioSplitInspector } from "./StudioSplitInspector";
@@ -58,38 +59,46 @@ const FEEDBACK_CLASS: Record<FeedbackTone, string> = {
 
 const STATUS_CONFIG: Record<
   Quote["status"],
-  { label: string; color: string; bg: string; border: string }
+  { labelKey: string; color: string; bg: string; border: string }
 > = {
   draft: {
-    label: "Rascunho",
+    labelKey: "studio.quotes.status.draft",
     color: "text-text-secondary",
     bg: "bg-surface-sunken",
     border: "border-border-subtle",
   },
   sent: {
-    label: "Enviado",
+    labelKey: "studio.quotes.status.sent",
     color: "text-accent",
     bg: "bg-accent-subtle",
     border: "border-accent/40",
   },
   approved: {
-    label: "Aprovado",
+    labelKey: "studio.quotes.status.approved",
     color: "text-positive",
     bg: "bg-positive-subtle",
     border: "border-positive/40",
   },
   rejected: {
-    label: "Recusado",
+    labelKey: "studio.quotes.status.rejected",
     color: "text-critical",
     bg: "bg-critical-subtle",
     border: "border-critical/40",
   },
 };
 
+const EMPTY_ITEM = {
+  name: "",
+  quantity: 1,
+  unitPrice: 0,
+  discountPercent: 0,
+};
+
 export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
   onOpenNewQuote,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n?.language || "pt-BR";
   const containerClass = useWorkspaceContainerClass();
   const { format: formatCurrency, symbol: currencySymbol } = useCurrency();
   const quotes = useQuoteStore((s) => s.quotes);
@@ -126,15 +135,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
       const res = await importData(file, { mode: "merge" });
       setFeedback({
         tone: "positive",
-        message: `${res.imported} categoria(s) importada(s) com sucesso!`,
+        message: t("studio.quotes.importSuccess", { count: res.imported }),
       });
     } catch (err) {
       setFeedback({
         tone: "critical",
         message:
-          err instanceof Error
-            ? err.message
-            : "Falha ao importar o arquivo de orçamentos.",
+          err instanceof Error ? err.message : t("studio.quotes.importFailed"),
       });
     } finally {
       if (e.target) e.target.value = "";
@@ -146,6 +153,22 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
   const [editingQuote, setEditingQuote] = useState<Quote | null>(null);
   const [viewingQuote, setViewingQuote] = useState<Quote | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  // Topmost layer first: WhatsApp can be opened over the viewing modal.
+  useEscapeKey(
+    isWhatsAppModalOpen ||
+      confirmDeleteId !== null ||
+      isFormOpen ||
+      viewingQuote !== null,
+    () => {
+      if (isWhatsAppModalOpen) setIsWhatsAppModalOpen(false);
+      else if (confirmDeleteId !== null) setConfirmDeleteId(null);
+      else if (isFormOpen) setIsFormOpen(false);
+      else setViewingQuote(null);
+    },
+  );
+
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Form states
   const [title, setTitle] = useState("");
@@ -217,33 +240,33 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
   const kpiItems: StudioKpiItem[] = [
     {
       id: "total-quotes",
-      label: "TOTAL DE ORÇAMENTOS",
+      label: t("studio.quotes.kpiTotal"),
       value: totalQuotesCount,
-      unit: "emitidos",
-      subtitle: `${pendingQuotes.length} em negociação / rascunho`,
+      unit: t("studio.quotes.kpiIssued"),
+      subtitle: t("studio.quotes.kpiPending", { count: pendingQuotes.length }),
       icon: <FileText className="w-4 h-4 text-accent" />,
     },
     {
       id: "approved-total",
-      label: "VALOR TOTAL APROVADO",
+      label: t("studio.quotes.kpiApproved"),
       value: formatCurrency(approvedTotal),
-      subtitle: `${approvedQuotes.length} pedidos fechados`,
+      subtitle: t("studio.quotes.kpiClosed", { count: approvedQuotes.length }),
       icon: <Check className="w-4 h-4 text-positive" />,
       tone: "positive",
     },
     {
       id: "pending-total",
-      label: "VALOR EM ABERTO",
+      label: t("studio.quotes.kpiOpen"),
       value: formatCurrency(pendingTotal),
-      subtitle: "Potencial de fechamento imediato",
+      subtitle: t("studio.quotes.kpiOpenSub"),
       icon: <Clock className="w-4 h-4 text-warning" />,
       tone: "warning",
     },
     {
       id: "avg-ticket",
-      label: "TICKET MÉDIO",
+      label: t("studio.quotes.kpiAverage"),
       value: formatCurrency(avgTicket),
-      subtitle: "Média por pedido gerado",
+      subtitle: t("studio.quotes.kpiAverageSub"),
       icon: <DollarSign className="w-4 h-4 text-accent" />,
       tone: "accent",
     },
@@ -262,14 +285,8 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
     setPaymentTerms("50% sinal + 50% entrega (PIX)");
     setNotes("Peças produzidas em alta resolução com tolerância de encaixe.");
     setGlobalDiscount(0);
-    setItems([
-      {
-        name: "Peça Impressa Sob Demanda",
-        quantity: 1,
-        unitPrice: 65.0,
-        discountPercent: 0,
-      },
-    ]);
+    setItems([{ ...EMPTY_ITEM }]);
+    setFormError(null);
     setIsFormOpen(true);
   };
 
@@ -292,19 +309,12 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
         discountPercent: it.discountPercent || 0,
       })),
     );
+    setFormError(null);
     setIsFormOpen(true);
   };
 
   const addItemToForm = () => {
-    setItems((prev) => [
-      ...prev,
-      {
-        name: "Novo Item 3D",
-        quantity: 1,
-        unitPrice: 30.0,
-        discountPercent: 0,
-      },
-    ]);
+    setItems((prev) => [...prev, { ...EMPTY_ITEM }]);
   };
 
   const removeItemFromForm = (idx: number) => {
@@ -335,7 +345,16 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
 
   const handleSaveQuote = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || items.length === 0) return;
+    if (!title.trim()) return;
+    if (items.length === 0) {
+      setFormError("studio.quotes.itemsRequired");
+      return;
+    }
+    if (items.some((it) => !it.name.trim())) {
+      setFormError("studio.quotes.itemNameRequired");
+      return;
+    }
+    setFormError(null);
 
     // H-4: refuse BEFORE the quote enters memory. If Desktop storage is not
     // ready, the store could mutate in memory, the UI would say "saved", and
@@ -439,7 +458,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
   const selectedCustomerName = selectedQuote
     ? selectedCustomerObj?.name ||
       selectedQuote.customerSnapshot?.name ||
-      "Cliente sem cadastro nominal"
+      t("studio.quotes.unnamedCustomer")
     : "";
 
   return (
@@ -464,7 +483,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
       <StudioViewToolbar
         search={search}
         onSearchChange={setSearch}
-        searchPlaceholder="Buscar por número, título ou cliente..."
+        searchPlaceholder={t("studio.quotes.searchPlaceholder")}
         filters={
           <>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -475,7 +494,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       ? quotes.length
                       : quotes.filter((q) => q.status === st).length;
                   const label =
-                    st === "all" ? "Todos" : STATUS_CONFIG[st].label;
+                    st === "all"
+                      ? t("studio.quotes.filterAll")
+                      : t(STATUS_CONFIG[st].labelKey);
                   const isActive = statusFilter === st;
 
                   return (
@@ -508,10 +529,12 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
-                title="Visualização em Lista / Tabela"
+                title={t("studio.quotes.listViewTitle")}
               >
                 <List className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Lista</span>
+                <span className="hidden md:inline">
+                  {t("studio.quotes.list")}
+                </span>
               </button>
               <button
                 type="button"
@@ -521,10 +544,12 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
-                title="Visualização em Grade de Cards"
+                title={t("studio.quotes.gridViewTitle")}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Cards</span>
+                <span className="hidden md:inline">
+                  {t("studio.quotes.cards")}
+                </span>
               </button>
             </div>
           </>
@@ -538,7 +563,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
-                <span className="hidden md:inline">Proposta Rápida</span>
+                <span className="hidden md:inline">
+                  {t("studio.quotes.quickProposal")}
+                </span>
               </button>
             ) : null}
 
@@ -548,16 +575,18 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               accept=".open3dcalc,.json,application/json"
               onChange={handleImportFile}
               className="sr-only"
-              aria-label="Importar orçamentos ou backup"
+              aria-label={t("studio.quotes.importAria")}
             />
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              title="Importar orçamentos (.json ou .open3dcalc)"
+              title={t("studio.quotes.importTitle")}
               className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Importar</span>
+              <span className="hidden sm:inline">
+                {t("studio.quotes.import")}
+              </span>
             </button>
 
             <button
@@ -566,7 +595,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shrink-0 hover:scale-[1.02] active:scale-[0.98] font-display"
             >
               <Plus className="w-4 h-4" />
-              <span>Novo Orçamento</span>
+              <span>{t("studio.quotes.newQuote")}</span>
             </button>
           </>
         }
@@ -579,12 +608,12 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <FileText className="w-7 h-7" />
           </div>
           <h3 className="text-base font-bold text-text-primary mb-1">
-            Nenhum orçamento encontrado
+            {t("studio.quotes.emptyTitle")}
           </h3>
           <p className="text-xs text-text-secondary max-w-sm mb-4">
             {search || statusFilter !== "all"
-              ? "Nenhum orçamento corresponde aos filtros aplicados."
-              : "Gere orçamentos formais com cálculo de peças, prazos e download de PDF comercial."}
+              ? t("studio.quotes.emptyFiltered")
+              : t("studio.quotes.emptyHint")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
@@ -593,7 +622,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Criar Primeiro Orçamento</span>
+              <span>{t("studio.quotes.createFirst")}</span>
             </button>
             <button
               type="button"
@@ -601,7 +630,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-raised border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Importar Dados</span>
+              <span>{t("studio.quotes.importData")}</span>
             </button>
           </div>
         </div>
@@ -609,7 +638,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
         <StudioSplitInspector
           isOpen={selectedQuote !== null}
           onClose={() => setSelectedQuoteId(null)}
-          title={selectedQuote?.title || "Proposta"}
+          title={selectedQuote?.title || t("studio.quotes.proposal")}
           subtitle={
             selectedQuote
               ? `#${String(selectedQuote.number).padStart(3, "0")} • ${selectedCustomerName}`
@@ -620,7 +649,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <span
                 className={`inline-block text-[10px] uppercase px-2.5 py-0.5 rounded-full font-bold border ${STATUS_CONFIG[selectedQuote.status].bg} ${STATUS_CONFIG[selectedQuote.status].color} ${STATUS_CONFIG[selectedQuote.status].border}`}
               >
-                {STATUS_CONFIG[selectedQuote.status].label}
+                {t(STATUS_CONFIG[selectedQuote.status].labelKey)}
               </span>
             ) : null
           }
@@ -629,7 +658,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <>
                 <div className="flex flex-col gap-1.5">
                   <span className="text-[10px] uppercase font-bold text-text-secondary">
-                    Transição Rápida de Status
+                    {t("studio.quotes.quickStatus")}
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
                     {(["draft", "sent", "approved", "rejected"] as const).map(
@@ -646,7 +675,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                               : "bg-surface-sunken border-border-subtle text-text-secondary hover:bg-surface-overlay hover:text-text-primary"
                           }`}
                         >
-                          {STATUS_CONFIG[st].label}
+                          {t(STATUS_CONFIG[st].labelKey)}
                         </button>
                       ),
                     )}
@@ -655,7 +684,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
 
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1.5">
                   <span className="text-[10px] uppercase font-bold text-text-secondary block">
-                    Peças ({selectedQuote.items.length})
+                    {t("studio.quotes.parts", {
+                      count: selectedQuote.items.length,
+                    })}
                   </span>
                   {selectedQuote.items.map((it, idx) => (
                     <div
@@ -672,7 +703,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   ))}
                   <div className="pt-2 border-t border-border-subtle flex items-center justify-between">
                     <span className="text-[10px] uppercase text-text-muted">
-                      Total Final
+                      {t("studio.quotes.finalTotal")}
                     </span>
                     <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedQuote.total)}
@@ -682,14 +713,15 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
 
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1 text-[11px] text-text-secondary">
                   <div className="flex justify-between gap-2">
-                    <span>Pagamento</span>
+                    <span>{t("studio.quotes.payment")}</span>
                     <strong className="text-text-primary text-right">
-                      {selectedQuote.paymentTerms || "A combinar"}
+                      {selectedQuote.paymentTerms ||
+                        t("studio.quotes.toBeAgreed")}
                     </strong>
                   </div>
                   {selectedQuote.deliveryEstimate ? (
                     <div className="flex justify-between gap-2">
-                      <span>Prazo</span>
+                      <span>{t("studio.quotes.leadTime")}</span>
                       <strong className="text-text-primary">
                         {selectedQuote.deliveryEstimate}
                       </strong>
@@ -697,10 +729,10 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   ) : null}
                   {selectedQuote.validUntil ? (
                     <div className="flex justify-between gap-2">
-                      <span>Validade</span>
+                      <span>{t("studio.quotes.validity")}</span>
                       <strong className="text-text-primary">
                         {new Date(selectedQuote.validUntil).toLocaleDateString(
-                          "pt-BR",
+                          locale,
                         )}
                       </strong>
                     </div>
@@ -718,7 +750,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>PDF Comercial</span>
+                  <span>{t("studio.quotes.commercialPdf")}</span>
                 </button>
                 <button
                   type="button"
@@ -734,7 +766,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
-                  <span>Editar</span>
+                  <span>{t("studio.quotes.edit")}</span>
                 </button>
               </>
             ) : null
@@ -746,20 +778,26 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] uppercase tracking-wider text-text-secondary">
-                      <th className="py-3.5 px-3 font-bold">CÓDIGO</th>
-                      <th className="py-3.5 px-3 font-bold">CLIENTE</th>
                       <th className="py-3.5 px-3 font-bold">
-                        PROPOSTA & PEÇAS
+                        {t("studio.quotes.colCode")}
                       </th>
-                      <th className="py-3.5 px-3 font-bold">EMISSÃO</th>
+                      <th className="py-3.5 px-3 font-bold">
+                        {t("studio.quotes.colCustomer")}
+                      </th>
+                      <th className="py-3.5 px-3 font-bold">
+                        {t("studio.quotes.colProposal")}
+                      </th>
+                      <th className="py-3.5 px-3 font-bold">
+                        {t("studio.quotes.colIssued")}
+                      </th>
                       <th className="py-3.5 px-3 font-bold text-center">
-                        STATUS
+                        {t("studio.quotes.colStatus")}
                       </th>
                       <th className="py-3.5 px-3 font-bold text-right">
-                        VALOR
+                        {t("studio.quotes.colValue")}
                       </th>
                       <th className="py-3.5 px-3 font-bold text-right">
-                        AÇÕES
+                        {t("studio.quotes.colActions")}
                       </th>
                     </tr>
                   </thead>
@@ -772,10 +810,10 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       const customerDisplayName = customer
                         ? customer.name
                         : quote.customerSnapshot?.name ||
-                          "Cliente sem cadastro nominal";
+                          t("studio.quotes.unnamedCustomer");
                       const dateStr = new Date(
                         quote.createdAt,
-                      ).toLocaleDateString("pt-BR");
+                      ).toLocaleDateString(locale);
                       const isSelected = selectedQuote?.id === quote.id;
 
                       return (
@@ -825,8 +863,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                               </span>
                               <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-text-secondary truncate">
                                 <span className="px-1.5 py-0.2 rounded bg-surface-sunken text-[10px] text-text-secondary tabular-nums">
-                                  {quote.items.length}{" "}
-                                  {quote.items.length === 1 ? "item" : "itens"}
+                                  {t("studio.quotes.itemCount", {
+                                    count: quote.items.length,
+                                  })}
                                 </span>
                                 <span className="truncate">
                                   {quote.items
@@ -844,10 +883,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             </div>
                             {quote.validUntil ? (
                               <span className="text-[10px] text-text-muted block">
-                                Até{" "}
-                                {new Date(quote.validUntil).toLocaleDateString(
-                                  "pt-BR",
-                                )}
+                                {t("studio.quotes.until", {
+                                  date: new Date(
+                                    quote.validUntil,
+                                  ).toLocaleDateString(locale),
+                                })}
                               </span>
                             ) : null}
                           </td>
@@ -856,7 +896,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             <span
                               className={`inline-block text-[10px] uppercase px-2.5 py-1 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
                             >
-                              {statusCfg.label}
+                              {t(statusCfg.labelKey)}
                             </span>
                           </td>
 
@@ -875,8 +915,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                                 type="button"
                                 onClick={() => setViewingQuote(quote)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
-                                title="Visualizar Proposta"
-                                aria-label={`Visualizar proposta #${String(quote.number).padStart(3, "0")} para ${customerDisplayName}`}
+                                title={t("studio.quotes.viewTitle")}
+                                aria-label={t("studio.quotes.viewAria", {
+                                  number: String(quote.number).padStart(3, "0"),
+                                  customer: customerDisplayName,
+                                })}
                               >
                                 <Eye className="w-3.5 h-3.5" />
                               </button>
@@ -885,8 +928,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                                 type="button"
                                 onClick={() => exportQuoteToPdf(quote)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-                                title="Download em PDF Comercial"
-                                aria-label={`Baixar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} em PDF`}
+                                title={t(
+                                  "studio.quotes.downloadCommercialTitle",
+                                )}
+                                aria-label={t("studio.quotes.downloadAria", {
+                                  number: String(quote.number).padStart(3, "0"),
+                                  customer: customerDisplayName,
+                                })}
                               >
                                 <Download className="w-3.5 h-3.5" />
                               </button>
@@ -895,8 +943,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                                 type="button"
                                 onClick={() => shareWhatsApp(quote)}
                                 className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
-                                title="Enviar no WhatsApp"
-                                aria-label={`Enviar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} no WhatsApp`}
+                                title={t("studio.quotes.sendTitle")}
+                                aria-label={t("studio.quotes.sendAria", {
+                                  number: String(quote.number).padStart(3, "0"),
+                                  customer: customerDisplayName,
+                                })}
                               >
                                 <BrandIcon
                                   brand="whatsapp"
@@ -908,8 +959,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                                 type="button"
                                 onClick={() => openEditModal(quote)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle transition-colors"
-                                title="Editar Orçamento"
-                                aria-label={`Editar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName}`}
+                                title={t("studio.quotes.editTitle")}
+                                aria-label={t("studio.quotes.editAria", {
+                                  number: String(quote.number).padStart(3, "0"),
+                                  customer: customerDisplayName,
+                                })}
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
@@ -918,8 +972,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(quote.id)}
                                 className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-critical-subtle text-text-secondary hover:text-critical border border-border-subtle hover:border-critical/30 transition-colors"
-                                title="Excluir Orçamento"
-                                aria-label={`Excluir orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName}`}
+                                title={t("studio.quotes.deleteTitle")}
+                                aria-label={t("studio.quotes.deleteAria", {
+                                  number: String(quote.number).padStart(3, "0"),
+                                  customer: customerDisplayName,
+                                })}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -947,7 +1004,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 const customerDisplayName = customer
                   ? customer.name
                   : quote.customerSnapshot?.name ||
-                    "Cliente sem cadastro nominal";
+                    t("studio.quotes.unnamedCustomer");
                 const statusCfg = STATUS_CONFIG[quote.status];
                 const isSelected = selectedQuote?.id === quote.id;
 
@@ -973,7 +1030,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                         <span
                           className={`text-[9px] uppercase px-2 py-0.5 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
                         >
-                          {statusCfg.label}
+                          {t(statusCfg.labelKey)}
                         </span>
                       </div>
 
@@ -991,13 +1048,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       <div className="bg-surface-sunken border border-border-subtle rounded-xl p-2.5 mt-3 flex flex-col gap-1.5">
                         <div className="text-[11px] text-text-secondary flex items-center justify-between">
                           <span>
-                            {quote.items.length}{" "}
-                            {quote.items.length === 1 ? "item" : "itens"} no
-                            pedido
+                            {t("studio.quotes.itemsInOrder", {
+                              count: quote.items.length,
+                            })}
                           </span>
                           <span className="tabular-nums text-text-muted">
                             {new Date(quote.createdAt).toLocaleDateString(
-                              "pt-BR",
+                              locale,
                             )}
                           </span>
                         </div>
@@ -1018,7 +1075,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           ))}
                           {quote.items.length > 2 && (
                             <span className="text-[10px] text-text-muted italic block">
-                              +{quote.items.length - 2} outro(s) item(ns)...
+                              {t("studio.quotes.moreItems", {
+                                count: quote.items.length - 2,
+                              })}
                             </span>
                           )}
                         </div>
@@ -1031,7 +1090,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] uppercase text-text-muted">
-                          VALOR TOTAL:
+                          {t("studio.quotes.totalValue")}
                         </span>
                         <span className="text-base font-extrabold text-positive tabular-nums">
                           {formatCurrency(quote.total)}
@@ -1043,19 +1102,25 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           type="button"
                           onClick={() => setViewingQuote(quote)}
                           className="flex-1 flex min-h-11 items-center justify-center gap-1 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent font-semibold text-xs border border-accent/30 transition-all"
-                          title="Visualizar detalhes da proposta"
-                          aria-label={`Visualizar proposta #${String(quote.number).padStart(3, "0")} para ${customerDisplayName}`}
+                          title={t("studio.quotes.viewDetailsTitle")}
+                          aria-label={t("studio.quotes.viewAria", {
+                            number: String(quote.number).padStart(3, "0"),
+                            customer: customerDisplayName,
+                          })}
                         >
                           <Eye className="w-3.5 h-3.5" />
-                          <span>Ver</span>
+                          <span>{t("studio.quotes.view")}</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => exportQuoteToPdf(quote)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary transition-colors border border-border-subtle"
-                          title="Download em PDF"
-                          aria-label={`Baixar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} em PDF`}
+                          title={t("studio.quotes.downloadTitle")}
+                          aria-label={t("studio.quotes.downloadAria", {
+                            number: String(quote.number).padStart(3, "0"),
+                            customer: customerDisplayName,
+                          })}
                         >
                           <Download className="w-3.5 h-3.5" />
                         </button>
@@ -1064,8 +1129,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           type="button"
                           onClick={() => shareWhatsApp(quote)}
                           className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
-                          title="Compartilhar no WhatsApp"
-                          aria-label={`Enviar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} no WhatsApp`}
+                          title={t("studio.quotes.shareTitle")}
+                          aria-label={t("studio.quotes.sendAria", {
+                            number: String(quote.number).padStart(3, "0"),
+                            customer: customerDisplayName,
+                          })}
                         >
                           <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
                         </button>
@@ -1074,8 +1142,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           type="button"
                           onClick={() => openEditModal(quote)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary transition-colors border border-border-subtle"
-                          title="Editar Orçamento"
-                          aria-label={`Editar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName}`}
+                          title={t("studio.quotes.editTitle")}
+                          aria-label={t("studio.quotes.editAria", {
+                            number: String(quote.number).padStart(3, "0"),
+                            customer: customerDisplayName,
+                          })}
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -1084,8 +1155,11 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(quote.id)}
                           className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-surface-sunken hover:bg-critical-subtle text-text-secondary hover:text-critical transition-colors border border-border-subtle hover:border-critical/30"
-                          title="Excluir Orçamento"
-                          aria-label={`Excluir orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName}`}
+                          title={t("studio.quotes.deleteTitle")}
+                          aria-label={t("studio.quotes.deleteAria", {
+                            number: String(quote.number).padStart(3, "0"),
+                            customer: customerDisplayName,
+                          })}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1117,18 +1191,20 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 >
                   <FileText className="w-4 h-4 text-accent" />
                   {editingQuote
-                    ? `Editar Orçamento #${String(editingQuote.number).padStart(3, "0")}`
-                    : "Novo Orçamento Comercial"}
+                    ? t("studio.quotes.formEditTitle", {
+                        number: String(editingQuote.number).padStart(3, "0"),
+                      })
+                    : t("studio.quotes.formNewTitle")}
                 </h3>
                 <span className="text-xs text-text-secondary">
-                  Preencha os itens e condições de fornecimento
+                  {t("studio.quotes.formSubtitle")}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 className="text-text-secondary hover:text-text-primary p-1"
-                aria-label="Fechar proposta"
+                aria-label={t("studio.quotes.closeProposal")}
               >
                 ✕
               </button>
@@ -1138,21 +1214,21 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    TÍTULO DA PROPOSTA
+                    {t("studio.quotes.proposalTitle")}
                   </label>
                   <input
                     type="text"
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Ex: Lote de suportes para robótica"
+                    placeholder={t("studio.quotes.titlePlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
                   />
                 </div>
 
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    CLIENTE VINCULADO
+                    {t("studio.quotes.linkedCustomer")}
                   </label>
                   <select
                     value={customerId}
@@ -1165,7 +1241,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     }}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   >
-                    <option value="">Selecione um cliente cadastrado...</option>
+                    <option value="">
+                      {t("studio.quotes.selectCustomer")}
+                    </option>
                     {customers.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name} {c.company ? `(${c.company})` : ""}
@@ -1179,7 +1257,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    STATUS
+                    {t("studio.quotes.colStatus")}
                   </label>
                   <select
                     value={status}
@@ -1188,16 +1266,24 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     }
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   >
-                    <option value="draft">Rascunho</option>
-                    <option value="sent">Enviado</option>
-                    <option value="approved">Aprovado</option>
-                    <option value="rejected">Recusado</option>
+                    <option value="draft">
+                      {t("studio.quotes.status.draft")}
+                    </option>
+                    <option value="sent">
+                      {t("studio.quotes.status.sent")}
+                    </option>
+                    <option value="approved">
+                      {t("studio.quotes.status.approved")}
+                    </option>
+                    <option value="rejected">
+                      {t("studio.quotes.status.rejected")}
+                    </option>
                   </select>
                 </div>
 
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    VALIDADE DA PROPOSTA
+                    {t("studio.quotes.proposalValidity")}
                   </label>
                   <input
                     type="date"
@@ -1209,7 +1295,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
 
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    DESCONTO GLOBAL (%)
+                    {t("studio.quotes.globalDiscount")}
                   </label>
                   <input
                     type="number"
@@ -1226,7 +1312,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs pb-1 border-b border-border-subtle">
                   <span className="font-bold text-text-primary">
-                    ITENS DO ORÇAMENTO
+                    {t("studio.quotes.formItems")}
                   </span>
                   <button
                     type="button"
@@ -1234,7 +1320,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     className="flex items-center gap-1 text-accent hover:underline font-bold text-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>Adicionar Peça</span>
+                    <span>{t("studio.quotes.addPart")}</span>
                   </button>
                 </div>
 
@@ -1247,19 +1333,20 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       <div className="col-span-5">
                         <input
                           type="text"
-                          required
+                          aria-required="true"
+                          aria-invalid={formError !== null && !it.name.trim()}
                           value={it.name}
                           onChange={(e) =>
                             updateItemInForm(idx, "name", e.target.value)
                           }
-                          placeholder="Nome da peça 3D..."
+                          placeholder={t("studio.quotes.partNamePlaceholder")}
                           className="w-full bg-transparent border-b border-border-subtle px-1 py-1 text-xs text-text-primary outline-none focus:border-info"
                         />
                       </div>
                       <div className="col-span-2">
                         <div className="flex items-center gap-1">
                           <span className="text-[10px] text-text-muted">
-                            Qtd:
+                            {t("studio.quotes.qty")}
                           </span>
                           <input
                             type="number"
@@ -1295,6 +1382,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => removeItemFromForm(idx)}
+                          aria-label={t("studio.quotes.removeItem")}
                           className="text-text-muted hover:text-critical p-1"
                         >
                           ✕
@@ -1305,17 +1393,23 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 </div>
               </div>
 
+              {formError !== null && (
+                <p role="alert" className="text-xs text-critical">
+                  {t(formError)}
+                </p>
+              )}
+
               {/* Conditions and Notes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] text-text-secondary uppercase block mb-1">
-                    CONDIÇÕES DE PAGAMENTO
+                    {t("studio.quotes.paymentTermsLabel")}
                   </label>
                   <input
                     type="text"
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
-                    placeholder="Ex: 50% entrada + 50% na entrega"
+                    placeholder={t("studio.quotes.paymentPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
@@ -1331,7 +1425,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     type="text"
                     value={deliveryEstimate}
                     onChange={(e) => setDeliveryEstimate(e.target.value)}
-                    placeholder="Ex: 10 dias úteis"
+                    placeholder={t("studio.quotes.deliveryPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
@@ -1347,7 +1441,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     type="text"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Ex: Frete por conta do estúdio"
+                    placeholder={t("studio.quotes.notesPlaceholder")}
                     className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
@@ -1356,15 +1450,18 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               {/* Total Summary Footer */}
               <div className="bg-surface-sunken border border-border-subtle p-3 rounded-xl flex items-center justify-between text-xs">
                 <span className="text-text-secondary">
-                  Subtotal:{" "}
+                  {t("studio.quotes.subtotal")}{" "}
                   <strong className="text-text-secondary">
                     {formatCurrency(formSubtotal)}
                   </strong>
-                  {globalDiscount > 0 && ` (-${globalDiscount}% desc)`}
+                  {globalDiscount > 0 &&
+                    t("studio.quotes.discountSuffix", {
+                      percent: globalDiscount,
+                    })}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] text-text-secondary">
-                    Total Final:
+                    {t("studio.quotes.finalTotalColon")}
                   </span>
                   <span className="text-lg font-extrabold text-positive tabular-nums">
                     {formatCurrency(formTotal)}
@@ -1378,13 +1475,15 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   onClick={() => setIsFormOpen(false)}
                   className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-text-primary bg-surface-sunken hover:bg-surface-overlay transition-colors"
                 >
-                  Cancelar
+                  {t("studio.quotes.cancel")}
                 </button>
                 <button
                   type="submit"
                   className="min-h-11 px-5 py-2 rounded-lg text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md font-display"
                 >
-                  {editingQuote ? "Salvar Alterações" : "Criar Orçamento"}
+                  {editingQuote
+                    ? t("studio.quotes.saveChanges")
+                    : t("studio.quotes.createQuote")}
                 </button>
               </div>
             </form>
@@ -1405,7 +1504,9 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
               <div>
                 <span className="text-[10px] text-accent font-bold uppercase">
-                  ORÇAMENTO #{String(viewingQuote.number).padStart(3, "0")}
+                  {t("studio.quotes.quoteNumber", {
+                    number: String(viewingQuote.number).padStart(3, "0"),
+                  })}
                 </span>
                 <h3
                   id="studio-quote-view-title"
@@ -1417,6 +1518,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setViewingQuote(null)}
+                aria-label={t("studio.quotes.close")}
                 className="text-text-secondary hover:text-text-primary p-1"
               >
                 ✕
@@ -1426,7 +1528,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             {/* Status Switcher Quick Bar */}
             <div className="flex items-center justify-between p-2 rounded-xl bg-surface-sunken border border-border-subtle text-xs">
               <span className="text-text-secondary text-[11px] font-medium">
-                Alterar Status:
+                {t("studio.quotes.changeStatus")}
               </span>
               <div className="flex items-center gap-1">
                 {(["draft", "sent", "approved", "rejected"] as const).map(
@@ -1441,7 +1543,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           : "text-text-muted hover:text-text-secondary"
                       }`}
                     >
-                      {STATUS_CONFIG[st].label}
+                      {t(STATUS_CONFIG[st].labelKey)}
                     </button>
                   ),
                 )}
@@ -1451,7 +1553,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             {/* Items table */}
             <div className="flex flex-col gap-2">
               <span className="text-[10px] uppercase text-text-secondary font-bold">
-                PEÇAS & PRODUTOS:
+                {t("studio.quotes.partsProducts")}
               </span>
               <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2">
                 {viewingQuote.items.map((it, idx) => (
@@ -1474,15 +1576,15 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
               <div>
                 <span className="text-[10px] text-text-muted uppercase block">
-                  CONDIÇÕES:
+                  {t("studio.quotes.terms")}
                 </span>
                 <span className="text-xs text-text-secondary">
-                  {viewingQuote.paymentTerms || "A combinar"}
+                  {viewingQuote.paymentTerms || t("studio.quotes.toBeAgreed")}
                 </span>
               </div>
               <div className="text-right">
                 <span className="text-[10px] text-text-muted uppercase block">
-                  TOTAL DA PROPOSTA:
+                  {t("studio.quotes.proposalTotal")}
                 </span>
                 <span className="text-xl font-extrabold text-positive tabular-nums">
                   {formatCurrency(viewingQuote.total)}
@@ -1506,7 +1608,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md font-display"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download PDF</span>
+                <span>{t("studio.quotes.downloadPdf")}</span>
               </button>
             </div>
           </div>
@@ -1528,14 +1630,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               id="studio-quote-delete-title"
               className="text-sm font-bold text-text-primary"
             >
-              Excluir Orçamento?
+              {t("studio.quotes.deleteConfirmTitle")}
             </h4>
             <p
               id="studio-quote-delete-description"
               className="text-xs text-text-secondary"
             >
-              Esta ação removerá permanentemente este orçamento. Deseja
-              prosseguir?
+              {t("studio.quotes.deleteConfirmBody")}
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
@@ -1543,7 +1644,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 onClick={() => setConfirmDeleteId(null)}
                 className="min-h-11 px-3 py-1.5 rounded-lg text-xs text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
               >
-                Cancelar
+                {t("studio.quotes.cancel")}
               </button>
               <button
                 type="button"
@@ -1558,7 +1659,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 }}
                 className="min-h-11 px-3 py-1.5 rounded-lg text-xs font-bold bg-critical hover:ring-2 hover:ring-critical/40 text-text-inverse"
               >
-                Excluir
+                {t("studio.quotes.delete")}
               </button>
             </div>
           </div>

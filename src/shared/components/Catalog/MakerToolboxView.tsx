@@ -1,10 +1,7 @@
 import { useMemo, useState, type ReactElement } from "react";
 import { Check, Gauge, Ruler, Scale, Wrench } from "lucide-react";
-import {
-  BRAND_TARE_GRAMS,
-  BRAND_TARE_SOURCE_NOTE,
-  lookupBrandTare,
-} from "@/shared/lib/brandTare";
+import { useTranslation } from "react-i18next";
+import { BRAND_TARE_GRAMS, lookupBrandTare } from "@/shared/lib/brandTare";
 import {
   DEFAULT_SPOOL_DIAMETER_MM,
   metersFromGrams,
@@ -15,7 +12,6 @@ import {
   computeRecommendedHoleDiameter,
   computeVolumetricFlow,
   HEAT_SET_INSERTS,
-  MATERIAL_TOLERANCE_PROFILES,
   type FitType,
   type ToolboxMaterial,
 } from "@/shared/lib/holeTolerance";
@@ -29,41 +25,42 @@ const MATERIALS: readonly ToolboxMaterial[] = [
   "TPU",
 ];
 
-const FIT_LABELS: Record<FitType, { label: string; desc: string }> = {
+const FIT_LABELS: Record<FitType, { labelKey: string; descKey: string }> = {
   clearance_loose: {
-    label: "Folga Deslizante",
-    desc: "Parafusos livres e eixos móveis",
+    labelKey: "makerToolbox.fit.clearanceLoose.label",
+    descKey: "makerToolbox.fit.clearanceLoose.desc",
   },
   snug_fit: {
-    label: "Encaixe Firme",
-    desc: "Pinos alinhadores sem jogo excessivo",
+    labelKey: "makerToolbox.fit.snugFit.label",
+    descKey: "makerToolbox.fit.snugFit.desc",
   },
   press_fit: {
-    label: "Press-Fit (Interferência)",
-    desc: "Encaixe travado sob pressão",
+    labelKey: "makerToolbox.fit.pressFit.label",
+    descKey: "makerToolbox.fit.pressFit.desc",
   },
 };
 
 const HOTEND_TIER_LABEL = {
   standard_ptfe: {
-    name: "Hotend PTFE Padrão (≤ 12 mm³/s)",
+    nameKey: "makerToolbox.hotend.standardPtfe",
     tone: "text-positive bg-positive-subtle border-positive/30",
   },
   all_metal: {
-    name: "All-Metal (12–18 mm³/s)",
+    nameKey: "makerToolbox.hotend.allMetal",
     tone: "text-accent bg-accent-subtle border-accent/30",
   },
   high_flow: {
-    name: "High-Flow / Bambu / K1 (18–28 mm³/s)",
+    nameKey: "makerToolbox.hotend.highFlow",
     tone: "text-warning bg-warning-subtle border-warning/30",
   },
   ultra_high_flow: {
-    name: "Ultra High-Flow (> 28 mm³/s — risco de subextrusão)",
+    nameKey: "makerToolbox.hotend.ultraHighFlow",
     tone: "text-critical bg-critical-subtle border-critical/30",
   },
 } as const;
 
 export function MakerToolboxView(): ReactElement {
+  const { t } = useTranslation();
   // 1. Hole Tolerance & Heat-Set Inserts
   const [material, setMaterial] = useState<ToolboxMaterial>("PLA");
   const [fitType, setFitType] = useState<FitType>("snug_fit");
@@ -151,12 +148,11 @@ export function MakerToolboxView(): ReactElement {
         <div className="flex items-center gap-2.5 mb-1">
           <Wrench className="w-5 h-5 text-accent" aria-hidden="true" />
           <h2 className="text-base font-bold text-text-primary">
-            Ferramentas de Bancada (Maker Toolbox)
+            {t("makerToolbox.title")}
           </h2>
         </div>
         <p className="text-xs text-text-secondary">
-          Utilitários práticos de engenharia e oficina 3D integrados ao seu
-          estoque e parâmetros de impressão.
+          {t("makerToolbox.subtitle")}
         </p>
       </div>
 
@@ -166,7 +162,7 @@ export function MakerToolboxView(): ReactElement {
           <div className="flex items-center gap-2">
             <Ruler className="w-4 h-4 text-accent" aria-hidden="true" />
             <h3 className="text-sm font-bold text-text-primary">
-              Folga de Furos, Pinos & Insertos Térmicos
+              {t("makerToolbox.holeTitle")}
             </h3>
           </div>
 
@@ -190,7 +186,7 @@ export function MakerToolboxView(): ReactElement {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
               <span className="text-[10px] uppercase text-text-muted block">
-                Diâmetro Nominal (mm)
+                {t("makerToolbox.nominalDiameter")}
               </span>
               <input
                 type="number"
@@ -206,7 +202,7 @@ export function MakerToolboxView(): ReactElement {
 
             <label className="block space-y-1">
               <span className="text-[10px] uppercase text-text-muted block">
-                Tipo de Encaixe
+                {t("makerToolbox.fitType")}
               </span>
               <select
                 value={fitType}
@@ -215,7 +211,7 @@ export function MakerToolboxView(): ReactElement {
               >
                 {(Object.keys(FIT_LABELS) as FitType[]).map((key) => (
                   <option key={key} value={key}>
-                    {FIT_LABELS[key].label}
+                    {t(FIT_LABELS[key].labelKey)}
                   </option>
                 ))}
               </select>
@@ -225,7 +221,9 @@ export function MakerToolboxView(): ReactElement {
           <div className="rounded-xl border border-accent/30 bg-accent-subtle p-3.5 flex items-center justify-between gap-3">
             <div>
               <span className="text-[10px] uppercase text-text-muted block">
-                Modelar no CAD ({FIT_LABELS[fitType].desc})
+                {t("makerToolbox.modelInCad", {
+                  fit: t(FIT_LABELS[fitType].descKey),
+                })}
               </span>
               <span className="text-xl font-extrabold tabular-nums text-accent">
                 Ø {holeResult.cadHoleMm.toFixed(2)} mm
@@ -233,30 +231,30 @@ export function MakerToolboxView(): ReactElement {
             </div>
             <div className="text-right tabular-nums text-xs text-text-secondary">
               <div>
-                Compensação:{" "}
+                {t("makerToolbox.compensation")}{" "}
                 <strong className="text-text-primary">
                   {holeResult.offsetMm >= 0 ? "+" : ""}
                   {holeResult.offsetMm.toFixed(2)} mm
                 </strong>
               </div>
               <div className="text-[10px] text-text-muted mt-0.5">
-                {MATERIAL_TOLERANCE_PROFILES[material].shrinkageNote}
+                {t(`makerToolbox.shrinkage.${material}`)}
               </div>
             </div>
           </div>
 
           <div>
             <span className="text-[10px] uppercase text-text-muted font-bold block mb-2">
-              Tabela Rápida — Insertos Térmicos de Latão (Heat-Set)
+              {t("makerToolbox.insertsTitle")}
             </span>
             <div className="overflow-x-auto rounded-xl border border-border-subtle">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-surface-sunken border-b border-border-subtle text-[10px] uppercase text-text-muted">
-                    <th className="py-2 px-3">Rosca</th>
-                    <th className="py-2 px-3">Furo CAD</th>
-                    <th className="py-2 px-3">Prof. Mín.</th>
-                    <th className="py-2 px-3">Parede Mín.</th>
+                    <th className="py-2 px-3">{t("makerToolbox.thread")}</th>
+                    <th className="py-2 px-3">{t("makerToolbox.cadHole")}</th>
+                    <th className="py-2 px-3">{t("makerToolbox.minDepth")}</th>
+                    <th className="py-2 px-3">{t("makerToolbox.minWall")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-subtle tabular-nums">
@@ -292,7 +290,7 @@ export function MakerToolboxView(): ReactElement {
             <div className="flex items-center gap-2">
               <Scale className="w-4 h-4 text-positive" aria-hidden="true" />
               <h3 className="text-sm font-bold text-text-primary">
-                Balança de Carretel (Tara por Marca → Estoque)
+                {t("makerToolbox.scaleTitle")}
               </h3>
             </div>
 
@@ -300,7 +298,7 @@ export function MakerToolboxView(): ReactElement {
               {spools.length > 0 && (
                 <label className="block space-y-1 sm:col-span-2">
                   <span className="text-[10px] uppercase text-text-muted block">
-                    Carretel do Meu Estoque (Opcional)
+                    {t("makerToolbox.mySpool")}
                   </span>
                   <select
                     value={selectedSpoolId}
@@ -315,13 +313,13 @@ export function MakerToolboxView(): ReactElement {
                     }}
                     className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
                   >
-                    <option value="">
-                      — Calcular manualmente sem vincular —
-                    </option>
+                    <option value="">{t("makerToolbox.manualOption")}</option>
                     {spools.map((sp) => (
                       <option key={sp.id} value={sp.id}>
                         {sp.brand} · {sp.material} ({sp.color}) —{" "}
-                        {Math.round(sp.weightGrams)}g atuais
+                        {t("makerToolbox.currentWeight", {
+                          grams: Math.round(sp.weightGrams),
+                        })}
                       </option>
                     ))}
                   </select>
@@ -330,7 +328,7 @@ export function MakerToolboxView(): ReactElement {
 
               <label className="block space-y-1">
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Peso Bruto na Balança (g)
+                  {t("makerToolbox.grossWeight")}
                 </span>
                 <input
                   type="number"
@@ -345,7 +343,7 @@ export function MakerToolboxView(): ReactElement {
 
               <label className="block space-y-1">
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Marca / Tara do Carretel Vazio
+                  {t("makerToolbox.brandTare")}
                 </span>
                 <select
                   value={
@@ -362,17 +360,20 @@ export function MakerToolboxView(): ReactElement {
                 >
                   {BRAND_TARE_GRAMS.map((entry) => (
                     <option key={entry.brand} value={entry.brand}>
-                      {entry.brand} ({entry.tareGrams}g tara)
+                      {entry.brand} (
+                      {t("makerToolbox.tareGrams", { grams: entry.tareGrams })})
                     </option>
                   ))}
-                  <option value="__custom__">Tara Manual</option>
+                  <option value="__custom__">
+                    {t("makerToolbox.manualTare")}
+                  </option>
                 </select>
               </label>
 
               {lookupBrandTare(brandInput) === 0 && (
                 <label className="block space-y-1">
                   <span className="text-[10px] uppercase text-text-muted block">
-                    Tara Manual (g)
+                    {t("makerToolbox.manualTareGrams")}
                   </span>
                   <input
                     type="number"
@@ -392,7 +393,7 @@ export function MakerToolboxView(): ReactElement {
             <div className="rounded-xl border border-positive/30 bg-positive-subtle p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Filamento Líquido Restante (Tara {effectiveTare}g)
+                  {t("makerToolbox.netRemaining", { grams: effectiveTare })}
                 </span>
                 <div className="flex items-baseline gap-2">
                   <span className="text-xl font-extrabold tabular-nums text-positive">
@@ -414,17 +415,17 @@ export function MakerToolboxView(): ReactElement {
                   {spoolUpdatedId === selectedSpool.id ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>Estoque Atualizado!</span>
+                      <span>{t("makerToolbox.stockUpdated")}</span>
                     </>
                   ) : (
-                    <span>Atualizar Peso no Estoque</span>
+                    <span>{t("makerToolbox.updateStock")}</span>
                   )}
                 </button>
               )}
             </div>
 
             <p className="text-[10px] text-text-muted">
-              {BRAND_TARE_SOURCE_NOTE}
+              {t("inventory.tareSourceNote")}
             </p>
           </section>
 
@@ -433,14 +434,14 @@ export function MakerToolboxView(): ReactElement {
             <div className="flex items-center gap-2">
               <Gauge className="w-4 h-4 text-warning" aria-hidden="true" />
               <h3 className="text-sm font-bold text-text-primary">
-                Calibrador de Vazão Volumétrica (mm³/s)
+                {t("makerToolbox.flowTitle")}
               </h3>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
               <label className="block space-y-1">
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Camada (mm)
+                  {t("makerToolbox.layer")}
                 </span>
                 <input
                   type="number"
@@ -456,7 +457,7 @@ export function MakerToolboxView(): ReactElement {
 
               <label className="block space-y-1">
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Linha (mm)
+                  {t("makerToolbox.line")}
                 </span>
                 <input
                   type="number"
@@ -472,7 +473,7 @@ export function MakerToolboxView(): ReactElement {
 
               <label className="block space-y-1">
                 <span className="text-[10px] uppercase text-text-muted block">
-                  Veloc. (mm/s)
+                  {t("makerToolbox.speed")}
                 </span>
                 <input
                   type="number"
@@ -492,18 +493,18 @@ export function MakerToolboxView(): ReactElement {
             >
               <div>
                 <span className="text-[10px] uppercase block opacity-85">
-                  Vazão Exigida do Hotend
+                  {t("makerToolbox.requiredFlow")}
                 </span>
                 <span className="text-xl font-extrabold tabular-nums">
                   {flowResult.flowMm3PerSec.toFixed(2)} mm³/s
                 </span>
               </div>
               <div className="text-right text-[11px] font-semibold">
-                <div>{tierMeta.name}</div>
+                <div>{t(tierMeta.nameKey)}</div>
                 <div className="tabular-nums text-[10px] opacity-85">
-                  Teto All-Metal: {flowResult.maxSafeSpeedForAllMetalMmPerSec}{" "}
-                  mm/s · High-Flow: {flowResult.maxSafeSpeedForHighFlowMmPerSec}{" "}
-                  mm/s
+                  {t("makerToolbox.allMetalCeiling")}{" "}
+                  {flowResult.maxSafeSpeedForAllMetalMmPerSec} mm/s · High-Flow:{" "}
+                  {flowResult.maxSafeSpeedForHighFlowMmPerSec} mm/s
                 </div>
               </div>
             </div>

@@ -540,7 +540,7 @@ function PrinterManager({
   const savePrinter = useCallback(() => {
     if (!editingPrinterId) return;
     store.updatePrinter(editingPrinterId, {
-      name: editForm.name || "Impressora",
+      name: editForm.name || t("catalog.defaultPrinterName"),
       brand: editForm.brand || t("catalog.customPrinter"),
       power: Number(editForm.power) || 0,
       value: Number(editForm.value) || 0,
@@ -882,7 +882,7 @@ function PrinterManager({
       <ConfirmDialog
         open={showUnsavedConfirm}
         title={t("common.confirm")}
-        message="Você tem alterações não salvas. Deseja sair sem salvar?"
+        message={t("catalog.unsavedChanges")}
         confirmLabel={t("catalog.cancel")}
         cancelLabel={t("catalog.saveChanges")}
         variant="warning"
@@ -996,16 +996,15 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
               <span className="text-[10px] uppercase tracking-wider text-[var(--color-accent)] font-bold">
-                ADICIONAR À MINHA FROTA
+                {t("catalog.addToFleet")}
               </span>
             </div>
             <h2 className="text-lg font-bold text-[var(--color-text-primary)] flex items-center gap-2">
               <PrinterIcon className="w-5 h-5 text-[var(--color-accent)]" />
-              Catálogo de Presets & Cadastro de Impressoras 3D
+              {t("catalog.presetsTitle")}
             </h2>
             <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
-              Escolha um modelo homologado da biblioteca ou cadastre uma
-              impressora personalizada
+              {t("catalog.presetsSubtitle")}
             </p>
           </div>
           <button
@@ -1035,14 +1034,16 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                 }`}
               >
                 <Zap className="w-3.5 h-3.5" />
-                <span>Presets Homologados ({printers.length} modelos)</span>
+                <span>
+                  {t("catalog.verifiedPresets", { total: printers.length })}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => {
                   setMode("custom");
                   setSelectedPresetId("custom");
-                  setName("Impressora Personalizada");
+                  setName(t("catalog.customPrinterName"));
                   setBrand("DIY / Custom");
                   setPower("200");
                   setValue("2000");
@@ -1054,12 +1055,12 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Impressora Personalizada / Do Zero</span>
+                <span>{t("catalog.customFromScratch")}</span>
               </button>
             </div>
 
             <div className="text-xs text-[var(--color-text-muted)] tabular-nums hidden sm:block">
-              {filteredPresets.length} modelos encontrados
+              {t("catalog.modelsFound", { total: filteredPresets.length })}
             </div>
           </div>
         )}
@@ -1077,7 +1078,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                     type="text"
                     value={presetSearch}
                     onChange={(e) => setPresetSearch(e.target.value)}
-                    placeholder="Buscar por modelo ou marca (ex: Ender, P1S, A1, K1, Mars, Saturn, Prusa...)"
+                    placeholder={t("catalog.presetSearchPlaceholder")}
                     className="w-full bg-[var(--color-bg-primary)] border border-[var(--color-border)] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] font-semibold"
                   />
                   {presetSearch && (
@@ -1102,7 +1103,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                     }`}
                   >
-                    Todas
+                    {t("catalog.allTechnologies")}
                   </button>
                   <button
                     type="button"
@@ -1124,7 +1125,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                     }`}
                   >
-                    Resina
+                    {t("catalog.resinFilter")}
                   </button>
                 </div>
               </div>
@@ -1132,7 +1133,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
               {/* Brands Horizontal Scroll */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
                 <span className="text-[10px] text-[var(--color-text-muted)] uppercase shrink-0 mr-1">
-                  MARCA:
+                  {t("catalog.brandLabel")}
                 </span>
                 {presetBrands.map((b) => (
                   <button
@@ -1145,7 +1146,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                         : "bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-[var(--color-border)]"
                     }`}
                   >
-                    {b === "all" ? "Todas as Marcas" : b}
+                    {b === "all" ? t("catalog.allBrands") : b}
                   </button>
                 ))}
               </div>
@@ -1155,7 +1156,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                 {filteredPresets.map((preset) => {
                   const vol = preset.buildVolumeMm
                     ? `${preset.buildVolumeMm.x}×${preset.buildVolumeMm.y}×${preset.buildVolumeMm.z} mm`
-                    : "Padrão";
+                    : t("catalog.standardVolume");
                   const technologyLabel = preset.technology
                     ? t(`catalog.${preset.technology}`)
                     : t("catalog.technologyUnknown");
@@ -1191,19 +1192,19 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
 
                         <div className="mt-2 space-y-1 text-[11px] tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] p-2 rounded-lg border border-[var(--color-border)]">
                           <div className="flex items-center justify-between">
-                            <span>Volume:</span>
+                            <span>{t("catalog.volumeSpec")}</span>
                             <span className="text-[var(--color-text-primary)]">
                               {vol}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span>Potência:</span>
+                            <span>{t("catalog.powerSpec")}</span>
                             <span className="text-[var(--color-text-primary)]">
                               {preset.power} W
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span>Valor Base:</span>
+                            <span>{t("catalog.baseValueSpec")}</span>
                             <span className="text-[var(--color-positive)] font-bold">
                               {currencySymbol} {preset.value}
                             </span>
@@ -1217,7 +1218,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                         className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all shadow-sm font-display"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                        <span>Adicionar esta Máquina</span>
+                        <span>{t("catalog.addThisMachine")}</span>
                       </button>
                     </div>
                   );
@@ -1237,10 +1238,10 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                   className="flex items-center gap-1 text-xs text-[var(--color-accent)] hover:underline font-semibold"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Voltar para a Lista de Presets</span>
+                  <span>{t("catalog.backToPresets")}</span>
                 </button>
                 <span className="text-xs tabular-nums text-[var(--color-text-muted)]">
-                  Ajuste os parâmetros conforme os dados da sua oficina
+                  {t("catalog.adjustParams")}
                 </span>
               </div>
 
@@ -1290,18 +1291,18 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
               <div className="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div>
                   <span className="text-[10px] uppercase text-[var(--color-text-muted)] block mb-1">
-                    CUSTO CALCULADO DA HORA DE MÁQUINA
+                    {t("catalog.machineHourCost")}
                   </span>
                   <div className="text-sm font-bold text-[var(--color-text-primary)] flex items-center gap-3">
                     <span>
-                      Depreciação:{" "}
+                      {t("catalog.depreciationLabel")}{" "}
                       <strong className="tabular-nums text-[var(--color-text-secondary)]">
                         {currencySymbol} {depreciationPerHour.toFixed(2)}/h
                       </strong>
                     </span>
                     <span>•</span>
                     <span>
-                      Manutenção:{" "}
+                      {t("catalog.maintenanceLabel")}{" "}
                       <strong className="tabular-nums text-[var(--color-text-secondary)]">
                         {currencySymbol} {numMaint.toFixed(2)}/h
                       </strong>
@@ -1311,7 +1312,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
 
                 <div className="text-right">
                   <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">
-                    TOTAL DE HORA-MÁQUINA:
+                    {t("catalog.machineHourTotal")}
                   </span>
                   <span className="text-xl font-extrabold text-[var(--color-positive)] tabular-nums">
                     {currencySymbol}{" "}
@@ -1669,7 +1670,7 @@ function MaterialManager() {
             onChange={(v) => setType(v as "fdm" | "resin")}
             options={[
               { label: "FDM", value: "fdm" },
-              { label: "Resin", value: "resin" },
+              { label: t("catalog.resinOption"), value: "resin" },
             ]}
             search={false}
           />
@@ -1820,7 +1821,7 @@ function MaterialManager() {
                 {m.custom && (
                   /* contrast-site: catalog-tab-material-custom-badge */
                   <span className="text-[10px] px-2 py-1 rounded-full bg-[var(--color-accent)]/20 text-[var(--color-accent)]">
-                    Custom
+                    {t("catalog.customBadge")}
                   </span>
                 )}
               </div>

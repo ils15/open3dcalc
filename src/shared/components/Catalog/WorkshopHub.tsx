@@ -125,7 +125,7 @@ export function WorkshopHub({
               {t("workshop.activeSetupTitle")}
             </span>
             <span className="rounded-md border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--color-accent)]">
-              {activeTechnology === "fdm" ? "FDM" : "Resina"}
+              {activeTechnology === "fdm" ? "FDM" : t("catalog.resinFilter")}
             </span>
           </div>
 

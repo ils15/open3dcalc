@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { X, Keyboard } from "lucide-react";
 
 interface StudioShortcutsModalProps {
@@ -10,49 +11,54 @@ export const StudioShortcutsModal: React.FC<StudioShortcutsModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useTranslation();
   if (!isOpen) return null;
 
   const shortcuts = [
-    { key: "Ctrl + K", desc: "Abrir Busca Rápida & Comandos" },
-    { key: "1", desc: "Ir para Calculadora 3D" },
-    { key: "2", desc: "Ir para Dashboard Geral" },
-    { key: "3", desc: "Ir para Frota de Impressoras" },
-    { key: "4", desc: "Ir para Estoque de Carretéis" },
-    { key: "M", desc: "Abrir / Fechar Mini-Dash" },
-    { key: "F", desc: "Alternar Modo Foco" },
-    { key: "Esc", desc: "Fechar modais abertos" },
-    { key: "?", desc: "Abrir esta tela de atalhos" },
+    { key: "Ctrl + K", desc: t("studio.shortcuts.commandPalette") },
+    { key: "1", desc: t("studio.shortcuts.goCalculator") },
+    { key: "2", desc: t("studio.shortcuts.goDashboard") },
+    { key: "3", desc: t("studio.shortcuts.goPrinters") },
+    { key: "4", desc: t("studio.shortcuts.goSpools") },
+    { key: "M", desc: t("studio.shortcuts.miniDash") },
+    { key: "F", desc: t("studio.shortcuts.focusMode") },
+    { key: "Alt + W", desc: t("studio.shortcuts.workspaceWidth") },
+    { key: "Ctrl + Z", desc: t("studio.shortcuts.undo") },
+    { key: "Ctrl + E", desc: t("studio.shortcuts.export") },
+    { key: "Ctrl + P", desc: t("studio.shortcuts.print") },
+    { key: "Esc", desc: t("studio.shortcuts.closeModals") },
+    { key: "?", desc: t("studio.shortcuts.openShortcuts") },
   ];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Atalhos de Teclado"
+      aria-label={t("studio.shortcuts.title")}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
       className="fixed inset-0 z-50 bg-[var(--color-overlay-scrim)] backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-md shadow-2xl p-5 flex flex-col gap-4 text-text-primary animate-fade-up">
+      <div className="bg-surface-overlay border border-border-subtle rounded-2xl w-full max-w-md max-h-[90vh] shadow-2xl p-5 flex flex-col gap-4 text-text-primary animate-fade-up">
         <div className="flex items-center justify-between border-b border-border-subtle pb-3">
           <div className="flex items-center gap-2">
             <Keyboard className="w-4 h-4 text-accent" />
             <h3 className="font-bold text-sm text-text-primary">
-              Atalhos de Teclado
+              {t("studio.shortcuts.title")}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar atalhos"
+            aria-label={t("studio.shortcuts.close")}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex min-h-0 flex-col gap-2 overflow-y-auto">
           {shortcuts.map((s, i) => (
             <div
               key={i}
@@ -72,7 +78,7 @@ export const StudioShortcutsModal: React.FC<StudioShortcutsModalProps> = ({
             onClick={onClose}
             className="min-h-11 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent font-display"
           >
-            Entendido
+            {t("studio.shortcuts.gotIt")}
           </button>
         </div>
       </div>

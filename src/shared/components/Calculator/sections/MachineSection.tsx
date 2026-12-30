@@ -101,7 +101,7 @@ export function MachineSection({
             )
           }
           type="number"
-          unit="h/mês"
+          unit={t("calc.units.hoursPerMonth")}
           tooltip={t("tooltip.hoursPerMonth")}
         />
         <div className="@pair:col-span-2 @form:col-span-2 @form3:col-span-3 flex items-center justify-between surface rounded-xl p-4 sm:p-5">
@@ -152,7 +152,7 @@ export function MachineSection({
                 )
               }
               type="number"
-              prefix={`${currencySymbol}/mês`}
+              prefix={`${currencySymbol}${t("calc.units.perMonth")}`}
               tooltip={t("tooltip.maintenanceCost")}
             />
           </div>

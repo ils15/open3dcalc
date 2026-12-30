@@ -1,14 +1,16 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  beforeAll,
+} from "vitest";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: true }));
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (key: string) => key,
-    i18n: { resolvedLanguage: "pt-BR", language: "pt-BR" },
-  }),
-}));
 vi.mock("@/shared/hooks/useDemoMode", () => ({ useIsDemoMode: () => false }));
 vi.mock("@/shared/stores/demoModeStore", () => ({
   useDemoModeStore: { getState: () => ({ enter: vi.fn() }) },
@@ -22,6 +24,11 @@ import {
   getLastPiiWriteRefusal,
   resetLocalPiiPersistenceForTests,
 } from "@/shared/lib/localPiiPersistence";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -87,7 +94,9 @@ describe("StudioCustomerView Beta real save (no gate mock)", () => {
     expect(useCustomerStore.getState().customers[0].name).toBe("Maria Cliente");
     expect(screen.getByText("Maria Cliente")).toBeInTheDocument();
     expect(getLastPiiWriteRefusal()).toBeNull();
-    expect(screen.queryByText(/privacy\.vault\.writeRefusedTitle/)).toBeNull();
+    expect(
+      screen.queryByText(i18n.t("privacy.vault.writeRefusedTitle")),
+    ).toBeNull();
     const raw = window.localStorage.getItem("open3dcalc_customers_v1");
     expect(raw).toContain("Maria Cliente");
     expect(

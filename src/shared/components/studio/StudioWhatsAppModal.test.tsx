@@ -1,8 +1,13 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, beforeAll } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import React from "react";
 import { StudioWhatsAppModal } from "./StudioWhatsAppModal";
 import { useWorkshopProfileStore } from "@/shared/stores/workshopProfileStore";
+import i18n from "@/shared/i18n/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("pt-BR");
+});
 
 vi.mock("canvas-confetti", () => ({
   default: vi.fn(),

@@ -62,7 +62,7 @@ export const DEFAULT_WORKSHOP_PROFILE: WorkshopProfile = {
   defaultLeadTime: "3 a 5 dias úteis",
   defaultWarranty:
     "Garantia de 90 dias contra defeitos dimensionais de fabricação",
-  reportPrimaryColor: "#2563eb",
+  reportPrimaryColor: "#3730a3",
 };
 
 export const DEFAULT_WHATSAPP_TEMPLATES: WhatsAppTemplate[] = [
