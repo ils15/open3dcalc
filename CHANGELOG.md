@@ -1,5 +1,24 @@
 # Changelog
 
+## v2.3.0
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.2.0...v2.3.0)
+
+### 🚀 Enhancements
+
+- **android:** Add Capacitor 8.7.2 app and apply Índigo Técnico identity ([#400](https://github.com/ils15/open3dcalc/pull/400))
+- **spools:** Support Dual/Tri Color spools, finishes, and expanded catalog ([#402](https://github.com/ils15/open3dcalc/pull/402))
+
+### 🩹 Fixes
+
+- **ci:** Atualiza o vite e acelera o teste do changelog ([#397](https://github.com/ils15/open3dcalc/pull/397))
+- Durações sem "60m" e validação do link compartilhado ([#395](https://github.com/ils15/open3dcalc/pull/395))
+- **calculator:** Warn when tax and marketplace fees reach 100% ([#401](https://github.com/ils15/open3dcalc/pull/401))
+
+### ❤️ Contributors
+
+- Igor Leite Da Silva <igorleite-ils@hotmail.com>
+
 ## v2.2.0
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.1.5...v2.2.0)
