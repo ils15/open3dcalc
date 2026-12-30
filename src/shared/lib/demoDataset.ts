@@ -120,6 +120,9 @@ const DEMO_PRINTER_MACHINES: Record<string, MachineCosts> = {
 };
 
 /** Custo de máquina do SLA do demo (Elegoo Saturn 4-like). */
+/** Resina não sai de uma impressora de filamento. */
+const DEMO_RESIN_PRINTER_ID = "anycubic_photon_m3";
+
 const DEMO_RESIN_MACHINE: MachineCosts = {
   enabled: true,
   machineCost: 4500,
@@ -837,7 +840,7 @@ function buildResinSnapshot(o: ResinCalcInput): DemoSnapshot {
     resinOps: { ...DEFAULT_RESIN_OPS },
     resinSoft: { ...DEFAULT_RESIN_SOFT },
     fixedCosts: { ...DEFAULT_FIXED_COSTS },
-    selectedPrinterId: DEMO_PRINTER_IDS[1],
+    selectedPrinterId: DEMO_RESIN_PRINTER_ID,
     selectedMarketplaceId: DEMO_MARKETPLACE_ID,
     productName: o.productName,
     quantity: 1,
