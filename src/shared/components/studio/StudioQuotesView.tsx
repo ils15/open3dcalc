@@ -68,7 +68,7 @@ const STATUS_CONFIG: Record<
   },
   sent: {
     label: "Enviado",
-    color: "text-info",
+    color: "text-accent",
     bg: "bg-accent-subtle",
     border: "border-accent/40",
   },
@@ -221,7 +221,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
       value: totalQuotesCount,
       unit: "emitidos",
       subtitle: `${pendingQuotes.length} em negociação / rascunho`,
-      icon: <FileText className="w-4 h-4 text-info" />,
+      icon: <FileText className="w-4 h-4 text-accent" />,
     },
     {
       id: "approved-total",
@@ -483,14 +483,14 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       key={st}
                       type="button"
                       onClick={() => setStatusFilter(st)}
-                      className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                      className={`min-h-11 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                         isActive
                           ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                           : "bg-surface-sunken text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
                       }`}
                     >
                       <span>{label}</span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-raised/60">
+                      <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-surface-raised/60">
                         {count}
                       </span>
                     </button>
@@ -535,7 +535,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenNewQuote}
-                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
+                className="flex min-h-11 items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
                 <span className="hidden md:inline">Proposta Rápida</span>
@@ -554,7 +554,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               type="button"
               onClick={() => importInputRef.current?.click()}
               title="Importar orçamentos (.json ou .open3dcalc)"
-              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-sunken border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Importar</span>
@@ -563,7 +563,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md shrink-0 hover:scale-[1.02] active:scale-[0.98] font-display"
             >
               <Plus className="w-4 h-4" />
               <span>Novo Orçamento</span>
@@ -575,7 +575,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
       {/* Quote List or Cards + Split Inspector */}
       {filteredQuotes.length === 0 ? (
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-12 text-center flex flex-col items-center justify-center">
-          <div className="w-14 h-14 rounded-2xl bg-accent-subtle border border-accent/20 flex items-center justify-center text-info mb-3">
+          <div className="w-14 h-14 rounded-2xl bg-accent-subtle border border-accent/20 flex items-center justify-center text-accent mb-3">
             <FileText className="w-7 h-7" />
           </div>
           <h3 className="text-base font-bold text-text-primary mb-1">
@@ -590,7 +590,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Criar Primeiro Orçamento</span>
@@ -598,7 +598,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <button
               type="button"
               onClick={() => importInputRef.current?.click()}
-              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-raised border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
+              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-raised border border-border-subtle hover:bg-surface-overlay text-text-secondary hover:text-text-primary text-xs font-semibold transition-all"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>Importar Dados</span>
@@ -618,7 +618,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
           badge={
             selectedQuote ? (
               <span
-                className={`inline-block text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full font-bold border ${STATUS_CONFIG[selectedQuote.status].bg} ${STATUS_CONFIG[selectedQuote.status].color} ${STATUS_CONFIG[selectedQuote.status].border}`}
+                className={`inline-block text-[10px] uppercase px-2.5 py-0.5 rounded-full font-bold border ${STATUS_CONFIG[selectedQuote.status].bg} ${STATUS_CONFIG[selectedQuote.status].color} ${STATUS_CONFIG[selectedQuote.status].border}`}
               >
                 {STATUS_CONFIG[selectedQuote.status].label}
               </span>
@@ -628,7 +628,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             selectedQuote ? (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[10px] font-mono uppercase font-bold text-text-secondary">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary">
                     Transição Rápida de Status
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -640,7 +640,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                           onClick={() =>
                             handleQuickStatusUpdate(selectedQuote, st)
                           }
-                          className={`min-h-10 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${
+                          className={`min-h-10 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
                             selectedQuote.status === st
                               ? `${STATUS_CONFIG[st].bg} ${STATUS_CONFIG[st].color} ${STATUS_CONFIG[st].border}`
                               : "bg-surface-sunken border-border-subtle text-text-secondary hover:bg-surface-overlay hover:text-text-primary"
@@ -654,7 +654,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 </div>
 
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase font-bold text-text-secondary block">
+                  <span className="text-[10px] uppercase font-bold text-text-secondary block">
                     Peças ({selectedQuote.items.length})
                   </span>
                   {selectedQuote.items.map((it, idx) => (
@@ -665,16 +665,16 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       <span className="truncate">
                         {it.quantity}x {it.name}
                       </span>
-                      <span className="font-mono font-bold text-positive shrink-0 ml-2">
+                      <span className="tabular-nums font-bold text-positive shrink-0 ml-2">
                         {formatCurrency(it.quantity * it.unitPrice)}
                       </span>
                     </div>
                   ))}
                   <div className="pt-2 border-t border-border-subtle flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase text-text-muted">
+                    <span className="text-[10px] uppercase text-text-muted">
                       Total Final
                     </span>
-                    <span className="text-base font-extrabold text-positive font-mono">
+                    <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedQuote.total)}
                     </span>
                   </div>
@@ -715,7 +715,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => exportQuoteToPdf(selectedQuote)}
-                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all"
+                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>PDF Comercial</span>
@@ -723,7 +723,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => shareWhatsApp(selectedQuote)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--positive-fill)] bg-[var(--positive-fill)] text-[var(--positive-fill-fg)] font-bold text-xs hover:brightness-110 transition-all"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--accent-fill)] bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] font-bold text-xs hover:brightness-110 transition-all font-display"
                 >
                   <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -731,7 +731,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openEditModal(selectedQuote)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Editar</span>
@@ -745,20 +745,20 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] font-mono uppercase tracking-wider text-text-secondary">
-                      <th className="py-3.5 px-4 font-bold">CÓDIGO</th>
-                      <th className="py-3.5 px-4 font-bold">CLIENTE</th>
-                      <th className="py-3.5 px-4 font-bold">
+                    <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] uppercase tracking-wider text-text-secondary">
+                      <th className="py-3.5 px-3 font-bold">CÓDIGO</th>
+                      <th className="py-3.5 px-3 font-bold">CLIENTE</th>
+                      <th className="py-3.5 px-3 font-bold">
                         PROPOSTA & PEÇAS
                       </th>
-                      <th className="py-3.5 px-4 font-bold">DATA / EMISSÃO</th>
-                      <th className="py-3.5 px-4 font-bold text-center">
+                      <th className="py-3.5 px-3 font-bold">EMISSÃO</th>
+                      <th className="py-3.5 px-3 font-bold text-center">
                         STATUS
                       </th>
-                      <th className="py-3.5 px-4 font-bold text-right">
-                        VALOR TOTAL
+                      <th className="py-3.5 px-3 font-bold text-right">
+                        VALOR
                       </th>
-                      <th className="py-3.5 px-4 font-bold text-right">
+                      <th className="py-3.5 px-3 font-bold text-right">
                         AÇÕES
                       </th>
                     </tr>
@@ -792,13 +792,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                               : "hover:bg-surface-overlay/50"
                           }`}
                         >
-                          <td className="py-3.5 px-4 whitespace-nowrap">
-                            <span className="text-xs font-mono font-bold text-info px-2 py-1 rounded bg-accent-subtle border border-accent/20">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
+                            <span className="text-xs tabular-nums font-bold text-accent px-2 py-1 rounded bg-accent-subtle border border-accent/20">
                               #{String(quote.number).padStart(3, "0")}
                             </span>
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
                             <div className="flex items-center gap-2">
                               <div className="w-7 h-7 rounded-full bg-surface-sunken border border-border-subtle flex items-center justify-center text-[10px] font-bold text-text-secondary">
                                 {customerDisplayName
@@ -818,13 +818,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             </div>
                           </td>
 
-                          <td className="py-3.5 px-4">
+                          <td className="py-3.5 px-3">
                             <div className="max-w-xs md:max-w-md">
-                              <span className="font-bold text-text-secondary block truncate group-hover:text-info transition-colors">
+                              <span className="font-bold text-text-secondary block truncate group-hover:text-accent transition-colors">
                                 {quote.title}
                               </span>
                               <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-text-secondary truncate">
-                                <span className="px-1.5 py-0.2 rounded bg-surface-sunken text-[10px] text-text-secondary font-mono">
+                                <span className="px-1.5 py-0.2 rounded bg-surface-sunken text-[10px] text-text-secondary tabular-nums">
                                   {quote.items.length}{" "}
                                   {quote.items.length === 1 ? "item" : "itens"}
                                 </span>
@@ -837,7 +837,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             </div>
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap text-text-secondary font-mono text-[11px]">
+                          <td className="py-3.5 px-3 whitespace-nowrap text-text-secondary tabular-nums text-[11px]">
                             <div className="flex items-center gap-1">
                               <Calendar className="w-3 h-3 text-text-muted" />
                               <span>{dateStr}</span>
@@ -852,29 +852,29 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             ) : null}
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap text-center">
+                          <td className="py-3.5 px-3 whitespace-nowrap text-center">
                             <span
-                              className={`inline-block text-[10px] font-mono uppercase px-2.5 py-1 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
+                              className={`inline-block text-[10px] uppercase px-2.5 py-1 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
                             >
                               {statusCfg.label}
                             </span>
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap text-right">
-                            <span className="text-sm font-extrabold text-positive font-mono">
+                          <td className="py-3.5 px-3 whitespace-nowrap text-right">
+                            <span className="text-sm font-extrabold text-positive tabular-nums">
                               {formatCurrency(quote.total)}
                             </span>
                           </td>
 
                           <td
-                            className="py-3.5 px-4 whitespace-nowrap text-right"
+                            className="py-3.5 px-3 whitespace-nowrap text-right"
                             onClick={(e) => e.stopPropagation()}
                           >
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => setViewingQuote(quote)}
-                                className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-info border border-accent/30 transition-all"
+                                className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
                                 title="Visualizar Proposta"
                                 aria-label={`Visualizar proposta #${String(quote.number).padStart(3, "0")} para ${customerDisplayName}`}
                               >
@@ -894,7 +894,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => shareWhatsApp(quote)}
-                                className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--positive-fill)] hover:bg-[var(--positive-fill)] hover:text-[var(--positive-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+                                className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
                                 title="Enviar no WhatsApp"
                                 aria-label={`Enviar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} no WhatsApp`}
                               >
@@ -967,17 +967,17 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-xs font-mono font-bold text-info px-2 py-0.5 rounded bg-accent-subtle border border-accent/20">
+                        <span className="text-xs tabular-nums font-bold text-accent px-2 py-0.5 rounded bg-accent-subtle border border-accent/20">
                           #{String(quote.number).padStart(3, "0")}
                         </span>
                         <span
-                          className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
+                          className={`text-[9px] uppercase px-2 py-0.5 rounded-full font-bold border ${statusCfg.bg} ${statusCfg.color} ${statusCfg.border}`}
                         >
                           {statusCfg.label}
                         </span>
                       </div>
 
-                      <h3 className="text-sm font-bold text-text-primary group-hover:text-info transition-colors line-clamp-1">
+                      <h3 className="text-sm font-bold text-text-primary group-hover:text-accent transition-colors line-clamp-1">
                         {quote.title}
                       </h3>
 
@@ -995,7 +995,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                             {quote.items.length === 1 ? "item" : "itens"} no
                             pedido
                           </span>
-                          <span className="font-mono text-text-muted">
+                          <span className="tabular-nums text-text-muted">
                             {new Date(quote.createdAt).toLocaleDateString(
                               "pt-BR",
                             )}
@@ -1011,7 +1011,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                               <span className="truncate text-[11px]">
                                 {item.quantity}x {item.name}
                               </span>
-                              <span className="font-mono text-text-secondary text-[10px] ml-2">
+                              <span className="tabular-nums text-text-secondary text-[10px] ml-2">
                                 {formatCurrency(item.quantity * item.unitPrice)}
                               </span>
                             </div>
@@ -1030,10 +1030,10 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono uppercase text-text-muted">
+                        <span className="text-[10px] uppercase text-text-muted">
                           VALOR TOTAL:
                         </span>
-                        <span className="text-base font-extrabold text-positive font-mono">
+                        <span className="text-base font-extrabold text-positive tabular-nums">
                           {formatCurrency(quote.total)}
                         </span>
                       </div>
@@ -1042,7 +1042,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setViewingQuote(quote)}
-                          className="flex-1 flex min-h-11 items-center justify-center gap-1 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-info font-semibold text-xs border border-accent/30 transition-all"
+                          className="flex-1 flex min-h-11 items-center justify-center gap-1 py-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent font-semibold text-xs border border-accent/30 transition-all"
                           title="Visualizar detalhes da proposta"
                           aria-label={`Visualizar proposta #${String(quote.number).padStart(3, "0")} para ${customerDisplayName}`}
                         >
@@ -1063,7 +1063,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => shareWhatsApp(quote)}
-                          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--positive-fill)] hover:bg-[var(--positive-fill)] hover:text-[var(--positive-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+                          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-positive/30 bg-positive-subtle p-1.5 text-positive transition-colors hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-[var(--accent-fill-fg)] active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
                           title="Compartilhar no WhatsApp"
                           aria-label={`Enviar orçamento #${String(quote.number).padStart(3, "0")} de ${customerDisplayName} no WhatsApp`}
                         >
@@ -1115,7 +1115,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   id="studio-quote-form-title"
                   className="text-base font-bold text-text-primary flex items-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-info" />
+                  <FileText className="w-4 h-4 text-accent" />
                   {editingQuote
                     ? `Editar Orçamento #${String(editingQuote.number).padStart(3, "0")}`
                     : "Novo Orçamento Comercial"}
@@ -1137,7 +1137,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <form onSubmit={handleSaveQuote} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     TÍTULO DA PROPOSTA
                   </label>
                   <input
@@ -1146,12 +1146,12 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Ex: Lote de suportes para robótica"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CLIENTE VINCULADO
                   </label>
                   <select
@@ -1163,7 +1163,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                       );
                       if (c) setCustomerName(c.name);
                     }}
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   >
                     <option value="">Selecione um cliente cadastrado...</option>
                     {customers.map((c) => (
@@ -1178,7 +1178,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               {/* Status and Validity */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     STATUS
                   </label>
                   <select
@@ -1186,7 +1186,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     onChange={(e) =>
                       setStatus(e.target.value as Quote["status"])
                     }
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   >
                     <option value="draft">Rascunho</option>
                     <option value="sent">Enviado</option>
@@ -1196,19 +1196,19 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     VALIDADE DA PROPOSTA
                   </label>
                   <input
                     type="date"
                     value={validUntil}
                     onChange={(e) => setValidUntil(e.target.value)}
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     DESCONTO GLOBAL (%)
                   </label>
                   <input
@@ -1217,7 +1217,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     max="100"
                     value={globalDiscount}
                     onChange={(e) => setGlobalDiscount(Number(e.target.value))}
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
               </div>
@@ -1231,7 +1231,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   <button
                     type="button"
                     onClick={addItemToForm}
-                    className="flex items-center gap-1 text-info hover:underline font-bold text-xs"
+                    className="flex items-center gap-1 text-accent hover:underline font-bold text-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Adicionar Peça</span>
@@ -1289,7 +1289,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                         </div>
                       </div>
                       <div className="col-span-2 flex items-center justify-end gap-1">
-                        <span className="font-mono text-positive text-xs font-bold">
+                        <span className="tabular-nums text-positive text-xs font-bold">
                           {formatCurrency(it.quantity * it.unitPrice)}
                         </span>
                         <button
@@ -1308,7 +1308,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               {/* Conditions and Notes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CONDIÇÕES DE PAGAMENTO
                   </label>
                   <input
@@ -1316,13 +1316,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
                     placeholder="Ex: 50% entrada + 50% na entrega"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="studio-quote-delivery"
-                    className="text-[10px] text-text-secondary uppercase font-mono block mb-1"
+                    className="text-[10px] text-text-secondary uppercase block mb-1"
                   >
                     {t("quotes.deliveryEstimate")}
                   </label>
@@ -1332,13 +1332,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     value={deliveryEstimate}
                     onChange={(e) => setDeliveryEstimate(e.target.value)}
                     placeholder="Ex: 10 dias úteis"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="studio-quote-notes"
-                    className="text-[10px] text-text-secondary uppercase font-mono block mb-1"
+                    className="text-[10px] text-text-secondary uppercase block mb-1"
                   >
                     {t("quotes.footerNote")}
                   </label>
@@ -1348,7 +1348,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Ex: Frete por conta do estúdio"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none"
                   />
                 </div>
               </div>
@@ -1366,7 +1366,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                   <span className="text-[11px] text-text-secondary">
                     Total Final:
                   </span>
-                  <span className="text-lg font-extrabold text-positive font-mono">
+                  <span className="text-lg font-extrabold text-positive tabular-nums">
                     {formatCurrency(formTotal)}
                   </span>
                 </div>
@@ -1376,13 +1376,13 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="min-h-11 px-4 py-2 rounded-xl text-xs font-semibold text-text-secondary hover:text-text-primary bg-surface-sunken hover:bg-surface-overlay transition-colors"
+                  className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-text-primary bg-surface-sunken hover:bg-surface-overlay transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="min-h-11 px-5 py-2 rounded-xl text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md"
+                  className="min-h-11 px-5 py-2 rounded-lg text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md font-display"
                 >
                   {editingQuote ? "Salvar Alterações" : "Criar Orçamento"}
                 </button>
@@ -1404,7 +1404,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             <PiiWriteRefusalNotice storeKey={PII_STORE_KEY.quotes} />
             <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
               <div>
-                <span className="text-[10px] font-mono text-info font-bold uppercase">
+                <span className="text-[10px] text-accent font-bold uppercase">
                   ORÇAMENTO #{String(viewingQuote.number).padStart(3, "0")}
                 </span>
                 <h3
@@ -1450,7 +1450,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
 
             {/* Items table */}
             <div className="flex flex-col gap-2">
-              <span className="text-[10px] font-mono uppercase text-text-secondary font-bold">
+              <span className="text-[10px] uppercase text-text-secondary font-bold">
                 PEÇAS & PRODUTOS:
               </span>
               <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2">
@@ -1462,7 +1462,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                     <span className="text-text-secondary">
                       {it.quantity}x {it.name}
                     </span>
-                    <span className="font-mono text-positive font-bold">
+                    <span className="tabular-nums text-positive font-bold">
                       {formatCurrency(it.quantity * it.unitPrice)}
                     </span>
                   </div>
@@ -1473,7 +1473,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
             {/* Total and Notes */}
             <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
               <div>
-                <span className="text-[10px] text-text-muted uppercase font-mono block">
+                <span className="text-[10px] text-text-muted uppercase block">
                   CONDIÇÕES:
                 </span>
                 <span className="text-xs text-text-secondary">
@@ -1481,10 +1481,10 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-text-muted uppercase font-mono block">
+                <span className="text-[10px] text-text-muted uppercase block">
                   TOTAL DA PROPOSTA:
                 </span>
-                <span className="text-xl font-extrabold text-positive font-mono">
+                <span className="text-xl font-extrabold text-positive tabular-nums">
                   {formatCurrency(viewingQuote.total)}
                 </span>
               </div>
@@ -1495,7 +1495,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <button
                 type="button"
                 onClick={() => shareWhatsApp(viewingQuote)}
-                className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-[var(--positive-fill)] bg-[var(--positive-fill)] px-3 py-2 text-xs font-bold text-[var(--positive-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)]"
+                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--accent-fill)] bg-[var(--accent-fill)] px-3 py-2 text-xs font-bold text-[var(--accent-fill-fg)] shadow-sm transition-[filter,transform] hover:brightness-110 active:scale-[.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-raised)] font-display"
               >
                 <BrandIcon brand="whatsapp" className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
@@ -1503,7 +1503,7 @@ export const StudioQuotesView: React.FC<StudioQuotesViewProps> = ({
               <button
                 type="button"
                 onClick={() => exportQuoteToPdf(viewingQuote)}
-                className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md"
+                className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-[var(--color-accent-fill-fg)] bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 transition-colors shadow-md font-display"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PDF</span>

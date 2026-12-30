@@ -174,7 +174,7 @@ function BridgeErrorSurface({
             <p
               className={
                 filled
-                  ? "text-xs text-[var(--color-text-muted)] mt-1 font-mono break-words"
+                  ? "text-xs text-[var(--color-text-muted)] mt-1 tabular-nums break-words"
                   : "text-[11px] text-[var(--danger-fill-fg)] opacity-90"
               }
             >
@@ -196,7 +196,7 @@ function BridgeErrorSurface({
             onClick={onAction}
             className={
               filled
-                ? "inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                ? "inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-danger-fill)] text-[var(--color-danger-fill-fg)] hover:bg-[var(--color-danger-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
                 : "inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--danger-fill-fg)] text-[var(--danger-fill)] hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             }
           >
@@ -210,7 +210,7 @@ function BridgeErrorSurface({
               aria-label={dismissLabel}
               className={
                 filled
-                  ? "inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  ? "inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
                   : "shrink-0 rounded focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
               }
             >

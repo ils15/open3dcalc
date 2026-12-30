@@ -97,7 +97,7 @@ export function Step4Result({
         <button
           type="button"
           onClick={onFinish}
-          className="min-h-11 rounded-lg bg-[var(--accent-fill)] px-5 font-semibold text-[var(--accent-fill-fg)] transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
+          className="min-h-11 rounded-lg bg-[var(--accent-fill)] px-5 font-semibold text-[var(--accent-fill-fg)] transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 font-display"
         >
           {t("wizard.nav.finish")}
         </button>

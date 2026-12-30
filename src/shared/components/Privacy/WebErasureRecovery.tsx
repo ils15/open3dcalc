@@ -72,7 +72,7 @@ export function WebErasureRecovery(): React.ReactElement {
           : t("privacy.webErasure.pending")}
       </p>
       {status?.blockerCodes.length ? (
-        <p className="text-xs text-[var(--color-text-muted)] font-mono break-words">
+        <p className="text-xs text-[var(--color-text-muted)] tabular-nums break-words">
           {t("privacy.webErasure.blockers")}: {status.blockerCodes.join(", ")}
         </p>
       ) : null}
@@ -90,7 +90,7 @@ export function WebErasureRecovery(): React.ReactElement {
         type="button"
         onClick={() => void retry()}
         disabled={busy || status?.available !== true}
-        className="min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+        className="min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
       >
         {busy ? t("privacy.webErasure.working") : t("privacy.webErasure.retry")}
       </button>

@@ -51,7 +51,7 @@ describe("StudioHeader theme surfaces", () => {
       );
 
       expect(container.querySelector("header")).toHaveClass(
-        "bg-[var(--color-bg-elevated)]",
+        "bg-surface-chrome",
         "border-[var(--color-border)]",
         "text-[var(--color-text-primary)]",
       );

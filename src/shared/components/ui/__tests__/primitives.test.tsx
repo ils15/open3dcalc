@@ -158,14 +158,14 @@ describe("Clean Technical Tactile Keycap UI primitives", () => {
   });
 
   describe("Badge", () => {
-    it("renders semantic variants and mono font", () => {
+    it("renders semantic variants and tabular numerals", () => {
       render(
         <Badge variant="positive" mono>
           +42%
         </Badge>,
       );
       const badge = screen.getByText("+42%");
-      expect(badge.className).toContain("font-mono");
+      expect(badge.className).toContain("tabular-nums");
       expect(badge.className).toContain("text-[var(--positive)]");
     });
   });
@@ -185,8 +185,8 @@ describe("Clean Technical Tactile Keycap UI primitives", () => {
       );
     });
 
-    it("renders standalone V2c mark variant", () => {
-      const { container } = render(<LogoMark variant="mark" size="lg" />);
+    it("renders the standalone mark at the requested size", () => {
+      const { container } = render(<LogoMark size="lg" />);
       const svg = container.querySelector("svg");
       expect(svg).toHaveAttribute("width", "40");
       expect(svg).toHaveAttribute("viewBox", "0 0 100 100");

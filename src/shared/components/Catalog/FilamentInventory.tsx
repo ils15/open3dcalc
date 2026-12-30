@@ -416,7 +416,7 @@ export function FilamentInventory() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowPalette(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors border border-[var(--color-border)]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors border border-[var(--color-border)]"
           >
             <Palette className="w-4 h-4" />
             Paleta de Cores
@@ -424,7 +424,7 @@ export function FilamentInventory() {
           <button
             onClick={openAdd}
             data-tutorial="inventory-add"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] active:bg-[var(--color-accent-fill-hover)] transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] active:bg-[var(--color-accent-fill-hover)] transition-colors font-display"
           >
             <Plus className="w-4 h-4" />
             {t("inventory.newSpool")}
@@ -440,7 +440,7 @@ export function FilamentInventory() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar cor, marca, material..."
-            className="w-full h-11 pl-10 pr-9 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+            className="w-full h-11 pl-10 pr-9 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
           />
           {search && (
             <button
@@ -646,7 +646,7 @@ export function FilamentInventory() {
                   title="Adicionar cor personalizada"
                   aria-label="Adicionar cor personalizada"
                   aria-expanded={showAddColor}
-                  className="shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
+                  className="shrink-0 w-11 h-11 flex items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-border-hover)] transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -691,7 +691,7 @@ export function FilamentInventory() {
                     type="button"
                     onClick={handleAddColor}
                     disabled={!newColorName.trim()}
-                    className="shrink-0 h-11 px-4 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-semibold hover:bg-[var(--color-accent-fill-hover)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="shrink-0 h-11 px-4 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-semibold hover:bg-[var(--color-accent-fill-hover)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed font-display"
                   >
                     Adicionar
                   </button>
@@ -762,7 +762,7 @@ export function FilamentInventory() {
               disabled={
                 !form.brand.trim() || !form.color.trim() || !form.weight
               }
-              className="mt-5 w-full py-3 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--color-accent-fill-hover)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="mt-5 w-full py-3 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--color-accent-fill-hover)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
             >
               {editingId
                 ? t("inventory.saveChanges")

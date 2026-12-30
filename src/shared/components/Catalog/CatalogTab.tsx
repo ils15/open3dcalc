@@ -312,7 +312,7 @@ export function CatalogTab({
             aria-controls="tabpanel-printers"
             onClick={() => setSection("printers")}
             onKeyDown={(e) => handleTabKeyDown(e, "printers")}
-            className={`min-h-11 w-full rounded-xl px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "printers" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
+            className={`min-h-11 w-full rounded-lg px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "printers" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
           >
             {t("catalog.printers")}
           </button>
@@ -322,7 +322,7 @@ export function CatalogTab({
             aria-controls="tabpanel-materials"
             onClick={() => setSection("materials")}
             onKeyDown={(e) => handleTabKeyDown(e, "materials")}
-            className={`min-h-11 w-full rounded-xl px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "materials" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
+            className={`min-h-11 w-full rounded-lg px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "materials" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
           >
             {t("catalog.materials")}
           </button>
@@ -332,7 +332,7 @@ export function CatalogTab({
             aria-controls="tabpanel-marketplaces"
             onClick={() => setSection("marketplaces")}
             onKeyDown={(e) => handleTabKeyDown(e, "marketplaces")}
-            className={`min-h-11 w-full rounded-xl px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "marketplaces" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
+            className={`min-h-11 w-full rounded-lg px-3 py-2.5 text-center text-sm font-semibold whitespace-nowrap transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${section === "marketplaces" ? "bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
           >
             {t("catalog.marketplaces")}
           </button>
@@ -639,7 +639,7 @@ function PrinterManager({
           type="button"
           aria-expanded={showCreateForm}
           onClick={() => setShowCreateForm(true)}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] px-3.5 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] transition-all shadow-sm shrink-0 self-start sm:self-auto"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] px-3.5 py-2 text-xs font-bold text-[var(--color-accent-fill-fg)] transition-all shadow-sm shrink-0 self-start sm:self-auto font-display"
         >
           <Plus aria-hidden="true" className="h-4 w-4" />
           <span>{t("catalog.addPrinter")}</span>
@@ -790,7 +790,7 @@ function PrinterManager({
               <button
                 type="button"
                 onClick={() => setShowCreateForm(true)}
-                className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent-fill)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-fill-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent-fill)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-fill-fg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
               >
                 <Plus aria-hidden="true" className="h-4 w-4" />
                 {t("catalog.addPrinter")}
@@ -871,7 +871,7 @@ function PrinterManager({
               type="button"
               onClick={savePrinter}
               disabled={!editForm.name.trim()}
-              className="mt-5 w-full rounded-xl bg-[var(--positive-fill)] py-3 font-semibold text-[var(--positive-fill-fg)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--positive-fill)]"
+              className="mt-5 w-full rounded-lg bg-[var(--accent-fill)] py-3 font-semibold text-[var(--accent-fill-fg)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] font-display"
             >
               {t("catalog.saveChanges")}
             </button>
@@ -995,7 +995,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-accent)] font-bold">
+              <span className="text-[10px] uppercase tracking-wider text-[var(--color-accent)] font-bold">
                 ADICIONAR À MINHA FROTA
               </span>
             </div>
@@ -1058,7 +1058,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
               </button>
             </div>
 
-            <div className="text-xs text-[var(--color-text-muted)] font-mono hidden sm:block">
+            <div className="text-xs text-[var(--color-text-muted)] tabular-nums hidden sm:block">
               {filteredPresets.length} modelos encontrados
             </div>
           </div>
@@ -1131,7 +1131,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
 
               {/* Brands Horizontal Scroll */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-                <span className="text-[10px] text-[var(--color-text-muted)] font-mono uppercase shrink-0 mr-1">
+                <span className="text-[10px] text-[var(--color-text-muted)] uppercase shrink-0 mr-1">
                   MARCA:
                 </span>
                 {presetBrands.map((b) => (
@@ -1171,11 +1171,11 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                           className="mb-3 h-20 w-full"
                         />
                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className="text-[10px] font-mono font-bold text-[var(--color-text-secondary)] px-2 py-0.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border)]">
+                          <span className="text-[10px] tabular-nums font-bold text-[var(--color-text-secondary)] px-2 py-0.5 rounded bg-[var(--color-bg-elevated)] border border-[var(--color-border)]">
                             {preset.brand}
                           </span>
                           <span
-                            className={`rounded-full border px-2 py-0.5 text-[9px] font-mono font-bold uppercase ${
+                            className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase ${
                               preset.technology
                                 ? "border-[var(--color-accent-muted)] bg-[var(--color-accent-muted)] text-[var(--color-accent)]"
                                 : "border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)]"
@@ -1189,7 +1189,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                           {preset.name}
                         </h4>
 
-                        <div className="mt-2 space-y-1 text-[11px] font-mono text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] p-2 rounded-lg border border-[var(--color-border)]">
+                        <div className="mt-2 space-y-1 text-[11px] tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] p-2 rounded-lg border border-[var(--color-border)]">
                           <div className="flex items-center justify-between">
                             <span>Volume:</span>
                             <span className="text-[var(--color-text-primary)]">
@@ -1214,7 +1214,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                       <button
                         type="button"
                         onClick={() => selectPreset(preset)}
-                        className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all shadow-sm"
+                        className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all shadow-sm font-display"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Adicionar esta Máquina</span>
@@ -1239,7 +1239,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Voltar para a Lista de Presets</span>
                 </button>
-                <span className="text-xs font-mono text-[var(--color-text-muted)]">
+                <span className="text-xs tabular-nums text-[var(--color-text-muted)]">
                   Ajuste os parâmetros conforme os dados da sua oficina
                 </span>
               </div>
@@ -1289,20 +1289,20 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
               {/* Economic & Hourly Cost Summary */}
               <div className="bg-[var(--color-bg-secondary)] border border-[var(--color-border)] p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] block mb-1">
+                  <span className="text-[10px] uppercase text-[var(--color-text-muted)] block mb-1">
                     CUSTO CALCULADO DA HORA DE MÁQUINA
                   </span>
                   <div className="text-sm font-bold text-[var(--color-text-primary)] flex items-center gap-3">
                     <span>
                       Depreciação:{" "}
-                      <strong className="font-mono text-[var(--color-text-secondary)]">
+                      <strong className="tabular-nums text-[var(--color-text-secondary)]">
                         {currencySymbol} {depreciationPerHour.toFixed(2)}/h
                       </strong>
                     </span>
                     <span>•</span>
                     <span>
                       Manutenção:{" "}
-                      <strong className="font-mono text-[var(--color-text-secondary)]">
+                      <strong className="tabular-nums text-[var(--color-text-secondary)]">
                         {currencySymbol} {numMaint.toFixed(2)}/h
                       </strong>
                     </span>
@@ -1310,10 +1310,10 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] block">
+                  <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">
                     TOTAL DE HORA-MÁQUINA:
                   </span>
-                  <span className="text-xl font-extrabold text-[var(--color-positive)] font-mono">
+                  <span className="text-xl font-extrabold text-[var(--color-positive)] tabular-nums">
                     {currencySymbol}{" "}
                     {totalMachineHourCost.toFixed(2).replace(".", ",")}/h
                   </span>
@@ -1328,7 +1328,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
           >
             {t("catalog.cancel")}
           </button>
@@ -1338,7 +1338,7 @@ function PrinterCreateForm({ onCancel, onCreated }: PrinterCreateFormProps) {
               type="button"
               onClick={add}
               disabled={!name.trim()}
-              className="px-5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md disabled:opacity-40"
+              className="px-5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md disabled:opacity-40 font-display"
             >
               {t("catalog.save")}
             </button>
@@ -1691,7 +1691,7 @@ function MaterialManager() {
           <button
             type="button"
             onClick={add}
-            className="w-full py-3 rounded-xl bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="w-full py-3 rounded-lg bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
             {t("catalog.save")}
           </button>
@@ -2045,7 +2045,7 @@ function MarketplaceManager() {
           <button
             type="button"
             onClick={add}
-            className="w-full py-3 rounded-xl bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="w-full py-3 rounded-lg bg-[var(--accent-fill)] text-[var(--color-accent-fill-fg)] font-semibold hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
             {t("catalog.save")}
           </button>

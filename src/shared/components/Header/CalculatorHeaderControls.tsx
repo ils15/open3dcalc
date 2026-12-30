@@ -22,7 +22,7 @@ export function CalculatorModeControl({
       data-testid="calculator-layout-control"
       className="flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--surface-sunken)] p-1"
     >
-      <span className="px-2 text-[10px] font-mono font-bold uppercase text-[var(--text-muted)]">
+      <span className="px-2 text-[10px] font-bold uppercase text-[var(--text-muted)]">
         MODO:
       </span>
       <button

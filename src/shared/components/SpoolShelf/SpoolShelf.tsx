@@ -174,7 +174,7 @@ export function SpoolShelf({
         <button
           type="button"
           onClick={openAdd}
-          className="flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-bold bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-bold bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] transition-colors shadow-sm font-display"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
           {t("spools.newSpool")}
@@ -188,7 +188,7 @@ export function SpoolShelf({
             <span>Total em Estoque</span>
             <Package className="w-4 h-4 text-[var(--color-accent)]" />
           </div>
-          <div className="text-xl font-black font-mono text-[var(--color-text-primary)]">
+          <div className="text-xl font-black tabular-nums text-[var(--color-text-primary)]">
             {spools.length} carretéis
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
@@ -201,7 +201,7 @@ export function SpoolShelf({
             <span>Peso Restante</span>
             <Scale className="w-4 h-4 text-[var(--color-accent)]" />
           </div>
-          <div className="text-xl font-black font-mono text-[var(--color-text-primary)]">
+          <div className="text-xl font-black tabular-nums text-[var(--color-text-primary)]">
             {(totalWeightGrams / 1000).toFixed(1)} kg
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
@@ -214,7 +214,7 @@ export function SpoolShelf({
             <span>Valor Investido</span>
             <DollarSign className="w-4 h-4 text-[var(--color-positive)]" />
           </div>
-          <div className="text-xl font-black font-mono text-[var(--color-positive)]">
+          <div className="text-xl font-black tabular-nums text-[var(--color-positive)]">
             {format(totalInvested)}
           </div>
           <div className="text-[11px] text-[var(--color-text-muted)] mt-0.5">
@@ -228,7 +228,7 @@ export function SpoolShelf({
             <AlertTriangle className="w-4 h-4 text-[var(--color-warning)]" />
           </div>
           <div
-            className={`text-xl font-black font-mono ${lowCount > 0 ? "text-[var(--color-warning)]" : "text-[var(--color-text-muted)]"}`}
+            className={`text-xl font-black tabular-nums ${lowCount > 0 ? "text-[var(--color-warning)]" : "text-[var(--color-text-muted)]"}`}
           >
             {lowCount}{" "}
             {lowCount === 1 ? "carretel baixo" : "carretéis acabando"}
@@ -251,7 +251,7 @@ export function SpoolShelf({
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("spools.searchPlaceholder")}
           aria-label={t("spools.searchPlaceholder")}
-          className="w-full h-11 pl-10 pr-9 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
+          className="w-full h-11 pl-10 pr-9 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all"
         />
         {search && (
           <button
@@ -338,7 +338,7 @@ export function SpoolShelf({
           type="button"
           onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
           aria-pressed={sortDir === "desc"}
-          className="h-11 px-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors flex items-center gap-1.5 text-xs font-semibold focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="h-11 px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors flex items-center gap-1.5 text-xs font-semibold focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
         >
           {sortDir === "asc" ? (
             <ArrowDownAZ className="w-4 h-4" aria-hidden="true" />

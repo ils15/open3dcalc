@@ -246,7 +246,7 @@ export function Calculator() {
                   data-testid="mobile-results-close"
                   onClick={() => setMobileResultsOpen(false)}
                   aria-label={t("common.close")}
-                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -319,14 +319,14 @@ export function Calculator() {
               aria-expanded={mobileResultsOpen}
               aria-controls="section-results"
               onClick={() => setMobileResultsOpen((prev) => !prev)}
-              className="pointer-events-auto w-full min-h-11 px-3.5 py-2 rounded-2xl border border-[var(--positive)]/40 bg-[var(--color-bg-elevated)]/95 backdrop-blur-md shadow-[var(--shadow-lg)] flex items-center justify-between gap-2 text-left transition-colors hover:border-[var(--positive)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="pointer-events-auto w-full min-h-11 px-3.5 py-2 rounded-lg border border-[var(--positive)]/40 bg-[var(--color-bg-elevated)]/95 backdrop-blur-md shadow-[var(--shadow-lg)] flex items-center justify-between gap-2 text-left transition-colors hover:border-[var(--positive)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
             >
               <div className="min-w-0 flex items-baseline gap-2 flex-wrap">
-                <span className="text-base font-extrabold font-mono text-[var(--text-primary)]">
+                <span className="text-base font-extrabold tabular-nums text-[var(--text-primary)]">
                   {hasValidResults ? formatMoney(calcResults!.sellPrice) : "--"}
                 </span>
                 {hasValidResults && (
-                  <span className="text-xs font-mono font-semibold text-[var(--positive)] whitespace-nowrap">
+                  <span className="text-xs tabular-nums font-semibold text-[var(--positive)] whitespace-nowrap">
                     {formatMoney(calcResults!.profit)} · +
                     {Math.round(calcResults!.targetMarginPercent ?? 0)}%
                   </span>

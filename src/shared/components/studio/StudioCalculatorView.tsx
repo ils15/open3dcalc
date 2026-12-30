@@ -527,7 +527,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             sections stay rendered below, so nothing is orphaned. */}
         {!isBetaChannel && (
           <div className="w-full md:w-36 shrink-0 overflow-x-auto md:sticky md:top-[var(--calc-sticky-top,4.5rem)] md:max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] md:overflow-y-auto bg-surface-raised border border-border-subtle rounded-xl p-2.5 flex flex-row md:flex-col gap-1 select-none">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted px-2 py-1 hidden md:block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted px-2 py-1 hidden md:block">
               FORMULÁRIO
             </span>
             {[
@@ -549,7 +549,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 }}
                 className={`flex-1 md:flex-none min-h-11 text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
                   activeSection === sec.id
-                    ? "bg-accent-subtle text-info border border-accent/30"
+                    ? "bg-accent-subtle text-accent border border-accent/30"
                     : "text-text-secondary hover:text-text-secondary hover:bg-surface-raised"
                 }`}
               >
@@ -621,9 +621,9 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               onClick={() => handleTechSwitch("fdm")}
               aria-label="Insumo Filamento (FDM)"
               aria-pressed={tech === "fdm"}
-              className={`p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all relative overflow-hidden group ${
+              className={`p-3.5 rounded-lg border text-left flex items-start gap-3 transition-all relative overflow-hidden group ${
                 tech === "fdm"
-                  ? "bg-accent-subtle border-accent shadow-md shadow-accent/40 ring-1 ring-accent/40"
+                  ? "bg-accent-subtle border-accent ring-1 ring-accent/40"
                   : "bg-surface-raised border-border-subtle hover:border-border-subtle opacity-75 hover:opacity-100"
               }`}
             >
@@ -638,11 +638,11 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-bold text-text-primary group-hover:text-info transition-colors">
+                  <span className="text-xs font-bold text-text-primary group-hover:text-accent transition-colors">
                     Insumo Filamento (FDM)
                   </span>
                   {tech === "fdm" && (
-                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-accent-subtle text-info border border-accent/30">
+                    <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-accent-subtle text-accent border border-accent/30">
                       ATIVO
                     </span>
                   )}
@@ -651,7 +651,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   Carretéis termoplásticos (PLA, PETG, ABS, TPU) • Medição em
                   Gramas (g)
                 </p>
-                <div className="flex items-center gap-2 mt-2 text-[10px] text-text-secondary font-mono">
+                <div className="flex items-center gap-2 mt-2 text-[10px] text-text-secondary tabular-nums">
                   <span className="flex items-center gap-1 text-warning">
                     <Zap className="w-3 h-3" /> ~200W (Mesa + Bico)
                   </span>
@@ -666,9 +666,9 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               onClick={() => handleTechSwitch("resin")}
               aria-label="Insumo Resina (SLA / MSLA / DLP)"
               aria-pressed={tech === "resin"}
-              className={`p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all relative overflow-hidden group ${
+              className={`p-3.5 rounded-lg border text-left flex items-start gap-3 transition-all relative overflow-hidden group ${
                 tech === "resin"
-                  ? "bg-accent-subtle border-accent shadow-md shadow-accent/40 ring-1 ring-accent/40"
+                  ? "bg-accent-subtle border-accent ring-1 ring-accent/40"
                   : "bg-surface-raised border-border-subtle hover:border-border-subtle opacity-75 hover:opacity-100"
               }`}
             >
@@ -687,7 +687,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     Insumo Resina (SLA / MSLA / DLP)
                   </span>
                   {tech === "resin" && (
-                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-accent-subtle text-accent border border-accent/30">
+                    <span className="text-[9px] tabular-nums font-bold px-1.5 py-0.2 rounded bg-accent-subtle text-accent border border-accent/30">
                       ATIVO
                     </span>
                   )}
@@ -696,7 +696,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   Garrafas UV 405nm • Medição em Volume (ml) • Densidade &
                   Pós-Cura
                 </p>
-                <div className="flex items-center gap-2 mt-2 text-[10px] text-text-secondary font-mono">
+                <div className="flex items-center gap-2 mt-2 text-[10px] text-text-secondary tabular-nums">
                   <span className="flex items-center gap-1 text-accent">
                     <Zap className="w-3 h-3" /> ~60W LCD + Estação UV
                   </span>
@@ -710,7 +710,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
           {/* 🌟 NÍVEL DE COMPLEXIDADE DO FORMULÁRIO (RÁPIDO vs DETALHADO vs AVANÇADO) */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-surface-raised border border-border-subtle rounded-xl p-3">
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-info" />
+              <Sliders className="w-4 h-4 text-accent" />
               <div>
                 <span className="text-xs font-bold text-text-primary block">
                   Nível de Cálculo & Detalhamento:
@@ -783,7 +783,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
           {/* Piece Identification & Insumo Stock Integration */}
           <div className="bg-surface-raised border border-border-subtle rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="w-full sm:flex-1 relative">
-              <label className="text-[10px] font-mono uppercase font-bold text-text-secondary block mb-1">
+              <label className="text-[10px] uppercase font-bold text-text-secondary block mb-1">
                 IDENTIFICAÇÃO DA PEÇA / ARQUIVO 3D
               </label>
               <div className="relative">
@@ -802,7 +802,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInsumoPicker(!showInsumoPicker)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-accent-subtle hover:bg-accent-subtle border border-accent/30 text-info text-xs font-semibold transition-all whitespace-nowrap"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-accent-subtle hover:bg-accent-subtle border border-accent/30 text-accent text-xs font-semibold transition-all whitespace-nowrap"
                 title="Puxar material e custo direto do seu estoque cadastrado"
               >
                 <Package className="w-3.5 h-3.5" />
@@ -827,7 +827,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             <div className="bg-surface-raised border border-accent/40 rounded-xl p-3 shadow-2xl flex flex-col gap-2 animate-fade-up">
               <div className="flex items-center justify-between text-xs pb-1.5 border-b border-border-subtle">
                 <span className="font-bold text-text-primary flex items-center gap-1.5">
-                  <Package className="w-3.5 h-3.5 text-info" />
+                  <Package className="w-3.5 h-3.5 text-accent" />
                   Selecione do Estoque (
                   {tech === "resin" ? "Garrafas de Resina" : "Carretéis FDM"}):
                 </span>
@@ -846,7 +846,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   {onTabChange && (
                     <button
                       onClick={() => onTabChange("inventory")}
-                      className="text-info underline font-bold ml-1"
+                      className="text-accent underline font-bold ml-1"
                     >
                       Cadastrar em Insumos
                     </button>
@@ -869,12 +869,12 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                         }}
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="text-xs font-bold text-text-primary group-hover:text-info truncate">
+                        <div className="text-xs font-bold text-text-primary group-hover:text-accent truncate">
                           {spool.brand} {spool.material}
                         </div>
                         <div className="text-[10px] text-text-secondary flex items-center justify-between">
                           <span>{spool.color}</span>
-                          <span className="font-mono text-positive font-bold">
+                          <span className="tabular-nums text-positive font-bold">
                             R$ {spool.costPerKg.toFixed(2)}/
                             {tech === "resin" ? "L" : "kg"}
                           </span>
@@ -899,10 +899,10 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center justify-between border-b border-border-subtle pb-2">
               <h2 className="text-base sm:text-lg font-semibold text-text-primary flex items-center gap-2">
-                <Box className="w-4 h-4 text-info" />
+                <Box className="w-4 h-4 text-accent" />
                 1. INSUMO & CONSUMO DE MATERIAL
               </h2>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-accent-subtle text-info border border-accent/20 font-bold">
+              <span className="text-[11px] tabular-nums px-2 py-0.5 rounded bg-accent-subtle text-accent border border-accent/20 font-bold">
                 {tech === "resin"
                   ? "🧪 Resina Fotopolímero"
                   : "🧵 Filamento Termoplástico"}
@@ -912,7 +912,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             {tech === "resin" ? (
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     TIPO DE RESINA (UV 405nm)
                   </label>
                   <input
@@ -925,7 +925,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CUSTO / LITRO (R$/L)
                   </label>
                   <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -941,7 +941,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1 flex items-center justify-between">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1 flex items-center justify-between">
                     <span>DENSIDADE</span>
                     <span className="text-accent font-bold">
                       {resinDensity} g/cm³
@@ -967,7 +967,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
                 <div className="sm:col-span-4 bg-surface-sunken border border-border-subtle p-3 rounded-xl grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       VOLUME USADO NO FATIADOR (ml)
                     </label>
                     <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -986,7 +986,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       PESO EQUIVALENTE CALCULADO (g)
                     </label>
                     <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1004,7 +1004,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                         g
                       </span>
                       {materialCost > 0 && (
-                        <span className="ml-auto font-mono text-positive font-bold text-xs whitespace-nowrap">
+                        <span className="ml-auto tabular-nums text-positive font-bold text-xs whitespace-nowrap">
                           R$ {materialCost.toFixed(2).replace(".", ",")}
                         </span>
                       )}
@@ -1015,7 +1015,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     TIPO DE FILAMENTO
                   </label>
                   <input
@@ -1028,7 +1028,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     DIÂMETRO
                   </label>
                   <select
@@ -1044,7 +1044,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CUSTO / KG (R$/kg)
                   </label>
                   <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1061,7 +1061,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
                 <div className="sm:col-span-4 bg-surface-sunken border border-border-subtle p-3 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="w-full sm:w-1/2">
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       PESO ESTIMADO DO FATIADOR (g)
                     </label>
                     <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1073,15 +1073,15 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                         placeholder="0"
                         className="bg-transparent text-text-primary font-bold text-sm outline-none w-full"
                       />
-                      <span className="text-info font-bold ml-1">g</span>
+                      <span className="text-accent font-bold ml-1">g</span>
                     </div>
                   </div>
 
                   <div className="text-right w-full sm:w-auto">
-                    <span className="text-[10px] text-text-secondary uppercase font-mono block">
+                    <span className="text-[10px] text-text-secondary uppercase block">
                       CUSTO DE MATERIAL
                     </span>
-                    <span className="text-base font-extrabold text-positive font-mono">
+                    <span className="text-base font-extrabold text-positive tabular-nums">
                       R$ {materialCost.toFixed(2).replace(".", ",")}
                     </span>
                   </div>
@@ -1114,7 +1114,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                <label className="text-[10px] text-text-secondary uppercase block mb-1">
                   TEMPO DE IMPRESSÃO
                 </label>
                 <div className="flex items-center gap-2">
@@ -1142,7 +1142,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                <label className="text-[10px] text-text-secondary uppercase block mb-1">
                   {tech === "resin"
                     ? "POTÊNCIA LCD (UV)"
                     : "POTÊNCIA FDM (MESA+BICO)"}
@@ -1160,7 +1160,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               </div>
 
               <div>
-                <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                <label className="text-[10px] text-text-secondary uppercase block mb-1">
                   TARIFA ENERGIA (R$/kWh)
                 </label>
                 <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs justify-between">
@@ -1185,14 +1185,14 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     <Sparkles className="w-3.5 h-3.5 text-accent" />
                     Pós-Cura UV & Estação de Lavagem (Wash & Cure)
                   </span>
-                  <span className="text-[11px] font-mono text-accent">
+                  <span className="text-[11px] tabular-nums text-accent">
                     +{cureTimeMinutes + washTimeMinutes} min de pós-processo
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       TEMPO DE CURA UV
                     </label>
                     <div className="flex items-center bg-surface-sunken border border-accent/30 rounded-lg px-2.5 py-1.5 text-xs">
@@ -1211,7 +1211,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       TEMPO DE LAVAGEM (IPA)
                     </label>
                     <div className="flex items-center bg-surface-sunken border border-accent/30 rounded-lg px-2.5 py-1.5 text-xs">
@@ -1230,7 +1230,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       POTÊNCIA ESTAÇÃO CURA
                     </label>
                     <div className="flex items-center bg-surface-sunken border border-accent/30 rounded-lg px-2.5 py-1.5 text-xs">
@@ -1286,7 +1286,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 {tech === "resin" ? (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-raised p-3 rounded-xl border border-border-subtle">
                     <div>
-                      <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                      <label className="text-[10px] text-text-secondary uppercase block mb-1">
                         ÁLCOOL ISOPROPÍLICO (IPA)
                       </label>
                       <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1304,7 +1304,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                      <label className="text-[10px] text-text-secondary uppercase block mb-1">
                         EPIS (LUVAS + FILTRO)
                       </label>
                       <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1322,7 +1322,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                      <label className="text-[10px] text-text-secondary uppercase block mb-1">
                         DESGASTE FILME FEP
                       </label>
                       <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1342,7 +1342,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-surface-raised p-3 rounded-xl border border-border-subtle">
                     <div>
-                      <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                      <label className="text-[10px] text-text-secondary uppercase block mb-1">
                         ADESIVO / COLA DE MESA (R$)
                       </label>
                       <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1362,7 +1362,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                      <label className="text-[10px] text-text-secondary uppercase block mb-1">
                         DESGASTE DE BICO / NOZZLE (R$)
                       </label>
                       <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1385,7 +1385,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       HARDWARE / PARAFUSOS (R$)
                     </label>
                     <input
@@ -1398,7 +1398,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       EMBALAGEM & CAIXA (R$)
                     </label>
                     <input
@@ -1412,7 +1412,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
 
                   <div>
-                    <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                    <label className="text-[10px] text-text-secondary uppercase block mb-1">
                       ACABAMENTO / PINTURA (R$)
                     </label>
                     <input
@@ -1477,7 +1477,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   }}
                   className="w-full accent-[var(--color-success)] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-text-muted font-mono mt-1">
+                <div className="flex justify-between text-[10px] text-text-muted tabular-nums mt-1">
                   <span>10% (Mínimo)</span>
                   <span>100% (Padrão 2x)</span>
                   <span>250% (Alta Margem)</span>
@@ -1486,7 +1486,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-border-subtle">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     VALOR HORA DE TRABALHO
                   </label>
                   <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1500,7 +1500,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                   </div>
                 </div>
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     MÃO DE OBRA CALCULADA
                   </label>
                   <div className="bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs text-text-secondary font-bold">
@@ -1532,7 +1532,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     </span>
                   </div>
                 </div>
-                <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-accent-subtle text-accent font-bold border border-accent/30">
+                <span className="text-[9px] tabular-nums px-2 py-0.5 rounded bg-accent-subtle text-accent font-bold border border-accent/30">
                   PRO ATIVO
                 </span>
               </div>
@@ -1544,7 +1544,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     <span className="text-text-secondary font-semibold">
                       Suportes de Fatiamento (%):
                     </span>
-                    <span className="text-info font-mono font-bold">
+                    <span className="text-accent tabular-nums font-bold">
                       +{supportPercent}%
                     </span>
                   </div>
@@ -1555,7 +1555,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     step="5"
                     value={supportPercent}
                     onChange={(e) => setSupportPercent(Number(e.target.value))}
-                    className="w-full accent-[var(--color-info)] cursor-pointer"
+                    className="w-full accent-[var(--color-accent)] cursor-pointer"
                   />
                   <span className="text-[10px] text-text-muted">
                     Material adicional consumido na estrutura de suporte
@@ -1567,7 +1567,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                     <span className="text-text-secondary font-semibold">
                       Purga Multi-Cor (AMS / MMU):
                     </span>
-                    <span className="text-accent font-mono font-bold">
+                    <span className="text-accent tabular-nums font-bold">
                       +{multiColorPurgePercent}%
                     </span>
                   </div>
@@ -1591,7 +1591,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               {/* Canal de Venda e Taxas de Marketplace */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-surface-sunken p-3 rounded-xl border border-border-subtle">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CANAL DE VENDA (MARKETPLACE)
                   </label>
                   <select
@@ -1609,7 +1609,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     ALÍQUOTA DE IMPOSTO FISCAL (%)
                   </label>
                   <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1630,7 +1630,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     OVERHEAD FIXO OFICINA (R$/h)
                   </label>
                   <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 text-xs">
@@ -1653,7 +1653,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
 
               {/* Tabela de Preços por Quantidade (Atacado) */}
               <div className="bg-surface-sunken p-3 rounded-xl border border-border-subtle">
-                <span className="text-[10px] font-mono uppercase text-text-secondary font-bold block mb-2">
+                <span className="text-[10px] uppercase text-text-secondary font-bold block mb-2">
                   TABELA DE DESCONTOS PROGRESSIVOS POR QUANTIDADE (ATACADO)
                 </span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
@@ -1681,7 +1681,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                             : "0,00"}
                           /un
                         </span>
-                        <span className="text-[10px] text-positive font-mono block">
+                        <span className="text-[10px] text-positive tabular-nums block">
                           Lucro: R${" "}
                           {tierProfit > 0
                             ? tierProfit.toFixed(2).replace(".", ",")
@@ -1756,7 +1756,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
         {/* Cost vs Profit Row */}
         <div className="grid grid-cols-2 gap-2 text-center py-2 bg-surface-sunken rounded-xl p-2.5 border border-border-subtle">
           <div>
-            <span className="text-[10px] text-text-secondary uppercase font-mono block">
+            <span className="text-[10px] text-text-secondary uppercase block">
               CUSTO DE PRODUÇÃO
             </span>
             <span className="text-sm font-bold text-text-primary block">
@@ -1769,7 +1769,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             </span>
           </div>
           <div className="border-l border-border-subtle">
-            <span className="text-[10px] text-text-secondary uppercase font-mono block">
+            <span className="text-[10px] text-text-secondary uppercase block">
               LUCRO BRUTO
             </span>
             <span className="text-sm font-bold text-positive block">
@@ -1789,7 +1789,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             <div className="bg-surface-raised border border-accent/30 p-2.5 rounded-xl text-[11px] flex flex-col gap-1">
               <div className="flex items-center justify-between text-text-secondary font-semibold">
                 <span>LUCRO LÍQUIDO NO BOLSO:</span>
-                <span className="font-mono text-positive font-bold">
+                <span className="tabular-nums text-positive font-bold">
                   R$ {netProfitAfterDeductions.toFixed(2).replace(".", ",")}
                 </span>
               </div>
@@ -1821,7 +1821,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 <span className="w-2 h-2 rounded-sm bg-accent" />{" "}
                 {tech === "resin" ? "Resina Líquida" : "Filamento FDM"}
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((materialCost / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1835,7 +1835,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 <span className="w-2 h-2 rounded-sm bg-warning" /> Energia
                 Elétrica {tech === "resin" && "(LCD + Cura)"}
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((energyCost / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1849,7 +1849,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 <span className="w-2 h-2 rounded-sm bg-accent" /> Insumos
                 Auxiliares {tech === "resin" ? "(IPA/EPI)" : "(Cola/Bico)"}
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((specificConsumables / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1863,7 +1863,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 <span className="w-2 h-2 rounded-sm bg-text-muted" />{" "}
                 Depreciação Máquina
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((machineDeprec / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1877,7 +1877,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
                 <span className="w-2 h-2 rounded-sm bg-critical" /> Manutenção
                 Máquina
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((machineMaint / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1890,7 +1890,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-sm bg-positive" /> Mão de Obra
               </span>
-              <span className="font-mono">
+              <span className="tabular-nums">
                 {totalCost > 0
                   ? `${Math.round((laborCost / totalCost) * 100)}%`
                   : "0%"}{" "}
@@ -1916,7 +1916,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             type="button"
             onClick={handleDownloadPdf}
             disabled={isExportingPdf}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-accent to-accent hover:from-info hover:to-accent text-text-primary font-bold text-xs shadow-lg shadow-accent/50 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] font-display font-bold text-xs transition-colors disabled:opacity-60"
           >
             {isExportingPdf ? (
               <>
@@ -1934,9 +1934,9 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
           <button
             type="button"
             onClick={onOpenQuoteModal}
-            className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-surface-overlay hover:bg-surface-overlay border border-accent/30 text-info font-semibold text-xs transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-surface-overlay hover:bg-surface-overlay border border-accent/30 text-accent font-semibold text-xs transition-colors"
           >
-            <FileText className="w-3.5 h-3.5 text-info" />
+            <FileText className="w-3.5 h-3.5 text-accent" />
             <span>Emitir Orçamento Comercial Formal</span>
           </button>
 
@@ -1944,7 +1944,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             <button
               type="button"
               onClick={handleSaveBudget}
-              className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold text-xs transition-colors"
+              className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold text-xs transition-colors"
             >
               {savedSuccess ? (
                 <>
@@ -1962,7 +1962,7 @@ const StudioCalculatorForm: React.FC<StudioCalculatorFormProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold text-xs transition-colors"
+              className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-border-subtle text-text-secondary font-semibold text-xs transition-colors"
             >
               {copiedLink ? (
                 <>

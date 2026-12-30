@@ -158,7 +158,7 @@ function CustomerFormModal({
               type="text"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
               placeholder={t("customers.name")}
               required
             />
@@ -174,7 +174,7 @@ function CustomerFormModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, company: e.target.value }))
               }
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
               placeholder={t("customers.company")}
             />
           </div>
@@ -190,7 +190,7 @@ function CustomerFormModal({
                 setForm((f) => ({ ...f, email: e.target.value }));
                 setEmailError(false);
               }}
-              className={`w-full bg-[var(--color-bg-elevated)] border hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all ${emailError ? "border-[var(--color-danger)]" : "border-[var(--color-border)]"}`}
+              className={`w-full bg-[var(--color-bg-elevated)] border hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all ${emailError ? "border-[var(--color-danger)]" : "border-[var(--color-border)]"}`}
               placeholder={t("customers.email")}
             />
             {emailError && (
@@ -210,7 +210,7 @@ function CustomerFormModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, phone: e.target.value }))
               }
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
               placeholder={t("customers.phone")}
             />
           </div>
@@ -225,7 +225,7 @@ function CustomerFormModal({
               onChange={(e) =>
                 setForm((f) => ({ ...f, address: e.target.value }))
               }
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
               placeholder={t("customers.address")}
             />
           </div>
@@ -240,7 +240,7 @@ function CustomerFormModal({
                 setForm((f) => ({ ...f, notes: e.target.value }))
               }
               rows={3}
-              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all resize-none"
+              className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all resize-none"
               placeholder={t("customers.notes")}
             />
           </div>
@@ -249,13 +249,13 @@ function CustomerFormModal({
         <div className="flex justify-end gap-3 mt-6">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm rounded-xl bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 text-sm rounded-lg bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-elevated)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             {t("common.cancel")}
           </button>
           <button
             onClick={handleSubmit}
-            className="px-4 py-2 text-sm rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+            className="px-4 py-2 text-sm rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
             {t("common.save")}
           </button>
@@ -374,7 +374,7 @@ export function CustomerTab() {
             setEditingCustomer(null);
             setFormOpen(true);
           }}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] text-sm font-medium hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
         >
           <Plus className="w-4 h-4" />
           {t("customers.newCustomer")}
@@ -392,7 +392,7 @@ export function CustomerTab() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("customers.searchPlaceholder")}
-          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-xl text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
+          className="w-full bg-[var(--color-bg-elevated)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] rounded-lg text-sm text-[var(--color-text-primary)] h-11 pl-10 pr-4 placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)]/60 transition-all"
         />
       </div>
 
@@ -458,13 +458,13 @@ export function CustomerTab() {
       <div className="flex gap-2 mt-4">
         <button
           onClick={handleExport}
-          className="flex-1 py-2.5 rounded-xl text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
+          className="flex-1 py-2.5 rounded-lg text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
         >
           <FileJson className="w-4 h-4" /> {t("customers.export")}
         </button>
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="flex-1 py-2.5 rounded-xl text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
+          className="flex-1 py-2.5 rounded-lg text-sm surface text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none flex items-center justify-center gap-2"
         >
           <Upload className="w-4 h-4" /> {t("customers.import")}
         </button>

@@ -207,7 +207,7 @@ function StablePrivacyScreen() {
                 }
               }}
               disabled={consentBusy}
-              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-danger)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-danger)]/30 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+              className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-danger)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-danger)]/30 transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
             >
               {t("privacy.consent_receipt.withdraw")}
             </button>
@@ -223,7 +223,7 @@ function StablePrivacyScreen() {
                   type="button"
                   onClick={() => void handleWithdraw()}
                   disabled={consentBusy}
-                  className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+                  className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
                 >
                   {t("privacy.consent_receipt.withdrawRetry")}
                 </button>
@@ -244,7 +244,7 @@ function StablePrivacyScreen() {
                 type="button"
                 onClick={() => void handleGrant()}
                 disabled={consentBusy}
-                className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60"
+                className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none disabled:opacity-60 font-display"
               >
                 {consentStatus.withdrawnPreviously
                   ? t("privacy.consent_receipt.reconsent")

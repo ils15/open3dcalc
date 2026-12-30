@@ -62,9 +62,9 @@ export function InputGroup({
           )}
         </div>
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="relative">
         {prefix && (
-          <span className="text-[var(--text-muted)] text-[11px] font-mono tabular-nums shrink-0 w-8 text-center">
+          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs text-[var(--text-muted)]">
             {prefix}
           </span>
         )}
@@ -82,19 +82,24 @@ export function InputGroup({
           min={min}
           max={max}
           disabled={disabled}
+          /* Prefixo e unidade ficam dentro do campo, então ele reserva o
+             espaço dos dois pelo tamanho do texto. */
+          style={{
+            paddingLeft: prefix ? `calc(${prefix.length}ch + 1.1rem)` : undefined,
+            paddingRight: unit ? `calc(${unit.length}ch + 1.1rem)` : undefined,
+          }}
           className={cn(
-            "flex-1 min-w-0 bg-[var(--surface-input)] border rounded-lg text-sm text-[var(--text)] min-h-[44px] px-2.5 transition-all",
-            "shadow-[inset_0_1px_0_0_var(--surface-muted)]",
+            "w-full min-w-0 bg-[var(--surface-input)] border rounded-lg text-sm text-[var(--text)] min-h-[44px] px-3 transition-all",
             "placeholder:text-[var(--text-muted)]/70 focus:outline-none focus:ring-2",
             "disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:text-[var(--text-disabled)]",
-            type === "number" && "font-mono tabular-nums",
+            type === "number" && " tabular-nums",
             error
               ? "border-[var(--critical)]/60 focus:border-[var(--critical)] focus:ring-[var(--critical)]/40"
               : "border-[var(--border)] hover:border-[var(--border-strong)] focus:border-[var(--accent)] focus:ring-[var(--focus-ring)]/25",
           )}
         />
         {unit && (
-          <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] w-8 shrink-0">
+          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-[var(--text-muted)]">
             {unit}
           </span>
         )}
@@ -147,7 +152,7 @@ export function SelectGroup({
         onChange={(e) => onChange(e.target.value)}
         className={cn(
           "w-full bg-[var(--surface-input)] border border-[var(--border)] hover:border-[var(--border-strong)] rounded-lg text-sm text-[var(--text)] min-h-[44px] px-3",
-          "shadow-[0_1px_0_0_var(--border)] focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--accent)] outline-none transition-all appearance-none cursor-pointer",
+          "focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--accent)] outline-none transition-all appearance-none cursor-pointer",
           "disabled:cursor-not-allowed disabled:bg-[var(--surface-muted)] disabled:text-[var(--text-disabled)]",
         )}
       >

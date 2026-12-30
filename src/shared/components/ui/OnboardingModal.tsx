@@ -157,7 +157,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
               {isLastSlide && (
                 <button
                   onClick={handleStartTutorial}
-                  className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+                  className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
                 >
                   <Play className="w-4 h-4" />
                   {t("onboarding.startTutorial")}
@@ -173,7 +173,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
           <button
             onClick={prevSlide}
             disabled={isFirstSlide}
-            className={`p-2 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+            className={`p-2 rounded-lg transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
               isFirstSlide
                 ? "text-[var(--text-disabled)] cursor-not-allowed"
                 : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)]"
@@ -206,7 +206,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
           {isLastSlide ? (
             <button
               onClick={dismiss}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] hover:bg-[var(--accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
             >
               {t("onboarding.start")}
               <ChevronRight className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
           ) : (
             <button
               onClick={nextSlide}
-              className="p-2 rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
               aria-label={t("onboarding.next")}
             >
               <ChevronRight className="w-4 h-4" />

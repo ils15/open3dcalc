@@ -37,7 +37,7 @@ export function EmptyState({
              firm rest->hover step. The previous pairing (accent ink on a 20%
              accent wash) was 4.11:1 light / 4.17:1 dark at rest and dropped to
              3.52:1 / 3.48:1 on its 30% hover. */
-          className="mt-4 min-h-[44px] px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="mt-4 min-h-[44px] px-5 py-2 rounded-lg text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
         >
           {action.label}
         </button>

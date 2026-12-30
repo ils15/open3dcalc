@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Tab } from "@/shared/components/AppShell/tabs";
 import { BrandIcon } from "@/shared/components/BrandIcon";
-import { LogoMark } from "@/shared/components/ui";
+import { LogoMark, Wordmark } from "@/shared/components/ui";
 import { cn } from "@/shared/lib/cn";
 import { isBetaChannel } from "@/shared/config/betaChannel";
 import { useTranslation } from "react-i18next";
@@ -227,7 +227,9 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
 
   // The sidebar is now the only module navigation at every breakpoint, so its
   // collapsed rail and all destinations must remain usable as 44px targets.
-  const navTarget = "min-h-11 min-w-11";
+  // Alvo de 44px no toque; com mouse a linha fica mais baixa e o menu inteiro
+  // cabe na tela.
+  const navTarget = "min-h-11 min-w-11 pointer-fine:min-h-9";
   const railWidth = collapsed ? "w-[68px]" : "w-60";
   const sidebarTopClassName = "flex-1 min-h-0 overflow-y-auto";
   const sidebarBottomClassName =
@@ -244,17 +246,14 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
 
     return (
       <>
-        {/* Top branding and navigation; fits within standard desktop height without scrolling. */}
-        <div className={sidebarTopClassName}>
-          <div className="h-12 border-b border-[var(--color-border)] px-3.5 flex items-center gap-2.5 bg-[var(--color-bg-elevated)]">
-            <LogoMark size="sm" variant="keycap" />
+        {/* A marca fica fora da área que rola. */}
+          <div className="h-16 shrink-0 border-b border-[var(--color-border)] px-4 flex items-center gap-2.5">
+            <LogoMark size={36} />
             {!isCollapsed && (
               <div className="flex flex-col justify-center min-w-0 flex-1">
-                <span className="font-display font-extrabold text-sm text-[var(--color-text-primary)] tracking-tight leading-none whitespace-nowrap">
-                  Open3DCalc
-                </span>
+                <Wordmark className="text-[17px]" />
                 <span className="mt-1 text-[11px] font-medium text-[var(--color-text-muted)] leading-tight truncate">
-                  3D Print Studio
+                  {isEn ? "3D print pricing" : "Preço certo na impressão 3D"}
                 </span>
               </div>
             )}
@@ -270,6 +269,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
             )}
           </div>
 
+        <div className={sidebarTopClassName}>
           {/* Grouped Modules Navigation */}
           <div className="px-3 py-3">
             <nav
@@ -282,7 +282,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
               {moduleGroups.map((group, groupIdx) => (
                 <div key={group.key} className="flex flex-col gap-0.5 md:gap-0">
                   {!isCollapsed ? (
-                    <p className="text-[11px] leading-4 font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] px-2.5 mb-1.5">
+                    <p className="text-[11px] leading-4 font-bold uppercase tracking-wider text-[var(--color-text-muted)] px-2.5 mb-1.5">
                       {group.label}
                     </p>
                   ) : (
@@ -319,9 +319,9 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                             isCollapsed
                               ? "justify-center px-0"
                               : "gap-2.5 px-2.5",
-                            "py-1.5 rounded-xl text-[13px] leading-5 font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-primary)]",
+                            "py-1.5 rounded-lg text-[13px] leading-5 font-semibold transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-primary)]",
                             isActive
-                              ? "bg-[var(--color-accent-wash)] text-[var(--color-accent)] border border-[var(--color-accent-wash-strong)]"
+                              ? "bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent)] border border-transparent"
                               : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent",
                           )}
                         >
@@ -350,12 +350,12 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                             <div className="flex-1 flex items-center justify-between gap-1.5 overflow-hidden text-left">
                               <span className="truncate">{m.label}</span>
                               {m.badge && (
-                                <span className="text-[10px] leading-none font-mono text-[var(--color-text-muted)] bg-[var(--color-bg-secondary)] px-1.5 py-0.5 rounded border border-[var(--color-border)] shrink-0">
+                                <span className="text-[10px] leading-none tabular-nums text-[var(--color-text-muted)] bg-[var(--color-bg-secondary)] px-1.5 py-0.5 rounded border border-[var(--color-border)] shrink-0">
                                   {m.badge}
                                 </span>
                               )}
                               {hasCount && (
-                                <span className="text-[10px] font-mono font-bold text-[var(--color-accent)] bg-[var(--color-accent-subtle)] px-1.5 py-0.5 rounded-full border border-[var(--color-border-accent)] shrink-0 leading-none">
+                                <span className="text-[10px] tabular-nums font-bold text-[var(--color-accent)] bg-[var(--color-accent-icon-bg)] px-1.5 py-0.5 rounded-full shrink-0 leading-none">
                                   {m.countBadge! > 99 ? "99+" : m.countBadge}
                                 </span>
                               )}
@@ -383,27 +383,19 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                                     aria-label={sub.label}
                                     aria-pressed={isSubActive}
                                     className={cn(
-                                      "flex min-h-11 w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs leading-4 transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
+                                      "flex min-h-11 pointer-fine:min-h-8 w-full items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs leading-4 transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]",
                                       isSubActive
-                                        ? "border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent)] shadow-[0_1px_0_0_var(--border)]"
+                                        ? "border-transparent bg-[var(--color-accent-subtle)] font-semibold text-[var(--color-accent)]"
                                         : "border-transparent font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]",
                                     )}
                                   >
                                     <span className="flex min-w-0 items-center gap-1.5 truncate">
-                                      <span
-                                        aria-hidden="true"
-                                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                                          isSubActive
-                                            ? "bg-[var(--color-accent)]"
-                                            : "bg-[var(--color-text-muted)]"
-                                        }`}
-                                      />
                                       <span className="truncate">
                                         {sub.label}
                                       </span>
                                     </span>
                                     {hasSubCount && (
-                                      <span className="shrink-0 rounded-full border border-[var(--color-border-accent)] bg-[var(--color-accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-[var(--color-accent)]">
+                                      <span className="shrink-0 rounded-full bg-[var(--color-accent-icon-bg)] px-1.5 py-0.5 tabular-nums text-[10px] font-bold leading-none text-[var(--color-accent)]">
                                         {subBadgeCount! > 99
                                           ? "99+"
                                           : subBadgeCount}
@@ -425,7 +417,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
           {/* Resources Section */}
           <div className="px-3 pt-3 pb-2 border-t border-[var(--color-border)]">
             {!isCollapsed && (
-              <p className="text-[11px] leading-4 font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] px-2.5 mb-1.5">
+              <p className="text-[11px] leading-4 font-bold uppercase tracking-wider text-[var(--color-text-muted)] px-2.5 mb-1.5">
                 {t("nav.resources")}
               </p>
             )}
@@ -445,7 +437,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                       aria-label={r.label}
                       className={`w-full flex ${navTarget} items-center ${
                         isCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"
-                      } py-1.5 rounded-xl text-[13px] leading-5 font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]`}
+                      } py-1.5 rounded-lg text-[13px] leading-5 font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]`}
                     >
                       {r.icon}
                       {!isCollapsed && (
@@ -471,9 +463,9 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
                     aria-current={isActive ? "page" : undefined}
                     className={`relative w-full flex ${navTarget} items-center ${
                       isCollapsed ? "justify-center px-0" : "gap-2.5 px-2.5"
-                    } py-1.5 rounded-xl text-[13px] leading-5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                    } py-1.5 rounded-lg text-[13px] leading-5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                       isActive
-                        ? "text-[var(--color-accent)] bg-[var(--color-accent-wash)] border border-[var(--color-accent-wash-strong)] font-semibold"
+                        ? "text-[var(--color-accent)] bg-[var(--color-accent-subtle)] border border-transparent font-semibold"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-transparent"
                     }`}
                   >
@@ -549,7 +541,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
               className={cn(
                 "w-full flex",
                 navTarget,
-                "items-center justify-center gap-2 py-2 md:py-1 rounded-lg text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] bg-[var(--surface)] shadow-[0_1px_0_0_var(--border)] transition-all active:translate-y-[1px]",
+                "items-center justify-center gap-2 py-2 md:py-1 rounded-lg text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border)] bg-[var(--surface)] transition-all active:translate-y-[1px]",
               )}
             >
               {collapsed ? (
@@ -572,8 +564,8 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
       <aside
         className={
           isBetaChannel
-            ? `bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 sticky top-0 h-[calc(100dvh-4rem)] ${railWidth}`
-            : `bg-surface-raised border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden ${railWidth}`
+            ? `bg-surface-chrome border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 sticky top-0 h-[calc(100dvh-4rem)] ${railWidth}`
+            : `bg-surface-chrome border-r border-border-subtle hidden md:flex flex-col select-none shrink-0 transition-all duration-200 z-30 h-full min-h-0 overflow-hidden ${railWidth}`
         }
       >
         {renderSidebarBody(false)}
@@ -590,7 +582,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
             if (event.target === event.currentTarget) onCloseMobile?.();
           }}
         >
-          <div className="flex h-full min-h-0 w-72 max-w-[85vw] flex-col overflow-hidden border-r border-border-subtle bg-surface-raised shadow-2xl select-none">
+          <div className="flex h-full min-h-0 w-72 max-w-[85vw] flex-col overflow-hidden border-r border-border-subtle bg-surface-chrome shadow-2xl select-none">
             {renderSidebarBody(true)}
           </div>
         </div>

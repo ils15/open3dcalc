@@ -144,8 +144,8 @@ describe("Ultrawide shell & overflow containment", () => {
   });
 
   it("defines centralized light and dark semantic themes", () => {
-    expect(tokensCss).toMatch(/:root\s*{[^}]*--surface-canvas:\s*#f8fafc;/i);
-    expect(tokensCss).toMatch(/\.dark\s*{[^}]*--surface-canvas:\s*#0b0f14;/i);
+    expect(tokensCss).toMatch(/:root\s*{[^}]*--surface-canvas:\s*#f2f5fa;/i);
+    expect(tokensCss).toMatch(/\.dark\s*{[^}]*--surface-canvas:\s*#101724;/i);
   });
 
   it("imports the shared tokens and fonts without remote Google Fonts", () => {
@@ -162,7 +162,7 @@ describe("Ultrawide shell & overflow containment", () => {
       "--color-bg-secondary": "--surface-sunken",
       "--color-bg-surface": "--surface-raised",
       "--color-bg-elevated": "--surface-overlay",
-      "--color-bg-hover": "--surface-sunken",
+      "--color-bg-hover": "--surface-hover",
       "--color-bg-input": "--surface-input",
       "--color-border": "--border-subtle",
       "--color-border-subtle": "--surface-sunken",

@@ -41,7 +41,7 @@ export function CostDistributionBars({
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border-subtle pb-2">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-text-secondary">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
           COMPOSIÇÃO DE CUSTOS
         </span>
         <div className="flex items-center gap-1 text-text-muted">
@@ -77,7 +77,7 @@ export function CostDistributionBars({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0 font-mono text-[11px]">
+              <div className="flex items-center gap-2.5 shrink-0 tabular-nums text-[11px]">
                 <span className="text-text-secondary">{pct}%</span>
                 <span className="font-semibold text-text-primary">
                   {formattedValue}
@@ -122,7 +122,7 @@ export function CostDistributionBars({
             <span className="text-positive font-bold">~</span>
             Break-Even da Máquina
           </span>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-positive-subtle text-positive border border-positive/30">
+          <span className="text-[10px] tabular-nums font-bold px-2 py-0.5 rounded-full bg-positive-subtle text-positive border border-positive/30">
             {breakEvenUnits} peças
           </span>
         </div>

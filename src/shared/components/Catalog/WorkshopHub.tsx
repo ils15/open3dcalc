@@ -231,7 +231,7 @@ export function WorkshopHub({
           type="button"
           data-testid="workshop-open-calculator-btn"
           onClick={() => onTabChange("calculator")}
-          className="inline-flex min-h-10 sm:min-h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:self-auto"
+          className="inline-flex min-h-10 sm:min-h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-fill-fg)] transition-colors hover:bg-[var(--color-accent-fill-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] lg:self-auto font-display"
         >
           <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{t("workshop.openInCalculator")}</span>
@@ -257,7 +257,7 @@ export function WorkshopHub({
               onClick={() => selectSection(id)}
               className={`flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-center text-xs font-semibold leading-tight transition-all active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:text-[13px] lg:flex-1 lg:min-w-fit lg:whitespace-nowrap ${
                 selected
-                  ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-[0_1px_0_0_var(--border)]"
+                  ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)]"
                   : "border-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
               }`}
             >

@@ -97,7 +97,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             <button
               type="button"
               onClick={() => onApplyInfill(parsedInfill)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-10"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all min-h-10 font-display"
             >
               {t("infillCalculator.applyInfill", { percent: parsedInfill })}
             </button>
@@ -110,10 +110,10 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         {/* Estimated Weight */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] font-mono uppercase font-semibold">
+            <span className="text-[11px] uppercase font-semibold">
               {t("infillCalculator.estimatedWeight")}
             </span>
-            <Scale className="w-4 h-4 text-info" />
+            <Scale className="w-4 h-4 text-accent" />
           </div>
           <div className="my-1">
             <span className="text-2xl sm:text-3xl font-extrabold text-text-primary tracking-tight">
@@ -131,7 +131,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         {/* Material Cost */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] font-mono uppercase font-semibold">
+            <span className="text-[11px] uppercase font-semibold">
               {t("infillCalculator.materialCost")}
             </span>
             <DollarSign className="w-4 h-4 text-positive" />
@@ -149,7 +149,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
         {/* Solid Volume */}
         <div className="bg-surface-raised border border-border-subtle rounded-2xl p-5 flex flex-col justify-between shadow-sm transition-all hover:border-border">
           <div className="flex items-center justify-between text-text-secondary mb-2">
-            <span className="text-[11px] font-mono uppercase font-semibold">
+            <span className="text-[11px] uppercase font-semibold">
               {t("infillCalculator.solidVolume")}
             </span>
             <Box className="w-4 h-4 text-accent" />
@@ -179,7 +179,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
                 {t("infillCalculator.dimensions")}
               </h3>
             </div>
-            <span className="text-[10px] font-mono uppercase text-text-muted">
+            <span className="text-[10px] uppercase text-text-muted">
               XYZ + Config
             </span>
           </div>
@@ -282,7 +282,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
               <h3 className="text-sm sm:text-[15px] font-bold text-text-primary">
                 {t("infillCalculator.comparison")}
               </h3>
-              <span className="text-[11px] font-mono text-text-muted bg-surface-sunken px-2.5 py-1 rounded-md border border-border-subtle">
+              <span className="text-[11px] tabular-nums text-text-muted bg-surface-sunken px-2.5 py-1 rounded-md border border-border-subtle">
                 {comparisons.length}x
               </span>
             </div>
@@ -290,7 +290,7 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
             <div className="overflow-x-auto rounded-xl border border-border-subtle">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
-                  <tr className="text-text-muted font-mono uppercase text-[11px] bg-surface-sunken/60 border-b border-border-subtle">
+                  <tr className="text-text-muted uppercase text-[11px] bg-surface-sunken/60 border-b border-border-subtle">
                     <th className="text-left py-2.5 px-3.5">
                       {t("infillCalculator.colInfill")}
                     </th>
@@ -330,14 +330,14 @@ export function InfillCalculator({ onApplyInfill }: InfillCalculatorProps) {
                             {c.infill}%
                           </span>
                         </td>
-                        <td className="text-right py-2.5 px-3.5 font-mono">
+                        <td className="text-right py-2.5 px-3.5 tabular-nums">
                           {c.weight.toFixed(1)}g
                         </td>
-                        <td className="text-right py-2.5 px-3.5 font-mono">
+                        <td className="text-right py-2.5 px-3.5 tabular-nums">
                           {fmtCurrency(c.cost)}
                         </td>
                         <td
-                          className={`text-right py-2.5 px-3.5 font-mono ${
+                          className={`text-right py-2.5 px-3.5 tabular-nums ${
                             diff > 0 ? "text-warning" : "text-text-muted"
                           }`}
                         >

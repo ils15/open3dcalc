@@ -53,7 +53,7 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center font-semibold tracking-wide shrink-0",
-        mono ? "font-mono tabular-nums" : "font-sans",
+        mono ? " tabular-nums" : "font-sans",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,

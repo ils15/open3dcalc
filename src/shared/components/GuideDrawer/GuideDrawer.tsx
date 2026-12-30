@@ -89,7 +89,7 @@ export function GuideDrawer({ align = "button" }: GuideDrawerProps) {
         className={
           align === "inline"
             ? "w-full flex items-center gap-3 px-4 py-3 min-h-[48px] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--surface-sunken)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none"
-            : "flex items-center gap-2 p-2.5 lg:px-3.5 lg:py-2.5 min-h-[44px] min-w-[44px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-sunken)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none rounded-xl border border-transparent hover:border-[var(--border-default)]"
+            : "flex items-center gap-2 p-2.5 lg:px-3.5 lg:py-2.5 min-h-[44px] min-w-[44px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-sunken)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:outline-none rounded-lg border border-transparent hover:border-[var(--border-default)]"
         }
         title={t("nav.wiki")}
         aria-label={t("nav.wiki")}

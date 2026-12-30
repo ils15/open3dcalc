@@ -18,10 +18,7 @@ import { useDemoWindowTitle, useIsDemoMode } from "@/shared/hooks/useDemoMode";
  * below moves it to the exit button, but only when focus is really orphaned —
  * a user who is mid-interaction elsewhere keeps their focus.
  *
- * Accessibility: violet text on a violet-muted background measures 4.94:1 in
- * light mode and ~6.8:1 in dark mode; the exit button pairs bg-violet with
- * text-inverse (5.70:1 light, 7.19:1 dark). All above the 4.5:1 AA floor that
- * applies at these sizes.
+ * Accessibility: accent ink on the accent wash clears AA (4.5:1) in both themes.
  */
 export function DemoModeIndicator(): ReactElement | null {
   const { t, i18n } = useTranslation();
@@ -43,17 +40,17 @@ export function DemoModeIndicator(): ReactElement | null {
   return (
     <section
       aria-label={t("demo.indicator.title")}
-      className="w-full border-b bg-[var(--color-violet-muted)] border-[var(--color-violet)]/30"
+      className="w-full border-b bg-[var(--color-accent-muted)] border-[var(--color-accent)]/30"
     >
       <div className="max-w-[1600px] 2xl:max-w-[1920px] mx-auto w-full px-4 sm:px-6 lg:px-12 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         <div className="min-w-0 flex-1 flex items-center gap-2.5 sm:gap-3">
           <Sparkles
-            className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[var(--color-violet)]"
+            className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-[var(--color-accent)]"
             aria-hidden="true"
           />
 
           <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-3">
-            <strong className="text-xs sm:text-sm font-bold text-[var(--color-violet)]">
+            <strong className="text-xs sm:text-sm font-bold text-[var(--color-accent)]">
               <span className="sm:hidden">
                 {isEn ? "Demo Mode" : "Modo Demo"}
               </span>
@@ -61,7 +58,7 @@ export function DemoModeIndicator(): ReactElement | null {
                 {t("demo.indicator.title")}
               </span>
             </strong>
-            <p className="hidden sm:block text-[13px] text-[var(--color-violet)] truncate">
+            <p className="hidden sm:block text-[13px] text-[var(--color-accent)] truncate">
               {t("demo.indicator.description")}
             </p>
           </div>
@@ -71,7 +68,7 @@ export function DemoModeIndicator(): ReactElement | null {
           ref={exitButtonRef}
           type="button"
           onClick={() => useDemoModeStore.getState().exit()}
-          className="inline-flex items-center gap-1.5 shrink-0 px-3 py-1.5 min-h-10 sm:min-h-[36px] text-xs font-bold rounded-lg bg-[var(--color-violet)] text-[var(--color-text-inverse)] hover:opacity-90 transition-opacity focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+          className="inline-flex items-center gap-1.5 shrink-0 px-3 py-1.5 min-h-10 sm:min-h-[36px] text-xs font-bold rounded-lg border border-[var(--color-accent)]/40 text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           aria-label={t("demo.indicator.exitAriaLabel")}
         >
           <X className="w-3.5 h-3.5" aria-hidden="true" />

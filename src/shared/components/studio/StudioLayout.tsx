@@ -257,6 +257,30 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
       {/* Global guard feedback must survive focus mode, which removes the chrome. */}
       <DemoExportBlockedToast focusMode={focusMode} />
 
+      {/* Main Workspace with Sidebar */}
+      <div
+        className={`flex-1 flex w-full relative ${
+          isBetaChannel ? "" : "min-h-0 overflow-hidden"
+        }`}
+      >
+        {/* Left Navigation Sidebar */}
+        {!focusMode && (
+          <StudioSidebar
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+            modules={sidebarModuleOverrides}
+            mobileOpen={mobileNavOpen}
+            onCloseMobile={() => setMobileNavOpen(false)}
+          />
+        )}
+
+        {/* Coluna de conteúdo: o topo começa ao lado da barra lateral, para a
+            marca ficar fixa no canto e nunca rolar junto com o menu. */}
+        <div
+          className={`flex min-w-0 flex-1 flex-col ${isBetaChannel ? "" : "min-h-0"}`}
+        >
       {/* Top Header */}
       {!focusMode && (
         <>
@@ -281,25 +305,6 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
       )}
 
       {topBanners}
-
-      {/* Main Workspace with Sidebar */}
-      <div
-        className={`flex-1 flex w-full relative ${
-          isBetaChannel ? "" : "min-h-0 overflow-hidden"
-        }`}
-      >
-        {/* Left Navigation Sidebar */}
-        {!focusMode && (
-          <StudioSidebar
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            collapsed={sidebarCollapsed}
-            onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
-            modules={sidebarModuleOverrides}
-            mobileOpen={mobileNavOpen}
-            onCloseMobile={() => setMobileNavOpen(false)}
-          />
-        )}
 
         {/* Main Content Area */}
         <main
@@ -326,7 +331,7 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
               </span>
               <button
                 onClick={() => setFocusMode(false)}
-                className="px-3 py-1 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold"
+                className="px-3 py-1 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold font-display"
               >
                 Sair do Modo Foco (Esc)
               </button>
@@ -431,6 +436,7 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
             </motion.div>
           </AnimatePresence>
         </main>
+        </div>
       </div>
 
       {/* Floating Bottom Cockpit Dock */}

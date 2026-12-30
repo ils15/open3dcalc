@@ -22,21 +22,21 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-hover)] shadow-[0_1px_0_0_var(--accent-lip)] hover:bg-[var(--accent-fill-hover)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)] border border-[var(--accent-fill-border)] hover:bg-[var(--accent-fill-hover)] active:translate-y-[1px] active:shadow-none",
   secondary:
-    "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
   outline:
-    "bg-transparent text-[var(--text)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
+    "bg-transparent text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface-muted)] hover:border-[var(--border-default)] active:translate-y-[1px] active:shadow-none",
   ghost:
     "bg-transparent text-[var(--text-muted)] border border-transparent hover:bg-[var(--surface-muted)] hover:text-[var(--text)] active:translate-y-[1px]",
   danger:
-    "bg-[var(--danger-fill)] text-[var(--danger-fill-fg)] border border-[var(--danger-fill-hover)] shadow-[0_1px_0_0_var(--danger-fill-hover)] hover:bg-[var(--danger-fill-hover)] active:translate-y-[1px] active:shadow-none",
+    "bg-[var(--danger-fill)] text-[var(--danger-fill-fg)] border border-[var(--danger-fill-hover)] hover:bg-[var(--danger-fill-hover)] active:translate-y-[1px] active:shadow-none",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "min-h-[36px] px-3 py-1.5 text-xs gap-1.5 rounded-lg",
   md: "min-h-[44px] px-4 py-2 text-xs gap-2 rounded-lg",
-  lg: "min-h-[48px] px-5 py-2.5 text-sm gap-2 rounded-xl",
+  lg: "min-h-[48px] px-5 py-2.5 text-sm gap-2 rounded-lg",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -65,7 +65,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          "inline-flex items-center justify-center font-sans font-semibold select-none cursor-pointer transition-all duration-150",
+          "inline-flex items-center justify-center font-display font-semibold select-none cursor-pointer transition-all duration-150",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
           "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:shadow-none disabled:translate-y-0",
           VARIANT_CLASSES[variant],

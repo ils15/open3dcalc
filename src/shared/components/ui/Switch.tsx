@@ -65,7 +65,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none inline-block rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-[0_1px_0_0_var(--border)] transition-transform duration-150",
+          "pointer-events-none inline-block rounded-full bg-[var(--surface)] border border-[var(--border)] transition-transform duration-150",
           thumbSize,
           thumbTranslate,
         )}

@@ -627,7 +627,7 @@ export function Dashboard() {
             type="button"
             onClick={handleExportPdf}
             disabled={exportingPdf}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] text-xs font-bold shadow-sm transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] text-xs font-bold shadow-sm transition-colors disabled:opacity-50 font-display"
           >
             <Download className="w-3.5 h-3.5" />
             {exportingPdf ? "Exportando..." : "Exportar Relatório"}
@@ -650,11 +650,11 @@ export function Dashboard() {
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
+          <div className="text-2xl font-black tabular-nums text-[var(--color-text-primary)]">
             {formatMoney(totalRevenue)}
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[var(--color-success)] font-semibold">
-            <span className="flex items-center px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 font-mono text-[10px]">
+            <span className="flex items-center px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 tabular-nums text-[10px]">
               <ArrowUpRight className="w-3 h-3 mr-0.5" />
               +14.2%
             </span>
@@ -674,11 +674,11 @@ export function Dashboard() {
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-[var(--color-success)]">
+          <div className="text-2xl font-black tabular-nums text-[var(--color-success)]">
             {formatMoney(totalProfit)}
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[var(--color-success)] font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 font-mono text-[10px]">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-success-muted)] border border-[var(--color-success)]/30 tabular-nums text-[10px]">
               57.1%
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">
@@ -697,11 +697,11 @@ export function Dashboard() {
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
+          <div className="text-2xl font-black tabular-nums text-[var(--color-text-primary)]">
             {totalHours}h ativas
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[var(--color-info)] font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-[var(--color-info-muted)] border border-[var(--color-info)]/30 font-mono text-[10px]">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-info-muted)] border border-[var(--color-info)]/30 tabular-nums text-[10px]">
               82% OEE
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">
@@ -720,11 +720,11 @@ export function Dashboard() {
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black font-mono text-[var(--color-text-primary)]">
+          <div className="text-2xl font-black tabular-nums text-[var(--color-text-primary)]">
             {totalPieces} impressões
           </div>
           <div className="flex items-center gap-1.5 text-xs text-[var(--color-violet)] font-semibold">
-            <span className="px-1.5 py-0.5 rounded bg-[var(--color-violet-muted)] border border-[var(--color-violet)]/30 font-mono text-[10px]">
+            <span className="px-1.5 py-0.5 rounded bg-[var(--color-violet-muted)] border border-[var(--color-violet)]/30 tabular-nums text-[10px]">
               96.2%
             </span>
             <span className="text-[var(--color-text-muted)] text-[11px] font-normal">

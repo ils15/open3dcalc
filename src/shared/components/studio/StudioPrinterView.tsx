@@ -79,7 +79,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
 
         <div className="flex items-center gap-2">
           <div className="flex items-center bg-surface-raised border border-border-subtle rounded-lg p-0.5 text-xs font-medium">
-            <button className="px-3 py-1 rounded-md bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold">
+            <button className="px-3 py-1 rounded-md bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] font-bold font-display">
               Grade de Máquinas
             </button>
             <button className="px-3 py-1 rounded-md text-text-secondary hover:text-text-primary">
@@ -105,7 +105,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
               };
               setPrinters([newPrinter, ...printers]);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-colors shadow-sm font-display"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Cadastrar Impressora</span>
@@ -187,7 +187,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
               key={printer.id}
               className={`bg-surface-raised rounded-xl p-4 flex flex-col justify-between transition-all group border ${
                 isActive
-                  ? "border-accent shadow-md shadow-accent/40 ring-1 ring-accent/40"
+                  ? "border-accent ring-1 ring-accent/40"
                   : "border-border-subtle hover:border-border-subtle"
               }`}
             >
@@ -196,10 +196,10 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2.5">
                     <div className="p-2 rounded-lg bg-surface-overlay text-text-secondary">
-                      <Printer className="w-4 h-4 text-info" />
+                      <Printer className="w-4 h-4 text-accent" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-xs text-text-primary group-hover:text-info transition-colors">
+                      <h3 className="font-bold text-xs text-text-primary group-hover:text-accent transition-colors">
                         {printer.name}
                       </h3>
                       <p className="text-[11px] text-text-secondary">
@@ -227,7 +227,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                 {/* Specs grid */}
                 <div className="grid grid-cols-2 gap-3 text-xs py-2 border-y border-border-subtle mb-3">
                   <div>
-                    <span className="text-[10px] text-text-muted block uppercase font-mono">
+                    <span className="text-[10px] text-text-muted block uppercase">
                       Volume útil
                     </span>
                     <span className="font-bold text-text-secondary">
@@ -235,7 +235,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-text-muted block uppercase font-mono">
+                    <span className="text-[10px] text-text-muted block uppercase">
                       Potência
                     </span>
                     <span className="font-bold text-text-secondary">
@@ -243,7 +243,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-text-muted block uppercase font-mono">
+                    <span className="text-[10px] text-text-muted block uppercase">
                       Depreciação/h
                     </span>
                     <span className="font-bold text-text-secondary">
@@ -252,7 +252,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-text-muted block uppercase font-mono">
+                    <span className="text-[10px] text-text-muted block uppercase">
                       Manutenção/h
                     </span>
                     <span className="font-bold text-text-secondary">
@@ -268,7 +268,7 @@ export const StudioPrinterView: React.FC<StudioPrinterViewProps> = ({
                     <span className="text-text-secondary font-medium">
                       Horas logged: {printer.hoursLogged}h / {printer.maxHours}h
                     </span>
-                    <span className="text-text-secondary font-bold font-mono text-[11px]">
+                    <span className="text-text-secondary font-bold tabular-nums text-[11px]">
                       {pct}%
                     </span>
                   </div>

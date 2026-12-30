@@ -206,7 +206,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
       label: "CUSTO TOTAL DE PRODUÇÃO",
       value: formatCurrency(stockCostValue),
       subtitle: "Filamento + energia + desgaste investidos",
-      icon: <Layers className="w-4 h-4 text-info" />,
+      icon: <Layers className="w-4 h-4 text-accent" />,
     },
     {
       id: "projected-profit",
@@ -341,14 +341,14 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`min-h-11 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                    className={`min-h-11 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                       isActive
                         ? "bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] shadow-sm"
                         : "bg-surface-sunken text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
                     }`}
                   >
                     <span>{label}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-raised/60">
+                    <span className="text-[10px] tabular-nums px-1.5 py-0.2 rounded bg-surface-raised/60">
                       {count}
                     </span>
                   </button>
@@ -391,7 +391,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle text-xs font-semibold transition-all"
+              className="flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-sunken hover:bg-surface-overlay text-text-secondary hover:text-text-primary border border-border-subtle text-xs font-semibold transition-all"
               title="Exportar inventário para CSV"
             >
               <Download className="w-3.5 h-3.5" />
@@ -401,7 +401,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Novo Produto</span>
@@ -428,7 +428,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
             <button
               type="button"
               onClick={openCreateModal}
-              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md"
+              className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] text-xs font-bold transition-all shadow-md font-display"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Cadastrar Primeiro Produto</span>
@@ -437,7 +437,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <button
                 type="button"
                 onClick={() => useDemoModeStore.getState().enter()}
-                className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
+                className="flex min-h-11 items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-overlay border border-accent/40 text-accent text-xs font-semibold transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5 text-accent" />
                 <span>Carregar Demonstração</span>
@@ -458,7 +458,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
           badge={
             selectedProduct ? (
               <span
-                className={`inline-block px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border ${
+                className={`inline-block px-2 py-0.5 rounded-full tabular-nums text-[10px] font-bold border ${
                   selectedProduct.sold
                     ? "bg-surface-sunken text-text-secondary border-border-subtle"
                     : "bg-positive-subtle text-positive border-positive/40"
@@ -473,27 +473,27 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <>
                 <div className="grid grid-cols-2 gap-2.5 bg-surface-sunken border border-border-subtle rounded-xl p-3">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Custo Fabril
                     </span>
-                    <span className="text-sm font-bold text-text-primary font-mono">
+                    <span className="text-sm font-bold text-text-primary tabular-nums">
                       {formatCurrency(selectedProduct.costPrice)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Preço Venda
                     </span>
-                    <span className="text-base font-extrabold text-positive font-mono">
+                    <span className="text-base font-extrabold text-positive tabular-nums">
                       {formatCurrency(selectedProduct.salePrice)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Lucro Líquido
                     </span>
                     <span
-                      className={`text-sm font-bold font-mono ${
+                      className={`text-sm font-bold tabular-nums ${
                         selectedProfit >= 0 ? "text-positive" : "text-critical"
                       }`}
                     >
@@ -502,11 +502,11 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-text-muted block">
+                    <span className="text-[10px] uppercase text-text-muted block">
                       Margem
                     </span>
                     <span
-                      className={`text-sm font-bold font-mono ${
+                      className={`text-sm font-bold tabular-nums ${
                         selectedMargin >= 0 ? "text-accent" : "text-critical"
                       }`}
                     >
@@ -529,7 +529,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 {/* Inline Markup & Price Editor */}
                 <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted font-bold">
+                    <span className="text-[10px] uppercase tracking-wider text-text-muted font-bold">
                       Ajuste Rápido de Markup
                     </span>
                     <button
@@ -551,7 +551,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         key={pct}
                         type="button"
                         onClick={() => setInlineMarkupInput(String(pct))}
-                        className={`px-2 py-1 rounded-lg font-mono text-[10px] font-bold border transition-colors ${
+                        className={`px-2 py-1 rounded-lg tabular-nums text-[10px] font-bold border transition-colors ${
                           Math.round(parsedInlineMarkup) === pct
                             ? "border-accent bg-accent-subtle text-accent"
                             : "border-border-subtle bg-surface-raised text-text-secondary hover:text-text-primary"
@@ -570,9 +570,9 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         aria-label="Markup inline (%)"
                         value={inlineMarkupInput}
                         onChange={(e) => setInlineMarkupInput(e.target.value)}
-                        className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 pr-7 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                        className="w-full bg-surface-raised border border-border-subtle rounded-lg px-2.5 py-1.5 pr-7 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                       />
-                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono text-text-muted">
+                      <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] tabular-nums text-text-muted">
                         %
                       </span>
                     </div>
@@ -585,7 +585,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         setInlineSavedProductId(selectedProduct.id);
                         setTimeout(() => setInlineSavedProductId(null), 2000);
                       }}
-                      className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-[11px] font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all font-display"
                     >
                       {inlineSavedNotice ? (
                         <>
@@ -598,7 +598,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-text-secondary pt-1 border-t border-border-subtle">
+                  <div className="flex items-center justify-between text-[11px] tabular-nums text-text-secondary pt-1 border-t border-border-subtle">
                     <span>Lucro projetado:</span>
                     <span
                       className={
@@ -617,7 +617,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 {channelComparison.length > 0 && (
                   <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-text-muted font-bold">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-text-muted font-bold">
                         <Store className="w-3 h-3 text-accent" />
                         Simulação por Canal ({Math.max(0, parsedInlineMarkup)}%)
                       </span>
@@ -630,7 +630,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         >
                           <div className="min-w-0 flex items-center gap-1.5">
                             {idx === 0 && (
-                              <span className="px-1.5 py-0.5 rounded bg-positive-subtle text-positive font-mono text-[9px] font-bold shrink-0">
+                              <span className="px-1.5 py-0.5 rounded bg-positive-subtle text-positive tabular-nums text-[9px] font-bold shrink-0">
                                 TOP
                               </span>
                             )}
@@ -638,7 +638,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               {row.name}
                             </span>
                           </div>
-                          <div className="shrink-0 text-right font-mono">
+                          <div className="shrink-0 text-right tabular-nums">
                             <div className="font-bold text-text-primary">
                               {formatCurrency(row.sellPrice)}
                             </div>
@@ -667,7 +667,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSimulateInCalculator(selectedProduct)}
-                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all"
+                  className="flex-1 flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--color-accent-fill)] hover:brightness-110 text-[var(--color-accent-fill-fg)] font-bold text-xs transition-all font-display"
                 >
                   <Calculator className="w-3.5 h-3.5" />
                   <span>Simular na Calculadora</span>
@@ -678,7 +678,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     onClick={() =>
                       handleCreateQuoteFromProduct(selectedProduct)
                     }
-                    className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-info font-semibold text-xs transition-colors"
+                    className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-accent font-semibold text-xs transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>Gerar Orçamento</span>
@@ -687,7 +687,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openEditModal(selectedProduct)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
+                  className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-sunken hover:bg-surface-overlay border border-border-subtle text-text-primary font-semibold text-xs transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Editar</span>
@@ -701,7 +701,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] font-mono uppercase tracking-wider text-text-secondary">
+                    <tr className="border-b border-border-subtle bg-surface-sunken text-[10px] uppercase tracking-wider text-text-secondary">
                       <th className="py-3.5 px-4 font-bold text-center w-16">
                         STATUS
                       </th>
@@ -764,7 +764,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                 className="sr-only"
                               />
                               <span
-                                className={`px-2 py-0.5 rounded-full font-mono text-[9px] font-bold border transition-colors ${
+                                className={`px-2 py-0.5 rounded-full tabular-nums text-[9px] font-bold border transition-colors ${
                                   p.sold
                                     ? "bg-surface-sunken text-text-secondary border-border-subtle"
                                     : "bg-positive-subtle text-positive border-positive/40"
@@ -786,7 +786,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                   className="text-warning bg-warning-subtle border border-warning/30 px-1.5 py-0.5 rounded text-[10px] flex items-center gap-1"
                                 >
                                   <AlertTriangle className="w-3 h-3 shrink-0" />
-                                  <span className="font-mono text-[9px]">
+                                  <span className="tabular-nums text-[9px]">
                                     Abaixo do Custo
                                   </span>
                                 </span>
@@ -795,27 +795,27 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                           </td>
 
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <span className="px-2 py-0.5 rounded-md bg-surface-overlay border border-border-subtle text-[11px] text-text-secondary font-mono">
+                            <span className="px-2 py-0.5 rounded-md bg-surface-overlay border border-border-subtle text-[11px] text-text-secondary tabular-nums">
                               {p.filamentType || "PLA"}
                             </span>
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap font-mono text-text-secondary">
+                          <td className="py-3.5 px-4 whitespace-nowrap tabular-nums text-text-secondary">
                             {p.weightGrams} g
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap text-right font-mono text-text-secondary">
+                          <td className="py-3.5 px-4 whitespace-nowrap text-right tabular-nums text-text-secondary">
                             {formatCurrency(p.costPrice)}
                           </td>
 
-                          <td className="py-3.5 px-4 whitespace-nowrap text-right font-mono font-bold text-positive text-sm">
+                          <td className="py-3.5 px-4 whitespace-nowrap text-right tabular-nums font-bold text-positive text-sm">
                             {formatCurrency(p.salePrice)}
                           </td>
 
                           <td className="py-3.5 px-4 whitespace-nowrap text-right">
                             <div className="flex flex-col items-end">
                               <span
-                                className={`font-mono font-bold text-xs ${
+                                className={`tabular-nums font-bold text-xs ${
                                   profitVal >= 0
                                     ? "text-positive"
                                     : "text-critical"
@@ -825,7 +825,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                                 {formatCurrency(profitVal)}
                               </span>
                               <span
-                                className={`text-[10px] font-mono ${
+                                className={`text-[10px] tabular-nums ${
                                   marginPct >= 0
                                     ? "text-text-secondary"
                                     : "text-critical"
@@ -846,7 +846,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleSimulateInCalculator(p)}
-                                className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-info border border-accent/30 transition-all"
+                                className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
                                 title="Simular na Calculadora"
                                 aria-label={`Simular ${p.name} na Calculadora`}
                               >
@@ -916,7 +916,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2 py-0.5 rounded-md bg-surface-overlay border border-border-subtle text-[10px] text-text-secondary font-mono">
+                        <span className="px-2 py-0.5 rounded-md bg-surface-overlay border border-border-subtle text-[10px] text-text-secondary tabular-nums">
                           {p.filamentType || "PLA"} • {p.weightGrams}g
                         </span>
                         <button
@@ -925,7 +925,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                             e.stopPropagation();
                             markSold(p.id, !p.sold);
                           }}
-                          className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full font-bold border transition-colors ${
+                          className={`text-[9px] uppercase px-2 py-0.5 rounded-full font-bold border transition-colors ${
                             p.sold
                               ? "bg-surface-sunken text-text-secondary border-border-subtle"
                               : "bg-positive-subtle text-positive border-positive/40"
@@ -948,7 +948,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         </div>
                       )}
 
-                      <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 mt-3 space-y-1.5 font-mono text-xs">
+                      <div className="bg-surface-sunken border border-border-subtle rounded-xl p-3 mt-3 space-y-1.5 tabular-nums text-xs">
                         <div className="flex items-center justify-between text-text-secondary">
                           <span>Custo de Fabricação:</span>
                           <span>{formatCurrency(p.costPrice)}</span>
@@ -986,10 +986,10 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div>
-                        <span className="text-[9px] font-mono uppercase text-text-muted block">
+                        <span className="text-[9px] uppercase text-text-muted block">
                           PREÇO DE VENDA
                         </span>
-                        <span className="text-base font-extrabold text-positive font-mono">
+                        <span className="text-base font-extrabold text-positive tabular-nums">
                           {formatCurrency(p.salePrice)}
                         </span>
                       </div>
@@ -998,7 +998,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSimulateInCalculator(p)}
-                          className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-info border border-accent/30 transition-all"
+                          className="flex min-h-11 min-w-11 items-center justify-center p-1.5 rounded-lg bg-accent-subtle hover:brightness-110 text-accent border border-accent/30 transition-all"
                           title="Simular na Calculadora"
                           aria-label={`Simular ${p.name} na Calculadora`}
                         >
@@ -1079,7 +1079,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               className="flex flex-col gap-3.5"
             >
               <div>
-                <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                <label className="text-[10px] text-text-secondary uppercase block mb-1">
                   NOME DO PRODUTO / PEÇA 3D
                 </label>
                 <input
@@ -1088,13 +1088,13 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex: Vaso Geométrico Espiral 20cm"
-                  className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
+                  className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent font-semibold"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     FILAMENTO / MATERIAL UTILIZADO
                   </label>
                   <input
@@ -1102,12 +1102,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                     value={filamentType}
                     onChange={(e) => setFilamentType(e.target.value)}
                     placeholder="Ex: PLA Silk Bicolor, PETG..."
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     PESO DA PEÇA (GRAMAS)
                   </label>
                   <input
@@ -1121,14 +1121,14 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       )
                     }
                     placeholder="Ex: 120"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     CUSTO FABRIL ({currencySymbol})
                   </label>
                   <input
@@ -1142,12 +1142,12 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       )
                     }
                     placeholder="Ex: 18.50"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs text-text-primary outline-none focus:border-accent"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-text-secondary uppercase font-mono block mb-1">
+                  <label className="text-[10px] text-text-secondary uppercase block mb-1">
                     PREÇO DE VENDA ({currencySymbol})
                   </label>
                   <input
@@ -1161,7 +1161,7 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                       )
                     }
                     placeholder="Ex: 45.00"
-                    className="w-full bg-surface-raised border border-border-subtle rounded-xl px-3 py-2 text-xs outline-none focus:border-accent font-bold text-positive"
+                    className="w-full bg-surface-raised border border-border-subtle rounded-lg px-3 py-2 text-xs outline-none focus:border-accent font-bold text-positive"
                   />
                 </div>
               </div>
@@ -1169,11 +1169,11 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
               {/* Real-time Profit Simulation Box */}
               <div className="bg-surface-sunken border border-border-subtle p-3 rounded-xl flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-text-secondary block">
+                  <span className="text-[10px] uppercase text-text-secondary block">
                     LUCRO PROJETADO:
                   </span>
                   <span
-                    className={`text-base font-extrabold font-mono ${formProfit >= 0 ? "text-accent" : "text-critical"}`}
+                    className={`text-base font-extrabold tabular-nums ${formProfit >= 0 ? "text-accent" : "text-critical"}`}
                   >
                     {formProfit >= 0 ? "+" : ""}
                     {formatCurrency(formProfit)}
@@ -1181,11 +1181,11 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] font-mono uppercase text-text-secondary block">
+                  <span className="text-[10px] uppercase text-text-secondary block">
                     MARGEM:
                   </span>
                   <span
-                    className={`text-base font-extrabold font-mono ${formMargin >= 0 ? "text-positive" : "text-critical"}`}
+                    className={`text-base font-extrabold tabular-nums ${formMargin >= 0 ? "text-positive" : "text-critical"}`}
                   >
                     +{formMargin}%
                   </span>
@@ -1206,14 +1206,14 @@ export const StudioProductsView: React.FC<StudioProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="min-h-11 px-4 py-2 rounded-xl text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
+                  className="min-h-11 px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-surface-overlay"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={!name.trim()}
-                  className="min-h-11 px-5 py-2 rounded-xl text-xs font-bold bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] shadow-md disabled:opacity-40 transition-colors"
+                  className="min-h-11 px-5 py-2 rounded-lg text-xs font-bold bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] shadow-md disabled:opacity-40 transition-colors font-display"
                 >
                   {editingProduct ? "Salvar Alterações" : "Cadastrar Produto"}
                 </button>

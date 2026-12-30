@@ -74,7 +74,7 @@ export function TutorialLauncher() {
           isClassicLayout ? undefined : classicOnlyDescriptionId
         }
         tabIndex={0}
-        className={`flex items-center gap-2 p-2.5 lg:px-3.5 lg:py-2.5 min-h-[44px] min-w-[44px] text-[var(--color-accent-light)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none rounded-xl border border-transparent ${
+        className={`flex items-center gap-2 p-2.5 lg:px-3.5 lg:py-2.5 min-h-[44px] min-w-[44px] text-[var(--color-accent-light)] transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none rounded-lg border border-transparent ${
           isClassicLayout
             ? "hover:bg-[var(--color-accent-muted)] hover:border-[var(--color-accent-muted)]"
             : "cursor-not-allowed opacity-60"

@@ -1,18 +1,14 @@
-@import "@fontsource/bricolage-grotesque/500.css";
-@import "@fontsource/bricolage-grotesque/600.css";
-@import "@fontsource/bricolage-grotesque/700.css";
-@import "@fontsource/bricolage-grotesque/800.css";
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource-variable/inter/wght.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
 @import "@fontsource/jetbrains-mono/700.css";
 
 /*
- * Plus Jakarta Sans is also self-hosted under the SIL Open Font License 1.1.
+ * Títulos, botões, marca e preços: Plus Jakarta Sans. Interface: Inter.
+ * JetBrains Mono fica só para atalhos, versão e código.
+ *
+ * Plus Jakarta Sans is self-hosted under the SIL Open Font License 1.1.
  * See ./fonts/OFL.txt. The subsets are served locally to comply with CSP.
  */
 
@@ -42,10 +38,10 @@
 
 :root {
   --font-display-stack:
-    "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, -apple-system,
+    "Plus Jakarta Sans", "Inter Variable", system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans-stack:
-    "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont,
+    "Inter Variable", Inter, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   --font-mono-stack:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -76,4 +72,15 @@
   --font-display: var(--font-display-stack);
   --font-sans: var(--font-sans-stack);
   --font-mono: var(--font-mono-stack);
+}
+
+/* Títulos na fonte de destaque. Em @layer base para que utilities vençam. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
 }

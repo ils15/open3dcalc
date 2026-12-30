@@ -73,7 +73,7 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
         {/* 3 Main KPIs: derived from the saved-history store */}
         <div className="grid grid-cols-3 gap-2.5">
           <div className="bg-surface-raised border border-border-subtle rounded-xl p-3">
-            <span className="text-[10px] text-text-secondary uppercase font-mono block">
+            <span className="text-[10px] text-text-secondary uppercase block">
               {t("minidash.revenue")}
             </span>
             <span className="text-sm font-extrabold text-text-primary block mt-1">
@@ -86,7 +86,7 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
           </div>
 
           <div className="bg-surface-raised border border-border-subtle rounded-xl p-3">
-            <span className="text-[10px] text-text-secondary uppercase font-mono block">
+            <span className="text-[10px] text-text-secondary uppercase block">
               {t("minidash.netProfit")}
             </span>
             <span className="text-sm font-extrabold text-positive block mt-1">
@@ -98,10 +98,10 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
           </div>
 
           <div className="bg-surface-raised border border-border-subtle rounded-xl p-3">
-            <span className="text-[10px] text-text-secondary uppercase font-mono block">
+            <span className="text-[10px] text-text-secondary uppercase block">
               {t("minidash.spools")}
             </span>
-            <span className="text-sm font-extrabold text-info block mt-1">
+            <span className="text-sm font-extrabold text-accent block mt-1">
               {spools.length}
             </span>
             <span className="text-[10px] text-text-secondary">
@@ -112,7 +112,7 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
 
         {/* Alerts: real low-stock records only; no fabricated machine status */}
         <div className="flex flex-col gap-2">
-          <span className="text-[11px] font-mono uppercase text-text-secondary font-bold">
+          <span className="text-[11px] uppercase text-text-secondary font-bold">
             {t("minidash.alerts")}
           </span>
 
@@ -151,7 +151,7 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
                     : t("minidash.noAlerts", { count: entries.length })}
                 </span>
               </div>
-              <span className="text-info font-bold text-[10px] underline">
+              <span className="text-accent font-bold text-[10px] underline">
                 {t("minidash.seeHistory")}
               </span>
             </div>
@@ -165,7 +165,7 @@ export const StudioMiniDashOverlay: React.FC<StudioMiniDashOverlayProps> = ({
               onClose();
               onTabChange("dashboard");
             }}
-            className="text-xs text-info hover:underline font-semibold"
+            className="text-xs text-accent hover:underline font-semibold"
           >
             {t("minidash.goDashboard")}
           </button>

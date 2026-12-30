@@ -800,7 +800,7 @@ export function StlPreview({
             onDrop={handleDrop}
             onClick={handleClick}
             className={`
-            w-full min-h-[44px] border-2 border-dashed rounded-xl py-3.5 px-4
+            w-full min-h-[44px] border-2 border-dashed rounded-lg py-3.5 px-4
             text-center cursor-pointer transition-all duration-200
             focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none
             flex flex-col items-center gap-1.5
@@ -1123,7 +1123,7 @@ export function StlPreview({
                  not be fixed by nudging alpha alone without collapsing the
                  hover step. Primary ink clears rest and hover in both themes
                  (14.36:1 / 12.24:1 dark, 13.12:1 / 9.93:1 light). */
-              className="min-h-[44px] w-full px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)] transition-colors flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="min-h-[44px] w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)] transition-colors flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
               aria-label={t("stl.previewToolpath")}
               title={t("stl.previewToolpathHint")}
             >
@@ -1171,7 +1171,7 @@ export function StlPreview({
             <button
               type="button"
               onClick={() => store.setActiveTab(techRecommendation.recommended)}
-              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
             >
               {t(
                 techRecommendation.recommended === "resin"
@@ -1195,7 +1195,7 @@ export function StlPreview({
                   triangleCount: info.triangleCount,
                 });
               }}
-              className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+              className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
             >
               {t("stl.compare.add")}
             </button>

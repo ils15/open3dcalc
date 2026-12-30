@@ -36,10 +36,17 @@ interface SelectProps {
   /** @deprecated O menu agora é sempre portado — a prop é aceita por compatibilidade da API pública. */
   portal?: boolean;
   className?: string;
+  /**
+   * Abre a lista no fluxo da página, empurrando o conteúdo de baixo em vez de
+   * cobrir o que está em volta. Para formulários densos dentro de modais.
+   */
+  inline?: boolean;
 }
 
 /** Altura máxima do menu em desktop; em mobile vira fração da viewport. */
 const MENU_MAX_HEIGHT = 420;
+/** Altura máxima (px) da lista aberta no fluxo (`inline`). */
+const INLINE_MENU_MAX_HEIGHT = 240;
 /** Largura (px) em que o menu vira bottom sheet. */
 const MOBILE_BREAKPOINT = "(max-width: 640px)";
 
@@ -79,10 +86,13 @@ export function Select({
   search = true,
   groups = false,
   className = "",
+  inline = false,
 }: SelectProps) {
   const id = useId();
   const prefersReduced = useReducedMotion();
   const isMobile = useMobileSheet();
+  // No celular a folha inferior continua valendo, com ou sem `inline`.
+  const inFlow = inline && !isMobile;
 
   const { open, setOpen, toggle, close, triggerRef, contentRef } =
     useDismissablePopover<HTMLButtonElement>();
@@ -138,9 +148,10 @@ export function Select({
       size({
         apply({ availableHeight, rects, elements }) {
           const el = elements.floating;
-          if (isMobile) {
-            // Largura/altura vêm do sheet (left/right + max-h da classe).
-            el.style.maxHeight = "";
+          if (isMobile || inline) {
+            // Sheet: largura/altura vêm de left/right + max-h da classe.
+            // No fluxo: só o teto de altura; a largura é a do campo.
+            el.style.maxHeight = isMobile ? "" : `${INLINE_MENU_MAX_HEIGHT}px`;
             el.style.width = "";
             return;
           }
@@ -197,7 +208,15 @@ export function Select({
     }
   }, [focusIdx, open, contentRef]);
 
-  const floatingStyle: CSSProperties = isMobile
+  // No fluxo a lista abre abaixo do campo; dentro de um modal com rolagem ela
+  // pode nascer fora da área visível.
+  useEffect(() => {
+    if (open && inFlow) contentRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [open, inFlow, contentRef]);
+
+  const floatingStyle: CSSProperties = inFlow
+    ? { maxHeight: INLINE_MENU_MAX_HEIGHT }
+    : isMobile
     ? {
         position: "fixed",
         bottom: 0,
@@ -214,6 +233,7 @@ export function Select({
 
   const triggerContent = (
     <button
+      type="button"
       ref={setTriggerRef}
       id={`${id}-trigger`}
       role="combobox"
@@ -222,7 +242,7 @@ export function Select({
       aria-controls={`${id}-listbox`}
       aria-label={label}
       onClick={handleTriggerClick}
-      className={`w-full flex items-center gap-2.5 surface border ${open ? "border-[var(--accent)]/60" : "border-[var(--border-default)] hover:border-[var(--border-strong)]"} rounded-xl text-sm text-[var(--text-primary)] h-11 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]/60 ${className}`}
+      className={`w-full flex items-center gap-2.5 surface border ${open ? "border-[var(--accent)]/60" : "border-[var(--border-default)] hover:border-[var(--border-strong)]"} rounded-lg text-sm text-[var(--text-primary)] h-11 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/30 focus:border-[var(--accent)]/60 ${className}`}
     >
       {selected?.color ? (
         <span
@@ -252,6 +272,90 @@ export function Select({
     </button>
   );
 
+  const menu = (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          ref={setContentRef}
+          id={`${id}-listbox`}
+          role="listbox"
+          aria-label={label}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{
+            duration: prefersReduced ? 0 : 0.15,
+            ease: "easeOut",
+          }}
+          style={floatingStyle}
+          className={`flex flex-col surface border border-[var(--border-default)] shadow-2xl overflow-hidden ${
+            isMobile ? "rounded-t-2xl max-h-[60dvh]" : "rounded-xl"
+          }`}
+        >
+          {search && (
+            <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[var(--border-default)] shrink-0">
+              <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setFocusIdx(0);
+                }}
+                placeholder="Buscar..."
+                className="flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
+                autoFocus
+              />
+            </div>
+          )}
+          <div className="flex-1 min-h-0 overflow-y-auto py-1">
+            {grouped.length === 1
+              ? grouped[0].items.map((opt, i) => (
+                  <OptionItem
+                    key={opt.value}
+                    opt={opt}
+                    idx={i}
+                    focusIdx={focusIdx}
+                    value={value}
+                    onSelect={() => {
+                      onChange(opt.value);
+                      close();
+                    }}
+                  />
+                ))
+              : grouped.map((g, gi) => (
+                  <div key={g.group}>
+                    {g.group && (
+                      <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] bg-[var(--surface-sunken)]">
+                        {g.group}
+                      </div>
+                    )}
+                    {g.items.map((opt, i) => (
+                      <OptionItem
+                        key={opt.value}
+                        opt={opt}
+                        idx={groupOffsets[gi] + i}
+                        focusIdx={focusIdx}
+                        value={value}
+                        onSelect={() => {
+                          onChange(opt.value);
+                          close();
+                        }}
+                      />
+                    ))}
+                  </div>
+                ))}
+            {filtered.length === 0 && (
+              <div className="px-4 py-6 text-center text-sm text-[var(--text-muted)]">
+                Nenhum resultado
+              </div>
+            )}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
   return (
     <div className={`relative flex flex-col gap-1.5 ${className}`}>
       <div className="min-h-6 flex items-center justify-between">
@@ -263,89 +367,7 @@ export function Select({
         </label>
       </div>
       {triggerContent}
-      <FloatingPortal>
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              ref={setContentRef}
-              id={`${id}-listbox`}
-              role="listbox"
-              aria-label={label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.15,
-                ease: "easeOut",
-              }}
-              style={floatingStyle}
-              className={`flex flex-col surface border border-[var(--border-default)] shadow-2xl overflow-hidden ${
-                isMobile ? "rounded-t-2xl max-h-[60dvh]" : "rounded-xl"
-              }`}
-            >
-              {search && (
-                <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[var(--border-default)] shrink-0">
-                  <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => {
-                      setQuery(e.target.value);
-                      setFocusIdx(0);
-                    }}
-                    placeholder="Buscar..."
-                    className="flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
-                    autoFocus
-                  />
-                </div>
-              )}
-              <div className="flex-1 min-h-0 overflow-y-auto py-1">
-                {grouped.length === 1
-                  ? grouped[0].items.map((opt, i) => (
-                      <OptionItem
-                        key={opt.value}
-                        opt={opt}
-                        idx={i}
-                        focusIdx={focusIdx}
-                        value={value}
-                        onSelect={() => {
-                          onChange(opt.value);
-                          close();
-                        }}
-                      />
-                    ))
-                  : grouped.map((g, gi) => (
-                      <div key={g.group}>
-                        {g.group && (
-                          <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] bg-[var(--surface-sunken)]">
-                            {g.group}
-                          </div>
-                        )}
-                        {g.items.map((opt, i) => (
-                          <OptionItem
-                            key={opt.value}
-                            opt={opt}
-                            idx={groupOffsets[gi] + i}
-                            focusIdx={focusIdx}
-                            value={value}
-                            onSelect={() => {
-                              onChange(opt.value);
-                              close();
-                            }}
-                          />
-                        ))}
-                      </div>
-                    ))}
-                {filtered.length === 0 && (
-                  <div className="px-4 py-6 text-center text-sm text-[var(--text-muted)]">
-                    Nenhum resultado
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </FloatingPortal>
+      {inFlow ? menu : <FloatingPortal>{menu}</FloatingPortal>}
     </div>
   );
 }
@@ -402,6 +424,7 @@ function OptionItem({
 
   return (
     <button
+      type="button"
       role="option"
       aria-selected={isSelected}
       data-index={idx}

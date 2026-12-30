@@ -178,7 +178,7 @@ export function SuggestedPriceTool({
   return (
     <section
       data-testid="suggested-price-tool"
-      className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-raised)] p-3 sm:p-4"
+      className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-raised)] px-3 py-1 sm:px-4"
     >
       <button
         type="button"
@@ -204,7 +204,7 @@ export function SuggestedPriceTool({
         <div
           id={panelId}
           data-testid="suggested-price-panel"
-          className="mt-3 space-y-3 border-t border-[var(--border-default)] pt-3"
+          className="mt-1 mb-2 space-y-3 border-t border-[var(--border-default)] pt-3"
         >
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
             {t("calc.suggestedPrice.intro", {

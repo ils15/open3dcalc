@@ -322,7 +322,7 @@ function AvailableBanner({
           <>
             <button
               onClick={onDownload}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[var(--accent-fill)] hover:brightness-110 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none shadow-md"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[var(--accent-fill)] hover:brightness-110 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none shadow-md font-display"
             >
               {manual ? (
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -434,7 +434,7 @@ function ErrorBanner({ message, onRetry, onDismiss }: ErrorBannerProps) {
       <div className="mt-4">
         <button
           onClick={onRetry}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[var(--accent-fill)] hover:brightness-110 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none shadow-md"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[var(--accent-fill)] hover:brightness-110 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none shadow-md font-display"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           {t("update.retry")}
@@ -614,7 +614,7 @@ export function CheckForUpdatesButton({
     <button
       onClick={onClick ?? checkForUpdates}
       disabled={isLoading}
-      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
+      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
         isLoading
           ? "text-[var(--color-text-muted)] cursor-not-allowed"
           : "text-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] active:scale-[0.97]"

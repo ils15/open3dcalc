@@ -143,7 +143,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           ? "KPIs, revenue & production charts"
           : "Indicadores, lucro e gráficos",
         keywords: "dashboard painel visao geral graficos lucro kpi",
-        icon: <BarChart3 className="w-4 h-4 text-info" />,
+        icon: <BarChart3 className="w-4 h-4 text-accent" />,
         shortcut: "2",
         isActive: activeTab === "dashboard",
         onSelect: () => goTab("dashboard"),
@@ -209,7 +209,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           ? "Compare & reload past prints"
           : "Comparar e recarregar impressões salvas",
         keywords: "historico pedidos salvos history prints",
-        icon: <Clock className="w-4 h-4 text-info" />,
+        icon: <Clock className="w-4 h-4 text-accent" />,
         isActive: activeTab === "history",
         onSelect: () => goTab("history"),
       },
@@ -245,7 +245,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           ? "Weight & cost impact by infill %"
           : "Impacto de % de preenchimento no peso e custo",
         keywords: "infill preenchimento densidade peso volume",
-        icon: <Grid3x3 className="w-4 h-4 text-info" />,
+        icon: <Grid3x3 className="w-4 h-4 text-accent" />,
         isActive: activeTab === "infill",
         onSelect: () => goTab("infill"),
       },
@@ -360,7 +360,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           : "Tecnologia: Impressão FDM (Filamento)",
         hint: isEn ? "PLA, PETG, ABS, Nylon, TPU" : "PLA, PETG, ABS, ASA, TPU",
         keywords: "fdm filamento pla petg abs impressora",
-        icon: <Printer className="w-4 h-4 text-info" />,
+        icon: <Printer className="w-4 h-4 text-accent" />,
         isActive: calcTech === "fdm",
         onSelect: () => switchTech("fdm"),
       },
@@ -445,7 +445,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           : "Switch language to English (EN-US)",
         hint: isEn ? "Current: English" : "Atual: Português (Brasil)",
         keywords: "idioma lingua portugues ingles language english pt en",
-        icon: <Globe className="w-4 h-4 text-info" />,
+        icon: <Globe className="w-4 h-4 text-accent" />,
         onSelect: () => {
           if (typeof i18n?.changeLanguage === "function") {
             void i18n.changeLanguage(isEn ? "pt-BR" : "en-US");
@@ -495,7 +495,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           ? "Balanced desktop measure (1600px cap)"
           : "Medida equilibrada para desktop",
         keywords: "largura tela monitor padrao standard width alt+w",
-        icon: <Monitor className="w-4 h-4 text-info" />,
+        icon: <Monitor className="w-4 h-4 text-accent" />,
         isActive: workspaceWidth === "standard",
         onSelect: () => {
           setWorkspaceWidth("standard" as WorkspaceWidth);
@@ -732,7 +732,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
               if (groupEntries.length === 0) return null;
               return (
                 <div key={grp} className="space-y-0.5">
-                  <div className="px-2.5 pt-1 pb-1 text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted">
+                  <div className="px-2.5 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-text-muted">
                     {groupLabels[grp]}
                   </div>
                   {groupEntries.map((item) => {
@@ -748,7 +748,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
                         data-cmd-index={idx}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={item.onSelect}
-                        className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                        className={`w-full min-h-11 flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                           isHighlighted
                             ? "bg-[var(--color-accent-wash)] text-text-primary border border-[var(--color-border-accent)]"
                             : "text-text-secondary hover:bg-surface-raised hover:text-text-primary border border-transparent"
@@ -762,7 +762,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
                             <div className="flex items-center gap-1.5 text-xs font-semibold text-text-primary truncate">
                               <span className="truncate">{item.label}</span>
                               {item.isActive && (
-                                <span className="inline-flex items-center gap-0.5 rounded-full bg-accent-subtle px-1.5 py-0.5 text-[9px] font-mono font-bold text-accent border border-border-accent shrink-0">
+                                <span className="inline-flex items-center gap-0.5 rounded-full bg-accent-subtle px-1.5 py-0.5 text-[9px] tabular-nums font-bold text-accent border border-border-accent shrink-0">
                                   <Check className="w-2.5 h-2.5" />
                                   {isEn ? "Active" : "Ativo"}
                                 </span>
@@ -814,7 +814,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
               <span>{isEn ? "Select" : "Selecionar"}</span>
             </span>
           </div>
-          <span className="font-mono font-semibold text-accent">Ctrl + K</span>
+          <span className="tabular-nums font-semibold text-accent">Ctrl + K</span>
         </div>
       </div>
     </div>

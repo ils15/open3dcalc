@@ -345,7 +345,7 @@ export function MaterialSection({
                        wash pair. Ink is --color-text-primary for the same
                        reason as the QuoteSection button — accent ink on the
                        30% wash is 3.52:1 light / 4.49:1 dark. */
-                    className={`absolute right-0 top-0 min-h-[28px] text-[10px] font-medium px-2.5 py-1 rounded-md transition-colors ${
+                    className={`absolute right-0 -top-1.5 min-h-6 text-[11px] font-semibold px-2.5 rounded-md transition-colors ${
                       showSpoolSelector
                         ? "bg-[var(--color-accent-wash-strong)] text-[var(--color-text-primary)] border border-[var(--color-accent)]/40"
                         : "bg-[var(--color-accent-wash)] text-[var(--color-text-primary)] hover:bg-[var(--color-accent-wash-strong)]"

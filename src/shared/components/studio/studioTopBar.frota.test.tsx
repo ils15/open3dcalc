@@ -105,14 +105,15 @@ describe("StudioCalculatorModeSelector (slim calculator utility strip)", () => {
     expect(onOpenSettings).toHaveBeenCalledOnce();
   });
 
-  it("renders the Orçamento action on the token accent fill", () => {
+  it("renders the Orçamento action as outline, so WhatsApp stays the primary", () => {
     const onOpenQuoteModal = vi.fn();
     render(<StudioSubHeader onOpenQuoteModal={onOpenQuoteModal} />);
 
     const quote = screen.getByRole("button", { name: "Orçamento" });
     fireEvent.click(quote);
     expect(onOpenQuoteModal).toHaveBeenCalledOnce();
-    expect(quote.className).toContain("bg-[var(--color-accent-fill)]");
+    expect(quote.className).toContain("border-[var(--color-border-hover)]");
+    expect(quote.className).not.toContain("bg-[var(--color-accent-fill)]");
   });
 
   it("renders with semantic tokens only (no hardcoded dark)", () => {
@@ -212,21 +213,22 @@ describe("StudioHeader breadcrumb (Frota title pattern)", () => {
     expect(screen.getByText("workshop.title")).toBeInTheDocument();
   });
 
-  it("provides a global dashboard navigation landmark", () => {
-    const onTabChange = vi.fn();
+  it("leaves module navigation to the sidebar, with no duplicate home button", () => {
     render(
       <StudioHeader
         activeTab="calculator"
-        onTabChange={onTabChange}
+        onTabChange={vi.fn()}
         activeTechnology="fdm"
         onOpenQuoteModal={vi.fn()}
       />,
     );
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Ir para o Dashboard" }),
-    );
-    expect(onTabChange).toHaveBeenCalledWith("dashboard");
+    expect(
+      screen.queryByRole("button", { name: "Ir para o Dashboard" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Calculadora 3D" }),
+    ).toBeInTheDocument();
   });
 
   it("renders with semantic tokens only (no palette icons)", () => {

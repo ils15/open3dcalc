@@ -59,7 +59,7 @@ describe("Studio Classic surface — shared calculator parity", () => {
     if (!heading) throw new Error("shared material section heading missing");
     expect(heading.tagName).toBe("H2");
     expect(heading.className).toContain("text-lg");
-    expect(heading.className).toContain("font-semibold");
+    expect(heading.className).toContain("font-bold");
     expect(heading.className).not.toContain("text-xs");
   });
 

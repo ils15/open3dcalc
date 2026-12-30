@@ -147,7 +147,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 onClick={() => runAction(() => onTabChange("catalog"))}
                 className={QUICK_ACTION_CLASS}
               >
-                <Printer className="w-4 h-4 shrink-0 text-[var(--color-violet)]" />
+                <Printer className="w-4 h-4 shrink-0 text-accent" />
                 <span>Adicionar Impressora</span>
               </button>
               <button
@@ -155,7 +155,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 onClick={() => runAction(() => onTabChange("customers"))}
                 className={QUICK_ACTION_CLASS}
               >
-                <Users className="w-4 h-4 shrink-0 text-[var(--color-info)]" />
+                <Users className="w-4 h-4 shrink-0 text-accent" />
                 <span>
                   {t("nav.customers") !== "nav.customers"
                     ? t("nav.customers")
@@ -186,7 +186,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                   <Monitor className="w-3 h-3" />
                   {isEn ? "Screen Width" : "Largura de Tela"}
                 </span>
-                <span className="font-mono">Alt+W</span>
+                <span className="tabular-nums">Alt+W</span>
               </div>
               <div
                 role="group"
@@ -232,7 +232,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               <button
                 type="button"
                 onClick={() => runAction(toggleTheme)}
-                className="flex-1 flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="flex-1 flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 {isDark ? (
                   <Sun className="w-3.5 h-3.5 text-[var(--color-warning)]" />
@@ -258,16 +258,16 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                     }
                   })
                 }
-                className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
-                <Globe className="w-3.5 h-3.5 text-[var(--color-info)]" />
+                <Globe className="w-3.5 h-3.5 text-accent" />
                 <span>{isEn ? "PT-BR" : "EN-US"}</span>
               </button>
               {onOpenCommandPalette && (
                 <button
                   type="button"
                   onClick={() => runAction(onOpenCommandPalette)}
-                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)] hover:bg-[var(--color-accent-wash)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--color-accent)] hover:bg-[var(--color-accent-wash)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>⌘K</span>
@@ -281,7 +281,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
         <div
           role="toolbar"
           aria-label="Barra do Studio"
-          className="pointer-events-auto w-full border-t border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[var(--shadow-lg)] pb-[env(safe-area-inset-bottom)]"
+          className="pointer-events-auto w-full border-t border-[var(--color-border)] bg-surface-chrome pb-[env(safe-area-inset-bottom)]"
         >
           <div
             className={`${containerWidthClass} grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-2 sm:px-4 py-1.5`}
@@ -304,7 +304,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 <span className="hidden text-[var(--color-text-muted)] lg:inline">
                   •
                 </span>
-                <span className="hidden truncate text-[var(--color-info)] font-medium lg:inline">
+                <span className="hidden truncate text-accent font-medium lg:inline">
                   {t("minidash.calculations", { count: entries.length })}
                 </span>
                 {lowCount > 0 && (
@@ -322,7 +322,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               aria-expanded={showQuickActions}
               aria-haspopup="true"
               aria-label="Ações Rápidas"
-              className="shrink-0 flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+              className="shrink-0 flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--color-accent-subtle)] hover:bg-[var(--color-accent-icon-bg)] text-[var(--color-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
             >
               <Plus
                 className={`w-4 h-4 stroke-[2.5] transition-transform ${showQuickActions ? "rotate-45" : ""}`}
@@ -336,7 +336,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 type="button"
                 onClick={() => onTabChange("changelog")}
                 title="Notas de versão"
-                className="hidden md:inline-flex min-h-11 items-center gap-1.5 px-2.5 rounded-lg font-mono text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="hidden md:inline-flex min-h-11 items-center gap-1.5 px-2.5 rounded-lg tabular-nums text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 v{APP_VERSION}
               </button>

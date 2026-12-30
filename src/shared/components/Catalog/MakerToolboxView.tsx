@@ -51,7 +51,7 @@ const HOTEND_TIER_LABEL = {
   },
   all_metal: {
     name: "All-Metal (12–18 mm³/s)",
-    tone: "text-info bg-accent-subtle border-accent/30",
+    tone: "text-accent bg-accent-subtle border-accent/30",
   },
   high_flow: {
     name: "High-Flow / Bambu / K1 (18–28 mm³/s)",
@@ -164,7 +164,7 @@ export function MakerToolboxView(): ReactElement {
         {/* Tool 1: Hole Tolerance & Heat-Set Inserts */}
         <section className="rounded-2xl border border-border-subtle bg-surface-raised p-5 space-y-4">
           <div className="flex items-center gap-2">
-            <Ruler className="w-4 h-4 text-info" aria-hidden="true" />
+            <Ruler className="w-4 h-4 text-accent" aria-hidden="true" />
             <h3 className="text-sm font-bold text-text-primary">
               Folga de Furos, Pinos & Insertos Térmicos
             </h3>
@@ -176,7 +176,7 @@ export function MakerToolboxView(): ReactElement {
                 key={mat}
                 type="button"
                 onClick={() => setMaterial(mat)}
-                className={`min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg font-mono text-xs font-bold border transition-colors ${
+                className={`min-h-10 sm:min-h-8 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg tabular-nums text-xs font-bold border transition-colors ${
                   material === mat
                     ? "border-accent bg-accent-subtle text-accent"
                     : "border-border-subtle bg-surface-sunken text-text-secondary hover:text-text-primary"
@@ -189,7 +189,7 @@ export function MakerToolboxView(): ReactElement {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Diâmetro Nominal (mm)
               </span>
               <input
@@ -200,18 +200,18 @@ export function MakerToolboxView(): ReactElement {
                 onChange={(e) =>
                   setNominalDiameterMm(Number(e.target.value) || 0.5)
                 }
-                className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Tipo de Encaixe
               </span>
               <select
                 value={fitType}
                 onChange={(e) => setFitType(e.target.value as FitType)}
-                className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
               >
                 {(Object.keys(FIT_LABELS) as FitType[]).map((key) => (
                   <option key={key} value={key}>
@@ -224,14 +224,14 @@ export function MakerToolboxView(): ReactElement {
 
           <div className="rounded-xl border border-accent/30 bg-accent-subtle p-3.5 flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-mono uppercase text-text-muted block">
+              <span className="text-[10px] uppercase text-text-muted block">
                 Modelar no CAD ({FIT_LABELS[fitType].desc})
               </span>
-              <span className="text-xl font-extrabold font-mono text-accent">
+              <span className="text-xl font-extrabold tabular-nums text-accent">
                 Ø {holeResult.cadHoleMm.toFixed(2)} mm
               </span>
             </div>
-            <div className="text-right font-mono text-xs text-text-secondary">
+            <div className="text-right tabular-nums text-xs text-text-secondary">
               <div>
                 Compensação:{" "}
                 <strong className="text-text-primary">
@@ -246,20 +246,20 @@ export function MakerToolboxView(): ReactElement {
           </div>
 
           <div>
-            <span className="text-[10px] font-mono uppercase text-text-muted font-bold block mb-2">
+            <span className="text-[10px] uppercase text-text-muted font-bold block mb-2">
               Tabela Rápida — Insertos Térmicos de Latão (Heat-Set)
             </span>
             <div className="overflow-x-auto rounded-xl border border-border-subtle">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-surface-sunken border-b border-border-subtle font-mono text-[10px] uppercase text-text-muted">
+                  <tr className="bg-surface-sunken border-b border-border-subtle text-[10px] uppercase text-text-muted">
                     <th className="py-2 px-3">Rosca</th>
                     <th className="py-2 px-3">Furo CAD</th>
                     <th className="py-2 px-3">Prof. Mín.</th>
                     <th className="py-2 px-3">Parede Mín.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border-subtle font-mono">
+                <tbody className="divide-y divide-border-subtle tabular-nums">
                   {HEAT_SET_INSERTS.map((row) => (
                     <tr
                       key={row.thread}
@@ -299,7 +299,7 @@ export function MakerToolboxView(): ReactElement {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {spools.length > 0 && (
                 <label className="block space-y-1 sm:col-span-2">
-                  <span className="text-[10px] font-mono uppercase text-text-muted block">
+                  <span className="text-[10px] uppercase text-text-muted block">
                     Carretel do Meu Estoque (Opcional)
                   </span>
                   <select
@@ -313,7 +313,7 @@ export function MakerToolboxView(): ReactElement {
                         setSpoolMaterial(found.material);
                       }
                     }}
-                    className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                    className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
                   >
                     <option value="">
                       — Calcular manualmente sem vincular —
@@ -329,7 +329,7 @@ export function MakerToolboxView(): ReactElement {
               )}
 
               <label className="block space-y-1">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Peso Bruto na Balança (g)
                 </span>
                 <input
@@ -339,12 +339,12 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setGrossScaleGrams(Math.max(0, Number(e.target.value) || 0))
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Marca / Tara do Carretel Vazio
                 </span>
                 <select
@@ -358,7 +358,7 @@ export function MakerToolboxView(): ReactElement {
                       setBrandInput(e.target.value);
                     }
                   }}
-                  className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
+                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-semibold text-text-primary outline-none focus:border-accent"
                 >
                   {BRAND_TARE_GRAMS.map((entry) => (
                     <option key={entry.brand} value={entry.brand}>
@@ -371,7 +371,7 @@ export function MakerToolboxView(): ReactElement {
 
               {lookupBrandTare(brandInput) === 0 && (
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-mono uppercase text-text-muted block">
+                  <span className="text-[10px] uppercase text-text-muted block">
                     Tara Manual (g)
                   </span>
                   <input
@@ -383,7 +383,7 @@ export function MakerToolboxView(): ReactElement {
                         Math.max(0, Number(e.target.value) || 0),
                       )
                     }
-                    className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-3 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                    className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-3 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                   />
                 </label>
               )}
@@ -391,14 +391,14 @@ export function MakerToolboxView(): ReactElement {
 
             <div className="rounded-xl border border-positive/30 bg-positive-subtle p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Filamento Líquido Restante (Tara {effectiveTare}g)
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-xl font-extrabold font-mono text-positive">
+                  <span className="text-xl font-extrabold tabular-nums text-positive">
                     {netRemainingGrams.toFixed(0)} g
                   </span>
-                  <span className="text-xs font-mono text-text-secondary">
+                  <span className="text-xs tabular-nums text-text-secondary">
                     ≈ {remainingMetersEstimate.toFixed(1)} m (
                     {activeMaterialForScale})
                   </span>
@@ -409,7 +409,7 @@ export function MakerToolboxView(): ReactElement {
                 <button
                   type="button"
                   onClick={handleUpdateStockFromScale}
-                  className="inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-positive-fill)] px-3 py-1.5 text-xs font-bold text-[var(--color-positive-fill-fg)] hover:brightness-110 transition-all"
+                  className="inline-flex min-h-10 sm:min-h-9 items-center gap-1.5 rounded-lg bg-[var(--color-accent-fill)] px-3 py-1.5 text-xs font-bold text-[var(--color-accent-fill-fg)] hover:brightness-110 transition-all font-display"
                 >
                   {spoolUpdatedId === selectedSpool.id ? (
                     <>
@@ -439,7 +439,7 @@ export function MakerToolboxView(): ReactElement {
 
             <div className="grid grid-cols-3 gap-2.5">
               <label className="block space-y-1">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Camada (mm)
                 </span>
                 <input
@@ -450,12 +450,12 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setLayerHeightMm(Number(e.target.value) || 0.2)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Linha (mm)
                 </span>
                 <input
@@ -466,12 +466,12 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setLineWidthMm(Number(e.target.value) || 0.42)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">
+                <span className="text-[10px] uppercase text-text-muted block">
                   Veloc. (mm/s)
                 </span>
                 <input
@@ -482,7 +482,7 @@ export function MakerToolboxView(): ReactElement {
                   onChange={(e) =>
                     setPrintSpeedMmS(Number(e.target.value) || 60)
                   }
-                  className="min-h-10 sm:min-h-9 w-full rounded-xl border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs font-mono font-bold text-text-primary outline-none focus:border-accent"
+                  className="min-h-10 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
                 />
               </label>
             </div>
@@ -491,16 +491,16 @@ export function MakerToolboxView(): ReactElement {
               className={`rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-2 ${tierMeta.tone}`}
             >
               <div>
-                <span className="text-[10px] font-mono uppercase block opacity-85">
+                <span className="text-[10px] uppercase block opacity-85">
                   Vazão Exigida do Hotend
                 </span>
-                <span className="text-xl font-extrabold font-mono">
+                <span className="text-xl font-extrabold tabular-nums">
                   {flowResult.flowMm3PerSec.toFixed(2)} mm³/s
                 </span>
               </div>
               <div className="text-right text-[11px] font-semibold">
                 <div>{tierMeta.name}</div>
-                <div className="font-mono text-[10px] opacity-85">
+                <div className="tabular-nums text-[10px] opacity-85">
                   Teto All-Metal: {flowResult.maxSafeSpeedForAllMetalMmPerSec}{" "}
                   mm/s · High-Flow: {flowResult.maxSafeSpeedForHighFlowMmPerSec}{" "}
                   mm/s

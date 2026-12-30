@@ -179,7 +179,7 @@ export function AIAssistantModal({ open, onClose }: AIAssistantModalProps) {
                 >
                   {t("copilot.title")}
                 </h2>
-                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--color-text-secondary)]">
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[var(--color-text-secondary)]">
                   {t("copilot.localBadge")}
                 </span>
               </div>

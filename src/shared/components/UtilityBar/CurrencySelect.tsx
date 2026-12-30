@@ -80,7 +80,7 @@ export function CurrencySelect({
         title={t("settings.currency")}
         aria-label={t("settings.currency")}
       >
-        <span className="font-mono">{symbol}</span>
+        <span className="tabular-nums">{symbol}</span>
         {setting === "auto" && (
           <span className="hidden sm:inline text-[10px] text-[var(--text-muted)] font-normal">
             auto
@@ -120,7 +120,7 @@ export function CurrencySelect({
               }}
               className={`w-full px-3.5 py-2.5 text-left text-[12px] flex items-center gap-2 hover:bg-[var(--surface-sunken)] transition-colors ${setting === "auto" ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}
             >
-              <span className="font-mono font-bold w-6">{symbol}</span>
+              <span className="tabular-nums font-bold w-6">{symbol}</span>
               <span>{t("settings.currencyAuto")}</span>
               {setting === "auto" && (
                 <span className="text-[var(--accent)]">
@@ -144,7 +144,7 @@ export function CurrencySelect({
                 }}
                 className={`w-full px-3.5 py-2.5 text-left text-[12px] flex items-center gap-2 hover:bg-[var(--surface-sunken)] transition-colors ${setting === code ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}
               >
-                <span className="font-mono font-bold w-6">{info.symbol}</span>
+                <span className="tabular-nums font-bold w-6">{info.symbol}</span>
                 <span>{code}</span>
                 <span className="text-[10px] text-[var(--text-muted)] ml-auto">
                   {info.name}

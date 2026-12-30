@@ -33,30 +33,43 @@
 /* ===================================================================
    FORM ELEMENTS
    =================================================================== */
-input,
-select,
-textarea {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  color: var(--color-text-primary);
-  background: var(--color-bg-input);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+/* Em @layer base para que as utilities do componente (tamanho do texto,
+   borda, fundo, raio) vençam o padrão do elemento. */
+@layer base {
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-accent-muted);
+  }
+
+  input::placeholder {
+    color: var(--color-text-muted);
+  }
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px var(--color-accent-muted);
-}
-
-input::placeholder {
-  color: var(--color-text-muted);
+/* No toque, menos de 16px faz o Safari do iPhone dar zoom ao focar o campo. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
 }
 
 /* Select arrow */

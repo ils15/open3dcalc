@@ -975,7 +975,8 @@
     "units": "unidades",
     "entries": "entradas",
     "edit": "Editar",
-    "actions": "Ações"
+    "actions": "Ações",
+    "delete": "Excluir"
   },
   "comparison": {
     "title": "Comparar materiais",
@@ -1070,7 +1071,10 @@
     "hero": {
       "productionCost": "Custo de produção",
       "netProfit": "Lucro líquido"
-    }
+    },
+    "totalCost": "Custo total",
+    "sellPrice": "Preço de venda",
+    "netProfit": "Lucro líquido"
   },
   "tutorial": {
     "start": "Iniciar Tutorial",
@@ -1582,6 +1586,21 @@
         "outcomeUnknown": "Ocorreu uma falha durante a aplicação da migração."
       },
       "outcomeUnknown": "Não foi possível confirmar se todas as alterações no destino foram revertidas ou gravadas. Verifique o destino antes de tentar novamente; a origem continua preservada."
+    },
+    "webErasure": {
+      "title": "Apagar meus dados deste navegador",
+      "description": "Apaga deste navegador os clientes, orçamentos, histórico, cópias de recuperação desses dados, o perfil da oficina e o registro de consentimento do Open3DCalc.",
+      "limitations": "Impressoras, materiais, estoque, produtos e preferências continuam salvos. Arquivos que você exportou e outros navegadores ou dispositivos também não são afetados.",
+      "unavailable": "A exclusão não está disponível neste navegador no momento. Nada foi apagado.",
+      "blockers": "Motivos do bloqueio",
+      "pending": "Há uma exclusão em andamento. Feche as outras abas do Open3DCalc e tente de novo para concluir.",
+      "failed": "Não foi possível concluir a exclusão. Feche as outras abas do Open3DCalc e tente de novo.",
+      "done": "Seus dados foram apagados deste navegador.",
+      "working": "Apagando…",
+      "retry": "Tentar de novo",
+      "button": "Apagar meus dados",
+      "confirm": "Apagar clientes, orçamentos, histórico, perfil da oficina e consentimento salvos em {{origin}}? Não é possível desfazer.",
+      "recoveryTitle": "Concluir a exclusão dos seus dados"
     }
   },
   "tooltip": {
@@ -3272,7 +3291,7 @@
     "calculations": "{{count}} cálculos salvos",
     "spools": "Carretéis",
     "registeredSpools": "cadastrados no estoque",
-    "alerts": "Alertas do Estúdio",
+    "alerts": "Alertas da oficina",
     "lowStock": "{{count}} carretéis com estoque abaixo de 100 g",
     "seeStock": "Ver Estoque",
     "seeHistory": "Ver Histórico",

@@ -101,7 +101,7 @@ export function FocusModeExit({
         ref={buttonRef}
         type="button"
         onClick={exit}
-        className="shrink-0 flex items-center gap-2 min-h-[40px] px-3 rounded-xl text-xs font-semibold border border-[var(--color-border)] text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
+        className="shrink-0 flex items-center gap-2 min-h-[40px] px-3 rounded-lg text-xs font-semibold border border-[var(--color-border)] text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
       >
         <Minimize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>{t("focusMode.exit")}</span>
