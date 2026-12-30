@@ -150,7 +150,7 @@ pre,
    BUTTONS
    =================================================================== */
 /* --accent-fill / -fg / -hover rather than --color-accent / -accent-text:
-   --accent is a foreground/border colour (it inverts to #14b8a6 in .dark) and
+   --accent is a foreground/border colour (it inverts to #818cf8 in .dark) and
    --accent-text aliases --text-inverse, which also inverts. Pairing the two
    would give dark mode a light fill with dark ink. These three tokens keep
    solid primary buttons consistent across both themes. */

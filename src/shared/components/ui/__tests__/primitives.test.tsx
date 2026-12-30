@@ -171,9 +171,25 @@ describe("Clean Technical Tactile Keycap UI primitives", () => {
   });
 
   describe("LogoMark", () => {
-    it("renders keycap mark and optional wordmark", () => {
-      render(<LogoMark showWordmark />);
-      expect(screen.getByText("Open3DCalc")).toBeInTheDocument();
+    it("renders keycap mark and optional bicolor wordmark", () => {
+      const { container } = render(<LogoMark showWordmark />);
+      expect(screen.getByText("Open")).toHaveClass(
+        "text-[var(--color-text-primary)]",
+      );
+      expect(screen.getByText("3DCalc")).toHaveClass(
+        "text-[var(--color-accent)]",
+      );
+      expect(container.querySelector("svg")).toHaveAttribute(
+        "viewBox",
+        "0 0 100 100",
+      );
+    });
+
+    it("renders standalone V2c mark variant", () => {
+      const { container } = render(<LogoMark variant="mark" size="lg" />);
+      const svg = container.querySelector("svg");
+      expect(svg).toHaveAttribute("width", "40");
+      expect(svg).toHaveAttribute("viewBox", "0 0 100 100");
     });
   });
 

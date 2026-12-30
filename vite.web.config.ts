@@ -4,6 +4,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import path from "node:path";
 
 const isBetaBuild = process.env.VITE_BETA_CHANNEL === "true";
+const isCapacitorBuild = process.env.VITE_CAPACITOR_BUILD === "true";
 
 export default defineConfig(
   mergeConfig(baseConfig, {
@@ -22,7 +23,7 @@ export default defineConfig(
           );
         },
       },
-      ...(!isBetaBuild
+      ...(!isBetaBuild && !isCapacitorBuild
         ? [
             VitePWA({
               registerType: "autoUpdate",
@@ -38,8 +39,8 @@ export default defineConfig(
                 lang: "pt-BR",
                 description:
                   "Calculadora de custos de impressão 3D gratuita, open-source e segura.",
-                theme_color: "#8b5cf6",
-                background_color: "#020617",
+                theme_color: "#3730A3",
+                background_color: "#101724",
                 display: "standalone",
                 icons: [
                   { src: "icon-192.png", sizes: "192x192", type: "image/png" },
