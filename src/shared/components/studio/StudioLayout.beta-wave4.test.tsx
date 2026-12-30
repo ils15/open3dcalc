@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: true }));
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: shellPtBR }),
 }));
 import { StudioSubHeader } from "@/shared/components/studio/StudioSubHeader";
 import { StudioSidebar } from "@/shared/components/studio/StudioSidebar";

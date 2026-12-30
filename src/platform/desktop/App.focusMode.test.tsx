@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { useLayoutStore } from "@/shared/stores/layoutStore";
@@ -66,7 +67,7 @@ vi.mock("@/shared/components/studio/StudioQuoteModal", () => ({
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: shellPtBR,
     i18n: { language: "pt-BR", changeLanguage: vi.fn() },
   }),
   initReactI18next: { type: "3rdParty", init: vi.fn() },

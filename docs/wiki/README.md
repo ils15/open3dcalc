@@ -15,15 +15,9 @@ parse acontece em **build time** e nunca no client.
 
 ```
 docs/wiki/
-├── README.md              ← este guia (NÃO é um artigo)
-├── pt-BR/
-│   ├── calculadora.md
-│   ├── inventario.md
-│   └── orcamentos.md
-└── en-US/
-    ├── calculadora.md
-    ├── inventario.md
-    └── orcamentos.md
+├── README.md   ← este guia (NÃO é um artigo)
+├── pt-BR/      ← um arquivo por artigo
+└── en-US/      ← os mesmos arquivos, traduzidos
 ```
 
 O `<slug>` **é o nome do arquivo** (sem a extensão, e com o subcaminho inteiro
@@ -42,7 +36,8 @@ Todo artigo começa com um bloco YAML **plano** (sem aninhamento, sem arrays):
 ```yaml
 ---
 title: Calculadora
-order: 1
+order: 10
+group: calculator
 tourId: calc-basico
 ---
 ```
@@ -51,6 +46,7 @@ tourId: calc-basico
 | -------- | ------ | ----------- | ----------------------------------------- |
 | `title`  | string | **sim**     | Rótulo do artigo no índice da Wiki (nav)  |
 | `order`  | number | **sim**     | Posição no índice; menor aparece primeiro |
+| `group`  | string | **sim**     | Seção do índice: `start`, `calculator`, `sales`, `workshop` ou `help` |
 | `tourId` | string | não         | Tour de tutorial que este artigo introduz |
 
 O parser (`src/shared/lib/wiki/markdownToHtml.ts`, função `parseFrontmatter`)
@@ -58,7 +54,7 @@ O parser (`src/shared/lib/wiki/markdownToHtml.ts`, função `parseFrontmatter`)
 que sai do documento abaixo faz o **build falhar apontando a linha exata**:
 
 - chave desconhecida — `wiki frontmatter: line 3 uses unknown key "draft";
-supported keys are title, order and tourId`;
+supported keys are title, order, group and tourId`;
 - linha sem `chave: valor` — `wiki frontmatter: line 4 is not a "key: value"
 pair: ...`;
 - valor vazio — `wiki frontmatter: line 2 has an empty value; ...`;
@@ -74,7 +70,7 @@ quando o valor tiver caracteres especiais.
 
 ## Subset de markdown suportado
 
-A pipeline é `remark-parse` → `remark-frontmatter` → `remark-rehype` →
+A pipeline é `remark-parse` → `remark-gfm` → `remark-frontmatter` → `remark-rehype` →
 `rehype-slug` → `rehype-sanitize` → `rehype-stringify`. O que chega ao usuário
 é o resultado dessa sequência:
 
@@ -88,6 +84,8 @@ A pipeline é `remark-parse` → `remark-frontmatter` → `remark-rehype` →
 | Links `[a](b)`         | ✅      | Sanitizados; âncoras internas no formato `#user-content-<id>` (veja abaixo) |
 | **Negrito**            | ✅      |                                                                             |
 | `código inline`        | ✅      |                                                                             |
+| Tabelas (GFM)          | ✅      | Rolam na horizontal no celular                                              |
+| Imagens `![alt](src)`  | ✅      | `wiki/<locale>/<nome>.webp`, em `public/`; texto alternativo obrigatório     |
 | HTML cru               | ❌      | Descartado pelo remark-rehype / rehype-sanitize                             |
 
 IDs estáveis para as âncoras vêm do `rehype-slug`, mas **não do nome do
@@ -180,7 +178,8 @@ documentado no próprio plugin.
    slug, mesmo `order`).
 2. Escreva o frontmatter (`title`, `order`, e `tourId` se houver tour).
 3. Use só o subset da tabela acima; comece o corpo com um `#`.
-4. Rode `npm run test:run` — os gates pegam frontmatter inválido, paridade
+4. Mostre um exemplo com números reais, conferidos no app.
+5. Rode `npm run test:run` — os gates pegam frontmatter inválido, paridade
    quebrada e markdown fora do subset.
 
 Não há registro manual em lugar nenhum: o glob descobre o arquivo, o plugin o
@@ -193,6 +192,7 @@ compila e o i18n o publica. Um arquivo fora de `docs/wiki/<locale>/` (como
 | ---------------------------------------------------------- | ----------------------------------------------- |
 | `src/shared/lib/wiki/__tests__/markdownWikiPlugin.test.ts` | Frontmatter inválido, formato do módulo         |
 | `src/shared/lib/wiki/__tests__/wikiArticles.test.ts`       | Glob real, paridade de slug/order entre locales |
+| `src/shared/lib/wiki/__tests__/wikiContent.test.ts`        | Links quebrados, imagem ausente, artigo sem grupo |
 | `src/shared/lib/wiki/__tests__/loadWikiBundle.test.ts`     | Ordenação, fallback de locale, shape do bundle  |
 | `src/shared/components/Wiki/__tests__/WikiPage.test.tsx`   | Skeleton → conteúdo, nav, TOC, troca de idioma  |
 | `src/shared/i18n/__tests__/wikiGuideParity.test.ts`        | Chaves `guide.*` dos cards do drawer de guias   |

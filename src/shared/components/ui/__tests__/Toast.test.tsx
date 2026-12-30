@@ -10,6 +10,11 @@ import {
   resolveTokenHex,
 } from "../../../__tests__/helpers/contrast";
 import { ToastContainer, type ToastItem } from "../Toast";
+import { shellPtBR } from "@/shared/test/ptBR";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: shellPtBR }),
+}));
 
 describe("ToastContainer", () => {
   const items: ToastItem[] = [

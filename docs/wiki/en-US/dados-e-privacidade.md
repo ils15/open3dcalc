@@ -1,51 +1,45 @@
 ---
 title: Data & Privacy
-order: 25
+order: 51
+group: help
 ---
 
 # Data & Privacy
 
-Everything you register and save in Open3DCalc lives **on your device** — in
-the browser profile (web) or the app's local database (desktop). Nothing is
-sent to servers. The **Privacy** screen documents this and doubles as your
-data control panel.
+Your data stays on your device, with no account and no cloud. That means backups are up to you.
 
-## What stays local
+## How to make a backup
 
-- Saved calculations, customers, quotes, products, catalog and stock live in
-  readable local keys — with no additional app-side encryption. Anyone with
-  access to your profile can read them; anyone without, sees nothing.
-- No data leaves the device: there is no login, cloud sync or telemetry.
+1. Open **Settings**, go to **Data, Demo & Privacy** and open **Data Synchronization**.
+2. On the **Export** tab, select **Export Data**.
+3. Keep the file in a safe place. It has no password and anyone who opens it can read it.
 
-## Take your data with you
+## How to restore a backup
 
-On the **Privacy** screen, the **"Take your data with you"** section exports a
-**readable** JSON file with everything (history, customers, quotes, catalog,
-stock, products, theme) plus an integrity **checksum**. Import accepts that
-file in two modes:
+1. On the **Import** tab, choose the .open3dcalc file.
+2. Choose **Merge (recommended)**, which combines the data, or **Replace all**, which erases the current data first.
+3. Select **Import Data**.
 
-- **Merge** — adds records to what already exists, keeping both;
-- **Replace** — wipes the current data before importing (asks for
-  confirmation).
+## Backup usage example
 
-This is your backup: export regularly and keep the file safe.
+| Situation | What to do |
+| --- | --- |
+| New computer | export on the old one and import on the new one |
+| Before clearing the browser | export |
+| Combining two devices | import with **Merge (recommended)** |
+| Going back to a clean backup | import with **Replace all** |
 
-## Import data from the test profile (Beta)
+A good habit is to export once a week.
 
-If you used the Beta channel in this browser, your test data (customers,
-quotes and history) lives in a separate profile. The **"Import data from the
-test profile"** section brings those records into this stable profile with one
-tap: per-type preview, ids preserved, duplicates skipped, and the test source
-**always preserved** — importing does not wipe the Beta.
+## How to erase your data in the browser
 
-## Demo mode
+On the privacy screen, use **Erase my data from this browser** and **Erase my data**. This removes customers, quotes, history, workshop profile and consent. Printers, materials, stock, products and preferences stay saved. Files you exported are not deleted either. It cannot be undone.
 
-**Demo mode** loads a sample workshop ("Estúdio Maria Print") on top of your
-data, with a permanent on-screen banner and the **[DEMO]** badge in the tab
-title. On exit, your real data is restored byte-for-byte — the demo never
-writes to it.
+After importing, open the history and customers to check that everything is there.
 
-## Deleting
+## Common data mistakes
 
-Deletion is scoped and always confirmed: you delete what you chose (customers,
-history, everything) and receive a report of what was removed.
+- Trusting the browser to keep everything forever.
+- Working in a private window.
+- Choosing **Replace all** without being sure about the file.
+- Sending the backup where other people can read it, because it has customer data.

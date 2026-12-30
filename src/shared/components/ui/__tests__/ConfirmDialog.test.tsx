@@ -1,6 +1,11 @@
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { ConfirmDialog } from '../ConfirmDialog'
+import { shellPtBR } from '@/shared/test/ptBR'
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: shellPtBR }),
+}))
 
 describe('ConfirmDialog', () => {
   it('renders message and buttons when open', () => {

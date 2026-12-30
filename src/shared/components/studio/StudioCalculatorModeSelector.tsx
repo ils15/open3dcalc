@@ -72,24 +72,26 @@ export function StudioCalculatorModeSelector({
     const qtyB = Math.max(1, calcState.quantity || 1);
 
     useQuoteStore.getState().addQuote({
-      title: isEn
-        ? `A/B Comparison: ${pinnedScenario.label}`
-        : `Comparativo A/B: ${pinnedScenario.label}`,
+      title: t("studio.abQuote.title", { label: pinnedScenario.label }),
       items: [
         {
           historyEntryId: "ab-baseline",
-          name: isEn
-            ? `Option A (Baseline): ${pinnedScenario.label} (${pinnedScenario.materialSummary} · ${pinnedScenario.infillPercent}% infill)`
-            : `Opção A (Base): ${pinnedScenario.label} (${pinnedScenario.materialSummary} · ${pinnedScenario.infillPercent}% infill)`,
+          name: t("studio.abQuote.optionA", {
+            label: pinnedScenario.label,
+            material: pinnedScenario.materialSummary,
+            infill: pinnedScenario.infillPercent,
+          }),
           quantity: qtyA,
           unitPrice: Number((pinnedScenario.sellPrice / qtyA).toFixed(2)),
           discountPercent: 0,
         },
         {
           historyEntryId: "ab-current",
-          name: isEn
-            ? `Option B (Alternative): ${currentLabel} (${currentMaterial} · ${calcState.infillPercent}% infill)`
-            : `Opção B (Alternativa): ${currentLabel} (${currentMaterial} · ${calcState.infillPercent}% infill)`,
+          name: t("studio.abQuote.optionB", {
+            label: currentLabel,
+            material: currentMaterial,
+            infill: calcState.infillPercent,
+          }),
           quantity: qtyB,
           unitPrice: Number((results.sellPrice / qtyB).toFixed(2)),
           discountPercent: 0,
@@ -100,13 +102,9 @@ export function StudioCalculatorModeSelector({
       validUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
         .toISOString()
         .slice(0, 10),
-      paymentTerms: isEn
-        ? "50% upfront, 50% on delivery"
-        : "50% na aprovação, 50% na entrega",
-      deliveryEstimate: isEn ? "3–5 business days" : "3 a 5 dias úteis",
-      footerNote: isEn
-        ? "Comparative quote with two production options (A vs. B)."
-        : "Orçamento comparativo com duas opções de produção (A vs. B).",
+      paymentTerms: t("studio.abQuote.payment"),
+      deliveryEstimate: t("studio.abQuote.delivery"),
+      footerNote: t("studio.abQuote.footer"),
     });
     setAbQuoteSaved(true);
     setTimeout(() => setAbQuoteSaved(false), 2500);

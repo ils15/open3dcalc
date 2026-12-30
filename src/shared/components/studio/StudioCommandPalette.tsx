@@ -125,11 +125,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-calculator",
         group: "nav",
-        label: isEn ? "3D Calculator" : "Calculadora 3D",
-        hint: isEn
-          ? "Cost, print time & pricing"
-          : "Custos, tempo e preço de venda",
-        keywords: "calculadora calculo preco custo peca 3d calculator pricing",
+        label: t("studio.calcTitle"),
+        hint: t("studio.palette.navCalculatorHint"),
+        keywords:
+          "calculadora calculo preco custo peca 3d calculator pricing cost price part",
         icon: <Calculator className="w-4 h-4 text-accent" />,
         shortcut: "1",
         isActive: activeTab === "calculator",
@@ -138,11 +137,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-dashboard",
         group: "nav",
-        label: isEn ? "Overview Dashboard" : "Dashboard Geral",
-        hint: isEn
-          ? "KPIs, revenue & production charts"
-          : "Indicadores, lucro e gráficos",
-        keywords: "dashboard painel visao geral graficos lucro kpi",
+        label: t("studio.dashboardTitle"),
+        hint: t("studio.palette.navDashboardHint"),
+        keywords:
+          "dashboard painel visao geral graficos lucro kpi overview charts profit",
         icon: <BarChart3 className="w-4 h-4 text-accent" />,
         shortcut: "2",
         isActive: activeTab === "dashboard",
@@ -151,14 +149,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-catalog",
         group: "nav",
-        label: isEn
-          ? "My Workshop (Printers & Materials)"
-          : "Minha Oficina (Impressoras & Materiais)",
-        hint: isEn
-          ? "Fleet, filaments, profiles"
-          : "Frota, materiais e parâmetros",
+        label: t("studio.palette.navCatalog"),
+        hint: t("studio.palette.navCatalogHint"),
         keywords:
-          "oficina impressoras materiais cadastros workshop printers fleet",
+          "oficina impressoras materiais cadastros workshop printers fleet materials profiles",
         icon: <Warehouse className="w-4 h-4 text-accent" />,
         shortcut: "3",
         isActive: activeTab === "catalog",
@@ -167,11 +161,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-inventory",
         group: "nav",
-        label: isEn ? "Filament Spool Stock" : "Estoque de Carretéis",
-        hint: isEn
-          ? "Track spool weights & low stock"
-          : "Controle de peso e alertas de reposição",
-        keywords: "estoque carreteis filamento spool stock inventory",
+        label: t("studio.palette.navInventory"),
+        hint: t("studio.palette.navInventoryHint"),
+        keywords:
+          "estoque carreteis filamento spool stock inventory spools filament weight",
         icon: <Spool className="w-4 h-4 text-warning" />,
         shortcut: "4",
         isActive: activeTab === "inventory",
@@ -180,11 +173,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-marketplace",
         group: "nav",
-        label: isEn ? "Sales Channels & Fees" : "Canais de Venda & Taxas",
-        hint: isEn
-          ? "Shopee, Mercado Livre, Etsy fees"
-          : "Taxas de marketplaces e lojas",
-        keywords: "canais venda marketplace taxas shopee mercado livre loja",
+        label: t("studio.palette.navMarketplace"),
+        hint: t("studio.palette.navMarketplaceHint"),
+        keywords:
+          "canais venda marketplace taxas shopee mercado livre loja sales channels fees store",
         icon: <Store className="w-4 h-4 text-positive" />,
         isActive: activeTab === "marketplace",
         onSelect: () => goTab("marketplace"),
@@ -192,11 +184,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-quotes",
         group: "nav",
-        label: isEn ? "Quotes & Proposals" : "Orçamentos & Propostas",
-        hint: isEn
-          ? "Commercial pipeline & PDF quotes"
-          : "Propostas comerciais e acompanhamento",
-        keywords: "orcamentos propostas comercial vendas quotes pdf",
+        label: t("studio.palette.navQuotes"),
+        hint: t("studio.palette.navQuotesHint"),
+        keywords:
+          "orcamentos propostas comercial vendas quotes pdf orcamento quote proposal proposals sales",
         icon: <FileText className="w-4 h-4 text-positive" />,
         isActive: activeTab === "quotes",
         onSelect: () => goTab("quotes"),
@@ -204,11 +195,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-history",
         group: "nav",
-        label: isEn ? "Saved History" : "Histórico de Cálculos",
-        hint: isEn
-          ? "Compare & reload past prints"
-          : "Comparar e recarregar impressões salvas",
-        keywords: "historico pedidos salvos history prints",
+        label: t("studio.palette.navHistory"),
+        hint: t("studio.palette.navHistoryHint"),
+        keywords: "historico pedidos salvos history prints saved orders",
         icon: <Clock className="w-4 h-4 text-accent" />,
         isActive: activeTab === "history",
         onSelect: () => goTab("history"),
@@ -216,11 +205,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-customers",
         group: "nav",
-        label: isEn ? "Customers" : "Clientes",
-        hint: isEn
-          ? "Contacts & order history"
-          : "Contatos e pedidos recorrentes",
-        keywords: "clientes contatos crm customers",
+        label: t("nav.customers"),
+        hint: t("studio.palette.navCustomersHint"),
+        keywords: "clientes contatos crm customers customer contacts clients",
         icon: <Users className="w-4 h-4 text-accent" />,
         isActive: activeTab === "customers",
         onSelect: () => goTab("customers"),
@@ -228,11 +215,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-products",
         group: "nav",
-        label: isEn ? "Product Catalog" : "Catálogo de Produtos",
-        hint: isEn
-          ? "Ready-to-sell SKUs & margins"
-          : "Peças prontas e margens por item",
-        keywords: "produtos catalogo skus pecas products",
+        label: t("studio.productsTitle"),
+        hint: t("studio.palette.navProductsHint"),
+        keywords: "produtos catalogo skus pecas products catalog parts",
         icon: <Package className="w-4 h-4 text-warning" />,
         isActive: activeTab === "products",
         onSelect: () => goTab("products"),
@@ -240,11 +225,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-infill",
         group: "nav",
-        label: isEn ? "Infill Calculator" : "Calculadora de Infill",
-        hint: isEn
-          ? "Weight & cost impact by infill %"
-          : "Impacto de % de preenchimento no peso e custo",
-        keywords: "infill preenchimento densidade peso volume",
+        label: t("studio.infillTitle"),
+        hint: t("studio.palette.navInfillHint"),
+        keywords: "infill preenchimento densidade peso volume density weight",
         icon: <Grid3x3 className="w-4 h-4 text-accent" />,
         isActive: activeTab === "infill",
         onSelect: () => goTab("infill"),
@@ -252,11 +235,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-wiki",
         group: "nav",
-        label: isEn ? "Documentation & Wiki" : "Documentação & Wiki",
-        hint: isEn
-          ? "Formulas & 3D printing guides"
-          : "Guias técnicos e fórmulas de custo",
-        keywords: "wiki documentacao ajuda guia formulas docs",
+        label: t("studio.wikiTitle"),
+        hint: t("studio.palette.navWikiHint"),
+        keywords:
+          "wiki documentacao ajuda guia formulas docs documentation help guide",
         icon: <BookOpen className="w-4 h-4 text-text-secondary" />,
         isActive: activeTab === "wiki",
         onSelect: () => goTab("wiki"),
@@ -264,12 +246,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-settings",
         group: "nav",
-        label: isEn ? "Settings & Preferences" : "Configurações & Preferências",
-        hint: isEn
-          ? "Calculator layout, theme, currency, backup"
-          : "Layout da calculadora, tema, moeda e backup",
+        label: t("studio.palette.navSettings"),
+        hint: t("studio.palette.navSettingsHint"),
         keywords:
-          "configuracoes preferencias settings tema idioma moeda largura backup local-first",
+          "configuracoes preferencias settings tema idioma moeda largura backup local-first theme language currency width",
         icon: <Settings className="w-4 h-4 text-accent" />,
         isActive: activeTab === "settings",
         onSelect: () => goTab("settings"),
@@ -277,11 +257,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "nav-changelog",
         group: "nav",
-        label: isEn ? "Release Notes" : "Notas de Versão",
-        hint: isEn
-          ? "What changed in each version"
-          : "Novidades e histórico de versões",
-        keywords: "changelog novidades versao notas release",
+        label: t("studio.changelogTitle"),
+        hint: t("studio.palette.navChangelogHint"),
+        keywords: "changelog novidades versao notas release notes version news",
         icon: <FileText className="w-4 h-4 text-text-secondary" />,
         isActive: activeTab === "changelog",
         onSelect: () => goTab("changelog"),
@@ -292,11 +270,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       navItems.push({
         id: "nav-privacy",
         group: "nav",
-        label: isEn ? "Privacy & Local Data" : "Privacidade & Dados Locais",
-        hint: isEn
-          ? "Local-first storage & portability"
-          : "Armazenamento local e backup",
-        keywords: "privacidade dados lgpd backup local privacy",
+        label: t("studio.palette.navPrivacy"),
+        hint: t("studio.palette.navPrivacyHint"),
+        keywords: "privacidade dados lgpd backup local privacy data storage",
         icon: <ShieldCheck className="w-4 h-4 text-positive" />,
         isActive: activeTab === "privacy",
         onSelect: () => goTab("privacy"),
@@ -307,13 +283,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "mode-classic",
         group: "calc",
-        label: isEn
-          ? "Calculator Mode: Classic"
-          : "Modo da Calculadora: Clássico",
-        hint: isEn
-          ? "Full technical sections"
-          : "Formulário técnico completo por seções",
-        keywords: "modo classico classic formulario completo",
+        label: t("studio.palette.modeClassic"),
+        hint: t("studio.palette.modeClassicHint"),
+        keywords: "modo classico classic formulario completo mode full form",
         icon: <Layers className="w-4 h-4 text-accent" />,
         isActive: activeTab === "calculator" && layoutMode === "classic",
         onSelect: () => switchMode("classic"),
@@ -321,11 +293,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "mode-bento",
         group: "calc",
-        label: isEn ? "Calculator Mode: Bento" : "Modo da Calculadora: Bento",
-        hint: isEn
-          ? "Compact visual card grid"
-          : "Grade visual rápida em cartões",
-        keywords: "modo bento cards grade compacto",
+        label: t("studio.palette.modeBento"),
+        hint: t("studio.palette.modeBentoHint"),
+        keywords: "modo bento cards grade compacto mode grid compact",
         icon: <LayoutGrid className="w-4 h-4 text-accent" />,
         isActive: activeTab === "calculator" && layoutMode === "bento",
         onSelect: () => switchMode("bento"),
@@ -333,9 +303,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "mode-guided",
         group: "calc",
-        label: isEn ? "Calculator Mode: Guided" : "Modo da Calculadora: Guiado",
-        hint: isEn ? "Step-by-step wizard" : "Assistente passo a passo",
-        keywords: "modo guiado wizard passo a passo guided",
+        label: t("studio.palette.modeGuided"),
+        hint: t("studio.palette.modeGuidedHint"),
+        keywords: "modo guiado wizard passo a passo guided mode step by step",
         icon: <ListOrdered className="w-4 h-4 text-accent" />,
         isActive: activeTab === "calculator" && layoutMode === "guided",
         onSelect: () => switchMode("guided"),
@@ -343,11 +313,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "mode-farm",
         group: "calc",
-        label: isEn ? "Calculator Mode: Farm" : "Modo da Calculadora: Farm",
-        hint: isEn
-          ? "Fleet capacity, parallel plates & lead time"
-          : "Capacidade da frota, bandejas em paralelo e prazo",
-        keywords: "modo farm frota impressoras lote prazo fleet",
+        label: t("studio.palette.modeFarm"),
+        hint: t("studio.palette.modeFarmHint"),
+        keywords:
+          "modo farm frota impressoras lote prazo fleet mode batch lead time printers",
         icon: <Factory className="w-4 h-4 text-accent" />,
         isActive: activeTab === "calculator" && layoutMode === "farm",
         onSelect: () => switchMode("farm"),
@@ -355,11 +324,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "tech-fdm",
         group: "calc",
-        label: isEn
-          ? "Technology: FDM (Filament)"
-          : "Tecnologia: Impressão FDM (Filamento)",
-        hint: isEn ? "PLA, PETG, ABS, Nylon, TPU" : "PLA, PETG, ABS, ASA, TPU",
-        keywords: "fdm filamento pla petg abs impressora",
+        label: t("studio.palette.techFdm"),
+        hint: t("studio.palette.techFdmHint"),
+        keywords: "fdm filamento pla petg abs impressora filament printer",
         icon: <Printer className="w-4 h-4 text-accent" />,
         isActive: calcTech === "fdm",
         onSelect: () => switchTech("fdm"),
@@ -367,11 +334,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "tech-resin",
         group: "calc",
-        label: isEn
-          ? "Technology: Resin (SLA/MSLA)"
-          : "Tecnologia: Impressão em Resina (MSLA)",
-        hint: isEn ? "UV Resin, wash & cure" : "Resina UV, lavagem IPA e cura",
-        keywords: "resina sla msla uv dlp resin",
+        label: t("studio.palette.techResin"),
+        hint: t("studio.palette.techResinHint"),
+        keywords: "resina sla msla uv dlp resin printing",
         icon: <FlaskConical className="w-4 h-4 text-warning" />,
         isActive: calcTech === "resin",
         onSelect: () => switchTech("resin"),
@@ -382,13 +347,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-quote",
         group: "actions",
-        label: isEn
-          ? "Generate PDF Quote / Proposal"
-          : "Emitir Orçamento Comercial (PDF)",
-        hint: isEn
-          ? "Open commercial proposal generator"
-          : "Abrir gerador de proposta e relatório",
-        keywords: "gerar emitir orcamento pdf proposta relatorio quote",
+        label: t("studio.palette.actQuote"),
+        hint: t("studio.palette.actQuoteHint"),
+        keywords:
+          "gerar emitir orcamento pdf proposta relatorio quote generate report proposal",
         icon: <FileText className="w-4 h-4 text-positive" />,
         onSelect: () => {
           onClose();
@@ -398,13 +360,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-whatsapp",
         group: "actions",
-        label: isEn
-          ? "Quick WhatsApp Proposal"
-          : "Enviar Proposta via WhatsApp",
-        hint: isEn
-          ? "Format & share quote message"
-          : "Formatar mensagem comercial rápida",
-        keywords: "whatsapp zap enviar mensagem proposta",
+        label: t("studio.palette.actWhatsapp"),
+        hint: t("studio.palette.actWhatsappHint"),
+        keywords:
+          "whatsapp zap enviar mensagem proposta send message proposal quote",
         icon: <BrandIcon brand="whatsapp" className="w-4 h-4 text-positive" />,
         onSelect: () => {
           onClose();
@@ -416,16 +375,11 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
         group: "actions",
         label:
           theme === "dark"
-            ? isEn
-              ? "Switch to Light Theme"
-              : "Alternar para Modo Claro"
-            : isEn
-              ? "Switch to Dark Theme"
-              : "Alternar para Modo Escuro",
-        hint: isEn
-          ? "Toggle Studio appearance"
-          : "Mudar aparência clara/escura do Studio",
-        keywords: "tema modo claro escuro dark light theme aparencia",
+            ? t("studio.palette.themeLight")
+            : t("studio.palette.themeDark"),
+        hint: t("studio.palette.actThemeHint"),
+        keywords:
+          "tema modo claro escuro dark light theme aparencia mode appearance",
         icon:
           theme === "dark" ? (
             <Sun className="w-4 h-4 text-warning" />
@@ -440,10 +394,8 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-lang",
         group: "actions",
-        label: isEn
-          ? "Mudar idioma para Português (PT-BR)"
-          : "Switch language to English (EN-US)",
-        hint: isEn ? "Current: English" : "Atual: Português (Brasil)",
+        label: t("studio.palette.actLang"),
+        hint: t("studio.palette.actLangHint"),
         keywords: "idioma lingua portugues ingles language english pt en",
         icon: <Globe className="w-4 h-4 text-accent" />,
         onSelect: () => {
@@ -456,10 +408,8 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-minidash",
         group: "actions",
-        label: isEn
-          ? "Open Mini-Dash Summary"
-          : "Abrir Resumo Rápido (Mini-Dash)",
-        keywords: "minidash resumo rapido status",
+        label: t("studio.palette.actMinidash"),
+        keywords: "minidash resumo rapido status summary quick",
         icon: <BarChart3 className="w-4 h-4 text-positive" />,
         shortcut: "M",
         onSelect: () => {
@@ -470,13 +420,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-width-focused",
         group: "actions",
-        label: isEn
-          ? "Display Width: Focused (Standard Monitor / Laptop)"
-          : "Largura de Tela: Focado (Monitor Padrão / Notebook)",
-        hint: isEn
-          ? "Compact column for 1280px–1440px screens"
-          : "Otimizado para telas 1280px–1440px mantendo 3 colunas",
-        keywords: "largura tela monitor notebook compacto focused width alt+w",
+        label: t("studio.palette.actWidthFocused"),
+        hint: t("studio.palette.actWidthFocusedHint"),
+        keywords:
+          "largura tela monitor notebook compacto focused width alt+w display screen laptop",
         icon: <Monitor className="w-4 h-4 text-accent" />,
         shortcut: "Alt+W",
         isActive: workspaceWidth === "focused",
@@ -488,13 +435,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-width-standard",
         group: "actions",
-        label: isEn
-          ? "Display Width: Standard (Balanced)"
-          : "Largura de Tela: Padrão (Equilibrado)",
-        hint: isEn
-          ? "Balanced desktop measure (1600px cap)"
-          : "Medida equilibrada para desktop",
-        keywords: "largura tela monitor padrao standard width alt+w",
+        label: t("studio.palette.actWidthStandard"),
+        hint: t("studio.palette.actWidthStandardHint"),
+        keywords:
+          "largura tela monitor padrao standard width alt+w display screen balanced",
         icon: <Monitor className="w-4 h-4 text-accent" />,
         isActive: workspaceWidth === "standard",
         onSelect: () => {
@@ -505,13 +449,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-width-wide",
         group: "actions",
-        label: isEn
-          ? "Display Width: Wide (Ultrawide)"
-          : "Largura de Tela: Amplo (Ultrawide)",
-        hint: isEn
-          ? "Full fluid width for 1920px–2560px+ displays"
-          : "Aproveita monitores ultrawide sem margens desperdiçadas",
-        keywords: "largura tela wide ultrawide tela cheia full width alt+w",
+        label: t("studio.palette.actWidthWide"),
+        hint: t("studio.palette.actWidthWideHint"),
+        keywords:
+          "largura tela wide ultrawide tela cheia full width alt+w display screen",
         icon: <Monitor className="w-4 h-4 text-positive" />,
         isActive: workspaceWidth === "wide",
         onSelect: () => {
@@ -522,8 +463,9 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-focus",
         group: "actions",
-        label: isEn ? "Toggle Focus Mode" : "Alternar Modo Foco",
-        keywords: "modo foco tela cheia focus maximizar",
+        label: t("studio.palette.actFocus"),
+        keywords:
+          "modo foco tela cheia focus maximizar mode full screen maximize",
         icon: <Maximize className="w-4 h-4 text-text-secondary" />,
         shortcut: "F",
         onSelect: () => {
@@ -534,8 +476,8 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
       {
         id: "act-shortcuts",
         group: "actions",
-        label: isEn ? "Keyboard Shortcuts Reference" : "Ver Atalhos de Teclado",
-        keywords: "atalhos teclado teclas shortcuts help",
+        label: t("studio.palette.actShortcuts"),
+        keywords: "atalhos teclado teclas shortcuts help keyboard keys",
         icon: <Keyboard className="w-4 h-4 text-text-secondary" />,
         shortcut: "?",
         onSelect: () => {
@@ -552,6 +494,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
     i18n,
     isEn,
     layoutMode,
+    t,
     workspaceWidth,
     onClose,
     onOpenMiniDash,
@@ -622,28 +565,10 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
     }
   };
 
-  const trGroup = (key: string, ptFallback: string, enFallback: string) => {
-    const resolved = t(key);
-    if (resolved && resolved !== key) return resolved;
-    return isEn ? enFallback : ptFallback;
-  };
-
   const groupLabels: Record<CommandItem["group"], string> = {
-    nav: trGroup(
-      "studio.cmdGroupNav",
-      "Módulos & Destinos",
-      "Modules & Destinations",
-    ),
-    calc: trGroup(
-      "studio.cmdGroupCalc",
-      "Calculadora & Visualização",
-      "Calculator & View Mode",
-    ),
-    actions: trGroup(
-      "studio.cmdGroupActions",
-      "Ações Rápidas & Preferências",
-      "Quick Actions & Preferences",
-    ),
+    nav: t("studio.cmdGroupNav"),
+    calc: t("studio.cmdGroupCalc"),
+    actions: t("studio.cmdGroupActions"),
   };
 
   let flatCursor = -1;
@@ -653,7 +578,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isEn ? "Navigation & Commands" : "Navegação & Comandos"}
+      aria-label={t("studio.cmdTitle")}
       style={{ zIndex: "var(--z-dropdown)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -673,16 +598,8 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder={
-              isEn
-                ? "Search modules, modes, workshop or actions..."
-                : "Buscar módulos, modos, oficina ou ações..."
-            }
-            aria-label={
-              isEn
-                ? "Search modules, modes, workshop or actions"
-                : "Buscar módulos, modos, oficina ou ações"
-            }
+            placeholder={t("studio.cmdPlaceholder")}
+            aria-label={t("studio.palette.searchLabel")}
             className="flex-1 min-w-0 bg-transparent text-sm text-text-primary placeholder:text-text-muted outline-none py-1.5"
           />
           {query && (
@@ -693,7 +610,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
                 setSelectedIndex(0);
                 inputRef.current?.focus();
               }}
-              aria-label={isEn ? "Clear search" : "Limpar busca"}
+              aria-label={t("studio.common.clearSearch")}
               className="flex min-h-9 min-w-9 items-center justify-center rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-sunken transition-colors"
             >
               <X className="w-3.5 h-3.5" />
@@ -702,9 +619,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label={
-              isEn ? "Close command palette" : "Fechar paleta de comandos"
-            }
+            aria-label={t("studio.palette.close")}
             className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-sunken transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <kbd className="px-1.5 py-0.5 rounded bg-surface-sunken border border-border-subtle font-mono text-[10px] font-semibold text-text-muted">
@@ -717,14 +632,12 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
         <div
           ref={listRef}
           role="listbox"
-          aria-label={isEn ? "Available commands" : "Comandos disponíveis"}
+          aria-label={t("studio.palette.available")}
           className="max-h-[60vh] overflow-y-auto p-2 space-y-2"
         >
           {filteredItems.length === 0 ? (
             <div className="py-10 px-4 text-center text-xs text-text-muted">
-              {isEn
-                ? "No matching command or destination found."
-                : "Nenhum comando ou destino encontrado."}
+              {t("studio.cmdEmpty")}
             </div>
           ) : (
             groupsOrder.map((grp) => {
@@ -764,7 +677,7 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
                               {item.isActive && (
                                 <span className="inline-flex items-center gap-0.5 rounded-full bg-accent-subtle px-1.5 py-0.5 text-[9px] tabular-nums font-bold text-accent border border-border-accent shrink-0">
                                   <Check className="w-2.5 h-2.5" />
-                                  {isEn ? "Active" : "Ativo"}
+                                  {t("studio.palette.active")}
                                 </span>
                               )}
                             </div>
@@ -805,16 +718,18 @@ const StudioCommandPaletteDialog: React.FC<StudioCommandPaletteProps> = ({
               <kbd className="px-1 py-0.5 rounded bg-surface-sunken border border-border-subtle font-mono font-semibold">
                 ↑↓
               </kbd>
-              <span>{isEn ? "Navigate" : "Navegar"}</span>
+              <span>{t("studio.cmdNavigate")}</span>
             </span>
             <span className="inline-flex items-center gap-1">
               <kbd className="px-1 py-0.5 rounded bg-surface-sunken border border-border-subtle font-mono font-semibold">
                 ↵
               </kbd>
-              <span>{isEn ? "Select" : "Selecionar"}</span>
+              <span>{t("studio.palette.select")}</span>
             </span>
           </div>
-          <span className="tabular-nums font-semibold text-accent">Ctrl + K</span>
+          <span className="tabular-nums font-semibold text-accent">
+            Ctrl + K
+          </span>
         </div>
       </div>
     </div>

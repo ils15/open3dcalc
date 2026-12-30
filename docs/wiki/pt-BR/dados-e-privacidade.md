@@ -1,51 +1,45 @@
 ---
 title: Dados & Privacidade
-order: 25
+order: 51
+group: help
 ---
 
 # Dados & Privacidade
 
-Tudo o que você cadastra e salva no Open3DCalc vive **no seu dispositivo** —
-no perfil do navegador (web) ou no banco local do aplicativo (desktop). Nada é
-enviado a servidores. A tela **Privacidade** documenta isso e é também o
-painel de controle dos seus dados.
+Seus dados ficam no seu aparelho, sem conta e sem nuvem. Por isso o backup é por sua conta.
 
-## O que fica local
+## Como fazer um backup
 
-- Cálculos salvos, clientes, orçamentos, produtos, catálogo e estoque ficam em
-  chaves locais legíveis — sem criptografia adicional do aplicativo. Quem
-  acessar o seu perfil poderá lê-los; quem não acessar, não vê nada.
-- Nenhum dado sai do dispositivo: não há login, sincronização em nuvem nem
-  telemetria.
+1. Abra **Configurações**, em **Dados, Demo & Privacidade**, e abra **Sincronização de Dados**.
+2. Na aba **Exportar**, toque em **Exportar Dados**.
+3. Guarde o arquivo em um lugar seguro. Ele não tem senha e pode ser lido por quem o abrir.
 
-## Levar e trazer seus dados
+## Como restaurar um backup
 
-Na tela **Privacidade**, a seção **"Levar e trazer seus dados"** exporta um
-arquivo JSON **legível** com tudo (histórico, clientes, orçamentos, catálogo,
-estoque, produtos, tema) e um **checksum** de integridade. Importar aceita
-esse arquivo em dois modos:
+1. Na aba **Importar**, escolha o arquivo .open3dcalc.
+2. Escolha **Mesclar (recomendado)**, que junta os dados, ou **Substituir tudo**, que apaga os atuais antes.
+3. Toque em **Importar Dados**.
 
-- **Mesclar** — soma os registros ao que já existe, preservando os dois;
-- **Substituir** — apaga o atual antes de importar (pede confirmação).
+## Exemplo de uso do backup
 
-Isso é o seu backup: exporte periodicamente e guarde o arquivo.
+| Situação | O que fazer |
+| --- | --- |
+| Computador novo | exportar no antigo e importar no novo |
+| Antes de limpar o navegador | exportar |
+| Juntar dois aparelhos | importar com **Mesclar** |
+| Voltar a um backup limpo | importar com **Substituir tudo** |
 
-## Importar dados do perfil de teste (Beta)
+Um bom costume é exportar uma vez por semana.
 
-Se você usou o canal Beta neste navegador, seus dados de teste (clientes,
-orçamentos e histórico) ficaram num perfil separado. A seção **"Importar dados
-do perfil de teste"** traz esses registros para o perfil estável com um
-clique: prévia por tipo, IDs preservados, duplicatas ignoradas e a fonte de
-teste **sempre preservada** — importar não apaga o Beta.
+## Como apagar seus dados no navegador
 
-## Modo demo
+Na tela de privacidade, use **Apagar meus dados deste navegador** e **Apagar meus dados**. Isso remove clientes, orçamentos, histórico, perfil da oficina e consentimento. Impressoras, materiais, estoque, produtos e preferências continuam salvos. Arquivos que você exportou também não são apagados. Não há como desfazer.
 
-O **modo demo** carrega uma oficina de exemplo ("Estúdio Maria Print") por
-cima dos seus dados, com um aviso permanente na tela e o selo **[DEMO]** no
-título da aba. Ao sair, seus dados reais voltam byte a byte — o demo nunca
-escreve neles.
+Depois de importar, abra o histórico e os clientes para conferir se está tudo lá.
 
-## Apagar
+## Erros comuns com dados
 
-A exclusão de dados é por escopo e sempre confirmada: você apaga o que escolheu
-(clientes, histórico, tudo) e recebe um relatório do que foi removido.
+- Confiar que o navegador guarda tudo para sempre.
+- Usar janela anônima para trabalhar.
+- Escolher **Substituir tudo** sem ter certeza do arquivo.
+- Enviar o backup por onde outras pessoas podem ler, porque ele tem dados de clientes.

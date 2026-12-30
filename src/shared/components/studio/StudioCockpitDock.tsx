@@ -103,15 +103,15 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
         {showQuickActions && (
           <div
             role="group"
-            aria-label="Menu de ações rápidas"
+            aria-label={t("studio.dock.quickMenu")}
             className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-auto bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-2xl p-2 shadow-[var(--shadow-lg)] w-[22rem] max-w-[calc(100vw-1.5rem)] animate-fade-up"
           >
             <div className="flex items-center justify-between pl-3 pr-1 pb-1 mb-1 border-b border-[var(--color-border)] text-xs font-bold text-[var(--color-text-secondary)]">
-              <span>Ações Rápidas</span>
+              <span>{t("studio.dock.quickActions")}</span>
               <button
                 type="button"
                 onClick={() => setShowQuickActions(false)}
-                aria-label="Fechar ações rápidas"
+                aria-label={t("studio.dock.closeQuickActions")}
                 className={ICON_BUTTON_CLASS}
               >
                 <X className="w-3.5 h-3.5" />
@@ -124,7 +124,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <Calculator className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
-                <span>Novo Cálculo 3D</span>
+                <span>{t("studio.dock.newCalculation")}</span>
               </button>
               <button
                 type="button"
@@ -132,7 +132,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <FileText className="w-4 h-4 shrink-0 text-[var(--color-success)]" />
-                <span>Emitir Orçamento PDF</span>
+                <span>{t("studio.dock.pdfQuote")}</span>
               </button>
               <button
                 type="button"
@@ -140,7 +140,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <Package className="w-4 h-4 shrink-0 text-[var(--color-warning)]" />
-                <span>Cadastrar Carretel</span>
+                <span>{t("spoolManager.addSpool")}</span>
               </button>
               <button
                 type="button"
@@ -148,7 +148,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <Printer className="w-4 h-4 shrink-0 text-accent" />
-                <span>Adicionar Impressora</span>
+                <span>{t("studio.dock.addPrinter")}</span>
               </button>
               <button
                 type="button"
@@ -156,13 +156,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <Users className="w-4 h-4 shrink-0 text-accent" />
-                <span>
-                  {t("nav.customers") !== "nav.customers"
-                    ? t("nav.customers")
-                    : isEn
-                      ? "Customers"
-                      : "Clientes"}
-                </span>
+                <span>{t("nav.customers")}</span>
               </button>
               <button
                 type="button"
@@ -170,13 +164,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 className={QUICK_ACTION_CLASS}
               >
                 <Settings className="w-4 h-4 shrink-0 text-[var(--color-accent)]" />
-                <span>
-                  {t("nav.settings") !== "nav.settings"
-                    ? t("nav.settings")
-                    : isEn
-                      ? "Settings"
-                      : "Configurações"}
-                </span>
+                <span>{t("nav.settings")}</span>
               </button>
             </div>
             {/* Workspace Display Width Selector (desktop-only) */}
@@ -184,28 +172,28 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               <div className="mb-1 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
                 <span className="flex items-center gap-1">
                   <Monitor className="w-3 h-3" />
-                  {isEn ? "Screen Width" : "Largura de Tela"}
+                  {t("studio.dock.screenWidth")}
                 </span>
                 <span className="tabular-nums">Alt+W</span>
               </div>
               <div
                 role="group"
-                aria-label={isEn ? "Workspace width" : "Largura do workspace"}
+                aria-label={t("studio.dock.workspaceWidth")}
                 className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-0.5"
               >
                 {(
                   [
                     {
                       id: "focused" as WorkspaceWidth,
-                      label: isEn ? "Focused" : "Focado",
+                      label: t("studio.widthFocused"),
                     },
                     {
                       id: "standard" as WorkspaceWidth,
-                      label: isEn ? "Standard" : "Padrão",
+                      label: t("studio.widthStandard"),
                     },
                     {
                       id: "wide" as WorkspaceWidth,
-                      label: isEn ? "Wide" : "Amplo",
+                      label: t("studio.widthWide"),
                     },
                   ] as const
                 ).map((opt) => {
@@ -241,12 +229,8 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 )}
                 <span>
                   {isDark
-                    ? isEn
-                      ? "Light"
-                      : "Modo Claro"
-                    : isEn
-                      ? "Dark"
-                      : "Modo Escuro"}
+                    ? t("studio.dock.lightMode")
+                    : t("studio.dock.darkMode")}
                 </span>
               </button>
               <button
@@ -280,7 +264,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
         {/* The bar itself: status | primary action | utilities. */}
         <div
           role="toolbar"
-          aria-label="Barra do Studio"
+          aria-label={t("studio.dock.toolbar")}
           className="pointer-events-auto w-full border-t border-[var(--color-border)] bg-surface-chrome pb-[env(safe-area-inset-bottom)]"
         >
           <div
@@ -291,7 +275,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               <button
                 type="button"
                 onClick={onOpenMiniDash}
-                title="Abrir Mini-Dash (M)"
+                title={t("studio.dock.openMiniDash")}
                 className="min-w-0 max-w-full flex min-h-11 items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-[var(--color-bg-hover)] text-[var(--color-text-primary)] transition-colors overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 <span className="w-2 h-2 shrink-0 rounded-full bg-[var(--color-positive)] animate-pulse"></span>
@@ -321,13 +305,15 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               onClick={() => setShowQuickActions(!showQuickActions)}
               aria-expanded={showQuickActions}
               aria-haspopup="true"
-              aria-label="Ações Rápidas"
+              aria-label={t("studio.dock.quickActions")}
               className="shrink-0 flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-[13px] font-bold bg-[var(--color-accent-subtle)] hover:bg-[var(--color-accent-icon-bg)] text-[var(--color-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] font-display"
             >
               <Plus
                 className={`w-4 h-4 stroke-[2.5] transition-transform ${showQuickActions ? "rotate-45" : ""}`}
               />
-              <span className="hidden sm:inline">Ações Rápidas</span>
+              <span className="hidden sm:inline">
+                {t("studio.dock.quickActions")}
+              </span>
             </button>
 
             {/* Right: product info + utilities */}
@@ -335,7 +321,7 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
               <button
                 type="button"
                 onClick={() => onTabChange("changelog")}
-                title="Notas de versão"
+                title={t("studio.dock.releaseNotes")}
                 className="hidden md:inline-flex min-h-11 items-center gap-1.5 px-2.5 rounded-lg tabular-nums text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 v{APP_VERSION}
@@ -344,8 +330,8 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 href="https://github.com/ils15/open3dcalc"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Código aberto no GitHub"
-                title="Código aberto no GitHub"
+                aria-label={t("studio.dock.github")}
+                title={t("studio.dock.github")}
                 className={`hidden sm:flex ${ICON_BUTTON_CLASS}`}
               >
                 <BrandIcon brand="github" className="w-4 h-4" />
@@ -359,12 +345,8 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                   <button
                     type="button"
                     onClick={onOpenCommandPalette}
-                    aria-label={
-                      isEn ? "Quick Search (Ctrl+K)" : "Busca rápida (Ctrl+K)"
-                    }
-                    title={
-                      isEn ? "Quick Search (Ctrl+K)" : "Busca rápida (Ctrl+K)"
-                    }
+                    aria-label={t("studio.dock.quickSearch")}
+                    title={t("studio.dock.quickSearch")}
                     className={`md:hidden ${ICON_BUTTON_CLASS}`}
                   >
                     <Search className="w-4 h-4" />
@@ -373,8 +355,8 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 <button
                   type="button"
                   onClick={onToggleFocusMode}
-                  aria-label="Modo Foco"
-                  title="Modo Foco"
+                  aria-label={t("focusMode.enter")}
+                  title={t("focusMode.enter")}
                   className={ICON_BUTTON_CLASS}
                 >
                   <Maximize className="w-4 h-4" />
@@ -382,8 +364,8 @@ export const StudioCockpitDock: React.FC<StudioCockpitDockProps> = ({
                 <button
                   type="button"
                   onClick={onOpenShortcuts}
-                  aria-label="Atalhos de teclado"
-                  title="Atalhos (?)"
+                  aria-label={t("quickActions.shortcutsTitle")}
+                  title={t("studio.dock.shortcuts")}
                   className={ICON_BUTTON_CLASS}
                 >
                   <Keyboard className="w-4 h-4" />

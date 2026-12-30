@@ -338,13 +338,13 @@ export const StudioLayout: React.FC<StudioLayoutProps> = ({ topBanners }) => {
             {focusMode && (
               <div className="mb-4 flex items-center justify-between p-2.5 rounded-xl bg-accent-subtle border border-accent/40 text-xs">
                 <span className="text-accent font-semibold">
-                  Modo Foco Ativo • Visualização maximizada para produção
+                  {t("studio.layout.focusBanner")}
                 </span>
                 <button
                   onClick={() => setFocusMode(false)}
                   className="px-3 py-1 rounded-lg bg-[var(--color-accent-fill)] hover:ring-2 hover:ring-accent/40 text-[var(--color-accent-fill-fg)] font-bold font-display"
                 >
-                  Sair do Modo Foco (Esc)
+                  {t("studio.layout.focusExit")}
                 </button>
               </div>
             )}

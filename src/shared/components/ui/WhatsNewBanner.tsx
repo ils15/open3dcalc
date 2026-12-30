@@ -70,7 +70,7 @@ function extractHighlights(entry: VersionEntry | undefined): string[] {
 export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
   onViewChangelog,
 }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigateToTab = useContext(NavigateToTabContext);
 
   const [visible, setVisible] = useState<boolean>(() => {
@@ -97,10 +97,6 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
 
   if (!visible) return null;
 
-  const isEnglish = (i18n?.resolvedLanguage || i18n?.language || "")
-    .toLowerCase()
-    .startsWith("en");
-
   const dismiss = () => {
     writeLastSeenVersion(APP_VERSION);
     setVisible(false);
@@ -116,11 +112,7 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
   return (
     <div
       role="region"
-      aria-label={
-        isEnglish
-          ? `What's new in v${APP_VERSION}`
-          : `Novidades da versão v${APP_VERSION}`
-      }
+      aria-label={t("whatsNew.regionLabel", { version: APP_VERSION })}
       data-testid="whats-new-banner"
       className="w-full border-b border-[var(--color-border)] bg-[var(--color-bg-secondary)]/95 backdrop-blur-md shadow-xs"
     >
@@ -135,9 +127,7 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
                 v{APP_VERSION}
               </span>
               <span className="text-xs font-semibold text-[var(--color-text-primary)]">
-                {isEnglish
-                  ? "What's new in this update"
-                  : "Novidades desta atualização"}
+                {t("whatsNew.heading")}
               </span>
             </div>
             {highlights.length > 0 ? (
@@ -156,9 +146,7 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
               </ul>
             ) : (
               <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
-                {isEnglish
-                  ? `Open3DCalc was updated to v${APP_VERSION}. Check out the latest improvements and fixes.`
-                  : `O Open3DCalc foi atualizado para a v${APP_VERSION}. Confira as melhorias e correções mais recentes.`}
+                {t("whatsNew.fallback", { version: APP_VERSION })}
               </p>
             )}
           </div>
@@ -170,17 +158,13 @@ export const WhatsNewBanner: React.FC<WhatsNewBannerProps> = ({
             onClick={handleViewChangelog}
             className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--color-accent-fill)] text-[var(--color-accent-fill-fg)] hover:bg-[var(--color-accent-fill-hover)] transition-colors shadow-xs focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none font-display"
           >
-            <span>
-              {isEnglish ? "View full changelog" : "Ver changelog completo"}
-            </span>
+            <span>{t("whatsNew.viewChangelog")}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={dismiss}
-            aria-label={
-              isEnglish ? "Dismiss what's new" : "Dispensar novidades"
-            }
+            aria-label={t("whatsNew.dismiss")}
             className="shrink-0 p-1.5 rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
             <X className="w-4 h-4" aria-hidden="true" />

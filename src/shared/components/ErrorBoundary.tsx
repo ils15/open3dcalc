@@ -1,4 +1,5 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
+import i18next from "i18next";
 import { LEGACY_BETA_USER_CONTENT_KEYS } from "@/shared/lib/manifestStorage";
 import { getKeyEntry } from "@/shared/lib/manifestGate";
 
@@ -40,6 +41,17 @@ function clearRecoverableStorage(storage: Storage): void {
     }
   } catch {
     // Storage denial must never trap the user inside the error boundary.
+  }
+}
+
+/** Keeps the recovery screen readable even if i18n never loaded. */
+function translate(key: string, fallback: string): string {
+  try {
+    return i18next.isInitialized && i18next.exists(key)
+      ? i18next.t(key)
+      : fallback;
+  } catch {
+    return fallback;
   }
 }
 
@@ -121,27 +133,33 @@ export class ErrorBoundary extends Component<Props, State> {
               </svg>
             </div>
             <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">
-              Ops! Ocorreu um problema ao carregar
+              {translate(
+                "errorBoundary.title",
+                "Ops! Ocorreu um problema ao carregar",
+              )}
             </h2>
             <p className="text-sm text-[var(--color-text-secondary)] mb-4">
-              Um erro inesperado aconteceu durante a inicialização. Você pode
-              tentar recarregar ou limpar os dados locais temporários.
+              {translate(
+                "errorBoundary.body",
+                "Um erro inesperado aconteceu durante a inicialização. Você pode tentar recarregar ou limpar os dados locais temporários.",
+              )}
             </p>
             <div className="bg-[var(--color-bg-secondary)] p-3 rounded-lg border border-[var(--color-border)] text-xs tabular-nums text-[var(--color-danger)] overflow-x-auto mb-6 max-h-40">
-              {this.state.error?.message || "Erro desconhecido"}
+              {this.state.error?.message ||
+                translate("errorBoundary.unknown", "Erro desconhecido")}
             </div>
             <div className="flex gap-3">
               <button
                 onClick={() => window.location.reload()}
                 className="flex-1 px-4 py-2.5 rounded-lg bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-[var(--color-accent-fill-fg)] font-medium text-sm transition-colors cursor-pointer font-display"
               >
-                Recarregar Página
+                {translate("errorBoundary.reload", "Recarregar Página")}
               </button>
               <button
                 onClick={this.handleReset}
                 className="px-4 py-2.5 rounded-lg bg-[var(--color-bg-elevated)] hover:bg-[var(--color-bg-hover)] text-[var(--color-text-primary)] font-medium text-sm transition-colors cursor-pointer"
               >
-                Limpar Cache Local
+                {translate("errorBoundary.clearCache", "Limpar Cache Local")}
               </button>
             </div>
           </div>

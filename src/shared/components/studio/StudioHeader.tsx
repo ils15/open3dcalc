@@ -412,15 +412,15 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
         {activeTab === "calculator" && (
           <div
             role="status"
-            aria-label="Tecnologia ativa"
+            aria-label={t("studio.header.activeTech")}
             title={
               activeTechnology === "resin"
-                ? "Tecnologia ativa: Resina (MSLA)"
-                : "Tecnologia ativa: Filamento (FDM)"
+                ? t("studio.header.activeTechResin")
+                : t("studio.header.activeTechFdm")
             }
             className="hidden sm:flex min-h-11 items-center gap-1.5 rounded-lg bg-[var(--color-accent-icon-bg)] px-3 text-xs font-bold text-[var(--color-accent)]"
           >
-            {activeTechnology === "resin" ? "Resina" : "FDM"}
+            {activeTechnology === "resin" ? t("catalog.resin") : "FDM"}
           </div>
         )}
 
@@ -434,11 +434,13 @@ export const StudioHeader: React.FC<StudioHeaderProps> = ({
             type="button"
             onClick={handleWhatsApp}
             className="max-md:border-4 max-md:border-transparent max-md:bg-clip-padding max-md:rounded-xl flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[var(--color-accent-fill-border)] bg-[var(--color-accent-fill)] px-2 py-1.5 text-[13px] font-semibold text-[var(--color-accent-fill-fg)] transition-all hover:bg-[var(--color-accent-fill-hover)] active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] sm:px-3 font-display"
-            title="Gerar proposta rápida para WhatsApp"
-            aria-label="Proposta WhatsApp"
+            title={t("studio.header.whatsappTitle")}
+            aria-label={t("studio.header.whatsapp")}
           >
             <BrandIcon brand="whatsapp" className="h-4 w-4 md:h-3.5 md:w-3.5" />
-            <span className="hidden sm:inline">Proposta WhatsApp</span>
+            <span className="hidden sm:inline">
+              {t("studio.header.whatsapp")}
+            </span>
           </button>
         )}
 

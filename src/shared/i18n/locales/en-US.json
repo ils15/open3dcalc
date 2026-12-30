@@ -1129,7 +1129,14 @@
     "entries": "entries",
     "edit": "Edit",
     "actions": "Actions",
-    "delete": "Delete"
+    "delete": "Delete",
+    "disable": "Turn off",
+    "enable": "Turn on",
+    "on": "ON",
+    "off": "OFF",
+    "disableSection": "Turn off section",
+    "enableSection": "Turn on section",
+    "notifications": "Notifications"
   },
   "comparison": {
     "title": "Compare materials",
@@ -1243,7 +1250,8 @@
     "feesPercent": "{{percent}}% fees",
     "profitPercent": "+{{percent}}% profit",
     "feesExceedPrice": "Taxes + fees add up to {{percent}}% (>= 100% of the price): no price can make a profit; lower the fees.",
-    "profitPerMachineHour": "{{value}}/machine h"
+    "profitPerMachineHour": "{{value}}/machine h",
+    "defaultQuoteName": "Open3DCalc quote"
   },
   "tutorial": {
     "start": "Start Tutorial",
@@ -3332,7 +3340,23 @@
   },
   "wiki": {
     "toc": "Table of contents",
-    "loading": "Loading"
+    "loading": "Loading",
+    "subtitle": "Step-by-step guides, worked examples and the math behind each screen.",
+    "search": "Search the documentation",
+    "allArticles": "All articles",
+    "onThisPage": "In this article",
+    "results_one": "{{count}} article found",
+    "results_other": "{{count}} articles found",
+    "results_zero": "Nothing found. Try another word.",
+    "previous": "Previous",
+    "next": "Next",
+    "groups": {
+      "start": "Getting started",
+      "calculator": "Calculator",
+      "sales": "Pricing and selling",
+      "workshop": "Workshop",
+      "help": "Help"
+    }
   },
   "wizard": {
     "title": "Guided calculator",
@@ -4214,6 +4238,113 @@
       "machineTimeHint": "Estimated hours from saved FDM calculations.",
       "noTime": "No time recorded in this period.",
       "recentHint": "History saved on this device, filtered by the selected period."
+    },
+    "settingsSubtitle": "Calculator preferences, appearance, region, and data",
+    "workbenchPreferencesTitle": "Open calculator preferences in Settings",
+    "workbenchPreferences": "Preferences",
+    "compareCreateQuoteTitle": "Create a quote draft with both options (A vs. B)",
+    "compareQuoteCreated": "A/B Quote created!",
+    "compareCreateQuote": "Create A/B Quote",
+    "palette": {
+      "navCalculatorHint": "Cost, print time & pricing",
+      "navDashboardHint": "KPIs, revenue & production charts",
+      "navCatalog": "My Workshop (Printers & Materials)",
+      "navCatalogHint": "Fleet, filaments, profiles",
+      "navInventory": "Filament Spool Stock",
+      "navInventoryHint": "Track spool weights & low stock",
+      "navMarketplace": "Sales Channels & Fees",
+      "navMarketplaceHint": "Shopee, Mercado Livre, Etsy fees",
+      "navQuotes": "Quotes & Proposals",
+      "navQuotesHint": "Commercial pipeline & PDF quotes",
+      "navHistory": "Saved History",
+      "navHistoryHint": "Compare & reload past prints",
+      "navCustomersHint": "Contacts & order history",
+      "navProductsHint": "Ready-to-sell SKUs & margins",
+      "navInfillHint": "Weight & cost impact by infill %",
+      "navWikiHint": "Formulas & 3D printing guides",
+      "navSettings": "Settings & Preferences",
+      "navSettingsHint": "Calculator layout, theme, currency, backup",
+      "navChangelogHint": "What changed in each version",
+      "navPrivacy": "Privacy & Local Data",
+      "navPrivacyHint": "Local-first storage & portability",
+      "modeClassic": "Calculator Mode: Classic",
+      "modeClassicHint": "Full technical sections",
+      "modeBento": "Calculator Mode: Bento",
+      "modeBentoHint": "Compact visual card grid",
+      "modeGuided": "Calculator Mode: Guided",
+      "modeGuidedHint": "Step-by-step wizard",
+      "modeFarm": "Calculator Mode: Farm",
+      "modeFarmHint": "Fleet capacity, parallel plates & lead time",
+      "techFdm": "Technology: FDM (Filament)",
+      "techFdmHint": "PLA, PETG, ABS, Nylon, TPU",
+      "techResin": "Technology: Resin (SLA/MSLA)",
+      "techResinHint": "UV Resin, wash & cure",
+      "actQuote": "Generate PDF Quote / Proposal",
+      "actQuoteHint": "Open commercial proposal generator",
+      "actWhatsapp": "Quick WhatsApp Proposal",
+      "actWhatsappHint": "Format & share quote message",
+      "themeLight": "Switch to Light Theme",
+      "themeDark": "Switch to Dark Theme",
+      "actThemeHint": "Toggle Studio appearance",
+      "actLang": "Mudar idioma para Português (PT-BR)",
+      "actLangHint": "Current: English",
+      "actMinidash": "Open Mini-Dash Summary",
+      "actWidthFocused": "Display Width: Focused (Standard Monitor / Laptop)",
+      "actWidthFocusedHint": "Compact column for 1280px–1440px screens",
+      "actWidthStandard": "Display Width: Standard (Balanced)",
+      "actWidthStandardHint": "Balanced desktop measure (1600px cap)",
+      "actWidthWide": "Display Width: Wide (Ultrawide)",
+      "actWidthWideHint": "Full fluid width for 1920px–2560px+ displays",
+      "actFocus": "Toggle Focus Mode",
+      "actShortcuts": "Keyboard Shortcuts Reference",
+      "searchLabel": "Search modules, modes, workshop or actions",
+      "close": "Close command palette",
+      "available": "Available commands",
+      "active": "Active",
+      "select": "Select"
+    },
+    "dock": {
+      "quickMenu": "Quick actions menu",
+      "quickActions": "Quick actions",
+      "closeQuickActions": "Close quick actions",
+      "newCalculation": "New 3D calculation",
+      "pdfQuote": "Create PDF quote",
+      "addPrinter": "Add printer",
+      "screenWidth": "Screen width",
+      "workspaceWidth": "Workspace width",
+      "lightMode": "Light",
+      "darkMode": "Dark",
+      "toolbar": "Studio bar",
+      "openMiniDash": "Open Mini-Dash (M)",
+      "releaseNotes": "Release notes",
+      "github": "Open source on GitHub",
+      "quickSearch": "Quick search (Ctrl+K)",
+      "shortcuts": "Shortcuts (?)"
+    },
+    "header": {
+      "activeTech": "Active technology",
+      "activeTechResin": "Active technology: Resin (MSLA)",
+      "activeTechFdm": "Active technology: Filament (FDM)",
+      "whatsappTitle": "Create a quick WhatsApp proposal",
+      "whatsapp": "WhatsApp proposal",
+      "quote": "Quote",
+      "quoteTitle": "Create proposal & quote"
+    },
+    "layout": {
+      "focusBanner": "Focus Mode on • view maximized for production",
+      "focusExit": "Exit Focus Mode (Esc)"
+    },
+    "sidebar": {
+      "tagline": "3D print pricing",
+      "closeMenu": "Close menu"
+    },
+    "abQuote": {
+      "title": "A/B Comparison: {{label}}",
+      "optionA": "Option A (Baseline): {{label}} ({{material}} · {{infill}}% infill)",
+      "optionB": "Option B (Alternative): {{label}} ({{material}} · {{infill}}% infill)",
+      "payment": "50% upfront, 50% on delivery",
+      "delivery": "3–5 business days",
+      "footer": "Comparative quote with two production options (A vs. B)."
     }
   },
   "makerToolbox": {
@@ -4502,5 +4633,19 @@
     "businessDays_other": "{{count}} business days",
     "assign": "Assign {{name}} to batch",
     "statusFor": "Status for {{name}}"
+  },
+  "whatsNew": {
+    "regionLabel": "What's new in v{{version}}",
+    "heading": "What's new in this update",
+    "fallback": "Open3DCalc was updated to v{{version}}. Check out the latest improvements and fixes.",
+    "viewChangelog": "View full changelog",
+    "dismiss": "Dismiss what's new"
+  },
+  "errorBoundary": {
+    "title": "Oops! Something went wrong while loading",
+    "body": "An unexpected error happened during startup. You can try reloading or clearing temporary local data.",
+    "unknown": "Unknown error",
+    "reload": "Reload page",
+    "clearCache": "Clear local cache"
   }
 }

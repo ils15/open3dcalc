@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useUpdaterStore } from "@/platform/desktop/components/UpdateNotification/UpdaterStore";
 import { StudioHeader } from "./StudioHeader";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: shellPtBR,
     i18n: { language: "pt-BR" },
   }),
 }));

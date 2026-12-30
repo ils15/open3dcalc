@@ -2,6 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { FixedCostsSection } from '../FixedCostsSection'
 import type { CalculatorState } from '@/shared/stores/calculatorStore'
+import { shellPtBR } from '@/shared/test/ptBR'
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: shellPtBR }),
+}))
 
 const createMockStore = (overrides: Partial<CalculatorState> = {}): CalculatorState =>
 	({

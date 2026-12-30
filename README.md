@@ -15,7 +15,7 @@ O open3dcalc estima quanto custa imprimir uma peça — material, energia, máqu
 
 **https://ils15.github.io/open3dcalc/** — a versão publicada, que continua funcionando offline depois do primeiro carregamento.
 
-![Tela do open3dcalc](public/app_screenshot.png)
+![Calculadora do Open3DCalc com o preço de venda ao lado do formulário](public/app_screenshot.png)
 
 ## Instalação
 

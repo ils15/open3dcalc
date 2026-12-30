@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: false }));
@@ -72,6 +73,14 @@ vi.mock("@/shared/hooks/useReducedMotion", () => ({
 import { StudioLayout } from "./StudioLayout";
 import { guardExport } from "@/shared/lib/demoExportGuard";
 import { useDemoModeStore } from "@/shared/stores/demoModeStore";
+
+vi.mock("react-i18next", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-i18next")>()),
+  useTranslation: () => ({
+    t: shellPtBR,
+    i18n: { language: "pt-BR", changeLanguage: vi.fn() },
+  }),
+}));
 
 describe("StudioLayout demo export feedback", () => {
   afterEach(() => {

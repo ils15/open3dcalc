@@ -24,6 +24,7 @@
 .wiki-prose h2,
 .wiki-prose h3 {
   scroll-margin-top: 1.5rem;
+  font-family: var(--font-display);
   color: var(--color-text-primary);
   font-weight: 700;
 }
@@ -134,6 +135,62 @@
   font-size: 0.8125rem;
   line-height: 1.7;
   white-space: pre;
+}
+
+/* ── Tables: scroll inside the article, never the page ── */
+.wiki-prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wiki-prose th,
+.wiki-prose td {
+  padding: 0.5rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wiki-prose [align="right"] {
+  text-align: right;
+}
+
+.wiki-prose th {
+  background: var(--color-bg-secondary);
+  font-weight: 600;
+}
+
+.wiki-prose tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Quotes carry the practical tips ── */
+.wiki-prose blockquote {
+  margin: 0 0 1.25rem;
+  padding: 0.875rem 1rem;
+  background: var(--color-accent-muted);
+  border-radius: var(--radius-lg);
+}
+
+.wiki-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ── Screenshots ── */
+.wiki-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.25rem 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 /* ── Reduced motion: anchor jumps must not glide ── */

@@ -1,6 +1,6 @@
 # 🗺️ Open3DCalc — Roadmap
 
-> **Date:** 09/10/2026 (documento original: 18/09/2026)
+> **Date:** 30/12/2026 (documento original: 18/09/2026)
 > **Purpose:** Priority guide for the evolution of Open3DCalc.
 > **Flow:** Every feature follows → branch → PR → review → merge (`BRANCH-POLICY.md`)
 
@@ -14,11 +14,47 @@
 - Users must be able to export and delete their data.
 - Privacy documentation and a privacy review are required before every release.
 
-## Estado dos canais publicados — atualizado em 02/12/2026
+## Estado dos canais publicados — atualizado em 30/12/2026
 
-- **Estável (`/`)**: `v2.0.2` (publicado na raiz do GitHub Pages + builds Desktop Windows e Linux).
-- **Beta web (`/beta/`)**: `v2.1.0-beta.3` (declutter do Studio Shell, Configurações dedicadas, otimizações de UX mobile, Privacidade 2.0 LGPD, Simulador Multi-Cor AMS/CFS/ACE/MMU e Ferramentas de Bancada Maker em validação no `/beta/`).
-- **Candidata atual no `main`**: `2.1.0-beta.3` (em validação no canal `/beta/` antes da promoção para `v2.1.0` Estável).
+- **Estável (`/`)**: `v2.3.0`, publicada em 30/12/2026.
+- **Beta web (`/beta/`)**: a última tag beta publicada é `v2.1.0-beta.3` (02/12/2026). Está atrás da estável.
+- **`main`**: `package.json` em `2.3.0`, mais tudo o que está em "v2.3.1" abaixo, ainda sem release.
+
+## Próximas entregas
+
+Datas são prazos-limite. "Onde" aponta arquivos a partir de `src/`.
+
+### v2.3.1 — até 15/01/2027
+
+| Item | Por que importa | Onde | Prazo | Situação |
+| --- | --- | --- | --- | --- |
+| Identidade Índigo Técnico (PR #406; issues #404 e #405) | O app fica com um visual único e o cadastro de carretel para de atrapalhar. | `styles/`, `shared/components/ui` | 30/12/2026 | Concluído (no `main`, sem release) |
+| Celular: menu em pílula embaixo, cabeçalho de 48px, pílula de preço e formulário primeiro no tablet ([Phase 7](#-phase-7-adaptive-layouts--progressive-onboarding)) | No telefone, sobra mais tela para calcular. | `shared/components/studio` | 04/01/2027 | Concluído |
+| Wiki reescrita em pt e en, com exemplos resolvidos e capturas | A pessoa entende cada conta sem pedir ajuda. | `shared/lib/wiki`, `docs/wiki` | 06/01/2027 | Concluído |
+| Chave para ligar mão de obra e insumos de acabamento | O valor digitado não entrava no preço: os dois vinham desligados e não havia chave. | `Calculator/sections/LaborSection.tsx` e `HardwareSection.tsx`, `calculatorStore.defaults.ts` | 07/01/2027 | Concluído |
+| Corrigir o "Novo Orçamento": fechar com Esc e começar sem o item de R$ 65 | O item de exemplo podia ir parar no orçamento do cliente. | `studio/StudioQuotesView.tsx` | 08/01/2027 | Concluído |
+| Traduzir os textos fixos em português | Quem usa em inglês via telas misturadas. | Atalhos, Ferramentas de Bancada, modal do WhatsApp, Produtos, Histórico, Orçamentos, Clientes, Dashboard, `FilamentInventory.tsx`, `AmsPurgePanel.tsx` | 12/01/2027 | Concluído |
+| Completar a janela de atalhos com Ctrl+Z, Ctrl+E, Ctrl+P e Alt+W ([Phase 1.5](#-phase-15-advanced-usability-pr-7)) | Os atalhos existem, mas ninguém os descobria. | `studio/StudioShortcutsModal.tsx` | 12/01/2027 | Concluído |
+| Trocar a cor padrão do PDF (`#2563eb`) pelo índigo | O orçamento saía com uma cor fora da marca. | `stores/workshopProfileStore.ts` | 13/01/2027 | Concluído |
+| Unificar o limite de arquivo em 50 MB | A tela prometia 100 MB, mas o app recusava acima de 50 MB. | `StlPreview/StlPreview.tsx`, `i18n/locales` | 13/01/2027 | Concluído |
+| Corrigir os dados de demonstração do Dashboard | O painel mostrava números fixos que não batiam com o histórico de exemplo. | `studio/StudioDashboardView.tsx`, `shared/lib/demoDataset.ts` | 14/01/2027 | Concluído |
+| Corrigir a tela em branco no servidor de desenvolvimento | Com o hash na CSP, o navegador ignorava o `unsafe-inline` e bloqueava o script do Vite. | `vite.web.config.ts`, `vite.desktop.config.ts` | 30/12/2026 | Concluído |
+| Símbolo oficial no ícone e no instalador do computador, e slogan novo na abertura do Android | O app instalado ainda mostrava o logo antigo. | `build/`, `android/app/src/main/res` | 30/12/2026 | Concluído |
+| Impressão da calculadora sai inteira | Antes saía uma página cortada e folhas em branco. | `styles/components.css` | 30/12/2026 | Concluído |
+
+### v2.4.0 — até 31/03/2027
+
+| Item | Por que importa | Onde | Prazo | Situação |
+| --- | --- | --- | --- | --- |
+| Preço para quantidade maior que 1 | Hoje o desconto por volume baixa o custo e não o preço, o pós-processamento é dividido pelo lote, o markup sobre preparo e pós fica inteiro em cada peça e a margem real não é recalculada. | `stores/calculatorStore.compute.ts` | 15/01/2027 | Precisa de decisão do dono (a data é para decidir); correção até 29/01/2027 |
+| Comparador de marketplaces considerar a taxa fixa no preço ([Phase 7b](#-phase-7b-multi-network-quotes-marketplace-profit-comparison--suggested-price)) | O lucro muda depois de clicar em "Usar". | `shared/lib/compareMarketplaces.ts` | 05/02/2027 | Precisa de decisão do dono |
+| "Proposta Rápida" e "Gerar Orçamento" salvarem na lista de orçamentos | O que foi gerado se perde. | `studio/StudioQuoteModal.tsx` | 12/02/2027 | A fazer |
+| Custo fixo contar mesmo com o custo de máquina desligado | O preço sai menor que o real. | `shared/lib/calculator.ts` | 19/02/2027 | A fazer |
+| Remover o shell antigo sem uso (`AppShell`, `MainContent`, `Header`, `Dashboard`) ([Higiene](#-higiene-do-repositório--o-que-está-preservado-o-que-está-órfão-e-o-que-não-volta)) | Menos código morto para manter. O restante da pasta `AppShell` está em uso. | `shared/components/AppShell`, `Header`, `Dashboard` | 05/03/2027 | A fazer |
+| Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts` | 12/03/2027 | A fazer |
+| Multi-material: modelo por material e itens M2 a M7 ([Phase 7m](#-phase-7m-multi-material-amscfsace-2)) | Peça colorida ainda não tem custo por material. | `stores/calculatorStore.compute.ts` | 24/03/2027 | A fazer |
+| Reescrever e pôr no CI os scripts `test:studio-header:playwright` e `test:studio-layout-ux:playwright` | Teste que ninguém roda não protege nada. | `package.json`, `scripts/tests/` | 12/02/2027 | A fazer |
+| Testar em celulares Android e iPhone de verdade | O simulador não mostra tudo (toque, zoom, teclado). | App web e Android | 31/03/2027 | A fazer |
 
 ### 🚀 Evolução UX, Ergonomia & Gestão de Oficina (Fases 1, 2, 3 e 4 — `v2.0.1`)
 
@@ -54,6 +90,8 @@ Os itens remanescentes identificados na auditoria das Fases 1–4 que não entra
 ---
 
 ### 🗺️ Plano Mestre de Próximos Lançamentos (`v2.0.2` → `v2.1.0` → `v2.2.0` → `v2.3.0`)
+
+> **Nota (30/12/2026):** as versões `v2.2.0` e `v2.3.0` já saíram, mas com conteúdo diferente do planejado aqui. Os itens sem marca abaixo continuam pendentes e sem versão definida. O que tem data está em [Próximas entregas](#próximas-entregas).
 
 A partir da `v2.0.1`, todas as próximas atualizações seguem este cronograma orientado a releases (orquestração **Hydrogen `flash_lite` → Carbon High `pro` → Argon High**), combinando o aproveitamento de motores já prontos no código com os melhores diferenciais identificados no benchmark global (_3DCoster_, _Stimalo_, _InfillQuote_, _Maph Pro 3D_, _Calc3D_, _Creative3DP Tools_):
 
@@ -1021,7 +1059,7 @@ A tabela abaixo é a pergunta que sobreviveu. A coluna do Bento precisa ser re-l
 
 ### 🧵 Phase 7m: Multi-material (AMS/CFS/ACE 2)
 
-**Status:** decisão de produto registrada. **M1 — Honestidade imediata: entregue** em `d5b0624`, que está em `main` (publicado na `2.0.0-beta.3` e em todas as betas seguintes). **3 dos 4 itens de M1 estão fechados; o quarto — o arredondamento _fail-high_ — continua aberto.** M2–M7 ficam para depois.
+**Status:** decisão de produto registrada. **M1 — Honestidade imediata: entregue** em `d5b0624`, que está em `main` (publicado na `2.0.0-beta.3` e em todas as betas seguintes). **Os 4 itens de M1 estão fechados** (o arredondamento _fail-high_ está em `roundCurrency`, com teste). M2–M7 ficam para depois.
 
 **Objetivo:** suportar a mesma forma de dados para AMS, CFS e ACE 2, sem criar um modelo por hardware. O fatiador é a fonte autoritativa; o app não deve inventar uma taxonomia de máquinas diferente da relatada pelo fatiador.
 
@@ -1032,11 +1070,9 @@ A entrega teve uma forma específica que vale registrar: **o recurso foi desliga
 - [x] **Aviso de que o custo multi-material não entra no total, no preço nem no lucro.** A chave `calc.multiMaterialDisabledDescription` diz exatamente isso — _"o custo dos materiais múltiplos ainda não entra no subtotal, custo total, preço de venda ou lucro"_. O interruptor aparece com `aria-disabled="true"`, `aria-pressed="false"` e `aria-describedby` apontando para o aviso: não é um controle morto sem explicação, é um recurso declarado indisponível.
 - [x] **O furo do array vazio que virava custo zero.** Corrigido pela via mais forte: o bloco que somava o custo dos slots foi removido de `computeStoreResults`, então `materialCost` voltou a ser `es.material ? result.materialCost : 0` — o valor real do cálculo, sem a ramo condicional que multiplicava slots. O array vazio deixou de ser um caminho de código. Coberto por `multimaterialDisabled.test.ts`, que prova que um payload persistido com `fdmAmsEnabled: true` é reidratado com o recurso **desligado** e os slots **preservados**.
 - [x] **Rótulo neutro "Multi-material".** `calc.multiMaterialLabel` = `"Multi-material"`, em pt-BR e en-US.
-- [ ] **Arredondamento _fail-high_ — ❌ NÃO IMPLEMENTADO. Pendência real e não registrada em lugar nenhum até esta atualização.** `roundCurrency` (`src/shared/lib/currency.ts:37-40`) continua sendo `Math.round(val * 100) / 100`. `Math.round` é _half-up_: `10,005` arredonda para `10,01`, mas `10,004` arredonda para `10,00`. Isso **não** é _fail-high_ no sentido desta fase, que é _nunca underestimate o preço_. A correção feita em `d5b0624` no mesmo arquivo foi outra — trocar `if (!Number.isFinite(val)) return 0` por `return val`, para que um valor inválido não virasse um zero crível. Era o item certo, e continua sendo um item diferente.
-  - [ ] Fixar a política de arredondamento explicitamente: `roundCurrency` deve Tender para cima no centavo ambíguo, e o comportamento precisa de **teste que o prove**. Hoje `currency.test.ts` só cobre entrada não-finita; não há asserção sobre a direção do arredondamento. Um teste que não existe não é garantia de nada — é a mesma armadilha do guard de layout por string-match, em código de dinheiro.
-  - [ ] Conferir se _fail-high_ é a política correta para todo uso de `roundCurrency`, e não só para preço: o helper é compartilhado entre store, painéis e exportação de PDF, e _fail-high_ em um contexto de lucro arredondado para cima superestima o ganho.
+- [x] **Arredondamento _fail-high_.** `roundCurrency` (`src/shared/lib/currency.ts`) usa `Math.ceil` com uma folga para o erro de ponto flutuante. Coberto em `src/shared/lib/__tests__/currency.test.ts`.
 
-**Aceite da beta 3:** ✅ quanto ao aviso, ao furo do array vazio e ao rótulo neutro. ❌ **o critério de arredondamento não é cumprido** — o aceite pede que "o arredondamento monetário não reduza o valor cobrado", e `Math.round` reduz. M1 permanece aberta por esse item.
+**Aceite da beta 3:** cumprido.
 
 #### M2 — Modelo de dados por material
 
@@ -1891,7 +1927,7 @@ Escolher entre as duas é decisão do dono: a primeira move função, a segunda 
 
 #### 📏 Regra transversal desta fase: guard de layout que faz string-match não é prova de layout
 
-Esta regra não é uma preferência de estilo. Ela nasce de D2, onde um teste verde coexistia com um defeito de 6px em produção: **o guard confirmou a intenção, não o resultado.** A mesma armadilha já apareceu em código de dinheiro — o `roundCurrency` fail-high da Phase 7m é uma política que ninguém implementou e que nenhum teste prova.
+Esta regra não é uma preferência de estilo. Ela nasce de D2, onde um teste verde coexistia com um defeito de 6px em produção: **o guard confirmou a intenção, não o resultado.** A mesma armadilha já apareceu em código de dinheiro: o `roundCurrency` fail-high da Phase 7m passou um tempo sem implementação nem teste (hoje tem os dois).
 
 - [ ] **Toda medição de layout é feita no browser, no shell alvo.** Web e desktop, medidos **juntos** — não em um e extrapolados para o outro.
 - [ ] **Em build beta**, sempre que a superfície depender do `BetaBadge`. Ele retorna `null` em build estável (`BetaBadge.tsx:13-14`), então qualquer asserção de legibilidade, largura ou contraste feita em build estável **passa trivialmente** sem ter nada verificado. Um guard que passa em build estável e nunca foi rodado em build beta não foi testado.
