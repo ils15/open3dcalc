@@ -43,6 +43,7 @@ import { useDemoModeStore } from "@/shared/stores/demoModeStore";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { useWorkspaceContainerClass } from "@/shared/components/studio/workspaceWidth";
 import { LOW_STOCK_GRAMS, LOW_STOCK_FILTER_GRAMS } from "./SpoolCard";
+import { comboName } from "./comboLabels";
 
 interface SpoolManagerViewProps {
   onTabChange?: (tab: Tab) => void;
@@ -75,16 +76,6 @@ const MATERIAL_LABEL_KEYS: Record<string, string> = {
   "Resina Lavável": "spoolManager.material.resinWashable",
   "Resina Castable": "spoolManager.material.resinCastable",
   Outro: "spoolManager.material.other",
-};
-
-/** Combinações com nome em português; as demais já são em inglês. */
-const COMBO_LABEL_KEYS: Record<string, string> = {
-  "tri-rose-blue-green": "spoolManager.combo.triRoseBlueGreen",
-  "dual-blue-green": "spoolManager.combo.dualBlueGreen",
-  "dual-purple-gold": "spoolManager.combo.dualPurpleGold",
-  "dual-red-blue": "spoolManager.combo.dualRedBlue",
-  "dual-gold-black": "spoolManager.combo.dualGoldBlack",
-  "tri-red-gold-purple": "spoolManager.combo.triRedGoldPurple",
 };
 
 export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
@@ -169,9 +160,6 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
 
   const materialLabel = (value: string) =>
     MATERIAL_LABEL_KEYS[value] ? t(MATERIAL_LABEL_KEYS[value]) : value;
-
-  const presetName = (preset: { id: string; name: string }) =>
-    COMBO_LABEL_KEYS[preset.id] ? t(COMBO_LABEL_KEYS[preset.id]) : preset.name;
 
   const filteredSpools = spools.filter((s) => {
     const isMatResin = isResin(s.material);
@@ -1210,7 +1198,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                           key={preset.id}
                           type="button"
                           onClick={() => {
-                            setColor(presetName(preset));
+                            setColor(comboName(preset, t));
                             setColorHex(preset.colors[0]);
                             setColorHex2(preset.colors[1]);
                             if (preset.colors[2])
@@ -1225,7 +1213,7 @@ export const SpoolManagerView: React.FC<SpoolManagerViewProps> = ({
                               background: buildColorGradientCss(preset.colors),
                             }}
                           />
-                          {presetName(preset)}
+                          {comboName(preset, t)}
                         </button>
                       ))}
                     </div>

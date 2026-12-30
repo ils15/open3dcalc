@@ -3,6 +3,11 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import fs from "node:fs";
 import { resolve } from "node:path";
 import { Select } from "../Select/Select";
+import { shellPtBR } from "@/shared/test/ptBR";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: shellPtBR }),
+}));
 
 const mockOptions = [
   { value: "a", label: "Option A" },

@@ -1,5 +1,6 @@
 import { useRef, useEffect, useReducer } from "react";
 import { AlertTriangle, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -77,14 +78,16 @@ const variantStyles = {
 
 export function ConfirmDialog({
   open,
-  title = "Confirmar",
+  title,
   message,
-  confirmLabel = "Confirmar",
-  cancelLabel = "Cancelar",
+  confirmLabel,
+  cancelLabel,
   variant = "danger",
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation();
+  const heading = title ?? t("common.confirm");
   const dialogRef = useRef<HTMLDivElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   const [dialogState, dispatch] = useReducer(dialogReducer, "hidden");
@@ -146,7 +149,7 @@ export function ConfirmDialog({
       onClick={onCancel}
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-label={heading}
     >
       <div
         ref={dialogRef}
@@ -161,7 +164,7 @@ export function ConfirmDialog({
           </div>
           <div className="flex-1">
             <h3 className="text-base font-bold text-[var(--color-text-primary)] mb-1">
-              {title}
+              {heading}
             </h3>
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
               {message}
@@ -170,7 +173,7 @@ export function ConfirmDialog({
           <button
             onClick={onCancel}
             className="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] p-1 rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
-            aria-label="Fechar"
+            aria-label={t("common.close")}
           >
             <X className="w-4 h-4" />
           </button>
@@ -180,14 +183,14 @@ export function ConfirmDialog({
             onClick={onCancel}
             className="px-4 py-2 text-sm rounded-lg bg-[var(--color-bg-elevated)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
           >
-            {cancelLabel}
+            {cancelLabel ?? t("common.cancel")}
           </button>
           <button
             ref={confirmRef}
             onClick={onConfirm}
             className={`px-4 py-2 text-sm rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]/50 focus-visible:outline-none ${styles.button}`}
           >
-            {confirmLabel}
+            {confirmLabel ?? t("common.confirm")}
           </button>
         </div>
       </div>

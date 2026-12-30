@@ -135,16 +135,7 @@ describe("WikiPage", () => {
 
     const inventarioButton = screen.getByRole("button", { name: "Inventário" });
     expect(inventarioButton).toHaveAttribute("aria-current", "true");
-    expect(inventarioButton).toHaveClass(
-      "min-h-10",
-      "shrink-0",
-      "whitespace-nowrap",
-    );
-    expect(inventarioButton.parentElement).toHaveClass(
-      "flex-nowrap",
-      "overflow-x-auto",
-      "md:flex-wrap",
-    );
+    expect(inventarioButton).toHaveClass("min-h-11");
     expect(
       screen.getByRole("button", { name: "Calculadora" }),
     ).not.toHaveAttribute("aria-current");

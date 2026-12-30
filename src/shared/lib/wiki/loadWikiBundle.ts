@@ -20,6 +20,7 @@ import i18n from "@/shared/i18n/i18n";
 
 import type { WikiTocItem } from "./markdownToHtml";
 import { wikiArticles } from "./wikiArticles";
+import type { WikiGroup } from "./wikiGroups";
 import type { WikiArticleModule } from "../../../../vite/plugins/markdownWikiPlugin";
 
 /** i18n namespace every wiki article lives under. */
@@ -31,6 +32,8 @@ export interface WikiBundleArticle {
   title: string;
   /** Frontmatter order — the article's position in the wiki index. */
   order: number;
+  /** Index section; articles without one are listed last, without a heading. */
+  group?: WikiGroup;
   /** Build-time table of contents (headings h1-h3 with anchor ids). */
   toc: WikiTocItem[];
   /** Compiled, sanitized article body. Rendered as-is (build-time pipeline). */
@@ -87,6 +90,9 @@ function toBundle(modules: WikiArticleModule[]): WikiBundle {
     bundle[article.slug] = {
       title: article.frontmatter.title,
       order: article.frontmatter.order,
+      ...(article.frontmatter.group
+        ? { group: article.frontmatter.group }
+        : {}),
       toc: article.toc,
       html: article.html,
     };

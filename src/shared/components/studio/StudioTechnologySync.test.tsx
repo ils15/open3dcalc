@@ -69,7 +69,9 @@ vi.mock("@/shared/components/Calculator/surfaces/GuidedSurface", () => ({
 import { StudioLayout } from "./StudioLayout";
 
 describe("Studio technology selection", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    // The header asserts the pt-BR technology label.
+    await i18n.changeLanguage("pt-BR");
     useCalculatorStore.setState({ activeTab: "fdm", calcLevel: "basic" });
   });
 

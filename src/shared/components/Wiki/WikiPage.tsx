@@ -1,21 +1,15 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 
 import { useWikiNamespace } from "@/shared/hooks/useWikiNamespace";
 import {
   WIKI_NAMESPACE,
   type WikiBundle,
-  type WikiBundleArticle,
 } from "@/shared/lib/wiki/loadWikiBundle";
 import { WikiArticle } from "./WikiArticle";
-
-/** One nav entry: the bundle is keyed by slug, the article carries no slug. */
-interface WikiEntry {
-  slug: string;
-  article: WikiBundleArticle;
-}
+import { WikiIndex, type WikiEntry } from "./WikiIndex";
 
 /**
  * Placeholder while the lazy `wiki` namespace chunk is fetched.
@@ -136,6 +130,27 @@ export function WikiPage() {
    */
   const pendingAnchor = useRef<string | null>(null);
 
+  /** Set by an index/pager click: show the new article from its first line. */
+  const pendingTop = useRef(false);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const openArticle = useCallback(
+    (slug: string, headingSlug?: string) => {
+      if (slug === activeSlug) {
+        // Already on screen: nothing re-renders, so scroll right away.
+        const target = headingSlug
+          ? document.getElementById(headingSlug)
+          : topRef.current;
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      pendingAnchor.current = headingSlug ?? null;
+      pendingTop.current = headingSlug === undefined;
+      setSelectedSlug(slug);
+    },
+    [activeSlug],
+  );
+
   /**
    * Resolve a same-document fragment to the article that owns it.
    *
@@ -221,6 +236,11 @@ export function WikiPage() {
   // The guard makes it a no-op for plain nav button clicks, where the ref was
   // never staged.
   useLayoutEffect(() => {
+    if (pendingTop.current) {
+      pendingTop.current = false;
+      topRef.current?.scrollIntoView({ block: "start" });
+    }
+
     const anchor = pendingAnchor.current;
     if (!anchor || !activeSlug) return;
     pendingAnchor.current = null;
@@ -242,45 +262,74 @@ export function WikiPage() {
 
   if (!ready || !active) return <WikiSkeleton ariaLabel={t("wiki.loading")} />;
 
+  const position = entries.indexOf(active);
+  const previous = entries[position - 1];
+  const next = entries[position + 1];
+  const pagerClass =
+    "surface flex min-h-14 items-center gap-3 rounded-xl border border-[var(--color-border)] px-4 py-3 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]";
+
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <header className="surface flex items-center gap-2 rounded-xl p-4 sm:p-6">
-        <BookOpen
-          className="h-5 w-5 shrink-0 text-[var(--color-accent)]"
-          aria-hidden="true"
-        />
-        <h1 className="text-lg font-bold gradient-text">{t("nav.wiki")}</h1>
+    <div ref={topRef} className="scroll-mt-4 space-y-4 sm:space-y-5">
+      <header className="hidden items-start gap-3 md:flex">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-accent-muted)] text-[var(--color-accent-light)]">
+          <BookOpen className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div>
+          <h1 className="font-display text-xl font-bold text-[var(--color-text-primary)]">
+            {t("nav.wiki")}
+          </h1>
+          <p className="text-sm text-[var(--color-text-secondary)]">
+            {t("wiki.subtitle")}
+          </p>
+        </div>
       </header>
 
-      <nav
-        aria-label={t("nav.wiki")}
-        className="flex flex-nowrap gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
-      >
-        {entries.map(({ slug, article }) => {
-          const isActive = slug === active.slug;
-          return (
-            <button
-              key={slug}
-              type="button"
-              onClick={() => setSelectedSlug(slug)}
-              aria-current={isActive ? "true" : undefined}
-              className={`min-h-10 shrink-0 whitespace-nowrap rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                isActive
-                  ? "border-transparent bg-[var(--color-accent-muted)] text-[var(--color-accent-light)]"
-                  : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
-              }`}
-            >
-              {article.title}
-            </button>
-          );
-        })}
-      </nav>
-
-      <WikiArticle
-        key={active.slug}
-        article={active.article}
-        onAnchorClick={handleArticleClick}
-      />
+      <div className="grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-6">
+        <WikiIndex
+          entries={entries}
+          activeSlug={active.slug}
+          onSelect={openArticle}
+        />
+        <div className="min-w-0 space-y-4">
+          <WikiArticle
+            key={active.slug}
+            article={active.article}
+            onAnchorClick={handleArticleClick}
+          />
+          <div className="grid gap-3 sm:grid-cols-2">
+            {previous ? (
+              <button
+                type="button"
+                onClick={() => openArticle(previous.slug)}
+                className={`${pagerClass} text-left`}
+              >
+                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="block text-xs font-normal text-[var(--color-text-secondary)]">
+                    {t("wiki.previous")}
+                  </span>{" "}
+                  {previous.article.title}
+                </span>
+              </button>
+            ) : null}
+            {next ? (
+              <button
+                type="button"
+                onClick={() => openArticle(next.slug)}
+                className={`${pagerClass} justify-end text-right sm:col-start-2`}
+              >
+                <span>
+                  <span className="block text-xs font-normal text-[var(--color-text-secondary)]">
+                    {t("wiki.next")}
+                  </span>{" "}
+                  {next.article.title}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

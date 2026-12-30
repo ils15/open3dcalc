@@ -1129,7 +1129,14 @@
     "entries": "entradas",
     "edit": "Editar",
     "actions": "Ações",
-    "delete": "Excluir"
+    "delete": "Excluir",
+    "disable": "Desativar",
+    "enable": "Ativar",
+    "on": "ATIVO",
+    "off": "INATIVO",
+    "disableSection": "Desativar seção",
+    "enableSection": "Ativar seção",
+    "notifications": "Notificações"
   },
   "comparison": {
     "title": "Comparar materiais",
@@ -1243,7 +1250,8 @@
     "feesPercent": "{{percent}}% taxas",
     "profitPercent": "+{{percent}}% lucro",
     "feesExceedPrice": "Impostos + taxas somam {{percent}}% (>= 100% do preço): não existe preço que dê lucro; reduza as taxas.",
-    "profitPerMachineHour": "{{value}}/h máquina"
+    "profitPerMachineHour": "{{value}}/h máquina",
+    "defaultQuoteName": "Cotação Open3DCalc"
   },
   "tutorial": {
     "start": "Iniciar Tutorial",
@@ -3332,7 +3340,23 @@
   },
   "wiki": {
     "toc": "Sumário",
-    "loading": "Carregando"
+    "loading": "Carregando",
+    "subtitle": "Passo a passo, exemplos com números e as contas por trás de cada tela.",
+    "search": "Buscar na documentação",
+    "allArticles": "Todos os artigos",
+    "onThisPage": "Neste artigo",
+    "results_one": "{{count}} artigo encontrado",
+    "results_other": "{{count}} artigos encontrados",
+    "results_zero": "Nada encontrado. Tente outra palavra.",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "groups": {
+      "start": "Primeiros passos",
+      "calculator": "Calculadora",
+      "sales": "Preço e venda",
+      "workshop": "Oficina",
+      "help": "Ajuda"
+    }
   },
   "wizard": {
     "title": "Calculadora guiada",
@@ -4214,6 +4238,113 @@
       "machineTimeHint": "Horas estimadas nos cálculos FDM salvos.",
       "noTime": "Nenhum tempo registrado no período.",
       "recentHint": "Histórico salvo neste dispositivo, respeitando o período selecionado."
+    },
+    "settingsSubtitle": "Preferências da calculadora, aparência, região e dados",
+    "workbenchPreferencesTitle": "Abrir preferências da calculadora em Configurações",
+    "workbenchPreferences": "Preferências",
+    "compareCreateQuoteTitle": "Criar rascunho de orçamento com as duas opções (A vs. B)",
+    "compareQuoteCreated": "Orçamento A/B criado!",
+    "compareCreateQuote": "Gerar Orçamento (A vs. B)",
+    "palette": {
+      "navCalculatorHint": "Custos, tempo e preço de venda",
+      "navDashboardHint": "Indicadores, lucro e gráficos",
+      "navCatalog": "Minha Oficina (Impressoras & Materiais)",
+      "navCatalogHint": "Frota, materiais e parâmetros",
+      "navInventory": "Estoque de Carretéis",
+      "navInventoryHint": "Controle de peso e alertas de reposição",
+      "navMarketplace": "Canais de Venda & Taxas",
+      "navMarketplaceHint": "Taxas de marketplaces e lojas",
+      "navQuotes": "Orçamentos & Propostas",
+      "navQuotesHint": "Propostas comerciais e acompanhamento",
+      "navHistory": "Histórico de Cálculos",
+      "navHistoryHint": "Comparar e recarregar impressões salvas",
+      "navCustomersHint": "Contatos e pedidos recorrentes",
+      "navProductsHint": "Peças prontas e margens por item",
+      "navInfillHint": "Impacto de % de preenchimento no peso e custo",
+      "navWikiHint": "Guias técnicos e fórmulas de custo",
+      "navSettings": "Configurações & Preferências",
+      "navSettingsHint": "Layout da calculadora, tema, moeda e backup",
+      "navChangelogHint": "Novidades e histórico de versões",
+      "navPrivacy": "Privacidade & Dados Locais",
+      "navPrivacyHint": "Armazenamento local e backup",
+      "modeClassic": "Modo da Calculadora: Clássico",
+      "modeClassicHint": "Formulário técnico completo por seções",
+      "modeBento": "Modo da Calculadora: Bento",
+      "modeBentoHint": "Grade visual rápida em cartões",
+      "modeGuided": "Modo da Calculadora: Guiado",
+      "modeGuidedHint": "Assistente passo a passo",
+      "modeFarm": "Modo da Calculadora: Farm",
+      "modeFarmHint": "Capacidade da frota, bandejas em paralelo e prazo",
+      "techFdm": "Tecnologia: Impressão FDM (Filamento)",
+      "techFdmHint": "PLA, PETG, ABS, ASA, TPU",
+      "techResin": "Tecnologia: Impressão em Resina (MSLA)",
+      "techResinHint": "Resina UV, lavagem IPA e cura",
+      "actQuote": "Emitir Orçamento Comercial (PDF)",
+      "actQuoteHint": "Abrir gerador de proposta e relatório",
+      "actWhatsapp": "Enviar Proposta via WhatsApp",
+      "actWhatsappHint": "Formatar mensagem comercial rápida",
+      "themeLight": "Alternar para Modo Claro",
+      "themeDark": "Alternar para Modo Escuro",
+      "actThemeHint": "Mudar aparência clara/escura do Studio",
+      "actLang": "Switch language to English (EN-US)",
+      "actLangHint": "Atual: Português (Brasil)",
+      "actMinidash": "Abrir Resumo Rápido (Mini-Dash)",
+      "actWidthFocused": "Largura de Tela: Focado (Monitor Padrão / Notebook)",
+      "actWidthFocusedHint": "Otimizado para telas 1280px–1440px mantendo 3 colunas",
+      "actWidthStandard": "Largura de Tela: Padrão (Equilibrado)",
+      "actWidthStandardHint": "Medida equilibrada para desktop",
+      "actWidthWide": "Largura de Tela: Amplo (Ultrawide)",
+      "actWidthWideHint": "Aproveita monitores ultrawide sem margens desperdiçadas",
+      "actFocus": "Alternar Modo Foco",
+      "actShortcuts": "Ver Atalhos de Teclado",
+      "searchLabel": "Buscar módulos, modos, oficina ou ações",
+      "close": "Fechar paleta de comandos",
+      "available": "Comandos disponíveis",
+      "active": "Ativo",
+      "select": "Selecionar"
+    },
+    "dock": {
+      "quickMenu": "Menu de ações rápidas",
+      "quickActions": "Ações Rápidas",
+      "closeQuickActions": "Fechar ações rápidas",
+      "newCalculation": "Novo Cálculo 3D",
+      "pdfQuote": "Emitir Orçamento PDF",
+      "addPrinter": "Adicionar Impressora",
+      "screenWidth": "Largura de Tela",
+      "workspaceWidth": "Largura do workspace",
+      "lightMode": "Modo Claro",
+      "darkMode": "Modo Escuro",
+      "toolbar": "Barra do Studio",
+      "openMiniDash": "Abrir Mini-Dash (M)",
+      "releaseNotes": "Notas de versão",
+      "github": "Código aberto no GitHub",
+      "quickSearch": "Busca rápida (Ctrl+K)",
+      "shortcuts": "Atalhos (?)"
+    },
+    "header": {
+      "activeTech": "Tecnologia ativa",
+      "activeTechResin": "Tecnologia ativa: Resina (MSLA)",
+      "activeTechFdm": "Tecnologia ativa: Filamento (FDM)",
+      "whatsappTitle": "Gerar proposta rápida para WhatsApp",
+      "whatsapp": "Proposta WhatsApp",
+      "quote": "Orçamento",
+      "quoteTitle": "Gerar Proposta & Orçamento"
+    },
+    "layout": {
+      "focusBanner": "Modo Foco Ativo • Visualização maximizada para produção",
+      "focusExit": "Sair do Modo Foco (Esc)"
+    },
+    "sidebar": {
+      "tagline": "Preço certo na impressão 3D",
+      "closeMenu": "Fechar menu"
+    },
+    "abQuote": {
+      "title": "Comparativo A/B: {{label}}",
+      "optionA": "Opção A (Base): {{label}} ({{material}} · {{infill}}% infill)",
+      "optionB": "Opção B (Alternativa): {{label}} ({{material}} · {{infill}}% infill)",
+      "payment": "50% na aprovação, 50% na entrega",
+      "delivery": "3 a 5 dias úteis",
+      "footer": "Orçamento comparativo com duas opções de produção (A vs. B)."
     }
   },
   "makerToolbox": {
@@ -4502,5 +4633,19 @@
     "businessDays_other": "{{count}} dias úteis",
     "assign": "Atribuir {{name}} ao lote",
     "statusFor": "Status de {{name}}"
+  },
+  "whatsNew": {
+    "regionLabel": "Novidades da versão v{{version}}",
+    "heading": "Novidades desta atualização",
+    "fallback": "O Open3DCalc foi atualizado para a v{{version}}. Confira as melhorias e correções mais recentes.",
+    "viewChangelog": "Ver changelog completo",
+    "dismiss": "Dispensar novidades"
+  },
+  "errorBoundary": {
+    "title": "Ops! Ocorreu um problema ao carregar",
+    "body": "Um erro inesperado aconteceu durante a inicialização. Você pode tentar recarregar ou limpar os dados locais temporários.",
+    "unknown": "Erro desconhecido",
+    "reload": "Recarregar Página",
+    "clearCache": "Limpar Cache Local"
   }
 }

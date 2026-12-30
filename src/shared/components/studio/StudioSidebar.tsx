@@ -264,7 +264,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
             <div className="flex flex-col justify-center min-w-0 flex-1">
               <Wordmark className="text-[17px]" />
               <span className="mt-1 text-[11px] font-medium text-[var(--color-text-muted)] leading-tight truncate">
-                {isEn ? "3D print pricing" : "Preço certo na impressão 3D"}
+                {t("studio.sidebar.tagline")}
               </span>
             </div>
           )}
@@ -272,7 +272,7 @@ export const StudioSidebar: React.FC<StudioSidebarProps> = ({
             <button
               type="button"
               onClick={onCloseMobile}
-              aria-label={isEn ? "Close menu" : "Fechar menu"}
+              aria-label={t("studio.sidebar.closeMenu")}
               className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-text-primary)]"
             >
               <X className="w-4 h-4" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 interface ToggleSwitchProps {
   enabled: boolean;
@@ -13,6 +14,8 @@ export function ToggleSwitch({
   title,
   showLabels = false,
 }: ToggleSwitchProps) {
+  const { t } = useTranslation();
+
   if (showLabels) {
     return (
       <button
@@ -22,13 +25,13 @@ export function ToggleSwitch({
             ? "bg-[var(--accent-fill)] text-[var(--accent-fill-fg)]"
             : "bg-[var(--color-bg-elevated)] text-[var(--color-text-muted)] shadow-inner opacity-70 hover:opacity-100"
         }`}
-        title={title || (enabled ? "Desativar" : "Ativar")}
+        title={title || (enabled ? t("common.disable") : t("common.enable"))}
       >
         <div className="flex items-center gap-2">
           <span
             className={`h-1.5 w-1.5 rounded-full transition-colors ${enabled ? "bg-[var(--color-accent-fill-fg)]" : "bg-[var(--color-text-muted)]"}`}
           />
-          {enabled ? "ATIVO" : "INATIVO"}
+          {enabled ? t("common.on") : t("common.off")}
         </div>
       </button>
     );
@@ -40,7 +43,7 @@ export function ToggleSwitch({
       className={`relative h-5 w-9 rounded-full shrink-0 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none ${
         enabled ? "bg-[var(--color-accent)]" : "bg-[var(--color-bg-hover)]"
       }`}
-      title={title || (enabled ? "Desativar" : "Ativar")}
+      title={title || (enabled ? t("common.disable") : t("common.enable"))}
       aria-pressed={enabled}
     >
       <span
@@ -69,6 +72,8 @@ export function ToggleCard({
   children,
   theme = "indigo",
 }: ToggleCardProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="surface rounded-xl overflow-hidden transition-all duration-300">
       <div className="px-5 py-4 border-b border-[var(--color-border)] flex items-center justify-between">
@@ -87,7 +92,9 @@ export function ToggleCard({
         <ToggleSwitch
           enabled={enabled}
           onToggle={onToggle}
-          title={enabled ? "Desativar seção" : "Ativar seção"}
+          title={
+            enabled ? t("common.disableSection") : t("common.enableSection")
+          }
         />
       </div>
       <div

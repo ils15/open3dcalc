@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactElement } from "react";
 
@@ -43,6 +44,13 @@ import { useNavigationPrefsStore } from "@/shared/stores/navigationPrefsStore";
  * out of the suite's reach for no gain — nothing here asserts on it.
  */
 
+vi.mock("react-i18next", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-i18next")>()),
+  useTranslation: () => ({
+    t: shellPtBR,
+    i18n: { language: "pt-BR", changeLanguage: vi.fn() },
+  }),
+}));
 vi.mock("@/shared/hooks/useAppInit", () => ({ useAppInit: vi.fn() }));
 vi.mock("@/shared/hooks/useReducedMotion", () => ({
   useReducedMotion: () => true,

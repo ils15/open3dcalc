@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface ToastItem {
   id: number;
@@ -54,6 +55,7 @@ export function ToastContainer({
   onDismiss,
   placement = "overlay",
 }: ToastProps) {
+  const { t } = useTranslation();
   const containerClassName =
     placement === "flow"
       ? "relative self-end mx-4 mt-4 w-[calc(100%-2rem)] sm:max-w-sm flex flex-col gap-2"
@@ -70,7 +72,7 @@ export function ToastContainer({
       className={containerClassName}
       style={{ zIndex: "var(--z-passive)" }}
       role="region"
-      aria-label="Notificações"
+      aria-label={t("common.notifications")}
       aria-live="polite"
     >
       {items.map((item) => (
@@ -87,6 +89,7 @@ function ToastItem({
   item: ToastItem;
   onDismiss: (id: number) => void;
 }) {
+  const { t } = useTranslation();
   useEffect(() => {
     const timer = setTimeout(() => onDismiss(item.id), 4000);
     return () => clearTimeout(timer);
@@ -127,7 +130,7 @@ function ToastItem({
         // and Toast.test.tsx asserts that pairing directly rather than trusting
         // it.
         className="shrink-0 focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-focus-ring-dark)] focus-visible:outline-none rounded"
-        aria-label="Fechar"
+        aria-label={t("common.close")}
       >
         {/* The glyph carries the de-emphasis, NOT the button: see above. */}
         <X className="w-4 h-4 opacity-90 hover:opacity-100 transition-opacity" />

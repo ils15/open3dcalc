@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { WhatsNewBanner, LAST_SEEN_VERSION_KEY } from "../WhatsNewBanner";
 import { APP_VERSION } from "@/shared/version";
+import { enUS, ptBR } from "@/shared/test/ptBR";
 import { NavigateToTabContext } from "@/shared/components/AppShell/NavigationContext";
 
 let mockVersions: Array<{
@@ -13,9 +14,9 @@ let mockLanguage = "pt-BR";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => {
+    t: (key: string, options?: Record<string, unknown>) => {
       if (key === "changelog.versions") return mockVersions;
-      return key;
+      return (mockLanguage === "en-US" ? enUS : ptBR)(key, options);
     },
     i18n: {
       language: mockLanguage,

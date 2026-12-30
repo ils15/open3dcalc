@@ -100,7 +100,8 @@ describe("markdownWikiPlugin", () => {
 
     expect(mod.frontmatter).toEqual({
       title: "Calculadora",
-      order: 1,
+      order: 10,
+      group: "calculator",
       tourId: "calc-basico",
     });
     expect(mod.html).toBeUndefined();

@@ -1,5 +1,6 @@
 import { useState, useEffect, useId, useMemo, useCallback } from "react";
 import type { CSSProperties } from "react";
+import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   useFloating,
@@ -88,6 +89,7 @@ export function Select({
   className = "",
   inline = false,
 }: SelectProps) {
+  const { t } = useTranslation();
   const id = useId();
   const prefersReduced = useReducedMotion();
   const isMobile = useMobileSheet();
@@ -303,7 +305,7 @@ export function Select({
                   setQuery(e.target.value);
                   setFocusIdx(0);
                 }}
-                placeholder="Buscar..."
+                placeholder={t("studio.cmdTrigger")}
                 className="flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
                 autoFocus
               />

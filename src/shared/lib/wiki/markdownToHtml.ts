@@ -12,7 +12,8 @@
  * - ordered and unordered lists
  * - fenced code blocks
  * - links, bold, inline code
- * - flat YAML frontmatter: `title` (required), `order` (required), `tourId`
+ * - tables, block quotes and local images
+ * - flat YAML frontmatter: `title`, `order` (required), `group`, `tourId`
  *
  * Sanitizing is defense in depth: the content is first-party, but raw HTML is
  * dropped by remark-rehype and rehype-sanitize strips anything dangerous, so
@@ -22,6 +23,7 @@
 import type { Root as HastRoot, Element } from "hast";
 import type { Root as MdastRoot, Yaml } from "mdast";
 import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import rehypeSanitize from "rehype-sanitize";
@@ -30,12 +32,16 @@ import rehypeStringify from "rehype-stringify";
 import { unified } from "unified";
 import type { Transformer } from "unified";
 
+import { WIKI_GROUPS, type WikiGroup } from "./wikiGroups";
+
 /** Frontmatter of a wiki article. Matches the docs/wiki/README.md schema. */
 export interface WikiFrontmatter {
   /** Human-readable article title (also used as the nav/TOC root label). */
   title: string;
   /** Sorting position of the article inside its locale. Lower comes first. */
   order: number;
+  /** Index section the article is listed under. */
+  group?: WikiGroup;
   /** Optional tutorial tour this article is the entry point for. */
   tourId?: string;
 }
@@ -66,6 +72,7 @@ const HEADING_DEPTH_BY_TAG: ReadonlyMap<string, 1 | 2 | 3> = new Map([
 const KNOWN_FRONTMATTER_KEYS: ReadonlySet<string> = new Set([
   "title",
   "order",
+  "group",
   "tourId",
 ]);
 
@@ -76,6 +83,10 @@ const NUMERIC_PATTERN = /^-?\d+(?:\.\d+)?$/;
 const FRONTMATTER_KEY_PATTERN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 
 type FrontmatterValue = string | number;
+
+function isWikiGroup(value: FrontmatterValue): value is WikiGroup {
+  return (WIKI_GROUPS as readonly FrontmatterValue[]).includes(value);
+}
 
 function parseScalarValue(rawValue: string, line: number): FrontmatterValue {
   const value = rawValue.trim();
@@ -100,7 +111,7 @@ function parseScalarValue(rawValue: string, line: number): FrontmatterValue {
  * Parse the flat YAML subset accepted in wiki frontmatter.
  *
  * This is deliberately NOT a general YAML parser: the schema is exactly
- * `title`, `order` and optional `tourId`, all flat scalars. Anything outside
+ * `title`, `order` and optional `group` and `tourId`, all flat scalars. Anything outside
  * that subset fails the build with a message pointing at the offending line,
  * which is how the documented authoring contract stays enforced.
  */
@@ -127,14 +138,14 @@ function parseFrontmatter(raw: string): WikiFrontmatter {
     }
     if (!KNOWN_FRONTMATTER_KEYS.has(key)) {
       throw new Error(
-        `wiki frontmatter: line ${lineNumber} uses unknown key "${key}"; supported keys are title, order and tourId`,
+        `wiki frontmatter: line ${lineNumber} uses unknown key "${key}"; supported keys are title, order, group and tourId`,
       );
     }
 
     parsed[key] = parseScalarValue(content.slice(colon + 1), lineNumber);
   });
 
-  const { title, order, tourId } = parsed;
+  const { title, order, group, tourId } = parsed;
 
   if (typeof title !== "string" || title.trim() === "") {
     throw new Error(
@@ -144,6 +155,11 @@ function parseFrontmatter(raw: string): WikiFrontmatter {
   if (typeof order !== "number" || !Number.isFinite(order)) {
     throw new Error(
       "wiki frontmatter: 'order' is required and must be a number (e.g. order: 3)",
+    );
+  }
+  if (group !== undefined && !isWikiGroup(group)) {
+    throw new Error(
+      `wiki frontmatter: 'group' must be one of ${WIKI_GROUPS.join(", ")}; got ${JSON.stringify(group)}`,
     );
   }
   if (
@@ -156,6 +172,9 @@ function parseFrontmatter(raw: string): WikiFrontmatter {
   }
 
   const frontmatter: WikiFrontmatter = { title, order };
+  if (group !== undefined) {
+    frontmatter.group = group;
+  }
   if (typeof tourId === "string") {
     frontmatter.tourId = tourId;
   }
@@ -222,6 +241,8 @@ export function markdownToHtml(md: string): MarkdownToHtmlResult {
     .use(remarkParse)
     .use(remarkFrontmatter, ["yaml"])
     .use(captureFrontmatter)
+    // `singleTilde: false`: "~10 g" is an approximation here, not a strikethrough.
+    .use(remarkGfm, { singleTilde: false })
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeSanitize)

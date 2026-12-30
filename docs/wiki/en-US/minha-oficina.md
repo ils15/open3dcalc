@@ -1,57 +1,53 @@
 ---
 title: My Workshop
-order: 19
+order: 40
+group: workshop
 ---
 
 # My Workshop
 
-**My Workshop** is your operation's full registry in one place: printers,
-materials, spool stock and sales channels. It replaces the old separate tabs
-(registry, supplies and the browse-only library) — instead of three loose
-lists you get **one global registry with "Mine" and "Library" collections**.
+Register your printers, materials, spools and sales channels once, and use them all in the calculator.
 
-## The four sections
+## Workshop tabs
 
-Each section has a **Mine | Library** switch:
+| Tab | What it is for |
+| --- | --- |
+| **Printers** | Your printers and a library of 103 models |
+| **Materials** | Your materials and prices |
+| **Stock** | Spools, in **Management** or **Shelf** view |
+| **Channels & Fees** | Marketplaces and their fees |
+| **Business & WhatsApp** | Workshop details for messages and proposals |
+| **Maker Toolbox** | [Toolbox](#user-content-maker-toolbox) tools |
 
-- **Mine** — what you registered: your printers, your materials, your spools
-  and your sales channels with the fees you negotiated.
-- **Library** — the catalog that ships with the app: 103 printer models with
-  images and specifications, reference materials and fee profiles for the
-  marketplaces (Shopee, Mercado Livre, Amazon, Shein, TikTok Shop, Magalu,
-  Etsy and others).
+## How to register your printer
 
-**The library is never deleted by your edits** — it is the reference base. To
-use one of its items, open the library and tap **Select** or **Create editable
-copy**: the item lands in "Mine" and you adjust the numbers to your reality.
-Empty personal lists show a shortcut straight to the library.
+1. Open **Printers**.
+2. In **Model library**, find your model and select **Select printer**, or **Customize** to create your own copy.
+3. If you cannot find it, select **New printer**.
+4. Adjust power, value, service life and maintenance per hour.
 
-## Printers
+Your items are kept under **My printers**. The library does not change with your edits.
 
-Each printer stores power, acquisition cost, useful life and maintenance per
-hour — the numbers the calculator uses for depreciation and energy. The
-library covers the main brands (Bambu Lab, Creality, Anycubic, Prusa, Elegoo
-and others) with photos or brand cards.
+## Materials and channels
 
-## Materials
+Under **Materials**, use **My materials** and **Material library**. **Use in Calculation** sends the material to the calculator. Under **Channels & Fees**, check the percentage fee and fixed fee of each channel and update them with what the website charges today.
 
-Density and average price per type (FDM and resin). The price you register in
-"My materials" is the price **you** pay — the library is a sanity check, not
-the truth.
+## Channel setup example
+
+| Channel | Percentage | Fixed fee |
+| --- | --- | --- |
+| Venda Direta (direct sale) | 0% | R$ 0.00 |
+| Shopee (até R$79) | 20% | R$ 4.00 |
+| Mercado Livre | 16% | R$ 6.50 |
+
+These are the values in the app. Check with the channel before using them.
 
 ## Stock
 
-The stock view has two shapes, switched at the top:
+Register your spools and track what is left. Details in [Inventory](#user-content-inventory). At the top, the app shows the **Active Calculator Setup** and the **Open in Calculator** button.
 
-- **Management** — the full view: value and weight KPIs, filters by material
-  and status, a spool form with real filament brands (one tap fills the
-  brand; the suggested price range helps you sanity-check the cost/kg).
-- **Shelf** — the compact card view, with the remaining-filament bar on each
-  spool.
+## Common My Workshop mistakes
 
-## Stores & sales channels
-
-Each channel stores the **percentage fee** and the **fixed per-unit fee** the
-marketplace charges. The calculator uses those numbers for the sell price and
-the per-channel profit comparison. Custom channels land in "Mine"; catalog
-profiles stay in the library.
+- Using the library's reference price as if it were yours.
+- Registering the printer and not choosing it in the calculator.
+- Leaving channel fees out of date.

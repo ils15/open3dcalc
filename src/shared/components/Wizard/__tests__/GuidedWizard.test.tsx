@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { ptBR } from "@/shared/test/ptBR";
 import {
   render,
   screen,
@@ -13,7 +14,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     // Identity `t` — these tests assert keys; string content is locked by the
     // wizard.* parity block in locales.test.ts (RED-first convention).
-    t: (k: string) => k,
+    t: (k: string) => (k === "studio.cmdTrigger" ? ptBR(k) : k),
     i18n: { language: "pt-BR" },
   }),
 }));

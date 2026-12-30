@@ -1,10 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { ptBR, shellPtBR } from "@/shared/test/ptBR";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: false }));
 
 import { APP_VERSION } from "@/shared/version";
 import { StudioCockpitDock } from "./StudioCockpitDock";
+
+vi.mock("react-i18next", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-i18next")>()),
+  useTranslation: () => ({
+    t: (key: string, options?: Record<string, unknown>) =>
+      key.startsWith("nav.") ? ptBR(key, options) : shellPtBR(key, options),
+    i18n: { language: "pt-BR", changeLanguage: vi.fn() },
+  }),
+}));
 
 describe("StudioCockpitDock Stable layout", () => {
   it("pins the unified bar to the bottom edge", () => {

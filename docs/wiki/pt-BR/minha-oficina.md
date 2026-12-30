@@ -1,58 +1,53 @@
 ---
 title: Minha Oficina
-order: 19
+order: 40
+group: workshop
 ---
 
 # Minha Oficina
 
-A **Minha Oficina** é o cadastro completo da sua operação, em um só lugar:
-impressoras, materiais, estoque de carretéis e canais de venda. Ela substitui
-as antigas abas separadas (Cadastros, Insumos e a biblioteca de consulta) —
-em vez de três listas soltas, você tem **um cadastro global com coleções
-"Meus" e "Biblioteca"**.
+Cadastre uma vez suas impressoras, materiais, carretéis e canais de venda, e use tudo na calculadora.
 
-## As quatro seções
+## Abas da oficina
 
-Cada seção tem uma barra de alternância **Meus | Biblioteca**:
+| Aba | Para que serve |
+| --- | --- |
+| **Impressoras** | Suas impressoras e uma biblioteca com 103 modelos |
+| **Materiais** | Seus materiais e preços |
+| **Estoque** | Carretéis, em **Gestão** ou **Estante** |
+| **Taxas e Canais** | Marketplaces e suas taxas |
+| **Empresa & WhatsApp** | Dados da oficina para mensagens e propostas |
+| **Bancada Maker** | Ferramentas de [bancada](#user-content-bancada-maker) |
 
-- **Meus** — o que você cadastrou: suas impressoras, seus materiais, seus
-  carretéis e seus canais de venda com as taxas que você negociou.
-- **Biblioteca** — o catálogo que vem com o app: 103 modelos de impressora com
-  imagem e especificações, materiais de referência e perfis de taxas dos
-  marketplaces (Shopee, Mercado Livre, Amazon, Shein, TikTok Shop, Magalu,
-  Etsy e outros).
+## Como cadastrar sua impressora
 
-A **Biblioteca nunca é apagada pelas suas edições** — ela é a base de consulta.
-Para usar um item dela, abra a biblioteca e toque em **Selecionar** ou em
-**Criar cópia editável**: o item entra em "Meus" e você ajusta os números à sua
-realidade. Suas listas vazias mostram um atalho direto para a biblioteca.
+1. Abra **Impressoras**.
+2. Em **Biblioteca de modelos**, procure o seu modelo e toque em **Selecionar impressora** ou em **Personalizar** para criar uma cópia sua.
+3. Se não achar, toque em **Nova impressora**.
+4. Ajuste potência, valor, vida útil e manutenção por hora.
 
-## Impressoras
+Seus itens ficam em **Minhas impressoras**. A biblioteca não muda com as suas edições.
 
-Cada impressora guarda potência, valor de aquisição, vida útil e manutenção
-por hora — os números que a calculadora usa para depreciação e energia. A
-biblioteca cobre as marcas principais (Bambu Lab, Creality, Anycubic, Prusa,
-Elegoo e outras) com fotos ou cards de marca.
+## Materiais e canais
 
-## Materiais
+Em **Materiais**, use **Meus materiais** e **Biblioteca de materiais**. **Usar no Cálculo** leva o material para a calculadora. Em **Taxas e Canais**, confira a taxa percentual e a taxa fixa de cada canal e atualize com o que o site cobra hoje.
 
-Densidade e preço médio por tipo (FDM e resina). O preço que você cadastra em
-"Meus materiais" é o preço que **você** paga — a biblioteca serve de sanidade,
-não de verdade.
+## Exemplo de cadastro de canal
+
+| Canal | Percentual | Taxa fixa |
+| --- | --- | --- |
+| Venda Direta | 0% | R$ 0,00 |
+| Shopee (até R$79) | 20% | R$ 4,00 |
+| Mercado Livre | 16% | R$ 6,50 |
+
+Esses valores são os do app. Confira no canal antes de usar.
 
 ## Estoque
 
-A visão de estoque tem duas formas, alternadas no topo:
+Cadastre os carretéis e acompanhe o que resta. Detalhes em [Inventário](#user-content-inventário). No topo, o app mostra o **Setup Ativo na Calculadora** e o botão **Abrir na Calculadora**.
 
-- **Gestão** — a visão completa: KPIs de valor e peso, filtros por material e
-  status, formulário de carretel com marcas de filamento reais (um toque
-  preenche a marca; a faixa de preço sugerida ajuda a conferir o custo/kg).
-- **Estante** — a visão compacta em cartões, com a barra de quanto resta em
-  cada bobina.
+## Erros comuns na Minha Oficina
 
-## Lojas e canais de venda
-
-Cada canal guarda a **taxa percentual** e a **taxa fixa por unidade** que o
-marketplace cobra. A calculadora usa esses números para o preço de venda e a
-comparação de lucro entre canais. Canais personalizados entram em "Meus"; os
-perfis de catálogo ficam na biblioteca.
+- Usar o preço de referência da biblioteca como se fosse o seu.
+- Cadastrar a impressora e não escolher na calculadora.
+- Deixar as taxas de canal desatualizadas.

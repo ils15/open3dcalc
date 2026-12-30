@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Tab } from "@/shared/components/AppShell/tabs";
 import { PreferenceProvider } from "@/shared/contexts/PreferenceProvider";
@@ -8,7 +9,7 @@ import { StudioSidebar } from "./StudioSidebar";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: shellPtBR,
     i18n: { language: "pt-BR", changeLanguage: vi.fn() },
   }),
 }));

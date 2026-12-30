@@ -117,7 +117,7 @@ const SHELL_SURFACES: ReadonlyArray<readonly [string, string, string]> = [
     shell.sidebar,
     "bg-surface-chrome border-r border-border-subtle hidden md:flex flex-col",
   ],
-  ["StudioLayout focus banner", shell.layout, "Sair do Modo Foco (Esc)"],
+  ["StudioLayout focus banner", shell.layout, "studio.layout.focusExit"],
 ];
 
 /** The opening tag that carries `marker`, or "" when it cannot be found. */

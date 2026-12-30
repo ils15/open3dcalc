@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { shellPtBR } from "@/shared/test/ptBR";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -22,7 +23,7 @@ vi.mock("@/shared/config/betaChannel", () => ({ isBetaChannel: false }));
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    t: shellPtBR,
     i18n: { language: "pt-BR" },
   }),
 }));

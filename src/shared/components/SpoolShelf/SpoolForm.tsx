@@ -18,6 +18,7 @@ import {
   type SpoolFinish,
   type SpoolStatus,
 } from "@/shared/stores/spoolStore";
+import { comboName } from "./comboLabels";
 
 /** Valores do formulário — espelham o payload do store (sem id/dateAdded). */
 export interface SpoolFormValues {
@@ -126,7 +127,9 @@ function toValues(
   if (initialValues.colorHex !== undefined)
     values.colorHex = initialValues.colorHex;
   if (initialValues.colorCount !== undefined)
-    values.colorCount = String(normalizeSpoolColorCount(initialValues.colorCount));
+    values.colorCount = String(
+      normalizeSpoolColorCount(initialValues.colorCount),
+    );
   if (initialValues.secondaryColors?.[0])
     values.colorHex2 = initialValues.secondaryColors[0];
   if (initialValues.secondaryColors?.[1])
@@ -175,7 +178,8 @@ export function SpoolForm({
   const activeHexes = useMemo(() => {
     const c1 = values.colorHex || "#6366f1";
     if (colorCount === 1) return [c1];
-    if (colorCount === 2) return [c1, values.colorHex2 || DEFAULT_SECONDARY_COLOR_2];
+    if (colorCount === 2)
+      return [c1, values.colorHex2 || DEFAULT_SECONDARY_COLOR_2];
     return [
       c1,
       values.colorHex2 || DEFAULT_SECONDARY_COLOR_2,
@@ -207,19 +211,16 @@ export function SpoolForm({
     return () => clearTimeout(resetId);
   }, [open, initial, initialValues]);
 
-  const upd = useCallback(
-    (key: string, value: string) => {
-      setValues((v) => ({ ...v, [key]: value }));
-      // Corrigiu o campo, some o aviso dele; os outros ficam até o próximo salvar.
-      setErrors((current) => {
-        if (!(key in current)) return current;
-        const rest = { ...current };
-        delete rest[key];
-        return rest;
-      });
-    },
-    [],
-  );
+  const upd = useCallback((key: string, value: string) => {
+    setValues((v) => ({ ...v, [key]: value }));
+    // Corrigiu o campo, some o aviso dele; os outros ficam até o próximo salvar.
+    setErrors((current) => {
+      if (!(key in current)) return current;
+      const rest = { ...current };
+      delete rest[key];
+      return rest;
+    });
+  }, []);
 
   const validate = (): Record<string, string> => {
     const e: Record<string, string> = {};
@@ -465,10 +466,11 @@ export function SpoolForm({
                         key={preset.id}
                         type="button"
                         onClick={() => {
-                          upd("color", preset.name);
+                          upd("color", comboName(preset, t));
                           upd("colorHex", preset.colors[0]);
                           upd("colorHex2", preset.colors[1]);
-                          if (preset.colors[2]) upd("colorHex3", preset.colors[2]);
+                          if (preset.colors[2])
+                            upd("colorHex3", preset.colors[2]);
                           if (!values.finish) upd("finish", preset.finish);
                         }}
                         className="inline-flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-bg-surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -479,7 +481,7 @@ export function SpoolForm({
                             background: buildColorGradientCss(preset.colors),
                           }}
                         />
-                        {preset.name}
+                        {comboName(preset, t)}
                       </button>
                     ))}
                   </div>

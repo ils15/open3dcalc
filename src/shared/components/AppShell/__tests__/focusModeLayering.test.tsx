@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { shellPtBR } from "@/shared/test/ptBR";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import fs from "node:fs";
 import { resolve } from "node:path";
@@ -42,7 +43,8 @@ import { useTutorialStore } from "@/shared/stores/tutorialStore";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string) => key,
+    // The exit's own key is asserted verbatim below.
+    t: (key: string) => (key.startsWith("focusMode.") ? key : shellPtBR(key)),
     i18n: { language: "pt-BR", changeLanguage: vi.fn() },
   }),
 }));
