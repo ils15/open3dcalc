@@ -22,6 +22,7 @@ export interface PriceHeroCardProps {
   onMarginChange?: (percent: number) => void;
   /** Optional ergonomic quick actions rendered inside the hero footer. */
   footerActions?: React.ReactNode;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
 export function PriceHeroCard({
@@ -30,6 +31,7 @@ export function PriceHeroCard({
   marginPercent,
   onMarginChange,
   footerActions,
+  ref,
 }: PriceHeroCardProps) {
   const { t, i18n } = useTranslation();
   const { format: fmtCurrency } = useCurrency();
@@ -87,6 +89,7 @@ export function PriceHeroCard({
 
   return (
     <div
+      ref={ref}
       data-testid="price-hero"
       /* Cartão neutro com o preço na cor de destaque (--price da identidade).
          Verde fica só para lucro. Vira crítico quando imposto + taxas

@@ -35,9 +35,8 @@ function controlClass(active: boolean): string {
  *
  * The global calculator layout remains in `layoutMode`; this component reads
  * `sidebarMode` and `compactView` from the same layout store (configured in
- * Settings). The content region remains a normal scrollable sidebar when
- * content exceeds the available height; no overflow status is presented to the
- * user.
+ * Settings). As a sidebar it flows with the page, so the calculator has one
+ * scrollbar. Only the inline sheet, which covers the page, scrolls by itself.
  */
 export function ResultsSidebar({
   onExportBlocked,
@@ -88,7 +87,11 @@ export function ResultsSidebar({
       <div
         id="results-sidebar-panel"
         data-testid="results-sidebar-scroll-region"
-        className="min-h-0 flex-1 overflow-y-auto pr-1"
+        className={
+          presentation === "inline"
+            ? "min-h-0 flex-1 overflow-y-auto pr-1"
+            : "flex-1"
+        }
         // Only the tabs mode owns a tablist, so only then is this region a
         // tabpanel. `aria-controls` above points here, and an ARIA tabpanel
         // without `role` + `aria-labelledby` breaks the tabs pattern (WCAG
