@@ -1962,8 +1962,36 @@
     },
     "versions": [
       {
-        "version": "2.3.0",
+        "version": "2.3.1",
         "date": "",
+        "sections": [
+          {
+            "title": "🚀 Novidades",
+            "items": [
+              "**ui:** Identidade Índigo Técnico e correções do Novo Carretel (#406)",
+              "**mobile:** Redesenha o app no celular e no tablet (#407)",
+              "**wiki:** Wiki com exemplos, busca e imagens, menus em inglês e roadmap com prazos (#410)"
+            ]
+          },
+          {
+            "title": "🐛 Correções",
+            "items": [
+              "**calculator:** Mão de obra e acabamento entram no preço (#408)",
+              "**i18n:** Inglês completo, marca oficial no desktop e formulários sem valores inventados (#409)",
+              "**pricing:** Desconto por quantidade ajustável, taxa fixa no comparador e proposta salva na lista (#411)"
+            ]
+          },
+          {
+            "title": "❤️ Contribuidores",
+            "items": [
+              "Igor Leite Da Silva"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "2.3.0",
+        "date": "2026-12-30",
         "sections": [
           {
             "title": "🚀 Novidades",
