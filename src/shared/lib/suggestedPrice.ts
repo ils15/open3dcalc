@@ -25,7 +25,7 @@
  * estruturalmente inatingiveis (denominador <= 0, unidades/mes = 0) retornam
  * { feasible: false } com uma nota didatica.
  */
-import { getBulkDiscount } from "@/shared/lib/calculator";
+import { excessiveFeesNote, getBulkDiscount } from "@/shared/lib/calculator";
 import { roundCurrency } from "@/shared/lib/currency";
 import type { VolumeDiscount } from "@/shared/types";
 
@@ -110,12 +110,6 @@ function displayValue(value: number): number {
 /** Denominador valido apenas quando e finito e estritamente positivo. */
 function validDenominator(d: number): boolean {
   return Number.isFinite(d) && d > 0;
-}
-
-/** Nota didatica para quando impostos + taxas consomem 100%+ do preço. */
-function excessiveFeesNote(feeFraction: number, tail: string): string {
-  const feeSum = Math.round(feeFraction * 100);
-  return `Impostos + taxas somam ${feeSum}% (>= 100% do preço): ${tail}`;
 }
 
 function targetMarginBundle(

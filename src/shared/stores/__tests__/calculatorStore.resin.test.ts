@@ -314,23 +314,47 @@ describe("CalculatorStore Resin", () => {
   // ══════════════════════════════════════════════════════════════
 
   describe("sell price edge cases", () => {
-    it("resin feePercent >= 1 → sellPrice uses priceBeforeFees * 2", () => {
+    it("resin feePercent 99% → computes valid finite sell price with feesConsumePrice false", () => {
       const store = useCalculatorStore.getState();
       store.setActiveTab("resin");
       store.setResinSales({
         ...store.resinSales,
-        taxPercent: 60,
+        taxPercent: 49,
         marketplaceFeePercent: 50,
         profitMarginPercent: 10,
       });
 
-      const after = useCalculatorStore.getState();
-      const r = after.results!;
-      const totalBaseCost = r.totalCost;
-      const profitAmountRaw = totalBaseCost * 0.1;
-      const priceBeforeFees = totalBaseCost + profitAmountRaw;
-      expect(r.sellPrice).toBeCloseTo(priceBeforeFees * 2, 1);
+      const r = useCalculatorStore.getState().results!;
+      const priceBeforeFees = r.totalCost * 1.1;
+      expect(r.feesConsumePrice).toBe(false);
+      expect(r.totalFeePercent).toBe(99);
+      expect(r.sellPrice).toBeCloseTo(priceBeforeFees / 0.01, 1);
     });
+
+    it.each([
+      { tax: 50, fee: 50, total: 100 },
+      { tax: 60, fee: 50, total: 110 },
+    ])(
+      "resin feePercent $total% (>= 100%) → flags feesConsumePrice and avoids fake doubled price",
+      ({ tax, fee, total }) => {
+        const store = useCalculatorStore.getState();
+        store.setActiveTab("resin");
+        store.setResinSales({
+          ...store.resinSales,
+          taxPercent: tax,
+          marketplaceFeePercent: fee,
+          profitMarginPercent: 10,
+        });
+
+        const r = useCalculatorStore.getState().results!;
+        expect(r.feesConsumePrice).toBe(true);
+        expect(r.totalFeePercent).toBe(total);
+        expect(r.sellPrice).toBe(0);
+        expect(r.profit).toBe(0);
+        expect(r.taxAmount).toBe(0);
+        expect(r.marketplaceFee).toBe(0);
+      },
+    );
 
     it("resin with packaging and shipping costs → included in totalBaseCost", () => {
       const store = useCalculatorStore.getState();
