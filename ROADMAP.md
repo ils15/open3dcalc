@@ -41,15 +41,15 @@ Datas são prazos-limite. "Onde" aponta arquivos a partir de `src/`.
 | Corrigir a tela em branco no servidor de desenvolvimento | Com o hash na CSP, o navegador ignorava o `unsafe-inline` e bloqueava o script do Vite. | `vite.web.config.ts`, `vite.desktop.config.ts` | 30/12/2026 | Concluído |
 | Símbolo oficial no ícone e no instalador do computador, e slogan novo na abertura do Android | O app instalado ainda mostrava o logo antigo. | `build/`, `android/app/src/main/res` | 30/12/2026 | Concluído |
 | Impressão da calculadora sai inteira | Antes saía uma página cortada e folhas em branco. | `styles/components.css` | 30/12/2026 | Concluído |
+| Desconto por quantidade no preço: chave e faixas que a pessoa ajusta | O desconto baixava o custo, não o preço, e as faixas não apareciam em nenhuma tela. A chave vem desligada; desligada, o cálculo é o de antes. | `Calculator/sections/VolumeDiscountPanel.tsx`, `stores/calculatorStore.compute.ts` | 31/12/2026 | Concluído |
+| Comparador de marketplaces com a taxa fixa no preço | O lucro mudava depois de clicar em "Usar". Agora o preço da tabela é o mesmo da calculadora. | `shared/lib/compareMarketplaces.ts` | 31/12/2026 | Concluído |
+| "Proposta Rápida" e "Gerar Orçamento" com "Salvar na lista" | O que foi gerado se perdia. | `studio/StudioQuoteModal.tsx` | 31/12/2026 | Concluído |
+| Custo fixo conta mesmo com o custo de máquina desligado | O preço saía menor que o real. | `stores/calculatorStore.compute.ts` | 31/12/2026 | Concluído |
 
 ### v2.4.0 — até 31/03/2027
 
 | Item | Por que importa | Onde | Prazo | Situação |
 | --- | --- | --- | --- | --- |
-| Preço para quantidade maior que 1 | Hoje o desconto por volume baixa o custo e não o preço, o pós-processamento é dividido pelo lote, o markup sobre preparo e pós fica inteiro em cada peça e a margem real não é recalculada. | `stores/calculatorStore.compute.ts` | 15/01/2027 | Precisa de decisão do dono (a data é para decidir); correção até 29/01/2027 |
-| Comparador de marketplaces considerar a taxa fixa no preço ([Phase 7b](#-phase-7b-multi-network-quotes-marketplace-profit-comparison--suggested-price)) | O lucro muda depois de clicar em "Usar". | `shared/lib/compareMarketplaces.ts` | 05/02/2027 | Precisa de decisão do dono |
-| "Proposta Rápida" e "Gerar Orçamento" salvarem na lista de orçamentos | O que foi gerado se perde. | `studio/StudioQuoteModal.tsx` | 12/02/2027 | A fazer |
-| Custo fixo contar mesmo com o custo de máquina desligado | O preço sai menor que o real. | `shared/lib/calculator.ts` | 19/02/2027 | A fazer |
 | Remover o shell antigo sem uso (`AppShell`, `MainContent`, `Header`, `Dashboard`) ([Higiene](#-higiene-do-repositório--o-que-está-preservado-o-que-está-órfão-e-o-que-não-volta)) | Menos código morto para manter. O restante da pasta `AppShell` está em uso. | `shared/components/AppShell`, `Header`, `Dashboard` | 05/03/2027 | A fazer |
 | Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts` | 12/03/2027 | A fazer |
 | Multi-material: modelo por material e itens M2 a M7 ([Phase 7m](#-phase-7m-multi-material-amscfsace-2)) | Peça colorida ainda não tem custo por material. | `stores/calculatorStore.compute.ts` | 24/03/2027 | A fazer |
@@ -636,7 +636,7 @@ Every phase and change must complete this checklist:
 - [x] `MarketplaceComparison` com tabela ordenada, melhor resultado e ação para usar marketplace built-in ou perfil personalizado em Rápido, Detalhado, Completo, Bento e Guiado.
 - [x] `SuggestedPriceTool` com metas de margem, lucro por peça/mês, break-even e concorrência; aplica o preço apenas à visualização de resultados Clássica/Bento/Guiada, em todos os níveis. Usa taxas percentuais e fixa do perfil selecionado e descontos por quantidade.
 - [x] Textos e rótulos completos em pt-BR e en-US, incluindo a diferença entre margem sobre preço e markup sobre custo.
-- [x] Premissas explicam que o comparador desconta a taxa fixa para estimar o efeito no lucro, enquanto o cálculo principal também inclui a taxa fixa por unidade na fórmula do preço; taxas de categoria, promoções e frete do canal não são presumidos.
+- [x] Premissas explicam que o comparador inclui a taxa fixa por unidade no preço, igual ao cálculo principal; taxas de categoria, promoções e frete do canal não são presumidos.
 
 **Referência de precificação:** [NovaLab 3D — `precificar-impressao-marketplaces`](https://www.novalab3d.app/documentacao).
 

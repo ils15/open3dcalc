@@ -1,3 +1,4 @@
+import { markupAfterDiscount } from "@/shared/lib/volumeDiscount";
 import { BadgeDollarSign } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
@@ -283,7 +284,7 @@ export function BentoPricingCard({
       </dl>
       <MarketplaceComparison
         totalCost={result.totalCost}
-        marginPercent={sales.profitMarginPercent}
+        marginPercent={markupAfterDiscount(sales, quantity)}
         taxPercent={sales.taxPercent}
         marketplaces={catalogMarketplaces}
         selectedMarketplaceId={selectedMarketplace.id}

@@ -13,7 +13,8 @@ Aluguel, internet e outros gastos do mês existem mesmo sem impressão. Esta se�
 1. Ligue a opção de custos fixos.
 2. Em **Custo Fixo Mensal**, some os gastos do mês.
 3. Em **Horas por Mês**, informe as horas de impressão que você realmente faz.
-4. Mantenha os custos da máquina ligados. O custo fixo entra junto com eles.
+
+O custo fixo entra na conta mesmo com os custos da máquina desligados. No resultado, ele aparece junto com a máquina.
 
 ## Exemplo de rateio
 
@@ -36,5 +37,4 @@ Refaça a conta quando o movimento da oficina mudar muito. Se você passa a impr
 ## Erros comuns nos custos fixos
 
 - Informar mais horas do que você trabalha, o que barateia demais cada peça.
-- Desligar a máquina e esperar que o custo fixo continue na conta.
 - Esquecer de atualizar quando o aluguel muda.

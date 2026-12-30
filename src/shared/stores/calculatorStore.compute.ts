@@ -1,5 +1,9 @@
 import type { ComputeStoreInput } from "./calculatorStore.types";
-import type { CalculationResult, SalesParameters } from "@/shared/types";
+import type {
+  CalculationResult,
+  MachineCosts,
+  SalesParameters,
+} from "@/shared/types";
 import {
   calculateFDM,
   calculateResin,
@@ -8,6 +12,7 @@ import {
   getBulkDiscount,
   resolveSellPriceAfterFees,
 } from "@/shared/lib/calculator";
+import { markupAfterDiscount } from "@/shared/lib/volumeDiscount";
 
 /**
  * Billable-minutes behind profit/hr (Fase 2 #70).
@@ -65,6 +70,44 @@ function applyMarketplaceFixedFee(
   };
 }
 
+/**
+ * Unit price for a batch when the owner chose to give the quantity discount
+ * to the customer. Only the setup time is shared by the batch: each part still
+ * gets its own post-processing. The tier comes off the price, never off the
+ * cost, and fees and profit are resolved again on the discounted price.
+ */
+function applyVolumePrice(
+  result: CalculationResult,
+  sales: SalesParameters,
+  setupCost: number,
+  qty: number,
+): CalculationResult {
+  const unitCost = result.totalCost - setupCost + setupCost / qty;
+  const feeFixed = sales.marketplaceFeeFixed ?? 0;
+  const resolved = resolveSellPriceAfterFees(
+    unitCost,
+    unitCost * (1 + markupAfterDiscount(sales, qty) / 100) + feeFixed,
+    sales.taxPercent,
+    sales.marketplaceFeePercent,
+    feeFixed,
+  );
+  return {
+    ...result,
+    laborCost: Math.max(0, result.laborCost - setupCost + setupCost / qty),
+    totalCost: unitCost,
+    costPerUnit: unitCost,
+    breakEvenPrice: unitCost,
+    targetMarginPercent: markupAfterDiscount(sales, qty),
+    sellPrice: resolved.sellPrice,
+    taxAmount: resolved.taxAmount,
+    marketplaceFee: resolved.marketplaceFee,
+    profit: resolved.profit,
+    actualMargin: resolved.actualMargin,
+    feesConsumePrice: resolved.feesConsumePrice,
+    totalFeePercent: resolved.totalFeePercent,
+  };
+}
+
 export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
   const qty = s.quantity > 0 ? s.quantity : 1;
   const es = s.enabledSections;
@@ -72,11 +115,23 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     s.fixedCosts.enabled && s.fixedCosts.monthlyPrintHours > 0
       ? s.fixedCosts.monthlyCost / s.fixedCosts.monthlyPrintHours
       : 0;
+  // The core charges the workshop's fixed cost with the machine hours. With the
+  // machine switched off, rent and internet still have to be paid: keep only
+  // that share by handing the core a machine that costs nothing.
+  const chargeable = (machine: MachineCosts): MachineCosts =>
+    machine.enabled || fixedCostPerHour <= 0
+      ? machine
+      : {
+          ...machine,
+          enabled: true,
+          machineCost: 0,
+          maintenanceEnabled: false,
+        };
   if (s.activeTab === "fdm") {
     const result = calculateFDM(
       s.fdmMaterial,
       s.fdmPrintParams,
-      s.fdmMachine,
+      chargeable(s.fdmMachine),
       s.fdmLabor,
       s.fdmExtras,
       s.fdmSales,
@@ -142,6 +197,24 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
       t.setupEach,
     );
     if (qty > 1) {
+      if (s.fdmSales.volumeDiscountOnPrice) {
+        const setup = s.fdmLabor.enabled
+          ? (s.fdmLabor.setupTimeMinutes / 60) * s.fdmLabor.hourlyRate
+          : 0;
+        const batch = applyVolumePrice(r, s.fdmSales, setup, qty);
+        return {
+          ...batch,
+          totalHoursForProfit,
+          profitPerHour: batch.feesConsumePrice
+            ? 0
+            : computeProfitPerHour(
+                batch.profit,
+                t.printMinutes,
+                t.postMinutes,
+                t.setupEach,
+              ),
+        };
+      }
       const laborPerUnit = s.fdmLabor.enabled
         ? ((s.fdmLabor.setupTimeMinutes +
             s.fdmLabor.postProcessingTimeMinutes) /
@@ -198,7 +271,7 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
     const result = calculateResin(
       s.resinMaterial,
       s.resinPrintParams,
-      s.resinMachine,
+      chargeable(s.resinMachine),
       s.resinLabor,
       s.resinExtras,
       s.resinSales,
@@ -264,6 +337,24 @@ export function computeStoreResults(s: ComputeStoreInput): CalculationResult {
       t.setupEach,
     );
     if (qty > 1) {
+      if (s.resinSales.volumeDiscountOnPrice) {
+        const setup = s.resinLabor.enabled
+          ? (s.resinLabor.setupTimeMinutes / 60) * s.resinLabor.hourlyRate
+          : 0;
+        const batch = applyVolumePrice(r, s.resinSales, setup, qty);
+        return {
+          ...batch,
+          totalHoursForProfit,
+          profitPerHour: batch.feesConsumePrice
+            ? 0
+            : computeProfitPerHour(
+                batch.profit,
+                t.printMinutes,
+                t.postMinutes,
+                t.setupEach,
+              ),
+        };
+      }
       const laborPerUnit = s.resinLabor.enabled
         ? ((s.resinLabor.setupTimeMinutes +
             s.resinLabor.postProcessingTimeMinutes) /

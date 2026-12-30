@@ -99,6 +99,7 @@ export const SALES_RULES: FieldRules = {
   marketplaceFeePercent: number({ max: 100 }),
   marketplaceFeeFixed: number({ min: 0 }),
   profitMarginPercent: number(),
+  volumeDiscountOnPrice: boolean(),
 };
 export const OPS_RULES: FieldRules = {
   enabled: boolean(),

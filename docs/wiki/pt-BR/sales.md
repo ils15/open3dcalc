@@ -33,9 +33,17 @@ Impostos e taxa percentual são calculados dentro do preço final, para o lucro 
 
 Se a soma de imposto e taxas chegar a 100% ou mais, o app mostra um alerta, porque não existe preço que cubra tudo.
 
+## Desconto por quantidade
+
+Com mais de uma peça em **Quantidade**, aparece a chave **Dar desconto por quantidade no preço**. Ela vem desligada. Ao ligar, você define a partir de quantas peças vale cada desconto.
+
+O tempo de preparo é dividido entre as peças, e o desconto sai do seu lucro. Para o preparo pesar mais ou menos, ajuste o valor da hora em [Mão de Obra](#user-content-mão-de-obra).
+
+Exemplo: custo de R$ 30,00 por peça e markup de 100%, com desconto de 10% a partir de 10 peças. O preço cai de R$ 60,00 para R$ 54,00 e o lucro, de R$ 30,00 para R$ 24,00 por peça.
+
 ## Comparar canais
 
-Abra **Comparar lucro por marketplace** dentro desta seção. Explicação em [Simular e comparar preços](#user-content-simular-e-comparar-preços). Os canais e taxas são cadastrados em [Minha Oficina](#user-content-minha-oficina).
+Abra **Comparar preço por marketplace** dentro desta seção. Explicação em [Simular e comparar preços](#user-content-simular-e-comparar-preços). Os canais e taxas são cadastrados em [Minha Oficina](#user-content-minha-oficina).
 
 ## Erros comuns no preço
 

@@ -287,16 +287,16 @@
     "marketplace": "Marketplace",
     "marketplaceFeeFixedHint": "A taxa fixa por unidade do perfil entra no preço calculado. Taxas por categoria, promoção e regras de frete do canal não são consultadas.",
     "marketplaceComparison": {
-      "open": "Comparar lucro por marketplace",
+      "open": "Comparar preço por marketplace",
       "profileCount": "{{count}} perfis",
-      "intro": "Compare todos os perfis cadastrados com o mesmo custo, markup e imposto. Escolha um para atualizar o marketplace da calculadora.",
+      "intro": "Veja quanto cobrar em cada canal para ter o mesmo lucro. Escolha um para atualizar o marketplace da calculadora.",
       "tableLabel": "Comparação de preço, taxas e lucro líquido por marketplace",
       "marketplace": "Marketplace",
-      "sellPrice": "Preço sugerido",
+      "sellPrice": "Preço a cobrar",
       "fees": "Taxas estimadas",
       "netProfit": "Lucro líquido",
       "custom": "Personalizado",
-      "best": "Melhor lucro",
+      "best": "Menor preço",
       "use": "Usar",
       "useLabel": "Usar {{name}} na calculadora",
       "inUse": "Em uso",
@@ -305,7 +305,7 @@
       "unavailable": "Não disponível com estas taxas",
       "empty": "Cadastre um perfil de marketplace para comparar.",
       "assumptionsTitle": "Premissas da comparação",
-      "assumptions": "A comparação estima o preço com markup, imposto e taxa percentual, e desconta a taxa fixa informada no perfil para mostrar seu efeito no lucro líquido. No cálculo principal, a taxa fixa por unidade também entra na fórmula do preço. Taxas por categoria, promoções e cobranças de frete do canal não são consultadas nem presumidas; revise as regras atuais antes de publicar."
+      "assumptions": "O preço já inclui markup, imposto, taxa percentual e taxa fixa do perfil, igual ao cálculo principal. Taxas por categoria, promoções e cobranças de frete do canal não são consultadas nem presumidas; revise as regras atuais antes de publicar."
     },
     "suggestedPrice": {
       "open": "Simular preço de venda",
@@ -500,6 +500,16 @@
     "units": {
       "hoursPerMonth": "h/mês",
       "perMonth": "/mês"
+    },
+    "volumeDiscount": {
+      "toggle": "Dar desconto por quantidade no preço",
+      "off": "Desligado: o cliente não recebe desconto por quantidade.",
+      "tier": "Faixa {{number}}",
+      "from": "A partir de",
+      "parts": "peças",
+      "discount": "Desconto",
+      "current": "Com {{quantity}} peças: {{percent}}% de desconto no preço",
+      "hint": "O tempo de preparo é dividido entre as peças. Para mudar esse peso, ajuste o valor da hora em Mão de Obra."
     }
   },
   "catalog": {
@@ -1804,7 +1814,7 @@
     "setupTime": "Tempo gasto preparando o arquivo, fatiando e configurando a impressora.",
     "postProcessingTime": "Tempo retirando a peça da mesa, removendo suportes, lixando.",
     "hourlyRate": "Quanto você quer ganhar por hora de trabalho. Seu tempo vale dinheiro.",
-    "quantity": "Quantas unidades iguais serão produzidas. O custo de setup é diluído entre as unidades.",
+    "quantity": "Quantas unidades iguais serão produzidas. O custo de setup é diluído entre as unidades. Com mais de uma, você pode ligar o desconto por quantidade.",
     "infillPercent": "Quanto do interior será preenchido. 15% para decorativos, 50%+ para peças funcionais.",
     "packaging": "Custo da embalagem (caixa, plástico bolha, fita).",
     "shipping": "Custo do frete para entrega ao cliente.",
@@ -4193,7 +4203,9 @@
       "exportCsv": "Exportar CSV",
       "printTitle": "Imprimir ou salvar como PDF no navegador",
       "print": "Imprimir / Salvar PDF",
-      "send": "Enviar no WhatsApp"
+      "send": "Enviar no WhatsApp",
+      "save": "Salvar na lista",
+      "saved": "Salvo em Orçamentos!"
     },
     "dashboard": {
       "goCalculator": "Ir à calculadora",

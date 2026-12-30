@@ -181,7 +181,7 @@ describe("editable labor and pricing cards", () => {
       ).toBeVisible();
       expect(
         within(pricingCard).getByRole("button", {
-          name: /Comparar lucro por marketplace/,
+          name: /Comparar preço por marketplace/,
         }),
       ).toBeVisible();
     },
@@ -221,7 +221,7 @@ describe("editable labor and pricing cards", () => {
 
     fireEvent.click(
       within(pricingCard).getByRole("button", {
-        name: /Comparar lucro por marketplace/,
+        name: /Comparar preço por marketplace/,
       }),
     );
     const customRow = screen.getByRole("row", { name: /Minha Loja/ });
