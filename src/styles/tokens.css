@@ -73,7 +73,7 @@
   --border-subtle: #e2e8f0;
   --border-default: #cbd5e1;
   --border-strong: #64748b;
-  --border-accent: #0d9488;
+  --border-accent: #3730a3;
 
   /* Text */
   --text-primary: #0f172a;
@@ -83,20 +83,20 @@
   --text-inverse: #ffffff;
 
   /* State and accent */
-  --accent: #0d9488;
-  --accent-hover: #0f766e;
-  --accent-subtle: #f0fdfa;
-  --accent-lip: rgba(13, 148, 136, 0.6);
+  --accent: #3730a3;
+  --accent-hover: #312e81;
+  --accent-subtle: #eef2ff;
+  --accent-lip: rgba(55, 48, 163, 0.6);
   /* Solid accent BACKGROUND (primary buttons, filled active segments).
      Kept separate from --accent because --accent is a FOREGROUND/border
      colour and would not survive as a fill.
-     #0F766E (Teal 700): #ffffff 5.44:1 text (WCAG AA normal text) and 5.18:1 vs
-     the light canvas (WCAG 1.4.11 non-text). */
-  --accent-fill: #0f766e;
+     #4F46E5 (Indigo 600): #ffffff 6.29:1 text (WCAG AA normal text), 6.01:1 vs
+     the light canvas (#f8fafc) and 3.06:1 vs the dark canvas (#0b0f14). */
+  --accent-fill: #4f46e5;
   /* Foreground ON TOP of --accent-fill. Explicit non-flipping token. */
   --accent-fill-fg: #ffffff;
-  /* Hover/active companion (Teal 800). Deliberately NOT --accent-hover. */
-  --accent-fill-hover: #115e59;
+  /* Hover/active companion (Indigo 700). Deliberately NOT --accent-hover. */
+  --accent-fill-hover: #4338ca;
   --positive: #047857;
   --positive-subtle: #ecfdf5;
   --warning: #92400e;
@@ -200,7 +200,7 @@
      original output while keeping the wash derivation. Same four values in
      :root and .dark because the hardcoded rgba() they replace was
      theme-independent. -wash = 12% surface tint, -wash-strong = 30% border. */
-  --accent-wash-hue: #0d9488;
+  --accent-wash-hue: #4f46e5;
   --info-wash-hue: #2563eb;
   --positive-wash-hue: #059669;
   --warning-wash-hue: #d97706;
@@ -425,7 +425,7 @@
   --border: #e2e8f0;
   --text: #0f172a;
   --accent-fg: #ffffff;
-  --focus-ring: #0d9488;
+  --focus-ring: #3730a3;
 }
 
 .dark {
@@ -435,8 +435,8 @@
   --surface-muted: #18202c;
   --border: #1f2937;
   --text: #f8fafc;
-  --accent-fg: #042f2e;
-  --focus-ring: #14b8a6;
+  --accent-fg: #1e1b4b;
+  --focus-ring: #818cf8;
 
   --surface-canvas: #0b0f14;
   --surface-raised: #12171f;
@@ -447,7 +447,7 @@
   --border-subtle: #1f2937;
   --border-default: #334155;
   --border-strong: #94a3b8;
-  --border-accent: #14b8a6;
+  --border-accent: #818cf8;
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
@@ -455,19 +455,19 @@
   --text-disabled: #526179;
   --text-inverse: #0b0f14;
 
-  --accent: #14b8a6;
-  --accent-hover: #2dd4bf;
-  --accent-subtle: #042f2e;
-  --accent-lip: rgba(13, 148, 136, 0.6);
-  /* Solid accent BACKGROUND. --accent (#14B8A6) is a foreground/border colour
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-subtle: #1e1b4b;
+  --accent-lip: rgba(79, 70, 229, 0.6);
+  /* Solid accent BACKGROUND. --accent (#818CF8) is a foreground/border colour
      on dark, so the fill needs its own value and its own foreground:
      --accent-fill-fg, not --text-inverse.
-     #0F766E (Teal 700): #ffffff 5.44:1 text (AA normal) and 3.45:1 vs the dark
-     canvas (WCAG 1.4.11 non-text). */
-  --accent-fill: #0f766e;
+     #4F46E5 (Indigo 600): #ffffff 6.29:1 text (AA normal) and 3.06:1 vs the
+     dark canvas (#0b0f14, WCAG 1.4.11 non-text). */
+  --accent-fill: #4f46e5;
   --accent-fill-fg: #ffffff;
-  /* #115E59 (Teal 800): #ffffff 7.6+ text. Deliberately NOT --accent-hover. */
-  --accent-fill-hover: #115e59;
+  /* #4338CA (Indigo 700): #ffffff 7.7+ text. Deliberately NOT --accent-hover. */
+  --accent-fill-hover: #4338ca;
   --positive: #34d399;
   --positive-subtle: #102b25;
   --warning: #fbbf24;
@@ -513,7 +513,7 @@
      replace was theme-independent, so the washes must be too. Re-declared here
      explicitly (rather than inherited) so both themes are individually auditable
      and a future one-theme edit is a visible test failure. */
-  --accent-wash-hue: #0d9488;
+  --accent-wash-hue: #4f46e5;
   --info-wash-hue: #2563eb;
   --positive-wash-hue: #059669;
   --warning-wash-hue: #d97706;

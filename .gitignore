@@ -98,3 +98,22 @@ opencode.json
 AGENTS.md
 .worktrees/
 .playwright-mcp/
+
+# Android / Capacitor build artifacts and signing secrets (keep android/ tracked)
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.cxx/
+android/.idea/
+android/*.iml
+android/app/*.iml
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+*.apk
+*.aab
+*.keystore
+*.jks

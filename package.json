@@ -15,6 +15,9 @@
     "build:web": "vite build --config vite.web.config.ts",
     "build:electron": "tsc -p electron/tsconfig.json && node scripts/verify-electron-imports.mjs",
     "build:all": "npm run build:desktop && npm run build:web",
+    "build:mobile": "cross-env VITE_CAPACITOR_BUILD=true vite build --config vite.web.config.ts && node -e \"const fs=require('node:fs'); if (fs.existsSync('dist-web/index.web.html') && !fs.existsSync('dist-web/index.html')) fs.copyFileSync('dist-web/index.web.html', 'dist-web/index.html');\"",
+    "android:sync": "cap sync android",
+    "android:apk": "cd android && ./gradlew assembleDebug",
     "preview:web": "vite preview --config vite.web.config.ts",
     "test": "vitest",
     "test:run": "vitest run --maxWorkers=4",
@@ -34,6 +37,8 @@
     "verify:battery": "npm run typecheck && npm run typecheck:electron && npm run verify:electron && npm run lint && npm run test:run -- scripts/__tests__/release-notes.test.ts scripts/__tests__/validate-release-notes.test.ts scripts/__tests__/prepare-release.test.ts src/platform/web/components/studio/StudioSidebar.stable.test.tsx src/platform/web/components/studio/StudioSidebar.beta.test.tsx src/shared/components/Catalog/__tests__/CatalogTab.test.tsx src/shared/lib/__tests__/catalogAssets.test.ts && npm run build:all"
   },
   "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/core": "8.7.2",
     "@chestnutlabs/gcode-dialects": "0.20.1",
     "@chestnutlabs/gcode-model-renderer": "0.20.1",
     "@chestnutlabs/gcode-parser": "0.20.1",
@@ -68,6 +73,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.2",
     "@commitlint/cli": "^21.2.2",
     "@commitlint/config-conventional": "^21.2.2",
     "@electron/rebuild": "^4.2.1",
