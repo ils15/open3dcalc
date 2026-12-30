@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { SwitchRow } from "@/shared/components/ui/SwitchRow";
+import { useCalculatorStore } from "@/shared/stores/calculatorStore";
 import { InputGroup } from "@/shared/components/ui/InputGroup";
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { DerivedMarginDisplay } from "@/shared/components/Calculator/DerivedMarginDisplay";
@@ -27,6 +29,9 @@ export function Step3Labor({
   const { t, i18n } = useTranslation();
   const { symbol } = useCurrency();
   const locale = i18n.language?.startsWith("en") ? "en-US" : "pt-BR";
+  // Not a draft field: the switch is the same one Classic and Bento show.
+  const fdmLabor = useCalculatorStore((state) => state.fdmLabor);
+  const setFdmLabor = useCalculatorStore((state) => state.setFdmLabor);
   const currentErrors = errors ?? {};
   const fieldError = (key: keyof WizardDraft): string | undefined => {
     const kind = currentErrors[key];
@@ -35,8 +40,16 @@ export function Step3Labor({
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <SwitchRow
+        label={t("calc.laborInclude")}
+        offHint={t("calc.costSwitchOff")}
+        checked={fdmLabor.enabled}
+        onChange={(enabled) => setFdmLabor({ ...fdmLabor, enabled })}
+        className="sm:col-span-2"
+      />
       <InputGroup
         label={t("wizard.fields.setupTimeMinutes.label")}
+        disabled={!fdmLabor.enabled}
         value={draft.setupTimeMinutes}
         onChange={(value) => setField("setupTimeMinutes", Number(value))}
         type="number"
@@ -46,6 +59,7 @@ export function Step3Labor({
       />
       <InputGroup
         label={t("wizard.fields.postProcessingMinutes.label")}
+        disabled={!fdmLabor.enabled}
         value={draft.postProcessingMinutes}
         onChange={(value) =>
           setField("postProcessingMinutes", Number(value))
@@ -57,6 +71,7 @@ export function Step3Labor({
       />
       <InputGroup
         label={t("wizard.fields.hourlyRate.label")}
+        disabled={!fdmLabor.enabled}
         value={draft.hourlyRate}
         onChange={(value) => setField("hourlyRate", Number(value))}
         type="number"

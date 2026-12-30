@@ -479,7 +479,10 @@
     "marginQuickLabel": "Quick margin adjustment",
     "exportProposalPdf": "Generate commercial proposal (PDF)",
     "startOver": "Start another part",
-    "startOverConfirm": "Reset every field to the defaults? Anything not saved to history is lost."
+    "startOverConfirm": "Reset every field to the defaults? Anything not saved to history is lost.",
+    "laborInclude": "Add labor to the price",
+    "finishingInclude": "Add finishing supplies to the price",
+    "costSwitchOff": "Off: this cost is not in the price."
   },
   "catalog": {
     "title": "Catalogs & Presets",

@@ -1,4 +1,5 @@
 import { HandCoins } from "lucide-react";
+import { SwitchRow } from "@/shared/components/ui/SwitchRow";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
@@ -84,10 +85,22 @@ export function BentoLaborCard({
 
   return (
     <BentoCard title={t("bento.cards.labor")} icon={HandCoins}>
+      <SwitchRow
+        label={t("calc.laborInclude")}
+        offHint={t("calc.costSwitchOff")}
+        checked={labor.enabled}
+        onChange={(enabled) =>
+          isFDM
+            ? setFdmLabor({ ...fdmLabor, enabled })
+            : setResinLabor({ ...resinLabor, enabled })
+        }
+        className="mb-3"
+      />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {isLaborVisible("setupTimeMinutes") && (
           <BentoField
             label={t("calc.setupTime")}
+            disabled={!labor.enabled}
             value={labor.setupTimeMinutes}
             onChange={(value) => setLaborField("setupTimeMinutes", parseNumber(value))}
             type="number"
@@ -100,6 +113,7 @@ export function BentoLaborCard({
         {isLaborVisible("postProcessingTimeMinutes") && (
           <BentoField
             label={t("calc.postTime")}
+            disabled={!labor.enabled}
             value={labor.postProcessingTimeMinutes}
             onChange={(value) =>
               setLaborField("postProcessingTimeMinutes", parseNumber(value))
@@ -114,6 +128,7 @@ export function BentoLaborCard({
         {isLaborVisible("hourlyRate") && (
           <BentoField
             label={t("calc.hourlyRate")}
+            disabled={!labor.enabled}
             value={labor.hourlyRate}
             onChange={(value) => setLaborField("hourlyRate", parseNumber(value))}
             type="number"
