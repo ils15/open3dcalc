@@ -79,12 +79,17 @@ describe("ResultsSidebar", () => {
     );
   });
 
-  it("keeps the scroll region usable without rendering any overflow badge", () => {
-    render(<ResultsSidebar />);
+  it("flows with the page as a sidebar and scrolls only inside the sheet", () => {
+    const { rerender } = render(<ResultsSidebar />);
 
     expect(
       screen.queryByTestId("sidebar-overflow-badge"),
     ).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId("results-sidebar-scroll-region").className,
+    ).not.toContain("overflow-y");
+
+    rerender(<ResultsSidebar presentation="inline" />);
     expect(
       screen.getByTestId("results-sidebar-scroll-region").className,
     ).toContain("overflow-y-auto");

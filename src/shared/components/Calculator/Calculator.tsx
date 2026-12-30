@@ -250,7 +250,7 @@ export function Calculator() {
             }
             className={`calculator-results min-w-0 ${
               hasThreeRegionSpace
-                ? "calculator-results-sidebar col-start-3 row-start-1 flex flex-col gap-4 self-start sticky top-[var(--calc-sticky-top,4.5rem)] max-h-[var(--calc-sticky-max-h,calc(100dvh-6rem))] scroll-mt-24"
+                ? "calculator-results-sidebar col-start-3 row-start-1 flex flex-col gap-4 scroll-mt-24"
                 : mobileResultsOpen
                   ? "calculator-results-sheet fixed inset-x-0 bottom-0 mx-auto flex max-h-[85dvh] max-w-2xl scroll-mt-24 flex-col rounded-t-2xl border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl"
                   : "hidden"

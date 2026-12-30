@@ -44,6 +44,10 @@ export function Tooltip({
 
   const { x, y, strategy, refs, context } = useFloating({
     placement,
+    // Fixed, not absolute: the bubble stays mounted while closed, and an
+    // absolute one below the fold stretched the document, giving the window a
+    // second scrollbar next to the app's own.
+    strategy: "fixed",
     open: isOpen,
     onOpenChange: setIsOpen,
     middleware: [offset(6), flip(), shift({ padding: 4 })],

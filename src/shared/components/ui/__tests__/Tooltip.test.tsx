@@ -25,6 +25,18 @@ describe('Tooltip', () => {
     expect(screen.getByText('Helpful info')).toBeInTheDocument()
   })
 
+  it('never stretches the page while closed', () => {
+    render(
+      <Tooltip content="Below the fold">
+        <span>Target</span>
+      </Tooltip>,
+    )
+    // Absolute bubbles below the fold gave the window a second scrollbar.
+    expect(screen.getByText('Below the fold')).toHaveStyle({
+      position: 'fixed',
+    })
+  })
+
   it('renders nothing when content is empty', () => {
     render(
       <Tooltip content="">

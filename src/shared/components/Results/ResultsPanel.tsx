@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useTranslation } from "react-i18next";
 import { Info, List, PieChart } from "lucide-react";
@@ -14,6 +14,7 @@ import { CalculationErrorState } from "./CalculationErrorState";
 import { CostBreakdownCard } from "./CostBreakdownCard";
 import { DiagnosticDetailsCard } from "./DiagnosticDetailsCard";
 import { PriceHeroCard } from "./PriceHeroCard";
+import { PinnedPriceBar } from "./PinnedPriceBar";
 import { ProfitSummaryCard } from "./ProfitSummaryCard";
 import { QuickResultActionsBar } from "./QuickResultActionsBar";
 import { ResultsActions } from "./ResultsActions";
@@ -101,6 +102,7 @@ export function ResultsPanel({
     controlledSellOverride === undefined
       ? localSellOverride
       : controlledSellOverride;
+  const heroRef = useRef<HTMLDivElement>(null);
   const setSellOverride = onSellOverrideChange ?? setLocalSellOverride;
   // Example reference: the composition card offers the list (dot + % + value)
   // and the donut side by side via a small list/pie switch. The compact
@@ -231,6 +233,7 @@ export function ResultsPanel({
     >
       {calculationNotice}
       <PriceHeroCard
+        ref={heroRef}
         breakdown={breakdown}
         onSellOverrideChange={setSellOverride}
         marginPercent={sales.profitMarginPercent}
@@ -308,5 +311,18 @@ export function ResultsPanel({
     </div>
   );
 
-  return content;
+  // One shape for every variant: resizing into the sheet must not remount the
+  // cards, or a price being edited would be lost.
+  return (
+    <>
+      {isSidebar && (
+        <PinnedPriceBar
+          heroRef={heroRef}
+          price={breakdown.displaySellPrice}
+          profit={breakdown.displayProfit}
+        />
+      )}
+      {content}
+    </>
+  );
 }
