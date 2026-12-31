@@ -305,7 +305,9 @@
       "unavailable": "Unavailable with these fees",
       "empty": "Add a marketplace profile to compare.",
       "assumptionsTitle": "Comparison assumptions",
-      "assumptions": "The price already includes the profile's markup, tax, percentage fee, and fixed fee, just like the main calculation. Marketplace category fees, promotions, and channel shipping charges are not fetched or assumed; review the current rules before publishing."
+      "assumptions": "The price already includes the profile's markup, tax, percentage fee, and fixed fee, just like the main calculation. Marketplace category fees, promotions, and channel shipping charges are not fetched or assumed; review the current rules before publishing.",
+      "verifiedAt": "Built-in fees last reviewed on {{date}}.",
+      "verifiedStale": "Built-in fees last reviewed on {{date}} (over 90 days ago) — double-check current channel rates."
     },
     "suggestedPrice": {
       "open": "Suggest a selling price",
@@ -4444,7 +4446,15 @@
     "line": "Line (mm)",
     "speed": "Speed (mm/s)",
     "requiredFlow": "Required hotend flow",
-    "allMetalCeiling": "All-metal ceiling:"
+    "allMetalCeiling": "All-metal ceiling:",
+    "failureTitle": "Failure rate tracker",
+    "failureSuccess": "Successes",
+    "failureFailed": "Failures",
+    "failureAvgGrams": "Avg g/failure",
+    "failureObserved": "Observed rate",
+    "failureNoData": "No recorded attempts",
+    "failureWaste": "Estimated waste:",
+    "failureLinearVsGeo": "Linear (1+p): {{linear}}× · Geometric (1/(1−p)): {{geo}}×"
   },
   "businessProfile": {
     "theme": {

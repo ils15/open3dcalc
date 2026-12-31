@@ -5,6 +5,10 @@ import { useTranslation } from "react-i18next";
 
 import { useCurrency } from "@/shared/hooks/useCurrency";
 import { compareMarketplaceProfits } from "@/shared/lib/compareMarketplaces";
+import {
+  isMarketplaceFeesStale,
+  MARKETPLACE_FEES_LAST_VERIFIED,
+} from "@/shared/lib/marketplace";
 import type { Marketplace } from "@/shared/types";
 
 type MarketplaceOption = Marketplace & { custom?: boolean };
@@ -31,6 +35,7 @@ export function MarketplaceComparison({
   const { format } = useCurrency();
   const [open, setOpen] = useState(false);
   const [usedMarketplaceName, setUsedMarketplaceName] = useState("");
+  const feesStale = useMemo(() => isMarketplaceFeesStale(), []);
 
   const rows = useMemo(
     () =>
@@ -79,6 +84,21 @@ export function MarketplaceComparison({
         >
           <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
             {t("calc.marketplaceComparison.intro")}
+          </p>
+          <p
+            className={
+              feesStale
+                ? "text-xs font-medium text-[var(--color-warning)]"
+                : "text-xs text-[var(--color-text-tertiary)]"
+            }
+          >
+            {feesStale
+              ? t("calc.marketplaceComparison.verifiedStale", {
+                  date: MARKETPLACE_FEES_LAST_VERIFIED,
+                })
+              : t("calc.marketplaceComparison.verifiedAt", {
+                  date: MARKETPLACE_FEES_LAST_VERIFIED,
+                })}
           </p>
 
           {usedMarketplaceName && (

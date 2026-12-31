@@ -5,6 +5,25 @@ export type { Marketplace };
 /** Last date the built-in marketplace fee presets were reviewed (YYYY-MM-DD). */
 export const MARKETPLACE_FEES_LAST_VERIFIED = "2026-12-30";
 
+/** Recommended maximum interval (days) before re-checking marketplace fees. */
+export const MARKETPLACE_FEES_MAX_AGE_DAYS = 90;
+
+/**
+ * Returns `true` when `verifiedDate` (YYYY-MM-DD) is missing, invalid, or
+ * older than `maxAgeDays` relative to `now`.
+ */
+export function isMarketplaceFeesStale(
+  verifiedDate: string = MARKETPLACE_FEES_LAST_VERIFIED,
+  now: Date = new Date(),
+  maxAgeDays: number = MARKETPLACE_FEES_MAX_AGE_DAYS,
+): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(verifiedDate)) return true;
+  const parsed = Date.parse(`${verifiedDate}T00:00:00Z`);
+  if (!Number.isFinite(parsed)) return true;
+  const diffDays = (now.getTime() - parsed) / (1000 * 60 * 60 * 24);
+  return diffDays > maxAgeDays;
+}
+
 // Thumbnails are original stylized artwork (shopping-bag silhouettes with
 // characteristic brand colors) — NOT registered trademark logos.
 export const marketplaces: Marketplace[] = [

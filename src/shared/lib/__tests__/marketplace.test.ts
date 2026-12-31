@@ -95,3 +95,17 @@ describe("calculateMarketplaceFee", () => {
     expect(result.fee).toBeCloseTo(4, 2);
   });
 });
+
+describe("isMarketplaceFeesStale", () => {
+  it("treats recent dates as fresh and dates older than 90 days as stale", async () => {
+    const {
+      MARKETPLACE_FEES_LAST_VERIFIED,
+      isMarketplaceFeesStale,
+    } = await import("@/shared/lib/marketplace");
+    expect(MARKETPLACE_FEES_LAST_VERIFIED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const now = new Date("2027-01-15T00:00:00Z");
+    expect(isMarketplaceFeesStale("2026-12-30", now)).toBe(false);
+    expect(isMarketplaceFeesStale("2026-09-01", now)).toBe(true);
+    expect(isMarketplaceFeesStale("invalid-date", now)).toBe(true);
+  });
+});
