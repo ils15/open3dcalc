@@ -5,7 +5,6 @@ import ptBR from "@/shared/i18n/locales/pt-BR.json";
 import enUS from "@/shared/i18n/locales/en-US.json";
 import { useNavigationPrefsStore } from "@/shared/stores/navigationPrefsStore";
 import { NavigationProvider } from "@/shared/components/AppShell/NavigationProvider";
-import { Header as WebHeader } from "@/shared/components/Header/Header";
 import { Header as DesktopHeader } from "@/platform/desktop/components/Header/Header";
 
 /**
@@ -141,10 +140,7 @@ vi.mock(
   }),
 );
 
-const SHELLS = [
-  ["web", WebHeader],
-  ["desktop", DesktopHeader],
-] as const;
+const SHELLS = [["desktop", DesktopHeader]] as const;
 
 type ShellHeader = (typeof SHELLS)[number][1];
 
@@ -318,19 +314,6 @@ describe("utility band", () => {
       }
       unmount();
     }
-  });
-
-  it("renders the same band on web and desktop", () => {
-    const read = (Header: ShellHeader): string => {
-      const { unmount } = renderShell(Header);
-      const el = band();
-      const shape = (el.className || "").toString();
-      const row = el.querySelector("div");
-      const rowShape = (row?.className || "").toString();
-      unmount();
-      return `${shape}||${rowShape}`;
-    };
-    expect(read(WebHeader)).toBe(read(DesktopHeader));
   });
 });
 
@@ -545,23 +528,12 @@ describe("utility band migrations", () => {
               k.querySelector("[aria-label]")?.getAttribute("aria-label") ??
               k.getAttribute("data-testid"),
           ),
-        ).toEqual(
-          _n === "web"
-            ? [
-                translate("breadcrumb.label", locale),
-                "calculator-layout-control",
-                "model-preset-control",
-                currencyLabel(),
-                languageLabel(),
-                "theme-toggle",
-              ]
-            : [
-                translate("breadcrumb.label", locale),
-                currencyLabel(),
-                languageLabel(),
-                "theme-toggle",
-              ],
-        );
+        ).toEqual([
+          translate("breadcrumb.label", locale),
+          currencyLabel(),
+          languageLabel(),
+          "theme-toggle",
+        ]);
       },
     );
   });

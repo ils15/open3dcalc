@@ -2,17 +2,11 @@ import { describe, it, expect, vi } from "vitest";
 import type { ReactNode, ReactElement } from "react";
 
 // ─── Mock all heavy dependencies (same surface as TabletOptimization.test) ───
-vi.mock("@/shared/components/Header/Header", () => ({
-  Header: () => <header data-testid="header">Header</header>,
-}));
 vi.mock("@/shared/components/Catalog/CatalogTab", () => ({
   CatalogTab: () => <div>CatalogTab</div>,
 }));
 vi.mock("@/shared/components/Calculator/HistoryTab/HistoryTab", () => ({
   HistoryTab: () => <div>HistoryTab</div>,
-}));
-vi.mock("@/shared/components/Dashboard/Dashboard", () => ({
-  Dashboard: () => <div>Dashboard</div>,
 }));
 vi.mock("@/shared/components/Changelog/ChangelogPage", () => ({
   ChangelogPage: () => <div>ChangelogPage</div>,
