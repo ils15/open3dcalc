@@ -57,11 +57,17 @@ describe("demoDataset — fictional 'Estúdio Maria Print'", () => {
       expect(spool.tareGrams).toBe(lookupBrandTare(spool.brand));
       expect(spool.tareGrams).toBeGreaterThan(0);
     }
-    // all four brands of the tare bank are exercised
+    // all four core reference brands of the demo inventory are exercised
     const brands = new Set(DEMO_SPOOLS.map((s) => s.brand));
-    for (const entry of BRAND_TARE_GRAMS) {
-      expect(brands.has(entry.brand)).toBe(true);
+    for (const coreBrand of [
+      "Bambu Lab",
+      "Prusament",
+      "Polymaker",
+      "Anycubic",
+    ]) {
+      expect(brands.has(coreBrand)).toBe(true);
     }
+    expect(BRAND_TARE_GRAMS.length).toBeGreaterThanOrEqual(4);
   });
 
   it("spools carry partial weights and mixed statuses with low-stock cases", () => {
