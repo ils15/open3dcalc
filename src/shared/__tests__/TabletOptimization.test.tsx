@@ -3,17 +3,11 @@ import { fireEvent, render, waitFor } from "@testing-library/react";
 import React from "react";
 
 // ─── Mock all heavy dependencies ───
-vi.mock("@/shared/components/Header/Header", () => ({
-  Header: () => <header data-testid="header">Header</header>,
-}));
 vi.mock("@/shared/components/Catalog/CatalogTab", () => ({
   CatalogTab: () => <div>CatalogTab</div>,
 }));
 vi.mock("@/shared/components/Calculator/HistoryTab/HistoryTab", () => ({
   HistoryTab: () => <div>HistoryTab</div>,
-}));
-vi.mock("@/shared/components/Dashboard/Dashboard", () => ({
-  Dashboard: () => <div>Dashboard</div>,
 }));
 vi.mock("@/shared/components/Changelog/ChangelogPage", () => ({
   ChangelogPage: () => <div>ChangelogPage</div>,

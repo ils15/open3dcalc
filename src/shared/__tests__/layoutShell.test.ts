@@ -20,7 +20,6 @@ const tokensPath = resolve(projectRoot, "styles/tokens.css");
 const tokensCss = existsSync(tokensPath)
   ? readFileSync(tokensPath, "utf-8")
   : "";
-const webHeader = read("shared/components/Header/Header.tsx");
 const desktopHeader = read("platform/desktop/components/Header/Header.tsx");
 const inputGroup = read("shared/components/ui/InputGroup.tsx");
 const select = read("shared/components/ui/Select/Select.tsx");
@@ -127,7 +126,6 @@ describe("Classic-only tutorial mount points", () => {
  */
 describe("Ultrawide shell & overflow containment", () => {
   it("header container matches the shell width at 2xl", () => {
-    expect(webHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
     expect(desktopHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
   });
 
@@ -314,7 +312,6 @@ describe("breakpoint matrix (390 → 2000px) — shell width", () => {
       expect(shellCap).toBe(is2xl ? 1920 : 1600);
       expect(headerCap).toBe(is2xl ? 1920 : 1600);
       expect(desktopHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
-      expect(webHeader).toMatch(/max-w-\[1600px\] 2xl:max-w-\[1920px\]/);
     },
   );
 });
