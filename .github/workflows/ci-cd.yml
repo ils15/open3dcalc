@@ -211,6 +211,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: 🌐 Browser storage isolation tests
         run: npm run test:browser
+      - name: 🎭 Studio layout & header Playwright checks
+        continue-on-error: true
+        run: |
+          npm run build:web
+          npm run test:studio:playwright
       - name: 🔔 Notify failure
         if: failure()
         shell: bash
