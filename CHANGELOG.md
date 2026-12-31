@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.4.0
+
+[compare changes](https://github.com/ils15/open3dcalc/compare/v2.3.1...v2.4.0)
+
+### 🚀 Enhancements
+
+- **toolbox:** Novas bibliotecas puras da `Phase 6b` (benchmark filamentcalcs.com):
+  - `volumetricFlow.ts`: fluxo volumétrico vs. velocidade (modelo Slic3r/PrusaSlicer para `w ≥ h`) e comparador A/B
+  - `failureRate.ts`: rastreador de taxa de falha observada e comparação entre modelo linear (`1 + p`) e geométrico (`1 / (1 - p)`)
+  - `brandTare.ts`: tipo de carretel, faixa `min/max`, origem/data, Bambu reutilizável + core (`253 g`) e eSun (`225 g`)
+  - `filamentRemaining.ts`: `coversPrintWithMargin()` (margem `max(10 g, 8%)` + reserva + pior caso da tara), `checkMulticolorSpools()` (agrupado por rolo físico) e `calculateSpoolsForBatch()`
+  - `amsPurge.ts`: conversão `mm³ → g` (`purgeGramsFromVolumeMm3`) e totais diretos do slicer (`computeAmsPurgeFromSlicerTotals`)
+- **marketplace:** Adicionada data de conferência das taxas (`MARKETPLACE_FEES_LAST_VERIFIED` e campo opcional `verifiedAt`) em `marketplace.ts` e `types/index.ts`
+- **docs:** `docs/funcionalidades.md` e `ROADMAP.md` atualizados com o benchmark `Phase 6b` e status da `v2.4.0`
+
 ## v2.3.1
 
 [compare changes](https://github.com/ils15/open3dcalc/compare/v2.3.0...v2.3.1)

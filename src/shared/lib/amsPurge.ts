@@ -124,3 +124,81 @@ export function computeAmsPurge(input: AmsPurgeInput): AmsPurgeResult {
     savingsPercentVsSingle,
   };
 }
+
+/**
+ * Converte um volume médio de purga em mm³ para gramas usando a densidade do
+ * material (g/cm³) e o multiplicador opcional do slicer.
+ *
+ * Exemplo: 400 mm³ × 1,24 g/cm³ / 1000 = 0,496 g por transição (multiplicador 1).
+ */
+export function purgeGramsFromVolumeMm3(
+  volumeMm3: number,
+  densityGperCm3: number,
+  multiplier = 1,
+): number {
+  const vol = finiteNonNegative(volumeMm3, 0);
+  const density = finiteNonNegative(densityGperCm3, 0);
+  const mult = finiteNonNegative(multiplier, 0);
+  return Number(((vol * density * mult) / 1000).toFixed(4));
+}
+
+export interface AmsSlicerTotalsInput {
+  /** Material útil do modelo (g) — inclui purga retida no infill útil. */
+  usefulModelGrams: number;
+  /** Purga descartada ("poop") em gramas. */
+  discardedFlushGrams: number;
+  /** Suportes descartados em gramas. */
+  supportGrams: number;
+  /** Torre de purga em gramas (conte apenas uma vez). */
+  towerGrams: number;
+  /** Outro material descartado (startup/calibração) em gramas. */
+  otherDiscardedGrams?: number;
+  /** Preço do filamento por kg na moeda ativa. */
+  filamentCostPerKg: number;
+}
+
+export interface AmsSlicerTotalsResult {
+  usefulModelGrams: number;
+  discardedGrams: number;
+  totalConsumedGrams: number;
+  /** Participação do descarte sobre o total consumido (%). */
+  discardedSharePercent: number;
+  /** Sobrecusto de descarte relativo ao peso do modelo útil (%). */
+  overheadPercentOfModel: number;
+  totalCost: number;
+  discardedCost: number;
+}
+
+/**
+ * Separa material útil de descarte a partir dos totais já fatiados pelo slicer
+ * (sem aplicar multiplicadores extras sobre gramas finais).
+ */
+export function computeAmsPurgeFromSlicerTotals(
+  input: AmsSlicerTotalsInput,
+): AmsSlicerTotalsResult {
+  const usefulModelGrams = round2(finiteNonNegative(input.usefulModelGrams, 0));
+  const discardedGrams = round2(
+    finiteNonNegative(input.discardedFlushGrams, 0) +
+      finiteNonNegative(input.supportGrams, 0) +
+      finiteNonNegative(input.towerGrams, 0) +
+      finiteNonNegative(input.otherDiscardedGrams ?? 0, 0),
+  );
+  const totalConsumedGrams = round2(usefulModelGrams + discardedGrams);
+  const costPerGram = finiteNonNegative(input.filamentCostPerKg, 0) / 1000;
+
+  return {
+    usefulModelGrams,
+    discardedGrams,
+    totalConsumedGrams,
+    discardedSharePercent:
+      totalConsumedGrams > 0
+        ? Number(((discardedGrams / totalConsumedGrams) * 100).toFixed(1))
+        : 0,
+    overheadPercentOfModel:
+      usefulModelGrams > 0
+        ? Number(((discardedGrams / usefulModelGrams) * 100).toFixed(1))
+        : 0,
+    totalCost: round2(totalConsumedGrams * costPerGram),
+    discardedCost: round2(discardedGrams * costPerGram),
+  };
+}

@@ -7,7 +7,6 @@ import { TABS, type Tab } from "@/shared/components/AppShell/tabs";
 import { TAB_SURFACE_INFO } from "@/shared/components/AppShell/tabSurfaceInfo";
 import { useNavigationPrefsStore } from "@/shared/stores/navigationPrefsStore";
 import { NavigationProvider } from "@/shared/components/AppShell/NavigationProvider";
-import { Header as WebHeader } from "../Header";
 import { Header as DesktopHeader } from "@/platform/desktop/components/Header/Header";
 
 /**
@@ -127,7 +126,6 @@ vi.mock(
 );
 
 const SHELLS = [
-  ["web", WebHeader],
   ["desktop", DesktopHeader],
 ] as const;
 
@@ -222,20 +220,6 @@ describe("contextual breadcrumb", () => {
       ).toHaveLength(1);
     },
   );
-
-  it("renders the same breadcrumb on web and desktop", () => {
-    const read = (Header: (typeof SHELLS)[number][1]): string => {
-      const { unmount } = renderShell(Header);
-      const nav = screen.getByRole("navigation", {
-        name: translate("breadcrumb.label", ptBR),
-      });
-      const text = nav.textContent ?? "";
-      unmount();
-      return text;
-    };
-
-    expect(read(DesktopHeader)).toBe(read(WebHeader));
-  });
 
   it("describes all thirteen destinations, so no surface can leak a raw key", () => {
     // The ten tab-contract surfaces plus the two footer-only ones (Wiki and

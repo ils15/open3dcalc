@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open3DCalc — Widget de Custo de Filamento</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #4f46e5;
+        --accent-soft: #eef2ff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --border: #334155;
+          --text: #f8fafc;
+          --muted: #94a3b8;
+          --accent: #818cf8;
+          --accent-soft: rgba(99, 102, 241, 0.16);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 12px;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .card {
+        max-width: 420px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .sub {
+        margin: 0 0 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      input {
+        margin-top: 4px;
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .result {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .result-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .result-value {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .meta {
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      .footer {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Custo de Filamento (3D)</h1>
+      <p class="sub">100% no navegador · sem cookies, sem tracking, sem anúncios.</p>
+      <div class="grid">
+        <label>
+          Peso da peça (g)
+          <input id="weight" type="number" min="0" step="1" value="100" />
+        </label>
+        <label>
+          Preço por kg
+          <input id="price" type="number" min="0" step="0.5" value="120" />
+        </label>
+        <label>
+          Desperdício extra (%)
+          <input id="waste" type="number" min="0" step="1" value="5" />
+        </label>
+        <label>
+          Símbolo da moeda
+          <input id="symbol" type="text" maxlength="4" value="R$" />
+        </label>
+      </div>
+      <div class="result">
+        <span class="result-label">Custo estimado</span>
+        <span class="result-value" id="cost">R$ 12,60</span>
+      </div>
+      <div class="meta">
+        <span id="effective">Peso efetivo: 105 g</span>
+        <span id="perKg">Peças/kg: 9</span>
+      </div>
+      <div class="footer">
+        <span>Open3DCalc · Grátis e local-first</span>
+        <a href="https://ils15.github.io/open3dcalc/" target="_blank" rel="noopener noreferrer">Abrir calculadora completa →</a>
+      </div>
+    </div>
+    <script>
+      const weightEl = document.getElementById("weight");
+      const priceEl = document.getElementById("price");
+      const wasteEl = document.getElementById("waste");
+      const symbolEl = document.getElementById("symbol");
+      const costEl = document.getElementById("cost");
+      const effEl = document.getElementById("effective");
+      const perKgEl = document.getElementById("perKg");
+
+      function update() {
+        const w = Math.max(0, Number(weightEl.value) || 0);
+        const p = Math.max(0, Number(priceEl.value) || 0);
+        const waste = Math.max(0, Number(wasteEl.value) || 0);
+        const sym = (symbolEl.value || "R$").trim();
+        const eff = w * (1 + waste / 100);
+        const cost = (eff / 1000) * p;
+        const perKg = eff > 0 ? Math.floor(1000 / eff) : 0;
+        costEl.textContent = sym + " " + cost.toFixed(2).replace(".", ",");
+        effEl.textContent = "Peso efetivo: " + eff.toFixed(1) + " g";
+        perKgEl.textContent = "Peças/kg: " + perKg;
+      }
+
+      [weightEl, priceEl, wasteEl, symbolEl].forEach((el) =>
+        el.addEventListener("input", update),
+      );
+      update();
+    </script>
+  </body>
+</html>

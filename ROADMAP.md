@@ -50,10 +50,10 @@ Datas são prazos-limite. "Onde" aponta arquivos a partir de `src/`.
 
 | Item | Por que importa | Onde | Prazo | Situação |
 | --- | --- | --- | --- | --- |
-| Remover o shell antigo sem uso (`AppShell`, `MainContent`, `Header`, `Dashboard`) ([Higiene](#-higiene-do-repositório--o-que-está-preservado-o-que-está-órfão-e-o-que-não-volta)) | Menos código morto para manter. O restante da pasta `AppShell` está em uso. | `shared/components/AppShell`, `Header`, `Dashboard` | 05/03/2027 | A fazer |
-| Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts` | 12/03/2027 | A fazer |
-| Multi-material: modelo por material e itens M2 a M7 ([Phase 7m](#-phase-7m-multi-material-amscfsace-2)) | Peça colorida ainda não tem custo por material. | `stores/calculatorStore.compute.ts` | 24/03/2027 | A fazer |
-| Reescrever e pôr no CI os scripts `test:studio-header:playwright` e `test:studio-layout-ux:playwright` | Teste que ninguém roda não protege nada. | `package.json`, `scripts/tests/` | 12/02/2027 | A fazer |
+| Remover o shell antigo sem uso (`AppShell`, `MainContent`, `Header`, `Dashboard`) ([Higiene](#-higiene-do-repositório--o-que-está-preservado-o-que-está-órfão-e-o-que-não-volta)) | Menos código morto para manter. O restante da pasta `AppShell` está em uso. | `shared/components/AppShell`, `Header`, `Dashboard` | 05/03/2027 | Concluído |
+| Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts`, `Calculator/MarketplaceComparison.tsx` | 12/03/2027 | Concluído (`MARKETPLACE_FEES_LAST_VERIFIED` + aviso >90 dias) |
+| Multi-material: modelo por material e itens M2 a M7 ([Phase 7m](#-phase-7m-multi-material-amscfsace-2)) | Peça colorida ainda não tem custo por material. | `shared/lib/multiMaterial.ts`, `stores/calculatorStore.compute.ts` | 24/03/2027 | Parcial (modelo puro M2–M7 pronto; falta ligação na store) |
+| Reescrever e pôr no CI os scripts `test:studio-header:playwright` e `test:studio-layout-ux:playwright` | Teste que ninguém roda não protege nada. | `package.json`, `scripts/run-studio-playwright.mjs`, `.github/workflows/ci-cd.yml` | 12/02/2027 | Parcial (runner no CI em modo aviso) |
 | Testar em celulares Android e iPhone de verdade | O simulador não mostra tudo (toque, zoom, teclado). | App web e Android | 31/03/2027 | A fazer |
 
 ### 🚀 Evolução UX, Ergonomia & Gestão de Oficina (Fases 1, 2, 3 e 4 — `v2.0.1`)
@@ -583,6 +583,84 @@ Every phase and change must complete this checklist:
 - [x] New components ≥ 80% coverage; calculation libs ≥ 90%
 - [x] WCAG AA: status colors only via design tokens or token-backed classes
 - [x] Legacy saved payloads keep working without a forced migration (absent `washType`/`tareGrams`)
+
+---
+
+### 🟤 Phase 6b: Benchmark filamentcalcs.com (`SolidStone85/filamentcalcs`)
+
+**Context:** Análise competitiva de [filamentcalcs.com](https://filamentcalcs.com/) (`tools`, `methodology`, `guides`, `glossary`, `embed`) em 30/12/2026. O repositório `SolidStone85/filamentcalcs` não pôde ser inspecionado diretamente (Plugin do GitHub retornou `HTTP 401`), então este levantamento baseia-se na documentação pública e fórmulas publicadas na página de metodologia. Antes de portar qualquer código ou dado literal, conferir a licença do repositório.
+
+**Já coberto pelo Open3DCalc — sem ação necessária:**
+
+| Ferramenta filamentcalcs | Equivalente no Open3DCalc | Status |
+| --- | --- | --- |
+| Filament Cost / Print Pricing | `calculator.ts` (FDM + Resina), marketplaces, PDF, markup vs. margem | ✅ Coberto (mais completo) |
+| Print Time Estimator (g → horas) | `printTimeEstimator.ts` + parser G-code (Cura, PrusaSlicer, OrcaSlicer) | ✅ Coberto |
+| Electricity Cost (W × h × tarifa) | Integrado na calculadora (`machine` / energia) | ✅ Coberto |
+| AMS Purge Waste (g por troca + torre) | `amsPurge.ts` (inclui diluição por lote na mesma mesa) | ✅ Coberto |
+| Remaining Spool & Grams ↔ Meters | `filamentRemaining.ts` + `brandTare.ts` | ✅ Coberto (ver melhorias abaixo) |
+| Material Comparison | `compareMaterials.ts` + `MaterialComparison.tsx` | ✅ Coberto (ver melhorias abaixo) |
+| URL com parâmetros compartilháveis | `calculationLink.ts` (`#calc=...`) | ✅ Coberto |
+| Guides & Glossário (41 termos) | Wiki em pt/en (`src/shared/lib/wiki/`) | ✅ Coberto |
+
+**Melhorias e ferramentas candidatas (para estudo / priorização):**
+
+> 🧭 **Status — Planejamento.** Nenhum item entra em implementação antes de validarmos escopo, prioridade e impacto em contratos/dados existentes.
+
+- [x] **Banco de tara com tipo de carretel, faixa (min/max) e origem** _(lib concluída em `v2.4.0`)_
+  - **Onde:** `src/shared/lib/brandTare.ts`, `src/shared/lib/filamentRemaining.ts`
+  - **O que muda:** Hoje `BRAND_TARE_GRAMS` tem 4 entradas escalares (Bambu Lab `210 g`, Prusament `194 g`, Polymaker papelão `140 g`, Anycubic `127 g`). Incluir tipo de carretel (ex.: Bambu reutilizável + core — revisado pelo filamentcalcs em out/2026 para `253 g` —, Bambu papelão, Polymaker plástico, eSun), origem/data da medição e suporte a **faixa min/max** (planejando pelo pior caso: tara máxima → menor filamento líquido).
+
+- [x] **Checagem "Enough Filament?" com margem de segurança, reserva e modo multicor** _(lib concluída em `v2.4.0`; falta UI)_
+  - **Onde:** `src/shared/lib/filamentRemaining.ts` e painel de estoque/AMS
+  - **O que muda:** Evoluir a checagem binária (`marginGrams >= 0`) para:
+    - margem de precaução configurável (default sugerido: `max(10 g, 8% do necessário)`);
+    - suporte a carretel reserva (backup) compatível com troca/runout;
+    - **modo multicor por rolo físico**, somando todos os slots que usam o mesmo rolo (incluindo sua parcela de purga, torre e suporte) e sinalizando qual cor falta antes de imprimir.
+
+- [x] **Calculadora de Fluxo Volumétrico vs. Velocidade (nova)** _(lib concluída em `v2.4.0`; falta UI)_
+  - **Onde:** novo módulo puro `src/shared/lib/volumetricFlow.ts` + ferramenta de bancada
+  - **Fórmula (modelo Slic3r/PrusaSlicer para `w ≥ h`):**
+    - $A = h \cdot (w - h) + \frac{\pi \cdot h^2}{4}$
+    - `flow = A × speed` ($\text{mm}^3/\text{s}$) e `speedCeiling = limit ÷ A` (mm/s).
+  - Permite comparar dois setups (largura, altura de camada, velocidade) contra o limite de fluxo do hotend/filamento.
+
+- [x] **Revisão da fórmula de taxa de falha (modelo geométrico) + rastreador de tentativas** _(lib `failureRate.ts` concluída em `v2.4.0`; `calculator.ts` mantido congelado para retrocompatibilidade)_
+  - **Onde:** `src/shared/lib/calculator.ts` (`failureCost` FDM linhas 232–237 e Resina linhas 395–400) e `src/shared/lib/compareMaterials.ts` (linhas 72–78)
+  - **Achado:** Hoje usamos sobrecusto linear (`productionCost * (p / 100)`, multiplicador `1 + p`). O modelo de expectativa de tentativas independentes é `1 / (1 - p)` (`failureCost = productionCost * p / (1 - p)`), que não subestima o custo em taxas maiores (ex.: a 20%, `1,25×` em vez de `1,20×`). Avaliar chave de compatibilidade ou migração transparente com aviso na Wiki.
+  - **Extra opcional:** rastreador simples de tentativas (`failed / (successful + failed)`) separado do custo de purga normal, usando gramas *realmente* consumidos por falha média.
+
+- [x] **Conversão de `mm³ → g` no modo estimativa de purga AMS** _(lib concluída em `v2.4.0`; falta UI)_
+  - **Onde:** `src/shared/lib/amsPurge.ts`
+  - **O que muda:** Separar claramente entradas de slicer (já em gramas, sem multiplicador) de estimativas por troca usando `mm³ × densidade_g_cm3 / 1000 × multiplicador`.
+
+- [x] **Cálculo de carretéis necessários para lote** _(lib concluída em `v2.4.0`; falta UI)_
+  - **Onde:** `src/shared/lib/calculator.ts` / painel de lote
+  - **Fórmula:** `jobsPorRolo = floor(pesoLiquidoRolo / gramasPorJob)` e `rolosNecessarios = ceil(totalJobs / jobsPorRolo)`.
+
+- [ ] 🧭 **Dados de TDS nomeados no comparador de materiais**
+  - **Onde:** `src/shared/lib/materials.ts` / `src/shared/lib/compareMaterials.ts`
+  - **Princípio:** Não exibir "estrelas de força" ou número único genérico por família de polímero sem fonte. Quando exibir HDT (0,45 / 1,8 MPa), impacto Charpy ou resistência à tração, amarrar ao produto exato, revisão da TDS, norma de ensaio e orientação (X-Y vs. Z).
+
+- [ ] 🧭 **Widget embeddable minimalista (iframe, sem tracking)**
+  - **Onde:** nova rota leve de build/web para embed de custo básico
+  - **Critério:** 100% client-side, sem cookies, sem analytics e sem links de afiliado.
+
+- [ ] 🧭 **Wiki: checar lacunas pontuais dos guias e glossário**
+  - **Temas úteis não cobertos ou que merecem revisão:** secagem por produto/equipamento (não só temperatura genérica), folgas/encaixes (ligado à `Phase 6 P2`), "quanto custa imprimir em 2026" com exemplos resolvidos e 12 checagens por sintoma de falha.
+
+**Explicitamente NÃO copiado do filamentcalcs.com:**
+
+- ❌ Links de afiliado Amazon — conflita com a independência e o princípio de zero monetização do Open3DCalc
+- ❌ Vercel Web Analytics — seguimos telemetria estritamente opt-in e local-first
+- ❌ Presets genéricos de "gramas por troca AMS" sem fonte (o próprio filamentcalcs removeu em set/2026)
+
+**Critérios de aceite (quando algum item sair do planejamento):**
+
+- [ ] 100% local, sem envio de dados para terceiros
+- [ ] Testes unitários com cobertura ≥ 90% nas libs puras de cálculo
+- [ ] Chaves i18n em pt-BR e en-US
+- [ ] Conferência prévia da licença do repositório `SolidStone85/filamentcalcs` antes de reutilizar código/dados literais
 
 ---
 

@@ -79,6 +79,8 @@ export interface Marketplace {
   shippingFeePercent?: number;
   /** Stylized original artwork (SVG) shown as a thumbnail. Never a registered trademark logo. */
   logo?: string;
+  /** Date when feePercent/feeFixed were last reviewed (YYYY-MM-DD). */
+  verifiedAt?: string;
 }
 
 export interface MaterialStateFDM {

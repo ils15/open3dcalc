@@ -1,7 +1,7 @@
 {
   "name": "open3dcalc",
   "private": true,
-  "version": "2.3.1",
+  "version": "2.4.0",
   "main": "electron/dist/electron/main.js",
   "type": "module",
   "scripts": {
@@ -24,6 +24,7 @@
     "test:browser": "vitest run --config vitest.browser.config.ts",
     "test:studio-header:playwright": "node --test scripts/tests/studio-header-overflow.playwright.mjs",
     "test:studio-layout-ux:playwright": "node --test scripts/tests/studio-layout-ux-dedup.playwright.mjs",
+    "test:studio:playwright": "node scripts/run-studio-playwright.mjs",
     "release:notes:validate": "node scripts/validate-release-notes.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
     "release:cut": "node scripts/prepare-release.mjs",

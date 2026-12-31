@@ -6,7 +6,6 @@ const componentRoot = resolve(process.cwd(), "src/shared/components");
 
 const migratedComponents = [
   "AppShell/Sidebar.tsx",
-  "Header/Header.tsx",
   "Header/LayoutSwitcher.tsx",
   "ui/InputGroup.tsx",
   "ui/Select/Select.tsx",
