@@ -4446,7 +4446,15 @@
     "line": "Line (mm)",
     "speed": "Speed (mm/s)",
     "requiredFlow": "Required hotend flow",
-    "allMetalCeiling": "All-metal ceiling:"
+    "allMetalCeiling": "All-metal ceiling:",
+    "failureTitle": "Failure rate tracker",
+    "failureSuccess": "Successes",
+    "failureFailed": "Failures",
+    "failureAvgGrams": "Avg g/failure",
+    "failureObserved": "Observed rate",
+    "failureNoData": "No recorded attempts",
+    "failureWaste": "Estimated waste:",
+    "failureLinearVsGeo": "Linear (1+p): {{linear}}× · Geometric (1/(1−p)): {{geo}}×"
   },
   "businessProfile": {
     "theme": {

@@ -1,7 +1,11 @@
 import { useMemo, useState, type ReactElement } from "react";
-import { Check, Gauge, Ruler, Scale, Wrench } from "lucide-react";
+import { AlertTriangle, Check, Gauge, Ruler, Scale, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BRAND_TARE_GRAMS, lookupBrandTare } from "@/shared/lib/brandTare";
+import {
+  calculateFailureRate,
+  compareFailureModels,
+} from "@/shared/lib/failureRate";
 import {
   DEFAULT_SPOOL_DIAMETER_MM,
   metersFromGrams,
@@ -130,6 +134,24 @@ export function MakerToolboxView(): ReactElement {
     setSpoolUpdatedId(selectedSpool.id);
     setTimeout(() => setSpoolUpdatedId(null), 2200);
   };
+
+  // 4. Failure Rate Tracker (linear vs. geometric expectation model)
+  const [successfulPrints, setSuccessfulPrints] = useState<number>(18);
+  const [failedPrints, setFailedPrints] = useState<number>(2);
+  const [avgGramsPerFailure, setAvgGramsPerFailure] = useState<number>(35);
+  const failureRateResult = useMemo(
+    () =>
+      calculateFailureRate({
+        successfulPrints,
+        failedPrints,
+        avgGramsPerFailure,
+      }),
+    [successfulPrints, failedPrints, avgGramsPerFailure],
+  );
+  const failureModelComparison = useMemo(
+    () => compareFailureModels(failureRateResult.failureRatePercent ?? 0),
+    [failureRateResult.failureRatePercent],
+  );
 
   // 3. Volumetric Flow Rate Calculator
   const [layerHeightMm, setLayerHeightMm] = useState<number>(0.2);
@@ -505,6 +527,99 @@ export function MakerToolboxView(): ReactElement {
                   {t("makerToolbox.allMetalCeiling")}{" "}
                   {flowResult.maxSafeSpeedForAllMetalMmPerSec} mm/s · High-Flow:{" "}
                   {flowResult.maxSafeSpeedForHighFlowMmPerSec} mm/s
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Failure Rate Tracker */}
+          <section className="rounded-2xl border border-border-subtle bg-surface-raised p-4 sm:p-5 space-y-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-text-primary">
+              <AlertTriangle
+                className="h-4 w-4 text-warning shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t("makerToolbox.failureTitle")}</span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5">
+              <label className="block space-y-1">
+                <span className="text-[10px] uppercase text-text-muted block">
+                  {t("makerToolbox.failureSuccess")}
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={successfulPrints}
+                  onChange={(e) =>
+                    setSuccessfulPrints(
+                      Math.max(0, Math.floor(Number(e.target.value) || 0)),
+                    )
+                  }
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <span className="text-[10px] uppercase text-text-muted block">
+                  {t("makerToolbox.failureFailed")}
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={failedPrints}
+                  onChange={(e) =>
+                    setFailedPrints(
+                      Math.max(0, Math.floor(Number(e.target.value) || 0)),
+                    )
+                  }
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <span className="text-[10px] uppercase text-text-muted block">
+                  {t("makerToolbox.failureAvgGrams")}
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={avgGramsPerFailure}
+                  onChange={(e) =>
+                    setAvgGramsPerFailure(Math.max(0, Number(e.target.value) || 0))
+                  }
+                  className="min-h-11 sm:min-h-9 w-full rounded-lg border border-border-subtle bg-surface-sunken px-2.5 py-2 text-xs tabular-nums font-bold text-text-primary outline-none focus:border-accent"
+                />
+              </label>
+            </div>
+
+            <div className="rounded-xl border border-border-subtle bg-surface-sunken p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-[10px] uppercase text-text-muted block">
+                  {t("makerToolbox.failureObserved")}
+                </span>
+                <span className="text-xl font-extrabold tabular-nums text-text-primary">
+                  {failureRateResult.failureRatePercent === null
+                    ? t("makerToolbox.failureNoData")
+                    : `${failureRateResult.failureRatePercent.toFixed(1)}%`}
+                </span>
+              </div>
+              <div className="text-right text-[11px] font-semibold text-text-secondary">
+                <div className="tabular-nums">
+                  {t("makerToolbox.failureWaste")}{" "}
+                  {failureRateResult.wastedGrams.toFixed(0)} g
+                </div>
+                <div className="tabular-nums text-[10px] text-text-muted">
+                  {t("makerToolbox.failureLinearVsGeo", {
+                    linear: failureModelComparison.linearMultiplier.toFixed(3),
+                    geo:
+                      failureModelComparison.geometricMultiplier !== null
+                        ? failureModelComparison.geometricMultiplier.toFixed(3)
+                        : "∞",
+                  })}
                 </div>
               </div>
             </div>

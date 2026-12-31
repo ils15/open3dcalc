@@ -4446,7 +4446,15 @@
     "line": "Linha (mm)",
     "speed": "Veloc. (mm/s)",
     "requiredFlow": "Vazão Exigida do Hotend",
-    "allMetalCeiling": "Teto All-Metal:"
+    "allMetalCeiling": "Teto All-Metal:",
+    "failureTitle": "Rastreador de Taxa de Falha",
+    "failureSuccess": "Sucessos",
+    "failureFailed": "Falhas",
+    "failureAvgGrams": "G/falha média",
+    "failureObserved": "Taxa observada",
+    "failureNoData": "Sem tentativas registradas",
+    "failureWaste": "Desperdício estimado:",
+    "failureLinearVsGeo": "Linear (1+p): {{linear}}× · Geométrico (1/(1−p)): {{geo}}×"
   },
   "businessProfile": {
     "theme": {
