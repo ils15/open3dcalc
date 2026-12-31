@@ -51,7 +51,7 @@ Datas são prazos-limite. "Onde" aponta arquivos a partir de `src/`.
 | Item | Por que importa | Onde | Prazo | Situação |
 | --- | --- | --- | --- | --- |
 | Remover o shell antigo sem uso (`AppShell`, `MainContent`, `Header`, `Dashboard`) ([Higiene](#-higiene-do-repositório--o-que-está-preservado-o-que-está-órfão-e-o-que-não-volta)) | Menos código morto para manter. O restante da pasta `AppShell` está em uso. | `shared/components/AppShell`, `Header`, `Dashboard` | 05/03/2027 | A fazer |
-| Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts` | 12/03/2027 | Parcial (campo `verifiedAt` + `MARKETPLACE_FEES_LAST_VERIFIED` adicionados) |
+| Conferir as taxas dos marketplaces de tempos em tempos | Taxa velha gera preço errado. O catálogo não registra a data da conferência. | `shared/lib/marketplace.ts`, `Calculator/MarketplaceComparison.tsx` | 12/03/2027 | Concluído (`MARKETPLACE_FEES_LAST_VERIFIED` + aviso >90 dias) |
 | Multi-material: modelo por material e itens M2 a M7 ([Phase 7m](#-phase-7m-multi-material-amscfsace-2)) | Peça colorida ainda não tem custo por material. | `stores/calculatorStore.compute.ts` | 24/03/2027 | A fazer |
 | Reescrever e pôr no CI os scripts `test:studio-header:playwright` e `test:studio-layout-ux:playwright` | Teste que ninguém roda não protege nada. | `package.json`, `scripts/tests/` | 12/02/2027 | A fazer |
 | Testar em celulares Android e iPhone de verdade | O simulador não mostra tudo (toque, zoom, teclado). | App web e Android | 31/03/2027 | A fazer |
